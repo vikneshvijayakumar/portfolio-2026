@@ -22,7 +22,7 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: () => void
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
       aria-label="Plugins and tools I build"
-      className="w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white/90 shadow-xl shadow-zinc-950/8 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/90 dark:shadow-black/40"
+      className="w-full overflow-hidden rounded-card border border-zinc-200 bg-white/90 shadow-xl shadow-zinc-950/8 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/90 dark:shadow-black/40"
     >
       {/* Panel header, like Figma's plugin window chrome */}
       <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">

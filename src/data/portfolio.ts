@@ -76,6 +76,8 @@ export const PROFILE = {
   upworkUrl: "https://www.upwork.com/freelancers/~0124077c8ba1055975",
   whatsappUrl: "https://wa.me/918148836036",
   googleCertUrl: "https://coursera.org/verify/professional-cert/7QG5LZC7FDAB",
+  /** Flip to true once Figma approves the plugin. Until then install buttons show "Coming Soon". */
+  pluginLive: false,
   pluginCommunityUrl:
     "https://www.figma.com/community/plugin/1707457305778024398/xd-to-figma-import-rebuild",
   heroCopy:
@@ -461,12 +463,11 @@ export const DESIGN_PRINCIPLES = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  "I studied Visual Communication and started looking for jobs in VFX and 3D modeling. Then I took a job at a design agency as a backup and right on time, Material Design was introduced. I read the complete spec and started applying it to my designs. Ended up teaching the team about it. The renders never went to waste either. Composition, depth and typography are still how I judge whether a screen is any good.",
-  "This pulled me into product design. At Auxo Labs I went from founding designer to leading seven people by the end. For 8 years I worked across the entire healthcare AI platform, building HITL workflows before ChatGPT was a thing.",
-  "After AmbientOne, the design team at Empyra found me in the middle of their .NET to React migration.",
-  "I took on the admin workflows and streamlined them one module at a time. The output generation one was supposed to be a screen redesign, but the real problem sat underneath it, in a data model that made engineers hand-map response codes into PDFs. I rebuilt that first, then designed on top of it. Template creation went from days to hours. That is mostly how I work. The system before the screens.",
-  "I learned HTML and CSS to collaborate better with developers, talking in flex, columns and rows instead of auto-layout. That turned out to matter more than I expected. It is why AI tools clicked for me quickly. I build with them now, prototyping ideas in code and trying out design workflows that did not exist two years ago. Execution, that took most of my time, gets offloaded, so I finally have time for the small design decisions that always got overlooked.",
-  "Outside work, you'll probably find me photographing my son at angles he did not agree to, caring for the plants that somehow survive all my experiments, or getting lost in YouTube rabbit holes about design, tech, engineering and history.",
+  "I studied Visual Communication and wanted to work in VFX and 3D. I took an agency job as a backup, right when Material Design came out, read the whole spec and ended up teaching it to the team. The renders never went to waste. Composition, depth and typography are still how I judge a screen.",
+  "That pulled me into product design. At Auxo Labs I went from founding designer to leading seven people, and spent 8 years on a healthcare AI platform, building HITL workflows before ChatGPT was a thing.",
+  "At Empyra I joined in the middle of a .NET to React migration. The output generation module was supposed to be a screen redesign, but the real problem was the data model underneath it. I rebuilt that first, and template creation went from days to hours. That is mostly how I work. The system before the screens.",
+  "I learned HTML and CSS to talk with developers in flex, columns and rows, and that is why AI tools clicked for me quickly. I build with them now and prototype ideas in code. AI takes over most of the execution, so I get to spend that time on the small design decisions that always got overlooked. I think that is where design is going, less time producing screens and more time deciding what is worth building.",
+  "Outside work, I photograph my son at angles he did not agree to, look after plants that somehow survive my experiments, and fall into YouTube rabbit holes about design, tech and history.",
 ];
 
 export const TESTIMONIALS: Testimonial[] = [

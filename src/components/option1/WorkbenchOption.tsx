@@ -117,7 +117,7 @@ function WorkCard({
           scale,
           backgroundImage: `radial-gradient(80% 80% at 100% 0%, ${tint}, transparent 70%)`,
         }}
-        className="group/card grid origin-top grid-cols-1 gap-8 overflow-hidden rounded-[32px] bg-white p-6 shadow-2xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 sm:p-8 lg:min-h-[560px] lg:grid-cols-12 lg:gap-12 lg:p-12 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+        className="group/card grid origin-top grid-cols-1 gap-8 overflow-hidden rounded-card bg-white p-6 shadow-2xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 sm:p-8 lg:min-h-[560px] lg:grid-cols-12 lg:gap-12 lg:p-12 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
       >
         <div className="flex flex-col lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400">
@@ -177,7 +177,7 @@ function WorkCard({
           type="button"
           onClick={onOpen}
           aria-label={`Open ${study.title}`}
-          className="relative overflow-hidden rounded-[24px] bg-zinc-100 ring-1 ring-zinc-950/5 lg:col-span-7 dark:bg-zinc-950 dark:ring-white/5"
+          className="relative overflow-hidden rounded-card bg-zinc-100 ring-1 ring-zinc-950/5 lg:col-span-7 dark:bg-zinc-950 dark:ring-white/5"
         >
           <img
             src={study.img}
@@ -453,7 +453,7 @@ export function WorkbenchOption({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="testimonials" title="In Their Words" />
             <div
-              className="relative mt-10 sm:mt-16 overflow-hidden rounded-[32px] bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-12 lg:p-16 dark:bg-zinc-900 dark:ring-zinc-800"
+              className="relative mt-10 sm:mt-16 overflow-hidden rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-12 lg:p-16 dark:bg-zinc-900 dark:ring-zinc-800"
               onMouseEnter={() => setQuotePaused(true)}
               onMouseLeave={() => setQuotePaused(false)}
             >
@@ -576,7 +576,7 @@ export function WorkbenchOption({
                     onOpenLightbox(idx);
                   }
                 }}
-                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-[24px] bg-white shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
               >
                 <div className="relative overflow-hidden bg-zinc-100 dark:bg-zinc-950">
                   <img

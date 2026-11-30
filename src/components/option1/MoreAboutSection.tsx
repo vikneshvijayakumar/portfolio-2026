@@ -46,7 +46,7 @@ export function MoreAboutSection() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ChapterHead
             id="about"
-            title="I Came for the Renders, Stayed for the Grid."
+            title="I Came for the Renders, Stayed for the Grid, and Now Design with AI."
           />
 
           <div className="mt-10 sm:mt-16 grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12">
@@ -59,7 +59,7 @@ export function MoreAboutSection() {
                     rawY.set(0);
                   }}
                   style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  className="group relative overflow-hidden rounded-[24px] bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+                  className="group relative overflow-hidden rounded-card bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
                 >
                   <img
                     src="/assets/profile.webp"
