@@ -463,11 +463,11 @@ export const DESIGN_PRINCIPLES = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  "I studied Visual Communication and wanted to work in VFX and 3D, but took an agency job as a backup. The typography, composition and depth I learned for 3D rendering helped me understand Material Design, which was released right around that time. I read the full specification and ended up teaching it to the team. Material Design is what got me interested in UI/UX design. Typography, composition and depth are still the basic criteria I judge my screens by.",
-  "At Auxo Labs I went from founding designer to leading seven people, and spent 8 years on a healthcare AI platform, building HITL workflows before ChatGPT was a thing.",
-  "At Empyra I joined in the middle of a .NET to React migration. The output generation module was supposed to be a screen redesign, but the real problem was the data model underneath it. I rebuilt that first, and template creation went from days to hours. That is mostly how I work. The system before the screens.",
-  "I learned HTML and CSS to talk with developers in flex, columns and rows, and that is why AI tools clicked for me quickly. I build with them now and prototype ideas in code. AI takes over most of the execution, so I get to spend that time on the small design decisions that always got overlooked. I think that is where design is going, less time producing screens and more time deciding what is worth building.",
-  "Outside work, I photograph my son at angles he did not agree to, look after plants that somehow survive my experiments, and fall into YouTube rabbit holes about design, tech and history.",
+  "I majored in Visual Communication and wanted to pursue a career in VFX and 3D, but chose an agency role as a Plan B. The typography, composition and depth that I learned in 3D helped me get the hang of Material Design, which was released right around that time, and I ended up teaching it to everyone there. That's what hooked me on UI/UX design.",
+  "At Auxo Labs, I moved from founding designer to managing seven designers by the end of eight years, while building a healthcare AI platform and implementing HITL workflows back when ChatGPT was just lab research.",
+  "At Empyra, I joined in the middle of the .NET to React migration. The output generation module was meant to be a screen overhaul, but I found the actual issue to be the data model, so I built a design that made the process of creating templates almost 90% faster. That is pretty much my style. The workflow under the screens.",
+  "I learned HTML and CSS to collaborate with developers in flex, columns and rows. That's why AI tools work so well for me now. I use them for the mundane design work and for prototyping with code. AI is now in charge of the implementation process, so I am able to focus on the tiny details of the design that were always left out.",
+  "In my personal life, I photograph my child from perspectives he has not approved of, I take care of the plants that manage to survive my experimentation, and I find myself lost in YouTube rabbit holes about design, technology and history.",
 ];
 
 export const TESTIMONIALS: Testimonial[] = [
