@@ -230,7 +230,15 @@ export function IslandNav({
   activeId: string;
   progress: MotionValue<number>;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  // Width of the closed bar, so the open list on desktop is never narrower than it.
+  // Otherwise the list shrinks out from under the cursor and hover flickers open/closed.
+  const [closedW, setClosedW] = useState(0);
+  const navRef = useRef<HTMLElement>(null);
+  const setOpen = (v: boolean) => {
+    if (v && !open && navRef.current) setClosedW(navRef.current.offsetWidth);
+    setOpenState(v);
+  };
   const reduce = useReducedMotion();
   const dotId = useId();
   const idx = Math.max(
@@ -241,6 +249,7 @@ export function IslandNav({
     // Phones/tablets: floating at the bottom, in thumb reach. Desktop: centred in the top bar.
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 lg:bottom-auto lg:top-2">
       <motion.nav
+        ref={navRef}
         layout
         transition={reduce ? { duration: 0 } : MOTION.spring}
         aria-label="Case study chapters"
@@ -260,7 +269,8 @@ export function IslandNav({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: MOTION.fast }}
-              className="flex flex-col gap-1 p-2 sm:flex-row lg:flex-col"
+              style={{ ["--closed-w" as string]: `${closedW}px` }}
+              className="flex flex-col gap-1 p-2 sm:flex-row lg:min-w-(--closed-w) lg:flex-col"
             >
               {sections.map((s) => {
                 const active = s.id === activeId;
