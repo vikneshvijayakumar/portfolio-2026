@@ -9,25 +9,19 @@ import {
   useTransform,
 } from "motion/react";
 import {
-  ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Check,
-  Moon,
   ScanFace,
   Shirt,
   Sparkles,
-  Sun,
   UserPlus,
 } from "lucide-react";
-import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
-import { BrandMark } from "../shared/BrandMark";
+import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
 import {
   ChapterHead,
   CompareSlider,
-  GLASS,
   IslandNav,
   MediaLightbox,
   Prose,
@@ -474,9 +468,6 @@ export function AIStylistCaseStudy({
 
   const open = (src: string, alt: string, caption?: string) => setMedia({ type: "image", src, alt, caption });
 
-  const publishedStudies = CASE_STUDIES.filter((s) => !s.draft && s.id !== "xd-to-figma");
-  const nextStudy = publishedStudies.find((s) => s.id === "form-taking") ?? publishedStudies[0];
-
   const fan = [
     { src: `${S}10_welcome.webp`, alt: "Welcome screen of the redesigned app", rotate: -9, x: "-62%", z: 0 },
     { src: `${S}ret_dashboard.webp`, alt: "The personalized dashboard", rotate: 0, x: "0%", z: 2 },
@@ -486,43 +477,7 @@ export function AIStylistCaseStudy({
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
       {/* Top bar */}
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Portfolio
-            </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-white" />
-              Freelance · 2025
-            </span>
-          </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
-            >
-              Resume
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      </header>
+      <CaseStudyHeader label="Freelance · 2025" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} />
 
       <main>
         {/* ---------- Hero: dark stage, three phones fanning out ---------- */}
@@ -998,31 +953,7 @@ export function AIStylistCaseStudy({
       </main>
 
       {/* Up next */}
-      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
-        {nextStudy && (
-          <button
-            type="button"
-            onClick={() => onOpenCaseStudy(nextStudy.id)}
-            className="group flex w-full flex-col justify-between gap-8 rounded-[24px] bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-violet-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-violet-600"
-          >
-            <div>
-              <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">{nextStudy.title}</div>
-              <div className="mt-1 text-base leading-[1.6] text-zinc-600 group-hover:text-violet-200 dark:text-zinc-400 dark:group-hover:text-violet-200">Next Case Study</div>
-            </div>
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white group-hover:text-violet-600 dark:bg-white dark:text-zinc-950">
-              <ArrowRight className="h-5 w-5" />
-            </span>
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to All Work
-        </button>
-      </footer>
+      <CaseStudyFooter nextId="form-taking" accent="violet" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
       <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />

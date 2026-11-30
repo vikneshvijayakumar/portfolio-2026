@@ -13,18 +13,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronDown,
   Copy,
-  Cpu,
   FileText,
   Maximize2,
-  Menu,
   Moon,
   Puzzle,
   Star,
   Sun,
-  Wand2,
-  X,
 } from "lucide-react";
 import {
   CASE_STUDIES,
@@ -66,12 +61,6 @@ const WORK_STUDIES = CASE_STUDIES.filter(
   (s) => s.id !== "xd-to-figma" && !s.draft,
 );
 
-const PRIMARY_NAV = [
-  { label: "Works", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-] as const;
-
 const SECTIONS = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
@@ -81,12 +70,6 @@ const SECTIONS = [
   { id: "contact", label: "Contact" },
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
-
-const RESOURCES = [
-  { id: "xd", name: PLUGIN_NAME, kind: "Free Local Figma Plugin", live: true },
-  { id: "autolayout", name: "Autolayout Anything", kind: "Figma Plugin", live: false },
-  { id: "skill", name: "Figma Autolayout Skill", kind: "AI Agent Skill", live: false },
-] as const;
 
 const TESTIMONIAL_MS = 8000;
 
@@ -220,12 +203,9 @@ export function WorkbenchOption({
 }: WorkbenchOptionProps) {
   const reduce = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [quotePaused, setQuotePaused] = useState(false);
 
-  const resourcesRef = useRef<HTMLDivElement | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const stackRef = useRef<HTMLDivElement | null>(null);
 
@@ -236,26 +216,6 @@ export function WorkbenchOption({
     target: stackRef,
     offset: ["start start", "end end"],
   });
-
-  useEffect(() => {
-    if (!resourcesOpen && !mobileMenuOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (resourcesRef.current && !resourcesRef.current.contains(e.target as Node))
-        setResourcesOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setResourcesOpen(false);
-        setMobileMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [resourcesOpen, mobileMenuOpen]);
 
   // Testimonials auto-advance unless paused or reduced motion.
   useEffect(() => {
@@ -279,124 +239,24 @@ export function WorkbenchOption({
     el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.78, 400), behavior: "smooth" });
   };
 
-  const openPlugin = () => {
-    setResourcesOpen(false);
-    setMobileMenuOpen(false);
-    onOpenPluginPage();
-  };
-
   const quote = TESTIMONIALS[quoteIdx];
   const roundBtn =
     "inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
 
   return (
     <div className="min-h-screen bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
-      {/* ---------- Floating top bar ---------- */}
+      {/* ---------- Floating top bar ----------
+          Section links live in the bottom chapter bar, and the plugin lives in
+          the hero's Plugins panel, so the header only carries identity + actions. */}
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
-            <a
-              href="#top"
-              className="flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold leading-[1.6] transition-colors hover:bg-white/10"
-            >
-              <BrandMark className="h-4 text-white" />
-              <span className="hidden sm:inline">{PROFILE.name}</span>
-            </a>
-            <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-              {PRIMARY_NAV.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className="rounded-full px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  {l.label}
-                </a>
-              ))}
-              <div
-                ref={resourcesRef}
-                className="relative"
-                onMouseEnter={() => setResourcesOpen(true)}
-                onMouseLeave={() => setResourcesOpen(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => setResourcesOpen((p) => !p)}
-                  aria-expanded={resourcesOpen}
-                  aria-haspopup="menu"
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium leading-[1.6] transition-colors",
-                    resourcesOpen ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/10 hover:text-white",
-                  )}
-                >
-                  Resources
-                  <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", resourcesOpen && "rotate-180")} />
-                </button>
-                <AnimatePresence>
-                  {resourcesOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: MOTION.travel, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: MOTION.travel / 2, scale: 0.98 }}
-                      transition={{ duration: MOTION.fast, ease: MOTION.ease }}
-                      role="menu"
-                      className="absolute left-0 top-full z-40 w-[320px] pt-3"
-                    >
-                      <div className="overflow-hidden rounded-[20px] bg-zinc-950/95 p-2 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
-                        {RESOURCES.map((r) =>
-                          r.live ? (
-                            <button
-                              key={r.id}
-                              type="button"
-                              role="menuitem"
-                              onClick={openPlugin}
-                              className="group flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-white/5"
-                            >
-                              <span className="flex min-w-0 items-center gap-3">
-                                <img
-                                  src="/assets/xd-to-figma/plugin-icon.png"
-                                  alt=""
-                                  className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-white/10"
-                                />
-                                <span className="min-w-0">
-                                  <span className="block truncate text-xs font-semibold leading-[1.6] text-white group-hover:text-indigo-300">
-                                    {r.name}
-                                  </span>
-                                  <span className="block truncate text-xs leading-[1.6] text-zinc-500">{r.kind}</span>
-                                </span>
-                              </span>
-                              <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 text-xs font-medium leading-[1.6] text-emerald-300">
-                                Live
-                              </span>
-                            </button>
-                          ) : (
-                            <div
-                              key={r.id}
-                              role="menuitem"
-                              aria-disabled="true"
-                              className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 opacity-70"
-                            >
-                              <span className="flex min-w-0 items-center gap-3">
-                                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-indigo-300">
-                                  {r.id === "autolayout" ? <Wand2 className="h-4 w-4" /> : <Cpu className="h-4 w-4" />}
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block truncate text-xs font-medium leading-[1.6] text-zinc-200">{r.name}</span>
-                                  <span className="block truncate text-xs leading-[1.6] text-zinc-500">{r.kind}</span>
-                                </span>
-                              </span>
-                              <span className="shrink-0 whitespace-nowrap rounded-full bg-white/5 px-2 text-xs font-medium leading-[1.6] text-zinc-400">
-                                Coming Soon
-                              </span>
-                            </div>
-                          ),
-                        )}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </nav>
-          </div>
+          <a
+            href="#top"
+            className={cn("flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold leading-[1.6] text-white", GLASS)}
+          >
+            <BrandMark className="h-4 text-white" />
+            <span className="hidden sm:inline">{PROFILE.name}</span>
+          </a>
 
           <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
             <span className="hidden items-center gap-2 px-3 text-xs font-medium leading-[1.6] text-zinc-300 lg:inline-flex">
@@ -418,84 +278,13 @@ export function WorkbenchOption({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200 md:inline-flex"
+              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((p) => !p)}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white md:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
           </div>
         </div>
-
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -MOTION.travel }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -MOTION.travel }}
-              transition={{ duration: MOTION.fast, ease: MOTION.ease }}
-              className="mx-4 rounded-[24px] bg-zinc-950/95 p-4 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl md:hidden"
-            >
-              <nav className="flex flex-col gap-1">
-                {PRIMARY_NAV.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl px-3 py-2 text-base font-semibold leading-[1.6] hover:bg-white/5"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-              <div className="mt-4 rounded-2xl bg-white/5 p-2">
-                <div className="px-2 pb-2 pt-1 text-xs font-medium leading-[1.6] text-zinc-500">Resources</div>
-                {RESOURCES.map((r) =>
-                  r.live ? (
-                    <button
-                      key={r.id}
-                      type="button"
-                      onClick={openPlugin}
-                      className="flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left hover:bg-white/5"
-                    >
-                      <span className="text-xs font-semibold leading-[1.6]">{r.name}</span>
-                      <span className="rounded-full bg-emerald-500/15 px-2 text-xs font-medium leading-[1.6] text-emerald-300">Live</span>
-                    </button>
-                  ) : (
-                    <div key={r.id} className="flex items-center justify-between gap-2 rounded-xl px-2 py-2 opacity-70">
-                      <span className="text-xs font-medium leading-[1.6] text-zinc-300">{r.name}</span>
-                      <span className="shrink-0 whitespace-nowrap rounded-full bg-white/5 px-2 text-xs font-medium leading-[1.6] text-zinc-400">Coming Soon</span>
-                    </div>
-                  ),
-                )}
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-300">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Open for New Roles
-                </span>
-                <a
-                  href={PROFILE.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold leading-[1.6] text-zinc-950"
-                >
-                  Resume
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       <main id="top">

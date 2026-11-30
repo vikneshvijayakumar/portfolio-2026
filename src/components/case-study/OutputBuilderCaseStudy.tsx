@@ -9,26 +9,21 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Check,
   Database,
   History,
   Maximize2,
-  Moon,
   Plus,
-  Sun,
   X,
   Zap,
 } from "lucide-react";
-import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
-import { BrandMark } from "../shared/BrandMark";
 import { EnrollmentFormFill } from "./EnrollmentFormFill";
+import { CaseStudyFooter, CaseStudyHeader, LazyVideo } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
 import {
   ChapterHead,
   CountUp,
-  GLASS,
   IslandNav,
   MediaLightbox,
   Prose,
@@ -522,56 +517,13 @@ export function OutputBuilderCaseStudy({
     el.scrollBy({ left: dir * ((card?.offsetWidth ?? 600) + 16), behavior: "smooth" });
   };
 
-  const publishedStudies = CASE_STUDIES.filter(
-    (s) => !s.draft && s.id !== "xd-to-figma",
-  );
-  const nextStudy =
-    publishedStudies.find((s) => s.id === "ambient-scribe") ??
-    publishedStudies[1];
-
   const roundBtn =
     "inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
       {/* Top bar */}
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Portfolio
-            </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-white" />
-              Empyra · 2024
-            </span>
-          </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
-            >
-              Resume
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      </header>
+      <CaseStudyHeader label="Empyra · 2024" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} />
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
@@ -904,13 +856,8 @@ export function OutputBuilderCaseStudy({
                         flip && "lg:order-2",
                       )}
                     >
-                      <video
+                      <LazyVideo
                         src={f.videoPath}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
                         aria-hidden="true"
                         className="block h-auto w-full"
                       />
@@ -989,35 +936,7 @@ export function OutputBuilderCaseStudy({
       </main>
 
       {/* Up next */}
-      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
-        {nextStudy && (
-          <button
-            type="button"
-            onClick={() => onOpenCaseStudy(nextStudy.id)}
-            className="group flex w-full flex-col justify-between gap-8 rounded-[24px] bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-indigo-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-indigo-600"
-          >
-            <div>
-              <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">
-                {nextStudy.title}
-              </div>
-              <div className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 group-hover:text-indigo-200 dark:group-hover:text-indigo-200">
-                Next Case Study
-              </div>
-            </div>
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white group-hover:text-indigo-600 dark:bg-white dark:text-zinc-950">
-              <ArrowRight className="h-5 w-5" />
-            </span>
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400 transition-colors hover:text-zinc-950 dark:hover:text-zinc-50"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to All Work
-        </button>
-      </footer>
+      <CaseStudyFooter nextId="ambient-scribe" accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
       <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
