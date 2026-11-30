@@ -371,15 +371,20 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
     let lastStep = 0;
     let lastY = window.scrollY;
     let touchY = 0;
+    // Centre in the part of the window below the fixed 64px header, not the whole window.
+    const HEADER = 64;
     const offset = () => {
       const r = ref.current!.getBoundingClientRect();
-      return r.top + r.height / 2 - window.innerHeight / 2;
+      return r.top + r.height / 2 - (HEADER + (window.innerHeight - HEADER) / 2);
     };
     const lock = () => {
       locked = true;
       acc = 0;
       window.scrollTo({ top: window.scrollY + offset(), behavior: "instant" as ScrollBehavior });
       lastY = window.scrollY;
+      // Trackpad momentum keeps firing wheel events after the lock; give it a beat so it
+      // doesn't flick through several screens at once.
+      lastStep = performance.now() + 150;
     };
     const canStep = (dir: number) => iRef.current + dir >= 0 && iRef.current + dir <= N - 1;
     const step = (dir: number) => {
@@ -468,7 +473,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
       <div ref={ref}>
         <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
           {/* Phone */}
-          <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[320px] lg:justify-self-end">
+          <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[min(320px,calc((100svh-8rem)*0.43))] lg:justify-self-end">
             <div className={cn("relative rounded-[44px] p-2.5 sm:p-3", DEVICE_BEZEL)}>
               <div className={cn("relative aspect-[402/874] overflow-hidden rounded-[34px] bg-white", DEVICE_SCREEN)}>
                 <AnimatePresence initial={false}>
