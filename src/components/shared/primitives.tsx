@@ -260,7 +260,7 @@ export function IslandNav({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: MOTION.fast }}
-              className="flex flex-col gap-1 p-2 sm:flex-row"
+              className="flex flex-col gap-1 p-2 sm:flex-row lg:flex-col"
             >
               {sections.map((s) => {
                 const active = s.id === activeId;
