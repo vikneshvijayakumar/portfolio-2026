@@ -156,9 +156,9 @@ export function WorkPeek({
       <motion.span
         aria-hidden="true"
         initial={false}
-        animate={{ scaleX: open ? 1 : 0.24 }}
+        animate={{ opacity: open ? 0.9 : 0.35 }}
         transition={{ duration: 0.4, ease: EASE }}
-        className="absolute -bottom-1 left-0 h-1 w-full origin-left rounded-full bg-linear-to-r from-indigo-600 to-violet-600 opacity-40 dark:from-indigo-400 dark:to-violet-400"
+        className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-linear-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400"
       />
     </span>
   );

@@ -390,7 +390,7 @@ export function WorkbenchOption({
                 return (
                   <div key={m.label} className="flex flex-col">
                     <dt className="order-2 mt-2 text-base font-medium leading-[1.6] text-zinc-200">{m.label}</dt>
-                    <dd className="order-1 bg-linear-to-b from-white to-indigo-300 bg-clip-text font-mono text-[32px] font-semibold leading-none text-transparent lg:text-[40px]">
+                    <dd className="order-1 bg-linear-to-b from-white to-indigo-300 bg-clip-text font-mono text-[32px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[40px]">
                       {parts ? <CountUp immediate to={parts.n} prefix={parts.prefix} suffix={parts.suffix} /> : m.value}
                     </dd>
                     <dd className="order-3 text-xs leading-[1.6] text-zinc-500">{m.detail}</dd>

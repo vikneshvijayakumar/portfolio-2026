@@ -708,7 +708,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               ].map((s) => (
                 <div key={s.l} className="flex flex-col">
                   <dt className="order-2 mt-2 text-base leading-[1.6] text-zinc-400">{s.l}</dt>
-                  <dd className="order-1 bg-linear-to-b from-white to-sky-300 bg-clip-text font-mono text-[32px] font-semibold leading-none text-transparent lg:text-[48px]">
+                  <dd className="order-1 bg-linear-to-b from-white to-sky-300 bg-clip-text font-mono text-[32px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[48px]">
                     {s.v}
                   </dd>
                 </div>

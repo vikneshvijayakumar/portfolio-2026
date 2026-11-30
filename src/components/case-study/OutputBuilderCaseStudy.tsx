@@ -387,7 +387,7 @@ function MappingMath() {
             </div>
           ))}
           <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
-            <dd className="bg-gradient-to-b from-zinc-950 to-rose-600 bg-clip-text font-mono text-[40px] dark:from-white dark:to-rose-300 font-semibold leading-none text-transparent">
+            <dd className="bg-gradient-to-b from-zinc-950 to-rose-600 bg-clip-text font-mono text-[40px] dark:from-white dark:to-rose-300 font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent">
               470
             </dd>
             <dt className="text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
@@ -665,9 +665,9 @@ export function OutputBuilderCaseStudy({
               </p>
             </Prose>
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-              <figure>
-                <div className="overflow-hidden rounded-[24px] bg-zinc-100 p-2 ring-1 ring-zinc-200/80 sm:p-4 dark:bg-zinc-900 dark:ring-zinc-800">
-                  <div className="overflow-hidden rounded-lg shadow-[0_8px_24px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200/80">
+              <figure className="relative z-10">
+                <div className="rounded-[24px] bg-zinc-100 p-2 ring-1 ring-zinc-200/80 sm:p-4 dark:bg-zinc-900 dark:ring-zinc-800">
+                  <div className="rounded-lg shadow-[0_8px_24px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200/80">
                     <EnrollmentFormFill />
                   </div>
                 </div>
@@ -905,7 +905,7 @@ export function OutputBuilderCaseStudy({
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 bg-gradient-to-b from-white to-indigo-300 bg-clip-text font-mono text-[48px] font-semibold leading-none text-transparent lg:text-[64px]">
+                  <dd className="order-1 bg-gradient-to-b from-white to-indigo-300 bg-clip-text font-mono text-[48px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[64px]">
                     {s.value}
                   </dd>
                   <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
