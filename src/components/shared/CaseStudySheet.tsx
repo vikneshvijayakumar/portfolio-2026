@@ -1,0 +1,155 @@
+import { useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import type { CaseStudy } from "../../data/portfolio";
+
+interface CaseStudySheetProps {
+  study: CaseStudy | null;
+  onClose: () => void;
+  onOpenFullPage: (id: string) => void;
+}
+
+export function CaseStudySheet({
+  study,
+  onClose,
+  onOpenFullPage,
+}: CaseStudySheetProps) {
+  useEffect(() => {
+    if (!study) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [study, onClose]);
+
+  return (
+    <AnimatePresence>
+      {study && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-zinc-950/50 backdrop-blur-xs"
+          />
+
+          <motion.aside
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 32, stiffness: 340 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={study.title}
+            className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
+          >
+            <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  Quick Overview
+                </span>
+                <span className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                  {study.category}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close quick overview"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-zinc-200 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-6 py-6">
+              <div className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-800 dark:bg-zinc-900">
+                <img
+                  src={study.img}
+                  alt={study.alt}
+                  className="aspect-4/3 w-full rounded-lg object-cover object-top"
+                />
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>{study.company}</span>
+                <span>·</span>
+                <span>{study.year}</span>
+                <span>·</span>
+                <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                  {study.metric}
+                </span>
+              </div>
+
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                {study.title}
+              </h3>
+
+              <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {study.summary}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {study.chips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+                <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Key Outcomes
+                </div>
+                <ul className="mt-3 space-y-2.5">
+                  {study.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-zinc-200 px-6 py-4 dark:border-zinc-800">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              >
+                Close
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const id = study.id;
+                  onClose();
+                  onOpenFullPage(id);
+                }}
+                className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+              >
+                Read Full Case Study
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}

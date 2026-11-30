@@ -1,0 +1,141 @@
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { GALLERY_ITEMS, type CaseStudy } from "./data/portfolio";
+import { CaseStudySheet } from "./components/shared/CaseStudySheet";
+import { LightboxModal } from "./components/shared/LightboxModal";
+import { metaFor, pathFor, resolve, type Route } from "./routes";
+import { trackPageView } from "./lib/analytics";
+
+/* Each page is its own chunk, so a visitor only downloads the page they open. */
+type PageModule = Record<string, ComponentType<any>>;
+const pick = (load: () => Promise<PageModule>, name: string) => {
+  const Comp = lazy(() => load().then((m) => ({ default: m[name] })));
+  return { Comp, load };
+};
+
+const PAGES_BY_KEY = {
+  home: pick(() => import("./components/option1/WorkbenchOption"), "WorkbenchOption"),
+  "xd-to-figma": pick(() => import("./components/xd-plugin/XdPluginPage"), "XdPluginPage"),
+  "output-builder": pick(() => import("./components/case-study/OutputBuilderCaseStudy"), "OutputBuilderCaseStudy"),
+  "ambient-scribe": pick(() => import("./components/case-study/ClinicalDocumentationCaseStudy"), "ClinicalDocumentationCaseStudy"),
+  aistylist: pick(() => import("./components/case-study/AIStylistCaseStudy"), "AIStylistCaseStudy"),
+  "form-taking": pick(() => import("./components/case-study/FormTakingCaseStudy"), "FormTakingCaseStudy"),
+  "not-found": pick(() => import("./components/shared/NotFoundPage"), "NotFoundPage"),
+};
+
+function pageKey(route: Route): keyof typeof PAGES_BY_KEY {
+  if (route.page === "case-study") {
+    return route.id in PAGES_BY_KEY ? (route.id as keyof typeof PAGES_BY_KEY) : "not-found";
+  }
+  return route.page;
+}
+
+/** Load the current page's chunk before first render so nothing flashes. */
+export const preloadRoute = (route: Route) => PAGES_BY_KEY[pageKey(route)].load();
+
+export function currentRoute(): Route {
+  return resolve(window.location.pathname, window.location.search);
+}
+
+function getInitialTheme(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  try {
+    const stored = localStorage.getItem("viknesh-gemini-theme");
+    if (stored === "dark" || stored === "light") return stored;
+  } catch {}
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function setMeta(selector: string, attr: string, value: string) {
+  document.querySelector(selector)?.setAttribute(attr, value);
+}
+
+export function App({ initialRoute }: { initialRoute?: Route }) {
+  const [route, setRoute] = useState<Route>(() => initialRoute ?? currentRoute());
+  const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
+  const [quickOverviewStudy, setQuickOverviewStudy] = useState<CaseStudy | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem("viknesh-gemini-theme", theme);
+    } catch {}
+  }, [theme]);
+
+  // Old links (?case-study=..., /ai-stylist) get rewritten to the real URL.
+  useEffect(() => {
+    const canonical = pathFor(route);
+    if (route.page !== "not-found" && window.location.pathname !== canonical) {
+      window.history.replaceState({}, "", canonical + window.location.hash);
+    }
+    const onPopState = () => setRoute(currentRoute());
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Keep title/meta in sync on client-side navigation, and count the view.
+  useEffect(() => {
+    const meta = metaFor(route);
+    const url = `https://viknesh.me${meta.path}`;
+    document.title = meta.title;
+    setMeta('meta[name="description"]', "content", meta.description);
+    setMeta('link[rel="canonical"]', "href", url);
+    trackPageView(meta.title);
+  }, [route]);
+
+  const navigate = (next: Route) => {
+    preloadRoute(next);
+    setRoute(next);
+    window.history.pushState({}, "", pathFor(next));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const goHome = () => navigate({ page: "home" });
+  const openCaseStudy = (id: string) => navigate({ page: "case-study", id });
+
+  const { Comp: Page } = PAGES_BY_KEY[pageKey(route)];
+  const routeKey = route.page === "case-study" ? `case-study-${route.id}` : route.page;
+
+  return (
+    <>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={routeKey}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Page
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onBackHome={goHome}
+              onOpenCaseStudy={openCaseStudy}
+              onQuickOverview={setQuickOverviewStudy}
+              onOpenLightbox={setLightboxIndex}
+              onOpenPluginPage={() => navigate({ page: "xd-to-figma" })}
+            />
+          </Suspense>
+        </motion.div>
+      </AnimatePresence>
+
+      <CaseStudySheet
+        study={quickOverviewStudy}
+        onClose={() => setQuickOverviewStudy(null)}
+        onOpenFullPage={openCaseStudy}
+      />
+
+      <LightboxModal
+        items={GALLERY_ITEMS}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
+    </>
+  );
+}
+
+export default App;
