@@ -1,0 +1,149 @@
+import { useEffect, useRef, type VideoHTMLAttributes } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
+import { pathFor } from "../../routes";
+import { BrandMark } from "./BrandMark";
+import { GLASS } from "./primitives";
+import { cn } from "../../lib/utils";
+
+/* The top bar and footer every case study shares. Only the label and the accent change. */
+
+const ACCENT = {
+  indigo: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
+  violet: { card: "hover:bg-violet-600 dark:hover:bg-violet-600", sub: "group-hover:text-violet-200", icon: "group-hover:text-violet-600" },
+  emerald: { card: "hover:bg-emerald-600 dark:hover:bg-emerald-600", sub: "group-hover:text-emerald-200", icon: "group-hover:text-emerald-600" },
+  pink: { card: "hover:bg-pink-600 dark:hover:bg-pink-600", sub: "group-hover:text-pink-200", icon: "group-hover:text-pink-600" },
+} as const;
+export type Accent = keyof typeof ACCENT;
+
+/** Internal link that navigates client-side but is a real <a href> for crawlers. */
+function linkProps(href: string, go: () => void) {
+  return {
+    href,
+    onClick: (e: React.MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      go();
+    },
+  };
+}
+
+interface HeaderProps {
+  /** e.g. "Empyra · 2024" */
+  label: string;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+  onBackHome: () => void;
+}
+
+export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: HeaderProps) {
+  return (
+    <header className="fixed inset-x-0 top-0 z-30">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
+          <a
+            {...linkProps("/", onBackHome)}
+            className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Portfolio
+          </a>
+          <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
+            <BrandMark className="h-4 text-white" />
+            {label}
+          </span>
+        </div>
+        <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+          >
+            Resume
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+interface FooterProps {
+  nextId: string;
+  accent: Accent;
+  onOpenCaseStudy: (id: string) => void;
+  onBackHome: () => void;
+}
+
+export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }: FooterProps) {
+  const next = CASE_STUDIES.find((s) => s.id === nextId);
+  const a = ACCENT[accent];
+  return (
+    <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
+      {next && (
+        <a
+          {...linkProps(pathFor({ page: "case-study", id: next.id }), () => onOpenCaseStudy(next.id))}
+          className={cn(
+            "group flex w-full flex-col justify-between gap-8 rounded-card bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800",
+            a.card,
+          )}
+        >
+          <div>
+            <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">
+              {next.title}
+            </div>
+            <div className={cn("mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400", a.sub)}>Next Case Study</div>
+          </div>
+          <span
+            className={cn(
+              "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white dark:bg-white dark:text-zinc-950",
+              a.icon,
+            )}
+          >
+            <ArrowRight className="h-5 w-5" />
+          </span>
+        </a>
+      )}
+      <a
+        {...linkProps("/", onBackHome)}
+        className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Back to All Work
+      </a>
+    </footer>
+  );
+}
+
+/**
+ * Autoplaying muted loop that only downloads once it's near the screen and
+ * pauses when it leaves, so a page with several clips doesn't pull them all up front.
+ */
+export function LazyVideo({ src, ...rest }: Omit<VideoHTMLAttributes<HTMLVideoElement>, "autoPlay">) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || typeof src !== "string") return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!v.src) v.src = src;
+          v.play().catch(() => {});
+        } else v.pause();
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+  return <video ref={ref} muted loop playsInline preload="none" {...rest} />;
+}

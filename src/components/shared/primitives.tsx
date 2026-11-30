@@ -1,0 +1,509 @@
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useReducedMotion,
+  type MotionValue,
+} from "motion/react";
+import { ChevronsLeftRight, X } from "lucide-react";
+import { cn } from "../../lib/utils";
+import { MOTION, TRIGGER_LINE, TRIGGER_ROOT_MARGIN } from "../../lib/motion";
+
+/* Shared case-study primitives. Pages compose these; nothing here is page-specific. */
+
+export function Prose({
+  children,
+  className,
+  lead = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  lead?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "max-w-[640px] space-y-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400",
+        lead &&
+          "[&>p:first-child]:text-zinc-900 dark:[&>p:first-child]:text-zinc-100",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** Section heading. Plain h2: no numerals, no eyebrow. */
+export function ChapterHead({
+  id,
+  title,
+  inverse = false,
+}: {
+  id: string;
+  title: string;
+  inverse?: boolean;
+}) {
+  return (
+    <h2
+      id={`${id}-title`}
+      className={cn(
+        "max-w-[720px] text-balance text-[28px] font-semibold leading-[1.25] sm:text-[32px]",
+        inverse ? "text-white" : "text-zinc-950 dark:text-zinc-50",
+      )}
+    >
+      {title}
+    </h2>
+  );
+}
+
+/** Which of `ids` has most recently crossed the shared trigger line. */
+export function useActiveId(
+  ids: readonly string[],
+  { lastAtEnd = false }: { lastAtEnd?: boolean } = {},
+) {
+  const [active, setActive] = useState(ids[0]);
+  const key = ids.join("|");
+  useEffect(() => {
+    const list = key.split("|");
+    const els = list
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: TRIGGER_ROOT_MARGIN },
+    );
+    els.forEach((el) => io.observe(el));
+    // A trigger line above the bottom edge can strand the last item; claim it when scroll runs out.
+    const onScroll = () => {
+      if (
+        lastAtEnd &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 4
+      )
+        setActive(list[list.length - 1]);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [key, lastAtEnd]);
+  return active;
+}
+
+/** True once `ref`'s top is at or above the shared trigger line (or the page bottomed out). */
+export function useReached(ref: RefObject<HTMLElement | null>) {
+  const [reached, setReached] = useState(false);
+  useEffect(() => {
+    if (reached) return;
+    // ponytail: scroll check instead of IO; a zero-height IO band misses elements a fast scroll jumps past.
+    const check = () => {
+      const el = ref.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const bottomedOut =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (top <= window.innerHeight * TRIGGER_LINE || bottomedOut) setReached(true);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [ref, reached]);
+  return reached;
+}
+
+/**
+ * The one accordion panel for the whole site. Height animates on an outer wrapper with no
+ * padding (padding lives on the inner div, so nothing snaps at 0); text fades out fast before
+ * the panel shrinks, and fades in just after it starts to grow.
+ */
+export function Collapse({
+  open,
+  children,
+  className,
+}: {
+  open: boolean;
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  const variants = {
+    open: {
+      height: "auto",
+      opacity: 1,
+      transition: reduce
+        ? { duration: 0 }
+        : {
+            height: { duration: MOTION.collapseOpen, ease: MOTION.collapseEase },
+            opacity: { duration: MOTION.collapseOpen * 0.6, delay: MOTION.collapseOpen * 0.25 },
+          },
+    },
+    closed: {
+      height: 0,
+      opacity: 0,
+      transition: reduce
+        ? { duration: 0 }
+        : {
+            height: { duration: MOTION.collapseClose, ease: MOTION.collapseEase },
+            opacity: { duration: MOTION.collapseClose * 0.5 },
+          },
+    },
+  };
+  return (
+    <AnimatePresence initial={false}>
+      {open && (
+        <motion.div
+          key="collapse"
+          initial="closed"
+          animate="open"
+          exit="closed"
+          variants={variants}
+          style={{ overflow: "hidden" }}
+        >
+          <div className={className}>{children}</div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/** Number that counts up once it reaches the trigger line. */
+export function CountUp({
+  to,
+  prefix = "",
+  suffix = "",
+  immediate = false,
+}: {
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  /** Count on mount instead of at the trigger line (for numbers already on screen at load). */
+  immediate?: boolean;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const reached = useReached(ref) || immediate;
+  const reduce = useReducedMotion();
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (!reached) return;
+    if (reduce) return setValue(to);
+    const controls = animate(0, to, {
+      duration: 1.4,
+      ease: MOTION.ease,
+      onUpdate: (v) => setValue(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [reached, reduce, to]);
+  return (
+    <span ref={ref} aria-label={`${prefix}${to.toLocaleString("en-US")}${suffix}`}>
+      {prefix}
+      {value.toLocaleString("en-US")}
+      {suffix}
+    </span>
+  );
+}
+
+/** Floating island: current chapter + progress; expands to the full chapter list. */
+export function IslandNav({
+  sections,
+  activeId,
+  progress,
+}: {
+  sections: readonly { id: string; label: string }[];
+  activeId: string;
+  progress: MotionValue<number>;
+}) {
+  const [open, setOpenState] = useState(false);
+  // Width of the closed bar, so the open list on desktop is never narrower than it.
+  // Otherwise the list shrinks out from under the cursor and hover flickers open/closed.
+  const [closedW, setClosedW] = useState(0);
+  const navRef = useRef<HTMLElement>(null);
+  const setOpen = (v: boolean) => {
+    if (v && !open && navRef.current) setClosedW(navRef.current.offsetWidth);
+    setOpenState(v);
+  };
+  const reduce = useReducedMotion();
+  const dotId = useId();
+  const idx = Math.max(
+    0,
+    sections.findIndex((s) => s.id === activeId),
+  );
+  return (
+    // Phones/tablets: floating at the bottom, in thumb reach. Desktop: centred in the top bar.
+    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 lg:bottom-auto lg:top-2">
+      <motion.nav
+        ref={navRef}
+        layout
+        transition={reduce ? { duration: 0 } : MOTION.spring}
+        aria-label="Case study chapters"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        }}
+        className="pointer-events-auto relative overflow-hidden rounded-card bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          {open ? (
+            <motion.ul
+              key="open"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: MOTION.fast }}
+              style={{ ["--closed-w" as string]: `${closedW}px` }}
+              className="flex flex-col gap-1 p-2 sm:flex-row lg:min-w-(--closed-w) lg:flex-col"
+            >
+              {sections.map((s) => {
+                const active = s.id === activeId;
+                return (
+                  <li key={s.id}>
+                    <a
+                      href={`#${s.id}`}
+                      onClick={() => setOpen(false)}
+                      aria-current={active ? "location" : undefined}
+                      className={cn(
+                        "relative flex items-center gap-2 rounded-full px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400",
+                        active ? "text-zinc-950" : "text-zinc-400 hover:text-white",
+                      )}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId={dotId}
+                          transition={reduce ? { duration: 0 } : MOTION.spring}
+                          className="absolute inset-0 rounded-full bg-white"
+                        />
+                      )}
+                      <span className="relative font-medium">{s.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </motion.ul>
+          ) : (
+            <motion.button
+              key="closed"
+              type="button"
+              onClick={() => setOpen(true)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: MOTION.fast }}
+              aria-expanded={false}
+              className="flex items-center gap-3 whitespace-nowrap py-2 pl-4 pr-2 text-xs leading-[1.6] sm:gap-4"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={activeId}
+                  initial={{ opacity: 0, y: MOTION.travel }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -MOTION.travel }}
+                  transition={{ duration: MOTION.fast, ease: MOTION.ease }}
+                  className="min-w-[80px] text-left font-medium"
+                >
+                  {sections[idx]?.label}
+                </motion.span>
+              </AnimatePresence>
+              <span className="relative h-1 w-16 overflow-hidden rounded-full bg-white/10">
+                <motion.span
+                  style={{ scaleX: progress }}
+                  className="absolute inset-0 origin-left rounded-full bg-indigo-400"
+                />
+              </span>
+              <span className="inline-flex h-8 items-center rounded-full bg-white/10 px-3 font-medium">
+                Chapters
+              </span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </div>
+  );
+}
+
+/** Before/after slider. Drag the handle, or use the arrow keys on the native range. */
+export function CompareSlider({
+  before,
+  after,
+  beforeLabel,
+  afterLabel,
+  initial = 50,
+}: {
+  before: ReactNode;
+  after: ReactNode;
+  beforeLabel: string;
+  afterLabel: string;
+  initial?: number;
+}) {
+  const [pos, setPos] = useState(initial);
+  return (
+    <div className="relative overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80">
+      <div className="relative">{before}</div>
+      <div
+        className="absolute inset-0"
+        style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
+        aria-hidden={pos > 96}
+      >
+        {after}
+      </div>
+
+      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+        {beforeLabel}
+      </span>
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+        {afterLabel}
+      </span>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 w-px bg-white shadow-[0_0_0_1px_rgba(9,9,11,0.2)]"
+        style={{ left: `${pos}%` }}
+      >
+        <span className="absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-zinc-950 shadow-xl ring-1 ring-zinc-950/10">
+          <ChevronsLeftRight className="h-5 w-5" />
+        </span>
+      </div>
+
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={pos}
+        onChange={(e) => setPos(Number(e.target.value))}
+        aria-label={`Compare ${beforeLabel} and ${afterLabel}`}
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+      />
+    </div>
+  );
+}
+
+export type MediaState =
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "video"; src: string; title: string; caption?: string }
+  | null;
+
+export function MediaLightbox({
+  media,
+  onClose,
+}: {
+  media: MediaState;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!media) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [media, onClose]);
+
+  return (
+    <AnimatePresence>
+      {media && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: MOTION.fast }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 p-4 backdrop-blur-sm sm:p-8"
+        >
+          <motion.div
+            initial={{ scale: 0.96, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.96, opacity: 0 }}
+            transition={{ duration: MOTION.fast, ease: MOTION.ease }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-6xl"
+          >
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close fullscreen preview"
+              className="absolute -top-12 right-0 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            {media.type === "image" ? (
+              <img
+                src={media.src}
+                alt={media.alt}
+                className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl"
+              />
+            ) : (
+              <video
+                src={media.src}
+                autoPlay
+                loop
+                controls
+                playsInline
+                className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl"
+              />
+            )}
+            {media.caption && (
+              <p className="mt-4 text-center text-base leading-[1.6] text-zinc-300">
+                {media.caption}
+              </p>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/** Dark glass surface used by the floating top bars on every page. */
+export const GLASS =
+  "bg-zinc-950/70 text-white ring-1 ring-white/10 backdrop-blur-xl";
+
+/** One look for every device mock on the site: a quiet stage and a bezel that follow light and dark mode. */
+export const DEVICE_STAGE = "rounded-2xl bg-zinc-100 ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+export const DEVICE_BEZEL =
+  "bg-white ring-1 ring-zinc-200 shadow-[0_24px_60px_rgba(15,21,36,0.14)] dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
+export const DEVICE_SCREEN = "ring-1 ring-zinc-200 dark:ring-0";
+
+/** Height of the BrowserFrame bar, for fitting a framed shot inside a fixed-shape stage. */
+export const BROWSER_BAR = 36;
+
+/**
+ * The browser frame from the Output Builder study, shared by every web screenshot on the site.
+ * Spans only, so it can sit inside a button. Follows light and dark mode.
+ */
+export function BrowserFrame({ label, children, className, style }: { label?: string; children: ReactNode; className?: string; style?: CSSProperties }) {
+  return (
+    <span className={cn("block overflow-hidden rounded-xl bg-white text-left ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800", className)} style={style}>
+      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-3 dark:border-zinc-800 dark:bg-zinc-800/70" style={{ height: BROWSER_BAR }}>
+        <span className="flex shrink-0 gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        </span>
+        <span className="mx-auto flex h-5 w-full min-w-0 max-w-[320px] items-center justify-center truncate rounded-md bg-white px-2 text-[11px] leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+          {label}
+        </span>
+        <span className="w-[42px] shrink-0" />
+      </span>
+      {children}
+    </span>
+  );
+}
