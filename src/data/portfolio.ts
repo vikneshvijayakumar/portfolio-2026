@@ -463,7 +463,7 @@ export const DESIGN_PRINCIPLES = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  "I studied Visual Communication and wanted to work in VFX and 3D. I took an agency job as a backup, right when Material Design came out, read the whole spec and ended up teaching it to the team. The renders never went to waste. Composition, depth and typography are still how I judge a screen.",
+  "I studied Visual Communication and wanted to work in VFX and 3D, but took an agency job as a backup. The typography, composition and depth I learned for 3D rendering helped me understand Material Design, which was released right around that time. I read the full specification and ended up teaching it to the team. They are still the basic criteria I judge my screens by.",
   "That pulled me into product design. At Auxo Labs I went from founding designer to leading seven people, and spent 8 years on a healthcare AI platform, building HITL workflows before ChatGPT was a thing.",
   "At Empyra I joined in the middle of a .NET to React migration. The output generation module was supposed to be a screen redesign, but the real problem was the data model underneath it. I rebuilt that first, and template creation went from days to hours. That is mostly how I work. The system before the screens.",
   "I learned HTML and CSS to talk with developers in flex, columns and rows, and that is why AI tools clicked for me quickly. I build with them now and prototype ideas in code. AI takes over most of the execution, so I get to spend that time on the small design decisions that always got overlooked. I think that is where design is going, less time producing screens and more time deciding what is worth building.",
