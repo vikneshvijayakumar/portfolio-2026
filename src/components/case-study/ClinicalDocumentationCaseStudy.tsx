@@ -22,9 +22,12 @@ import {
   Maximize2,
   Mic,
   MicOff,
+  Monitor,
   Moon,
+  Smartphone,
   Sparkles,
   Sun,
+  Tablet,
   TriangleAlert,
   UserCheck,
   Users,
@@ -35,7 +38,11 @@ import { LB_DEFS, LB_FLOW_TF, LB_PIECES, LB_SCREEN } from "./logicBuilderData";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
 import {
+  BrowserFrame,
   ChapterHead,
+  DEVICE_BEZEL,
+  DEVICE_SCREEN,
+  DEVICE_STAGE,
   GLASS,
   IslandNav,
   MediaLightbox,
@@ -192,14 +199,12 @@ function Waveform({ bars = 5, className }: { bars?: number; className?: string }
 }
 
 /** Big edge-to-edge image, click to open full screen. */
-function Shot({ src, alt, onOpen }: { src: string; alt: string; onOpen: () => void }) {
+function Shot({ src, alt, onOpen, bare }: { src: string; alt: string; onOpen: () => void; bare?: boolean }) {
+  const img = <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />;
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group relative block w-full overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800"
-    >
-      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.01]" />
+    <button type="button" onClick={onOpen} className="group relative block w-full">
+      {/* bare: the image already has its own frame */}
+      {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
       <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-3.5 w-3.5" />
       </span>
@@ -211,7 +216,7 @@ function Shot({ src, alt, onOpen }: { src: string; alt: string; onOpen: () => vo
 function Figure({ src, alt, label, text, tone, onOpen }: { src: string; alt: string; label: string; text: string; tone: string; onOpen: () => void }) {
   return (
     <figure className="flex flex-col">
-      <Shot src={src} alt={alt} onOpen={onOpen} />
+      <Shot src={src} alt={alt} onOpen={onOpen} bare />
       <figcaption className="mt-4">
         <span className={cn("text-base font-semibold leading-[1.6]", tone)}>{label}</span>
         <span className="mt-1 block text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{text}</span>
@@ -249,8 +254,10 @@ function WireCarousel({ onOpen }: { onOpen: (src: string, alt: string) => void }
           const src = `${A}wire-${i + 1}.webp`;
           return (
             <figure key={src} className="w-[85%] shrink-0 snap-start md:w-[70%] lg:w-[62%]">
-              <button type="button" onClick={() => onOpen(src, cap)} className="block w-full overflow-hidden rounded-xl bg-white ring-1 ring-zinc-200 dark:ring-zinc-800">
-                <img src={src} alt={`Wireframe: ${cap}`} loading="lazy" width={1366} height={768} className="block h-auto w-full" />
+              <button type="button" onClick={() => onOpen(src, cap)} className="block w-full">
+                <BrowserFrame label="Form Builder">
+                  <img src={src} alt={`Wireframe: ${cap}`} loading="lazy" width={1366} height={768} className="block h-auto w-full" />
+                </BrowserFrame>
               </button>
               <figcaption className="mt-2 text-sm leading-[1.5] text-zinc-600 dark:text-zinc-400">{cap}</figcaption>
             </figure>
@@ -381,7 +388,7 @@ function PipeNode({
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(15,21,36,0.06)] ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
+        "flex w-full items-center gap-3 rounded-card bg-white p-4 shadow-[0_8px_24px_rgba(15,21,36,0.06)] ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
         tone === "warn"
           ? "ring-amber-300 dark:ring-amber-500/40"
           : tone === "done"
@@ -411,7 +418,7 @@ function PipeNode({
 
 function Pipeline() {
   return (
-    <div className="relative overflow-hidden rounded-[24px] bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-10 dark:bg-zinc-900/50 dark:ring-zinc-800">
+    <div className="relative overflow-hidden rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-10 dark:bg-zinc-900/50 dark:ring-zinc-800">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(113,113,122,0.25)_1px,transparent_1px)] [background-size:20px_20px] dark:opacity-30"
@@ -439,7 +446,7 @@ function Pipeline() {
         ))}
       </div>
       {/* NEW COPY: the decline path, from Vicky. */}
-      <div className="relative mt-6 flex items-start gap-3 rounded-2xl border border-dashed border-zinc-300 p-4 dark:border-zinc-700">
+      <div className="relative mt-6 flex items-start gap-3 rounded-card border border-dashed border-zinc-300 p-4 dark:border-zinc-700">
         <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300">
           <MicOff className="h-4 w-4" />
         </span>
@@ -743,8 +750,8 @@ function TabletIntake({ frame }: { frame: number }) {
 
   return (
     <div className="mx-auto w-full" style={{ maxWidth: "min(80vw, calc((100vh - 9rem) * 0.66))" }}>
-      <div className="rounded-[34px] bg-zinc-900 p-[3.5%] shadow-2xl ring-1 ring-zinc-950/10 dark:bg-zinc-800 dark:ring-white/10">
-        <div ref={wrapRef} className="relative overflow-hidden rounded-[18px] bg-white" style={{ aspectRatio: "834 / 1194" }}>
+      <div className={cn("rounded-[34px] p-[3.5%]", DEVICE_BEZEL)}>
+        <div ref={wrapRef} className={cn("relative overflow-hidden rounded-[18px] bg-white", DEVICE_SCREEN)} style={{ aspectRatio: "834 / 1194" }}>
           <div className="absolute left-0 top-0 flex origin-top-left flex-col bg-white font-[Inter,ui-sans-serif,system-ui] text-[#302d59]" style={{ width: TB.w, height: TB.h, transform: `scale(${s})` }} role="img" aria-label="The Stanley Hospitals intake on a tablet">
             {/* status bar */}
             <div className="flex h-6 shrink-0 items-center justify-between px-4 text-[10px] font-semibold">
@@ -889,10 +896,11 @@ function StepText({ s }: { s: (typeof INTAKE_STEPS)[number] }) {
 /* One intake screen that morphs between a desktop, a tablet and a phone (from the Figma device frames). */
 const DM_STAGE = { w: 780, h: 560 };
 const DM = [
-  { k: "Desktop", w: 740, h: 470, r: 16, bez: 10 },
-  { k: "Tablet", w: 420, h: 540, r: 26, bez: 12 },
-  { k: "Phone", w: 250, h: 520, r: 34, bez: 9 },
+  { k: "Desktop", icon: Monitor, w: 740, h: 470, r: 16, bez: 10 },
+  { k: "Tablet", icon: Tablet, w: 420, h: 540, r: 26, bez: 12 },
+  { k: "Phone", icon: Smartphone, w: 250, h: 520, r: 34, bez: 9 },
 ] as const;
+const DM_BAR = 60; // room under the devices for the switcher
 
 function DeviceMorph() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -920,11 +928,11 @@ function DeviceMorph() {
 
   return (
     <div>
-      <div ref={wrapRef} className="relative overflow-hidden rounded-[24px] bg-[#202939] ring-1 ring-zinc-200/80 dark:ring-zinc-800" style={{ height: DM_STAGE.h * s }}>
+      <div ref={wrapRef} className={cn("relative overflow-hidden", DEVICE_STAGE)} style={{ height: DM_STAGE.h * s + DM_BAR }}>
         <div className="absolute left-1/2 top-0 flex origin-top items-center justify-center" style={{ width: DM_STAGE.w, height: DM_STAGE.h, transform: `translateX(-50%) scale(${s})` }}>
           {/* device */}
-          <motion.div layout transition={spring} className="relative bg-[#0b0d12] shadow-[0_30px_80px_rgba(0,0,0,0.45)]" style={{ width: d.w, height: d.h, borderRadius: d.r, padding: d.bez }}>
-            <motion.div layout transition={spring} className="flex h-full w-full flex-col overflow-hidden bg-[#fbfbfe] font-[Inter,ui-sans-serif,system-ui] text-[#302d59]" style={{ borderRadius: d.r - d.bez + 2 }}>
+          <motion.div layout transition={spring} className={cn("relative", DEVICE_BEZEL)} style={{ width: d.w, height: d.h, borderRadius: d.r, padding: d.bez }}>
+            <motion.div layout transition={spring} className={cn("flex h-full w-full flex-col overflow-hidden bg-[#fbfbfe] font-[Inter,ui-sans-serif,system-ui] text-[#302d59]", DEVICE_SCREEN)} style={{ borderRadius: d.r - d.bez + 2 }}>
               {/* header */}
               <motion.div layout transition={spring} className={cn("shrink-0 transition-colors duration-500", phone ? "bg-[#2f2a6b] text-white" : "bg-white")}>
                 <motion.div layout transition={spring} className="flex h-10 items-center justify-between px-4">
@@ -1005,23 +1013,31 @@ function DeviceMorph() {
             </motion.div>
           </motion.div>
         </div>
-      </div>
-      <div className="mt-4 flex gap-2" role="tablist" aria-label="Device">
-        {DM.map((x, n) => (
-          <button
-            key={x.k}
-            type="button"
-            role="tab"
-            aria-selected={n === i}
-            onClick={() => {
-              setAuto(false);
-              setI(n);
-            }}
-            className={cn("rounded-full px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", n === i ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:bg-zinc-900")}
-          >
-            {x.k}
-          </button>
-        ))}
+        {/* device switcher, inside the frame */}
+        <div className="absolute inset-x-0 bottom-3 flex justify-center">
+          <div className="flex gap-1 rounded-full bg-white/80 p-1 shadow-sm ring-1 ring-zinc-200 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
+            {DM.map((x, n) => (
+              <button
+                key={x.k}
+                type="button"
+                role="tab"
+                aria-selected={n === i}
+                aria-label={x.k}
+                title={x.k}
+                onClick={() => {
+                  setAuto(false);
+                  setI(n);
+                }}
+                className={cn(
+                  "inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors",
+                  n === i ? "bg-[#7167f1] text-white" : "text-zinc-500 hover:bg-[#7167f1]/10 hover:text-[#7167f1] dark:text-zinc-400 dark:hover:bg-[#7167f1]/20 dark:hover:text-[#a9a3ff]",
+                )}
+              >
+                <x.icon className="h-4 w-4" />
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -1029,72 +1045,130 @@ function DeviceMorph() {
 
 function IntakeSteps() {
   const isLg = useMinWidth(1024);
-  const refs = useRef<(HTMLLIElement | null)[]>([]);
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement | null>(null);
   const [target, setTarget] = useState(0);
   const [shown, setShown] = useState(0);
+  const shownRef = useRef(0);
+  const targetRef = useRef(0);
+  shownRef.current = shown;
+  targetRef.current = target;
 
-
-  // scroll picks the frame we should be on
+  // Scroll lock: once the tablet block is centred in the viewport the page stops moving, and the wheel,
+  // swipe or arrow keys play the intake frames instead. After the last frame (or before the first one,
+  // going back up) the page scrolls again. Content above and below stays where it is the whole time.
   useEffect(() => {
-    if (!isLg) return;
-    const onScroll = () => {
-      const mid = window.innerHeight / 2;
-      let step = 0, frame = 0;
-      refs.current.forEach((el, i) => {
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        if (r.top <= mid) {
-          step = i;
-          const n = TB_FLOWS[i].length;
-          const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-          frame = TB_START[i] + Math.min(n - 1, Math.floor(p * n));
-        }
-      });
-      void step;
-      setTarget(frame);
+    if (!isLg || reduce) return;
+    const LAST = TB_ALL.length - 1;
+    const PER = 70; // wheel distance per frame
+    let locked = false;
+    let v = targetRef.current * PER;
+    let lastY = window.scrollY;
+    let touchY = 0;
+    let lastKey = 0;
+    const offset = () => {
+      const r = ref.current!.getBoundingClientRect();
+      return r.top + r.height / 2 - window.innerHeight / 2;
     };
-    onScroll();
+    const lock = () => {
+      locked = true;
+      v = targetRef.current * PER;
+      window.scrollTo({ top: window.scrollY + offset(), behavior: "instant" as ScrollBehavior });
+      lastY = window.scrollY;
+    };
+    // Can this direction still play frames (including frames still animating towards the target)?
+    const canMove = (dir: number) =>
+      dir > 0 ? targetRef.current < LAST || shownRef.current < LAST : targetRef.current > 0 || shownRef.current > 0;
+    const move = (delta: number) => {
+      v = Math.min(LAST * PER, Math.max(0, v + delta));
+      setTarget(Math.round(v / PER));
+    };
+    const onScroll = () => {
+      const y = window.scrollY;
+      const down = y > lastY;
+      lastY = y;
+      if (locked || !ref.current) return;
+      const off = offset();
+      if (Math.abs(off) >= window.innerHeight / 2) return;
+      if (down && off <= 0 && canMove(1)) lock();
+      else if (!down && off >= 0 && canMove(-1)) lock();
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (!locked || !e.deltaY) return;
+      if (!canMove(Math.sign(e.deltaY))) {
+        locked = false;
+        return;
+      }
+      e.preventDefault();
+      move(e.deltaY);
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!locked) return;
+      const dy = touchY - e.touches[0].clientY;
+      if (!dy) return;
+      if (!canMove(Math.sign(dy))) {
+        locked = false;
+        return;
+      }
+      e.preventDefault();
+      touchY = e.touches[0].clientY;
+      move(dy);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
+      if (!dir || !locked) return;
+      if (!canMove(dir)) {
+        locked = false;
+        return;
+      }
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastKey < 200) return;
+      lastKey = now;
+      move(dir * PER);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isLg]);
+  }, [isLg, reduce]);
 
   // the screen walks to the target one frame at a time, so every flow plays out even on a fast scroll
   useEffect(() => {
     if (shown === target) return;
     const far = Math.abs(target - shown) > 4;
-    const t = setTimeout(() => setShown((n) => (far ? target - Math.sign(target - n) : n + Math.sign(target - n))), far ? 0 : 750);
+    const t = setTimeout(() => setShown((n) => (far ? target - Math.sign(target - n) : n + Math.sign(target - n))), far ? 0 : 450);
     return () => clearTimeout(t);
   }, [shown, target]);
 
-  const frame = isLg ? shown : TB_ALL.length - 1;
+  const frame = isLg && !reduce ? shown : TB_ALL.length - 1;
   // the step text changes with the screen, so the two never disagree
   const activeStep = TB_START.reduce((st, start, i) => (frame >= start ? i : st), 0);
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
-      <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:self-start">
+    <div ref={ref} className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+      <div>
         <TabletIntake frame={frame} />
       </div>
       {isLg ? (
-        <div className="relative">
-          {/* one text at a time, held in the middle while its flow plays */}
-          <div className="sticky top-0 grid h-screen items-center">
-            {INTAKE_STEPS.map((s, i) => (
-              <motion.div key={s.id} className="[grid-area:1/1]" initial={false} animate={{ opacity: i === activeStep ? 1 : 0, y: i === activeStep ? 0 : i < activeStep ? -16 : 16 }} transition={{ duration: 0.45, ease: MOTION.ease }} aria-hidden={i !== activeStep}>
-                <StepText s={s} />
-              </motion.div>
-            ))}
-          </div>
-          {/* scroll length for each step */}
-          <ol className="-mt-[100vh]" aria-hidden="true">
-            {INTAKE_STEPS.map((s, i) => (
-              <li key={s.id} id={s.id} ref={(el) => void (refs.current[i] = el)} style={{ height: `${30 + TB_FLOWS[i].length * 20}vh` }} />
-            ))}
-          </ol>
+        <div className="grid items-center">
+          {/* one text at a time, changing with the screen */}
+          {INTAKE_STEPS.map((s, i) => (
+            <motion.div key={s.id} id={s.id} className="[grid-area:1/1]" initial={false} animate={{ opacity: i === activeStep ? 1 : 0, y: i === activeStep ? 0 : i < activeStep ? -16 : 16 }} transition={{ duration: 0.45, ease: MOTION.ease }} aria-hidden={i !== activeStep}>
+              <StepText s={s} />
+            </motion.div>
+          ))}
         </div>
       ) : (
         <ol className="space-y-10">
@@ -1118,7 +1192,7 @@ type LbBox = [number, number, number, number];
 const LB_CARDS: Record<string, LbBox> = {
   q1: [146, 242, 626, 507.5], q2: [812, 57, 626, 386], q3: [812, 463, 626, 508], q4: [812, 991, 626, 386],
   q5: [1518, 106, 626, 386], q6: [1518, 512, 626, 450], q7: [1518, 982, 626, 386],
-  s6: [2185, 552, 238, 40],
+  s5: [2185, 146, 238, 40], s6: [2185, 552, 238, 40], s7: [2185, 1022, 238, 40],
 };
 // The answer row each link starts from (x, y, w, h).
 const LB_ROWS: Record<string, LbBox> = {
@@ -1127,18 +1201,18 @@ const LB_ROWS: Record<string, LbBox> = {
   "q2:Dropdown": [812, 136.5, 626, 41], "q4:Dropdown": [812, 1071.5, 626, 41],
   "q5:Dropdown": [1518, 185.5, 626, 41], "q6:Date Picker": [1518, 591.5, 626, 41], "q7:Dropdown": [1518, 1061.5, 626, 41],
 };
-// Where each answer leads, read off the questions themselves:
-// smoking follow-ups come back to "Do you drink?", drinking follow-ups go on to the mammogram question.
+// Routes copied from the app: every link runs left to right, f = where its vertical sits in the gap.
 const LB_LINKS = [
-  { from: "q1", opt: "Yes", to: "q2" }, { from: "q1", opt: "Sometimes", to: "q2" },
-  { from: "q1", opt: "Used to", to: "q4" }, { from: "q1", opt: "No", to: "q3" },
-  { from: "q2", opt: "Dropdown", to: "q3" }, { from: "q4", opt: "Dropdown", to: "q3" },
-  { from: "q3", opt: "Yes", to: "q5" }, { from: "q3", opt: "Sometimes", to: "q5" },
-  { from: "q3", opt: "Used to", to: "q7" }, { from: "q3", opt: "No", to: "q6" },
-  { from: "q5", opt: "Dropdown", to: "q6" }, { from: "q7", opt: "Dropdown", to: "q6" },
-  { from: "q6", opt: "Date Picker", to: "s6" },
+  { from: "q1", opt: "Yes", to: "q2", f: 0.65 }, { from: "q1", opt: "Sometimes", to: "q2", f: 0.45 },
+  { from: "q1", opt: "No", to: "q3", f: 0.75 }, { from: "q1", opt: "Used to", to: "q4", f: 0.45 },
+  { from: "q2", opt: "Dropdown", to: "q6", f: 0.52 }, { from: "q4", opt: "Dropdown", to: "q6", f: 0.88 },
+  { from: "q3", opt: "Yes", to: "q5", f: 0.25 }, { from: "q3", opt: "Sometimes", to: "q5", f: 0.37 },
+  { from: "q3", opt: "No", to: "q6", f: 0.69 }, { from: "q3", opt: "Used to", to: "q7", f: 0.5 },
+  { from: "q5", opt: "Dropdown", to: "s5", f: 0.5 }, { from: "q6", opt: "Date Picker", to: "s6", f: 0.5 },
+  { from: "q7", opt: "Dropdown", to: "s7", f: 0.5 },
 ];
-const LB_DEMO = ["q1:Yes", "q2:Dropdown", "q1:Sometimes", "q1:Used to", "q4:Dropdown", "q1:No", "q3:Yes", "q5:Dropdown", "q3:Sometimes", "q3:Used to", "q7:Dropdown", "q3:No", "q6:Date Picker"];
+// the demo only clicks answers that open a new question; the rest stay clickable
+const LB_DEMO = ["q1:Yes", "q2:Dropdown", "q1:No", "q3:Yes", "q5:Dropdown", "q6:Date Picker", "q3:Used to", "q7:Dropdown", "q1:Used to"];
 // NEW COPY: the XD had "packs per day" pasted on the drinking follow-up too
 const LB_CARD_SVG: Record<string, string> = { ...LB_PIECES, q5: LB_PIECES.q5.replace("How many packs per day?", "How many drinks a week?") };
 
@@ -1157,15 +1231,11 @@ function lbRound(pts: [number, number][], r = 8) {
   const e = pts[pts.length - 1];
   return d + ` L${e[0]} ${e[1]}`;
 }
-function lbLinkSvg(l: { from: string; opt: string; to: string }) {
+function lbLinkSvg(l: { from: string; opt: string; to: string; f: number }) {
   const r = LB_ROWS[`${l.from}:${l.opt}`], t = LB_CARDS[l.to];
   const sx = r[0] + r[2], sy = r[1] + r[3] / 2;
   const ty = l.to.startsWith("s") ? t[1] + t[3] / 2 : t[1] + 59;
-  const forward = t[0] > sx;
-  // ponytail: fixed lanes per gap, fine for this one flow
-  const xm = forward ? (t[0] - sx > 60 ? sx + 40 : sx + 27) : sx + 13;
-  const ex = forward ? t[0] : t[0] + t[2];
-  const dir = forward ? 1 : -1;
+  const xm = sx + l.f * (t[0] - sx), ex = t[0], dir = 1;
   return {
     d: lbRound([[sx, sy], [xm, sy], [xm, ty], [ex, ty]]),
     sx, sy,
@@ -1173,6 +1243,8 @@ function lbLinkSvg(l: { from: string; opt: string; to: string }) {
   };
 }
 const lbKey = (l: { from: string; opt: string }) => `${l.from}:${l.opt}`;
+// one click plays in order: the line draws, then the card comes up, then the canvas pans to it (s / ms)
+const LB_SEQ = { card: 0.55, pan: 1000 };
 const LB_Z0 = LB.cv.w / LB.content.w;
 // opening view: zoomed in enough to read, Q1 near the top left
 const LB_HOME = { z: 0.8, x: 32, y: -95 };
@@ -1203,6 +1275,8 @@ function LogicTree() {
   const [dragging, setDragging] = useState(false);
   const [cursor, setCursor] = useState<{ x: number; y: number; click: number } | null>(null);
   const [userTook, setUserTook] = useState(false);
+  const [hi, setHi] = useState<{ id: string; n: number } | null>(null);
+  const panT = useRef<ReturnType<typeof setTimeout>>(undefined);
   const reduce = useReducedMotion();
   const inView = useInView(wrapRef, { amount: 0.4 });
   const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
@@ -1222,14 +1296,14 @@ function LogicTree() {
   const toCv = (fx: number, fy: number, v = view) => [v.x + (fx - LB.content.x) * v.z, v.y + (fy - LB.content.y) * v.z] as const;
 
   // bring a box into view if it is off canvas
-  const reveal = (b: LbBox, v = view) => {
+  const reveal = (b: LbBox, v = view, m = 12) => {
     const [x1, y1] = toCv(b[0], b[1], v);
     const [x2, y2] = toCv(b[0] + b[2], b[1] + b[3], v);
     let dx = 0, dy = 0;
-    if (x2 > LB.cv.w - 12) dx = LB.cv.w - 12 - x2;
-    if (x1 + dx < 12) dx = 12 - x1;
-    if (y2 > LB.cv.h - 12) dy = LB.cv.h - 12 - y2;
-    if (y1 + dy < 12) dy = 12 - y1;
+    if (x2 > LB.cv.w - m) dx = LB.cv.w - m - x2;
+    if (x1 + dx < m) dx = m - x1;
+    if (y2 > LB.cv.h - m) dy = LB.cv.h - m - y2;
+    if (y1 + dy < m) dy = m - y1;
     return dx || dy ? { ...v, x: v.x + dx, y: v.y + dy } : v;
   };
 
@@ -1240,7 +1314,12 @@ function LogicTree() {
     if (next.has(key)) next.delete(key);
     else next.add(key);
     setOn(next);
-    if (!on.has(key)) setView((v) => reveal(LB_CARDS[link.to], v));
+    clearTimeout(panT.current);
+    if (!on.has(key))
+      panT.current = setTimeout(() => {
+        setView((v) => reveal(LB_CARDS[link.to], v, 48));
+        setHi((h) => ({ id: link.to, n: (h?.n ?? 0) + 1 }));
+      }, LB_SEQ.pan);
   };
 
   const zoomBy = (f: number) =>
@@ -1259,6 +1338,7 @@ function LogicTree() {
       while (!cancelled) {
         setOn(new Set());
         setView(LB_HOME);
+        setHi(null);
         setCursor({ x: 700, y: 520, click: 0 });
         await wait(1200);
         const live = new Set<string>();
@@ -1286,10 +1366,13 @@ function LogicTree() {
           live.add(key);
           setOn(new Set(live));
           const link = LB_LINKS.find((l) => lbKey(l) === key)!;
+          await wait(LB_SEQ.pan);
+          if (cancelled) return;
           const was = v;
-          v = reveal(LB_CARDS[link.to], v);
+          v = reveal(LB_CARDS[link.to], v, 48);
           if (v !== was) setView(v);
-          await wait(900);
+          setHi((h) => ({ id: link.to, n: (h?.n ?? 0) + 1 }));
+          await wait(1100);
         }
         await wait(2600);
       }
@@ -1312,7 +1395,7 @@ function LogicTree() {
   return (
     <div
       ref={wrapRef}
-      className="relative overflow-hidden rounded-[12px] shadow-xl ring-1 ring-zinc-200/80 dark:ring-zinc-800"
+      className="relative overflow-hidden rounded-card shadow-xl ring-1 ring-zinc-200/80 dark:ring-zinc-800"
       style={{ height: LB.h * s }}
       onPointerDownCapture={takeOver}
     >
@@ -1396,12 +1479,30 @@ function LogicTree() {
                       initial={id === "q1" ? false : { opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10, transition: { duration: 0.25 } }}
-                      transition={{ duration: 0.45, delay: 0.4, ease: MOTION.ease }}
+                      transition={{ duration: 0.45, delay: LB_SEQ.card, ease: MOTION.ease }}
                     >
                       <g transform={LB_FLOW_TF} dangerouslySetInnerHTML={{ __html: LB_CARD_SVG[id] }} />
                     </motion.g>
                   ))}
               </AnimatePresence>
+              {/* the question that just came up */}
+              {hi && LB_CARDS[hi.id] && (
+                <motion.rect
+                  key={hi.n}
+                  x={LB_CARDS[hi.id][0] - 4}
+                  y={LB_CARDS[hi.id][1] - 4}
+                  width={LB_CARDS[hi.id][2] + 8}
+                  height={LB_CARDS[hi.id][3] + 8}
+                  rx={6}
+                  fill="none"
+                  stroke="#7167f1"
+                  strokeWidth={2.5}
+                  className="pointer-events-none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 1.8, times: [0, 0.15, 0.7, 1], delay: 0.3 }}
+                />
+              )}
               {/* answer rows you can click */}
               {Object.entries(LB_ROWS).map(([key, r]) => {
                 const card = key.split(":")[0];
@@ -1554,12 +1655,6 @@ function LinkedFormDemo() {
   const [combo, setCombo] = useState(3);
   const [auto, setAuto] = useState(true);
 
-  useEffect(() => {
-    if (!auto || !inView || reduce) return;
-    const id = window.setInterval(() => setCombo((c) => (c + 1) % 4), 2200);
-    return () => window.clearInterval(id);
-  }, [auto, inView, reduce]);
-
   const minor = (combo & 1) === 1;
   const smoker = (combo & 2) === 2;
   const both = minor && smoker;
@@ -1568,23 +1663,96 @@ function LinkedFormDemo() {
     setCombo((c) => c ^ bit);
   };
 
-  // Questions from the real cessation screens in the intake design.
-  const cessation = ["How many cigarettes do you smoke per day?", "How long have you been smoking?", "Are you ready to quit?"];
+  // One question per screen, in the "Fill It In Anywhere" phone design. The linked form's questions
+  // (from the real cessation screens) only join the queue when both answers lead to it.
+  const screens: { q: string; opts: readonly string[]; sel: number; bit?: 1 | 2; linked?: boolean; kind?: "load" | "end" }[] = [
+    { q: "Are you under 18?", opts: ["Yes", "No"], sel: minor ? 0 : 1, bit: 1 },
+    { q: "Do you smoke?", opts: ["Yes", "No"], sel: smoker ? 0 : 1, bit: 2 },
+    ...(both
+      ? [
+          { q: "Loading the Smoking Cessation form", opts: [], sel: -1, linked: true, kind: "load" as const },
+          { q: "How many cigarettes do you smoke per day?", opts: ["1 to 5", "6 to 10", "More than 10"], sel: 0, linked: true },
+          { q: "How long have you been smoking?", opts: ["Under a year", "1 to 3 years", "Longer"], sel: 1, linked: true },
+          { q: "Are you ready to quit?", opts: ["Yes", "Not yet"], sel: 0, linked: true },
+        ]
+      : []),
+    { q: "Section done. Next up: Family History", opts: [], sel: -1, kind: "end" as const },
+  ];
+  const [idx, setIdx] = useState(0);
+  const at = Math.min(idx, screens.length - 1);
+  const cur = screens[at];
+  const last = screens.length - 1;
+  // what the builder highlights while the phone plays
+  const focus = cur.kind === "end" ? null : at === 0 ? "minor" : at === 1 ? "smoke" : "form";
+  const minorLive = minor && at >= 1;
+  const smokeLive = smoker && at >= 2;
+  const formLive = both && at >= 2;
+  // Play one patient's screens slowly, then switch to the other patient.
+  useEffect(() => {
+    if (!auto || !inView || reduce) return;
+    const t = window.setTimeout(
+      () => {
+        if (at < last) setIdx(at + 1);
+        else {
+          setCombo((c) => (c === 3 ? 2 : 3));
+          setIdx(0);
+        }
+      },
+      at < last ? 2600 : 3600,
+    );
+    return () => window.clearTimeout(t);
+  }, [at, last, auto, inView, reduce]);
 
+  // NEW COPY (scenario labels)
+  const SCEN = [
+    { c: 3, label: "A 16 year old who smokes" },
+    { c: 2, label: "A 34 year old who smokes" },
+  ];
   return (
-    <div ref={ref} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div ref={ref}>
+    <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Patient">
+      {SCEN.map((x) => (
+        <button
+          key={x.c}
+          type="button"
+          role="tab"
+          aria-selected={combo === x.c}
+          onClick={() => {
+            setAuto(false);
+            setCombo(x.c);
+            setIdx(0);
+          }}
+          className={cn("rounded-full px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:bg-zinc-900")}
+        >
+          {x.label}
+        </button>
+      ))}
+    </div>
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* In the builder */}
-      <figure className="flex flex-col overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
         <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           <Link2 className="h-4 w-4 text-indigo-500" />
           In the Builder
         </figcaption>
         <div className={cn("flex flex-1 items-center p-4", CANVAS_BG)}>
           <svg viewBox="0 0 400 220" className="h-auto w-full" role="img" aria-label="Two questions linked to the Smoking Cessation form">
-            <FlowLink d="M150 50 C200 50 200 110 236 110" active={minor} />
-            <FlowLink d="M150 170 C200 170 200 110 236 110" active={smoker} delay={0.3} />
-            <NodeBox x={14} y={30} w={136} label="Under 18?" main={minor} />
-            <NodeBox x={14} y={150} w={136} label="Do you smoke?" main={smoker} />
+            <FlowLink d="M150 50 C200 50 200 110 236 110" active={minorLive} />
+            <FlowLink d="M150 170 C200 170 200 110 236 110" active={smokeLive} delay={0.3} />
+            {/* follows the question on the phone */}
+            {focus && (
+              <motion.rect
+                initial={false}
+                animate={focus === "minor" ? { x: 8, y: 24, width: 148, height: 52 } : focus === "smoke" ? { x: 8, y: 144, width: 148, height: 52 } : { x: 230, y: 72, width: 162, height: 76 }}
+                transition={{ duration: 0.5, ease: MOTION.ease }}
+                rx={14}
+                fill="none"
+                className={focus === "form" ? "stroke-emerald-500" : "stroke-indigo-500"}
+                strokeWidth={2}
+              />
+            )}
+            <NodeBox x={14} y={30} w={136} label={at >= 1 ? `Under 18? ${minor ? "Yes" : "No"}` : "Under 18?"} main={minorLive} />
+            <NodeBox x={14} y={150} w={136} label={at >= 2 ? `Do you smoke? ${smoker ? "Yes" : "No"}` : "Do you smoke?"} main={smokeLive} />
             <rect
               x={236}
               y={78}
@@ -1593,88 +1761,135 @@ function LinkedFormDemo() {
               rx={12}
               className={cn(
                 "transition-colors duration-500",
-                both ? "fill-emerald-600" : "fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700",
+                formLive ? "fill-emerald-600" : "fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700",
               )}
               strokeWidth={1}
             />
-            <text x={250} y={104} className={cn("text-[12px] font-semibold", both ? "fill-white" : "fill-zinc-800 dark:fill-zinc-100")}>
+            <text x={250} y={104} className={cn("text-[12px] font-semibold", formLive ? "fill-white" : "fill-zinc-800 dark:fill-zinc-100")}>
               Smoking Cessation
             </text>
-            <text x={250} y={124} className={cn("text-[11px]", both ? "fill-emerald-50" : "fill-zinc-500 dark:fill-zinc-400")}>
-              Linked form · 3 questions
+            <text x={250} y={124} className={cn("text-[11px]", formLive ? "fill-emerald-50" : "fill-zinc-500 dark:fill-zinc-400")}>
+              {cur.kind === "end" && !both ? "Not loaded for this patient" : "Linked form · 3 questions"}
             </text>
           </svg>
         </div>
       </figure>
 
       {/* What the patient sees, in the intake product's own look */}
-      <figure className="flex flex-col overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
         <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           What the Patient Sees
           <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the answers</span>
         </figcaption>
-        <div className="h-[400px] shrink-0 overflow-hidden bg-white font-[Inter,ui-sans-serif,system-ui] text-[#302d59]">
-          <div className="flex items-center gap-2 border-b border-[#f0eff6] px-5 py-2.5 text-[14px] font-semibold">
-            <ShLogo className="h-4 w-4" />
-            Stanley Hospitals
-          </div>
-          <div className="space-y-5 px-5 py-5">
-            {([
-              { q: "Are you under 18?", on: minor, bit: 1 },
-              { q: "Do you smoke?", on: smoker, bit: 2 },
-            ] as const).map((a) => (
-              <div key={a.q}>
-                <div className="text-[15px] leading-[1.35]">{a.q}</div>
-                <div className="mt-2.5 flex gap-2">
-                  {(["Yes", "No"] as const).map((v) => {
-                    const sel = (v === "Yes") === a.on;
-                    return (
-                      <button
-                        key={v}
-                        type="button"
-                        aria-pressed={sel}
-                        onClick={() => (sel ? undefined : toggle(a.bit))}
-                        className={cn(
-                          "inline-flex h-9 items-center rounded-[4px] px-4 text-[14px] transition-colors duration-300",
-                          sel ? "bg-[#7167f1] text-white" : "bg-[#dbdae6] text-[#302d59] hover:bg-[#cfcde0]",
-                        )}
-                      >
-                        {v}
-                      </button>
-                    );
-                  })}
+        {/* The phone from "Fill It In Anywhere", one question per screen */}
+        <div className="flex h-[580px] items-center justify-center bg-zinc-100 p-6 dark:bg-zinc-900">
+          <div className={cn("relative shrink-0", DEVICE_BEZEL)} style={{ width: 250, height: 520, borderRadius: 34, padding: 9 }}>
+            <div className={cn("flex h-full w-full flex-col overflow-hidden bg-[#fbfbfe] font-[Inter,ui-sans-serif,system-ui] text-[#302d59]", DEVICE_SCREEN)} style={{ borderRadius: 27 }}>
+              {/* header */}
+              <div className="shrink-0 bg-[#2f2a6b] text-white">
+                <div className="flex h-10 items-center justify-between px-4">
+                  <span className="flex items-center gap-1.5 text-[12px] font-semibold">
+                    <ShLogo className="h-3.5 w-3.5" />
+                    Stanley Hospitals
+                  </span>
+                  <span className="flex items-center gap-3 text-[10px] text-white/80">
+                    <b className="text-white">En</b>
+                    Help
+                  </span>
+                </div>
+                <div className="flex flex-col items-center pb-4 pt-1">
+                  <span className="flex items-center gap-2.5">
+                    {screens.map((x, n) =>
+                      n === at ? (
+                        <span key={n} className={cn("h-3 w-3 rounded-full border-2", x.linked ? "border-[#4cd964]" : "border-[#9d97ff]")} />
+                      ) : (
+                        <span key={n} className={cn("h-1.5 w-1.5 rounded-full", x.linked ? "bg-[#4cd964]/60" : "bg-white/40")} />
+                      ),
+                    )}
+                  </span>
+                  <span className={cn("mt-1.5 flex items-center gap-1 text-[10px]", cur.linked && "text-[#8ff0a4]")}>
+                    {cur.linked && <Link2 className="h-3 w-3" />}
+                    {cur.linked ? "Smoking Cessation" : "Personal Information"}
+                  </span>
                 </div>
               </div>
-            ))}
-            <AnimatePresence initial={false}>
-              {both && (
-                <motion.div
-                  key="cessation"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: MOTION.base, ease: MOTION.ease }}
-                  className="overflow-hidden"
-                >
-                  <div className="rounded-lg border border-dashed border-[#4cd964] bg-[#f3fcf5] p-4">
-                    <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1f8a3c]">
-                      <Link2 className="h-3.5 w-3.5" />
-                      Smoking Cessation · loaded for this patient
-                    </div>
-                    <ul className="mt-2 space-y-1.5">
-                      {cessation.map((q) => (
-                        <li key={q} className="text-[14px] leading-[1.45]">
-                          {q}
-                        </li>
+              {/* question */}
+              <div className="flex flex-1 items-center justify-center overflow-hidden rounded-t-[18px] bg-[#fbfbfe] px-5">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${combo}-${at}`}
+                    initial={reduce ? false : { opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={reduce ? undefined : { opacity: 0, x: -24 }}
+                    transition={{ duration: 0.4, ease: MOTION.ease }}
+                    className="w-full"
+                  >
+                    {cur.kind ? (
+                      <div className="flex flex-col items-center text-center">
+                        <span className={cn("inline-flex h-10 w-10 items-center justify-center rounded-full", cur.kind === "load" ? "bg-[#e3f8e8] text-[#23a046]" : "bg-[#f1f0fe] text-[#7167f1]")}>
+                          {cur.kind === "load" ? <Link2 className="h-4 w-4" /> : <svg viewBox="0 0 12 12" className="h-4 w-4" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>}
+                        </span>
+                        <div className="mt-3 text-[13px] leading-[1.4]">{cur.q}</div>
+                      </div>
+                    ) : (
+                      <div className="text-[14px] leading-[1.4]">{cur.q}</div>
+                    )}
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {cur.opts.map((o, n) => (
+                        <button
+                          key={o}
+                          type="button"
+                          aria-pressed={n === cur.sel}
+                          onClick={() => {
+                            setAuto(false);
+                            if (cur.bit && n !== cur.sel) toggle(cur.bit);
+                          }}
+                          className={cn(
+                            "inline-flex h-7 items-center rounded-[3px] border px-2.5 text-[11px] transition-colors duration-300",
+                            n === cur.sel ? "border-[#7167f1] bg-[#7167f1] text-white" : "border-[#e4e2ee] bg-white hover:bg-[#f3f2f9]",
+                          )}
+                        >
+                          {o}
+                        </button>
                       ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              {/* footer */}
+              <div className="shrink-0 border-t border-[#ecebf3] bg-white px-4 py-2.5 text-[10px] font-semibold">
+                <div className="flex justify-center gap-4 pb-2 text-[#6e6b8f]">
+                  <span>Restart</span>
+                  <span>Save Progress</span>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuto(false);
+                      setIdx(Math.max(0, at - 1));
+                    }}
+                    className="inline-flex h-6 items-center rounded-[3px] bg-[#a09db5] px-2.5 text-white"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuto(false);
+                      setIdx(at < last ? at + 1 : 0);
+                    }}
+                    className="inline-flex h-6 items-center rounded-[3px] bg-[#7167f1] px-3 text-white"
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </figure>
+    </div>
     </div>
   );
 }
@@ -1692,7 +1907,7 @@ function TeamStages() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: si * 0.1 }}
-          className="flex flex-col rounded-[24px] p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800"
+          className="flex flex-col rounded-card p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800"
         >
           <div className="flex h-10 items-center">
             {s.people > 0 ? (
@@ -1849,7 +2064,7 @@ export function ClinicalDocumentationCaseStudy({
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
                 onClick={() => setMedia({ type: "video", src: "/assets/clinical-documentation/intake.mp4", title: "Patient Intake", caption: "One question or one group at a time, in the patient's language." })}
-                className="block w-full origin-top overflow-hidden rounded-t-[24px] ring-1 ring-white/10"
+                className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-white/10"
               >
                 <video src="/assets/clinical-documentation/intake.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
               </motion.button>
@@ -1991,7 +2206,7 @@ export function ClinicalDocumentationCaseStudy({
                 </p>
               </Prose>
             </div>
-            <motion.div {...reveal} className="mt-8 rounded-[24px] bg-zinc-100 p-4 sm:p-6 dark:bg-zinc-900">
+            <motion.div {...reveal} className="mt-8 rounded-card bg-zinc-100 p-4 sm:p-6 dark:bg-zinc-900">
               {/* NEW COPY */}
               <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
               <WireCarousel onOpen={openImage} />
@@ -2028,34 +2243,16 @@ export function ClinicalDocumentationCaseStudy({
           <section id="cs-logic" aria-labelledby="cs-logic-title" className={section}>
             {/* NEW COPY */}
             <ChapterHead id="cs-logic" title="The Logic Tab" />
-            <motion.div {...reveal} className="mt-8">
+            <div className="mt-8">
+              <PcsGrid m={TRAINER} />
+            </div>
+
+            <motion.div {...reveal} className="mt-10 sm:mt-16">
               <LogicTree />
               <p className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {/* NEW COPY */}
                 The Logic tab, rebuilt from the original file. Click an answer to see where it leads, zoom with the buttons, drag to move around.
               </p>
-            </motion.div>
-
-            <div className="mt-10 sm:mt-16">
-              <PcsGrid m={TRAINER} />
-            </div>
-
-            <motion.div {...reveal} className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {(["list", "canvas"] as const).map((k) => (
-                <figure key={k} className="flex flex-col">
-                  <div className="flex-1 overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">{k === "list" ? <ListMock /> : <CanvasMock />}</div>
-                  <figcaption className="mt-4">
-                    <span className={cn("text-base font-semibold leading-[1.6]", k === "list" ? "text-rose-600 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400")}>
-                      {/* NEW COPY */}
-                      {k === "list" ? "Before · A List" : "After · A Canvas"}
-                    </span>
-                    <span className="mt-1 block text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                      {/* NEW COPY */}
-                      {k === "list" ? "Conditions hide inside the scroll." : "Every condition is a line you can follow."}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
             </motion.div>
 
 
@@ -2110,7 +2307,7 @@ export function ClinicalDocumentationCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {TAKEAWAYS.map((t) => (
-                <motion.div key={t.title} {...reveal} className="rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+                <motion.div key={t.title} {...reveal} className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
                     <t.icon className="h-5 w-5" />
                   </span>
@@ -2139,7 +2336,7 @@ export function ClinicalDocumentationCaseStudy({
           <button
             type="button"
             onClick={() => onOpenCaseStudy(nextStudy.id)}
-            className="group flex w-full flex-col justify-between gap-8 rounded-[24px] bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-emerald-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-emerald-600"
+            className="group flex w-full flex-col justify-between gap-8 rounded-card bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-emerald-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-emerald-600"
           >
             <div>
               <div className="text-2xl font-semibold leading-[1.25] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">{nextStudy.title}</div>

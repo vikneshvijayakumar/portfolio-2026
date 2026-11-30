@@ -21,7 +21,7 @@ import { EnrollmentFormFill } from "./EnrollmentFormFill";
 import { CaseStudyFooter, CaseStudyHeader, LazyVideo } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import {
+import { BrowserFrame,
   ChapterHead,
   CountUp,
   IslandNav,
@@ -97,7 +97,7 @@ const TLDR_ITEMS = [
   },
   {
     label: "The Outcome",
-    text: "Dropped mapping from the PDF and reduced setup time from 2 to 3 days to just a few hours (90% faster).",
+    text: "Found a way to drop PDF templates and reduced setup time from 2 to 3 days to just a few hours (90% faster).",
   },
 ] as const;
 
@@ -264,7 +264,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
         {before ? "Before · One Stored PDF" : "After · Layout + JSON, Joined at Runtime"}
       </span>
 
-      <div className="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
+      <div className="rounded-card bg-white p-6 shadow-xl ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-100 pb-4 dark:border-zinc-800">
           <span className="min-w-0 truncate font-mono text-xs font-semibold leading-[1.6] text-zinc-900 dark:text-zinc-100">
             {before ? "AEL-Enrollment-template-final-v5.pdf" : "Layout · Owned by the App"}
@@ -307,7 +307,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
           <div aria-hidden="true" className="flex justify-center text-indigo-500">
             <Plus className="h-5 w-5" />
           </div>
-          <div className="rounded-2xl bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-indigo-100 shadow-xl ring-1 ring-white/10 dark:bg-black">
+          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-indigo-100 shadow-xl ring-1 ring-white/10 dark:bg-black">
             <div className="text-indigo-400">bindings.json · stored</div>
             {BINDINGS.map((b) => (
               <div key={b.key}>
@@ -375,7 +375,7 @@ function MappingMath() {
   const row = "grid grid-cols-[88px_minmax(0,1fr)] items-center gap-4";
   return (
     <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-[24px] bg-zinc-50 p-6 text-zinc-950 ring-1 ring-zinc-200/80 sm:p-8 dark:bg-zinc-950 dark:text-white dark:ring-zinc-900">
+      <div className="rounded-card bg-zinc-50 p-6 text-zinc-950 ring-1 ring-zinc-200/80 sm:p-8 dark:bg-zinc-950 dark:text-white dark:ring-zinc-900">
         <dl className="space-y-6">
           {MAPPING_STATS.map((s) => (
             <div key={s.label} className={row}>
@@ -394,7 +394,7 @@ function MappingMath() {
           </div>
         </dl>
       </div>
-      <div className="rounded-[24px] p-6 ring-1 ring-zinc-200/80 sm:p-8 dark:ring-zinc-800">
+      <div className="rounded-card p-6 ring-1 ring-zinc-200/80 sm:p-8 dark:ring-zinc-800">
         <p className="font-mono text-[32px] font-semibold leading-none text-zinc-950 dark:text-zinc-50">2 to 3 Days</p>
         <p className="mt-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">Engineer Time per Template</p>
         <p className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -443,7 +443,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
             <button
               type="button"
               onClick={() => onOpen(s)}
-              className="group block w-full overflow-hidden rounded-[24px] bg-zinc-100 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
+              className="group block w-full overflow-hidden rounded-card bg-zinc-100 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
             >
               <span className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-950">
                 <span aria-hidden="true" className="flex gap-1.5">
@@ -582,13 +582,11 @@ export function OutputBuilderCaseStudy({
                     alt: "The Output Builder: dragging form fields onto a template layout",
                   })
                 }
-                className="block w-full origin-top overflow-hidden rounded-t-[24px] ring-1 ring-white/10"
+                className="block w-full origin-top"
               >
-                <img
-                  src="/assets/output-builder.webp"
-                  alt="The Output Builder: dragging form fields onto a template layout"
-                  className="w-full object-cover"
-                />
+                <BrowserFrame label="Output Builder" className="rounded-b-none">
+                  <img src="/assets/output-builder.webp" alt="The Output Builder: dragging form fields onto a template layout" className="block w-full" />
+                </BrowserFrame>
               </motion.button>
             </div>
           </div>
@@ -666,7 +664,7 @@ export function OutputBuilderCaseStudy({
             </Prose>
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
               <figure className="relative z-10">
-                <div className="rounded-[24px] bg-zinc-100 p-2 ring-1 ring-zinc-200/80 sm:p-4 dark:bg-zinc-900 dark:ring-zinc-800">
+                <div className="rounded-card bg-zinc-100 p-2 ring-1 ring-zinc-200/80 sm:p-4 dark:bg-zinc-900 dark:ring-zinc-800">
                   <div className="rounded-lg shadow-[0_8px_24px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200/80">
                     <EnrollmentFormFill />
                   </div>
@@ -689,7 +687,7 @@ export function OutputBuilderCaseStudy({
               </figcaption>
             </figure>
 
-            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 rounded-[24px] border border-dashed border-zinc-300 p-6 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 dark:border-zinc-700">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 rounded-card border border-dashed border-zinc-300 p-6 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 dark:border-zinc-700">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
                   <X className="h-3.5 w-3.5" />
@@ -732,7 +730,7 @@ export function OutputBuilderCaseStudy({
             <div className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-8">
               {(["before", "after"] as const).map((k) => (
                 <div key={k} className="flex flex-col">
-                  <div className="flex-1 overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+                  <div className="flex-1 overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
                     <DocMock variant={k} />
                   </div>
                   <h3
@@ -795,14 +793,11 @@ export function OutputBuilderCaseStudy({
                   <button
                     type="button"
                     onClick={() => setMedia({ type: "image", src: e.image, alt: e.alt, caption: `v1 Exploration: ${e.label}` })}
-                    className="group block w-full overflow-hidden rounded-[24px] bg-zinc-50 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
+                    className="group block w-full"
                   >
-                    <img
-                      src={e.image}
-                      alt={e.alt}
-                      loading="lazy"
-                      className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.01]"
-                    />
+                    <BrowserFrame label="Output Builder">
+                      <img src={e.image} alt={e.alt} loading="lazy" className="block h-auto w-full" />
+                    </BrowserFrame>
                   </button>
                   <figcaption className="mt-4 flex items-baseline gap-2 text-base leading-[1.6]">
                     <span className="font-medium text-zinc-950 dark:text-zinc-50">{e.label}</span>
@@ -852,7 +847,7 @@ export function OutputBuilderCaseStudy({
                       onClick={() => setMedia({ type: "video", src: f.videoPath, title: f.title, caption: f.caption })}
                       aria-label={`Expand ${f.title} video`}
                       className={cn(
-                        "group relative block w-full overflow-hidden rounded-xl bg-white ring-1 ring-zinc-200/80 dark:ring-zinc-800",
+                        "group relative block w-full overflow-hidden rounded-card bg-white ring-1 ring-zinc-200/80 dark:ring-zinc-800",
                         flip && "lg:order-2",
                       )}
                     >
@@ -935,7 +930,7 @@ export function OutputBuilderCaseStudy({
                   Handing the builder directly to organizations comes next. While the idea of "output first" required some platform changes and didn't fit into the current release, it influenced the team's approach to future form configuration.
                 </p>
               </div>
-              <div className="rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+              <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
                 <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">Reflection</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. This change in mapping model has saved much more time than anything else would have.

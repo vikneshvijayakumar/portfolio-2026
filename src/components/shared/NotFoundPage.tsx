@@ -47,7 +47,7 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
                 src={s.img}
                 alt={s.alt}
                 loading="lazy"
-                className="block h-auto w-full rounded-2xl transition-transform group-hover:-translate-y-1"
+                className="block h-auto w-full rounded-card transition-transform group-hover:-translate-y-1"
               />
               <span className="mt-3 block text-lg font-semibold leading-[1.4]">{s.title}</span>
               <span className="block text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">{s.company}</span>

@@ -93,7 +93,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
         <a
           {...linkProps(pathFor({ page: "case-study", id: next.id }), () => onOpenCaseStudy(next.id))}
           className={cn(
-            "group flex w-full flex-col justify-between gap-8 rounded-[24px] bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800",
+            "group flex w-full flex-col justify-between gap-8 rounded-card bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800",
             a.card,
           )}
         >

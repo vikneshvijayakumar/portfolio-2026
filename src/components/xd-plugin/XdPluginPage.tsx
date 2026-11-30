@@ -262,7 +262,7 @@ function FeatureCard({
   return (
     <article
       className={cn(
-        "group flex flex-col gap-6 rounded-[24px] bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-colors hover:bg-white hover:shadow-xl hover:shadow-zinc-950/5 sm:p-8 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900/80",
+        "group flex flex-col gap-6 rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-colors hover:bg-white hover:shadow-xl hover:shadow-zinc-950/5 sm:p-8 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900/80",
         className,
       )}
     >
@@ -292,7 +292,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
   return (
     <div className="relative">
       <div aria-hidden="true" className="absolute -inset-8 rounded-[48px] bg-sky-500/10 blur-3xl" />
-      <div className="group relative overflow-hidden rounded-[16px] shadow-2xl shadow-zinc-950/20">
+      <div className="group relative overflow-hidden rounded-card shadow-2xl shadow-zinc-950/20">
         <video
           ref={ref}
           poster={`${A}/plugin-workflow-poster.webp`}
@@ -372,7 +372,18 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
       caption: "Settings, import, and the rebuilt screens in Figma.",
     });
 
-  const installBtn = (size: "md" | "lg" = "md") => (
+  const installBtn = (size: "md" | "lg" = "md") =>
+    !PROFILE.pluginLive ? (
+      <span
+        className={cn(
+          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-full bg-white/10 font-semibold text-white ring-1 ring-white/20",
+          size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
+        )}
+      >
+        <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
+        Coming Soon to Figma
+      </span>
+    ) : (
     <a
       href={INSTALL_URL}
       target="_blank"
@@ -497,7 +508,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                     key={img.src}
                     type="button"
                     onClick={() => zoom(img.src, img.alt, img.label)}
-                    className="group relative overflow-hidden rounded-[24px] ring-1 ring-white/10"
+                    className="group relative overflow-hidden rounded-card ring-1 ring-white/10"
                   >
                     <img src={img.src} alt={img.alt} className="block w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span className={cn("absolute left-4 top-4 inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-semibold leading-[1.6] text-white ring-1 ring-white/10 backdrop-blur-sm", img.tone)}>
@@ -546,7 +557,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                   <button
                     type="button"
                     onClick={() => zoom(panel.src, panel.alt, panel.label)}
-                    className="block w-full overflow-hidden rounded-[24px] bg-zinc-50 shadow-xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
+                    className="block w-full overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
                   >
                     <img src={panel.src} alt={panel.alt} loading="lazy" style={{ aspectRatio: panel.ratio }} className="block w-full object-cover object-top" />
                   </button>
@@ -569,7 +580,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 { icon: MousePointerClick, t: "Choose How Far It Goes", d: "Four switches match the import to your file: Auto Layout, Components, Tokens & Variables and Prototype Links." },
                 { icon: ScanSearch, t: "Review What Needs a Look", d: "A report groups detached copies, missing images and skipped interactions. Click one to zoom to that layer, or copy the list as a checklist." },
               ].map((s) => (
-                <div key={s.t} className="rounded-[24px] p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+                <div key={s.t} className="rounded-card p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800">
                   <s.icon className="h-5 w-5 text-sky-500" />
                   <h3 className="mt-4 text-xl font-semibold leading-[1.5]">{s.t}</h3>
                   <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
@@ -715,7 +726,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               <button
                 type="button"
                 onClick={() => zoom(`${A}/big-import.webp`, "Figma canvas with 429 imported artboards and the import report", "429 artboards imported in one run.")}
-                className="group relative overflow-hidden rounded-[24px] ring-1 ring-white/10 lg:col-span-8"
+                className="group relative overflow-hidden rounded-card ring-1 ring-white/10 lg:col-span-8"
               >
                 <img src={`${A}/big-import.webp`} alt="Figma canvas showing 429 imported artboards linked by prototype flows, with the import report open" loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                 <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
@@ -729,7 +740,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                   { k: "0 of 1,256", t: "Layers moved more than 1px in the exact-mode test." },
                   { k: "1,071", t: "Omitted layers kept hidden on live instances instead of detaching." },
                 ].map((f) => (
-                  <div key={f.k} className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                  <div key={f.k} className="rounded-card bg-white/5 p-4 ring-1 ring-white/10">
                     <div className="font-mono text-xl font-semibold leading-[1.5] text-sky-300">{f.k}</div>
                     <p className="mt-1 text-base leading-[1.6] text-zinc-400">{f.t}</p>
                   </div>
@@ -762,7 +773,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
             </div>
             <div className="relative">
               <div aria-hidden="true" className="absolute -inset-8 rounded-[48px] bg-emerald-500/10 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[24px] bg-zinc-950 shadow-2xl ring-1 ring-zinc-800">
+              <div className="relative overflow-hidden rounded-card bg-zinc-950 shadow-2xl ring-1 ring-zinc-800">
                 <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                   <span className="font-mono text-xs leading-[1.6] text-zinc-400">manifest.json</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-300">
@@ -793,7 +804,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
             </p>
 
             {/* Feature table: scrolls sideways on small screens, first column stays put */}
-            <div className="relative mt-8 sm:mt-12 overflow-x-auto rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+            <div className="relative mt-8 sm:mt-12 overflow-x-auto rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
               <table className="w-full min-w-[1020px] border-collapse text-left lg:min-w-[1120px]">
                 <caption className="sr-only">Feature Comparison of Adobe XD to Figma Converters</caption>
                 <thead>
@@ -910,11 +921,11 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               Your XD Files, Ready to Work on in Figma.
             </h2>
             <p className="mx-auto mt-6 max-w-[560px] text-base leading-[1.6] text-zinc-400">
-              Get it for free in the Figma Community and start importing your files in a matter of minutes.
+              {PROFILE.pluginLive ? "Get it for free in the Figma Community and start importing your files in a matter of minutes." : "Waiting on Figma\u2019s review. It will be free in the Figma Community soon."}
             </p>
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
-            <div className="mx-auto mt-10 sm:mt-16 max-w-[720px] rounded-[24px] bg-white/5 p-6 text-left ring-1 ring-white/10 sm:p-8">
+            <div className="mx-auto mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white/5 p-6 text-left ring-1 ring-white/10 sm:p-8">
               <h3 className="text-xl font-semibold leading-[1.5]">Moving a Big Design System?</h3>
               <p className="mt-2 text-base leading-[1.6] text-zinc-400">
                 I help teams to migrate large libraries from XD into Figma and optimize Figma design systems, and I develop custom plugins for Figma.

@@ -125,9 +125,9 @@ const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
     body: <p>Every option gets its own response code, pasted into its own box by hand. Race alone means six pastes, six chances to get one wrong.</p>,
   },
   devices: {
-    label: "Why the codes can't be checked",
+    label: "Why mistakes slip through",
     title: "Six boxes, all reading Q_10",
-    body: <p>The PDF tool cuts every code down to its first few characters, so nobody can see which box holds which code. Mistakes only show up on the printed form.</p>,
+    body: <p>The PDF tool cuts every code down to its first few characters. You can click a box to see its full code, but a wrong one doesn't stand out at a glance, so mistakes usually show up only after the template is uploaded and tested.</p>,
   },
 };
 

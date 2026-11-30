@@ -13,7 +13,7 @@ import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { ChapterHead, CountUp, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
+import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
 
 interface FormTakingCaseStudyProps {
   theme: "light" | "dark";
@@ -24,7 +24,7 @@ interface FormTakingCaseStudyProps {
 
 const A = "/assets/form-taking/";
 // Shared frame for images that sit side by side: same shape on both sides, image contained, nothing cropped.
-const FRAME = "grid w-full place-items-center overflow-hidden rounded-2xl bg-zinc-100 p-3 sm:p-6 dark:bg-zinc-900";
+const FRAME = "grid w-full place-items-center overflow-hidden rounded-card bg-zinc-100 p-3 sm:p-6 dark:bg-zinc-900";
 const ROW_ASPECT = "5 / 4";
 
 const NAV_SECTIONS = [
@@ -201,17 +201,46 @@ function Fix({ id, title, before, now, last = false, children }: { id: string; t
 }
 
 /** One screenshot, never cropped. With `aspect`, it sits centered in a light frame of that shape so images in a row line up at equal height. */
-function Shot({ src, alt, onOpen, aspect }: { src: string; alt: string; onOpen: (src: string, alt: string) => void; aspect?: string }) {
-  const img = "block rounded-lg shadow-[0_12px_32px_rgba(15,21,36,0.10)] ring-1 ring-zinc-950/10 transition-transform duration-500 group-hover:scale-[1.01] dark:ring-white/10";
+function Shot({ src, alt, onOpen, aspect, tag }: { src: string; alt: string; onOpen: (src: string, alt: string) => void; aspect?: string; tag?: ReactNode }) {
+  // Every web screenshot sits in the shared browser frame. In a fixed-shape stage the frame is sized
+  // to the image's own ratio (container query units), so nothing is cropped and the row stays even.
+  const [ratio, setRatio] = useState<number | null>(null);
+  const label = /legacy|deadend/.test(src) ? "Legacy .NET App" : "Application Form";
+  const img = (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+      className="block h-auto w-full"
+    />
+  );
+  // Tags sit just under the browser bar, inside the frame, so they never cover the traffic lights.
+  const tagEl = tag && (
+    <span className="pointer-events-none absolute left-3 z-10" style={{ top: BROWSER_BAR + 10 }}>
+      {tag}
+    </span>
+  );
+  const frameCls = "shadow-[0_12px_32px_rgba(15,21,36,0.10)] transition-transform duration-500 group-hover:scale-[1.01]";
   if (aspect)
     return (
-      <button type="button" onClick={() => onOpen(src, alt)} style={{ aspectRatio: aspect }} className={cn(FRAME, "group")}>
-        <img src={src} alt={alt} loading="lazy" className={cn(img, "max-h-full max-w-full object-contain")} />
+      <button type="button" onClick={() => onOpen(src, alt)} style={{ aspectRatio: aspect }} className={cn(FRAME, "group [container-type:size]")}>
+        <BrowserFrame
+          label={label}
+          className={cn(frameCls, "relative")}
+          style={{ width: ratio ? `min(100cqw, calc((100cqh - ${BROWSER_BAR}px) * ${ratio}))` : "100%" }}
+        >
+          {img}
+          {tagEl}
+        </BrowserFrame>
       </button>
     );
   return (
     <button type="button" onClick={() => onOpen(src, alt)} className="group block w-full">
-      <img src={src} alt={alt} loading="lazy" className={cn(img, "h-auto w-full")} />
+      <BrowserFrame label={label} className={cn(frameCls, "relative")}>
+        {img}
+        {tagEl}
+      </BrowserFrame>
     </button>
   );
 }
@@ -243,13 +272,14 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <div className="relative">
-        <Shot src={`${A}web-outputs-signed.webp`} alt="Generated document with the signature stamp inline" onOpen={onOpen} aspect={ROW_ASPECT} />
-        <span className="pointer-events-none absolute left-4 top-4">
+        <Shot src={`${A}web-outputs-signed.webp`} alt="Generated document with the signature stamp inline" onOpen={onOpen} aspect={ROW_ASPECT}
+          tag={
           <Chip tone="good">
             <Check className="h-3.5 w-3.5" />
             Signed on the Document
           </Chip>
-        </span>
+          }
+        />
       </div>
       <figure onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className={FRAME} style={{ aspectRatio: ROW_ASPECT }}>
@@ -439,8 +469,8 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
         <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
           {/* Phone */}
           <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[320px] lg:justify-self-end">
-            <div className="relative rounded-[44px] bg-zinc-950 p-2.5 shadow-[0_32px_80px_rgba(15,21,36,0.25)] ring-1 ring-zinc-800 sm:p-3">
-              <div className="relative aspect-[402/874] overflow-hidden rounded-[34px] bg-white">
+            <div className={cn("relative rounded-[44px] p-2.5 sm:p-3", DEVICE_BEZEL)}>
+              <div className={cn("relative aspect-[402/874] overflow-hidden rounded-[34px] bg-white", DEVICE_SCREEN)}>
                 <AnimatePresence initial={false}>
                   <motion.button
                     key={cur.src}
@@ -661,9 +691,11 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
                 onClick={() => open(`${A}web-general.webp`, "The redesigned application form with section sidebar and progress")}
-                className="block w-full origin-top overflow-hidden rounded-t-[24px] bg-white ring-1 ring-white/10"
+                className="block w-full origin-top"
               >
-                <img src={`${A}web-general.webp`} alt="The redesigned application form with section sidebar and progress" className="w-full object-cover" />
+                <BrowserFrame label="Application Form" className="rounded-b-none">
+                  <img src={`${A}web-general.webp`} alt="The redesigned application form with section sidebar and progress" className="block w-full" />
+                </BrowserFrame>
               </motion.button>
             </div>
           </div>
@@ -696,15 +728,16 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
             <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
               <motion.figure {...rise()} className="relative">
-                <Shot src={`${A}legacy-reload.webp`} alt="Legacy form reloading after an answer" onOpen={open} />
-                <span className="pointer-events-none absolute left-4 top-4">
+                <Shot src={`${A}legacy-reload.webp`} alt="Legacy form reloading after an answer" onOpen={open}
+                  tag={
                   <Chip tone="bad">
                     <motion.span animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.4, ease: "easeInOut" }} className="inline-flex">
                       <RotateCw className="h-3.5 w-3.5" />
                     </motion.span>
                     Reload After Every Answer
                   </Chip>
-                </span>
+                  }
+                />
                 <Caption title="Back to the Top, Every Time">Each answer reloaded the page and reset the scroll.</Caption>
               </motion.figure>
               {DEAD_ENDS.map((d, i) => (
@@ -737,10 +770,11 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 { k: "After", src: `${A}web-employment.webp`, alt: "Redesigned form with section sidebar and progress", tone: "good" as const },
               ].map((s, i) => (
                 <motion.figure key={s.k} {...rise(i)} className="relative">
-                  <Shot src={s.src} alt={s.alt} onOpen={open} aspect={ROW_ASPECT} />
-                  <span className="pointer-events-none absolute left-4 top-4">
+                  <Shot src={s.src} alt={s.alt} onOpen={open} aspect={ROW_ASPECT}
+                    tag={
                     <Chip tone={s.tone}>{s.k}</Chip>
-                  </span>
+                    }
+                  />
                 </motion.figure>
               ))}
             </div>
@@ -835,7 +869,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
             </p>
             <dl className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
-                { label: "Dead Ends", value: <CountUp to={0} />, desc: "Three confusing exits became Complete, Review, Sign." },
+                { label: "Scattered Modules, Now One Flow", value: <CountUp to={1} prefix="5 → " />, desc: "Form, review, outputs, signing and completion now sit in one place." },
                 { label: "Ways to Sign", value: <CountUp to={5} />, desc: "Saved, /s/ text, draw, type and upload." },
                 { label: "Form Model", value: <CountUp to={1} />, desc: "Desktop and mobile share the same flow." },
               ].map((s) => (
@@ -846,7 +880,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 </div>
               ))}
             </dl>
-            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
               <h3 className="text-base font-semibold leading-[1.6] text-pink-300">Reflection</h3>
               <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-200">
                 Suggesting the React .NET bridge and collaborating early with the team enabled the engineers to build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.
@@ -861,7 +895,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
           <button
             type="button"
             onClick={() => onOpenCaseStudy(nextStudy.id)}
-            className="group flex w-full flex-col justify-between gap-8 rounded-[24px] bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-pink-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-pink-600"
+            className="group flex w-full flex-col justify-between gap-8 rounded-card bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-pink-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-pink-600"
           >
             <div>
               <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">{nextStudy.title}</div>

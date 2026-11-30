@@ -19,7 +19,7 @@ import {
 import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import {
+import { BrowserFrame,
   ChapterHead,
   CompareSlider,
   IslandNav,
@@ -169,7 +169,7 @@ type Tone = "old" | "new";
 /** Old screens go grey with a flat outline; new ones keep their colour. The tag does the rest. */
 function frame(tone?: Tone) {
   return cn(
-    "relative aspect-[750/1624] overflow-hidden rounded-[20px] bg-zinc-100 sm:rounded-[28px] dark:bg-zinc-900",
+    "relative aspect-[750/1624] overflow-hidden rounded-card bg-zinc-100 dark:bg-zinc-900",
     tone === "old"
       ? "ring-1 ring-zinc-300 dark:ring-zinc-700"
       : "shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10",
@@ -525,7 +525,7 @@ export function AIStylistCaseStudy({
                     whileHover={reduce ? undefined : { y: i === 1 ? -10 : 18 }}
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
-                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-[24px] shadow-2xl shadow-violet-950/60 ring-1 ring-white/15 sm:rounded-[32px]"
+                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-violet-950/60 ring-1 ring-white/15"
                   >
                     <img src={p.src} alt={p.alt} className="block w-full" />
                   </motion.button>
@@ -610,7 +610,7 @@ export function AIStylistCaseStudy({
               {FINDINGS.map((f) => (
                 <div
                   key={f.title}
-                  className="group rounded-[24px] bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:shadow-violet-950/5 hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
+                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:shadow-violet-950/5 hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
                 >
                   <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 transition-transform duration-300 group-hover:scale-[2.5]" />
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{f.title}</h3>
@@ -618,7 +618,7 @@ export function AIStylistCaseStudy({
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-[24px] bg-violet-600 p-6 text-white sm:p-8">
+            <div className="mt-4 rounded-card bg-violet-600 p-6 text-white sm:p-8">
               <h3 className="text-base font-semibold leading-[1.6] text-violet-200">Goal</h3>
               <p className="mt-1 max-w-[760px] text-xl leading-[1.5] sm:text-2xl">
                 Redesign the app to reduce cognitive load, improve feature discoverability, and make personalization more transparent throughout the app.
@@ -766,7 +766,7 @@ export function AIStylistCaseStudy({
               </div>
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 <figure>
-                  <div className="relative overflow-hidden rounded-[20px] shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 sm:rounded-[28px] dark:shadow-black/40 dark:ring-white/10">
+                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
                     <img src={`${S}ret_dashboard.webp`} alt="The landing page, with Sia's badge glowing in the tab bar" loading="lazy" className="block w-full" />
                     <motion.span
                       aria-hidden="true"
@@ -780,7 +780,7 @@ export function AIStylistCaseStudy({
                   </figcaption>
                 </figure>
                 <figure>
-                  <div className="relative overflow-hidden rounded-[20px] shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 sm:rounded-[28px] dark:shadow-black/40 dark:ring-white/10">
+                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
                     <img src={`${S}pay_new_premium.webp`} alt="The plan screen, with Sia opening by herself over it" loading="lazy" className="block w-full" />
                     {/* She waits a beat on the plan screen, then rises. */}
                     <motion.img
@@ -834,7 +834,7 @@ export function AIStylistCaseStudy({
             <button
               type="button"
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
-              className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+              className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
             >
               <img src="/assets/aistylist.webp" alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.02]" />
             </button>
@@ -853,9 +853,11 @@ export function AIStylistCaseStudy({
                   onClick={() => open(src, alt, alt)}
                   aria-hidden={i >= WEB_SCREENS.length}
                   tabIndex={i >= WEB_SCREENS.length ? -1 : 0}
-                  className="block w-[300px] shrink-0 cursor-zoom-in overflow-hidden rounded-2xl ring-1 ring-zinc-200/80 sm:w-[520px] dark:ring-zinc-800/80"
+                  className="block w-[300px] shrink-0 cursor-zoom-in sm:w-[520px]"
                 >
-                  <img src={src} alt={alt} loading="lazy" decoding="async" className="block w-full" />
+                  <BrowserFrame label="AI Stylist">
+                    <img src={src} alt={alt} loading="lazy" decoding="async" className="block w-full" />
+                  </BrowserFrame>
                 </button>
               );
             })}
@@ -891,7 +893,7 @@ export function AIStylistCaseStudy({
                       key={s.key}
                       type="button"
                       onClick={() => open(src, s.label)}
-                      className="relative mb-6 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-[20px] ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+                      className="relative mb-6 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
                     >
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.img
@@ -921,7 +923,7 @@ export function AIStylistCaseStudy({
               Analytics belongs to the client, so I set what metrics to measure and handed them along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do user testing of the new on-boarding process with users who don't know each other.
             </p>
 
-            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
               {OUTCOMES.map((o) => (
                 <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(150,98,235,0.18),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -941,7 +943,7 @@ export function AIStylistCaseStudy({
                   It was about making them easier to discover, understand and use. This particular project was the closest to my dream of working on a consumer UX project. I worked within the scope I had and separated in my report what is evidence from what is design judgment.
                 </p>
               </div>
-              <div className="rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+              <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
                 <h3 className="text-base font-semibold leading-[1.6] text-violet-300">What I Would Change</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-200">
                   What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.

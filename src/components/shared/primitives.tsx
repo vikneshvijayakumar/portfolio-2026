@@ -3,6 +3,7 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -259,7 +260,7 @@ export function IslandNav({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-[28px] bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
+        className="pointer-events-auto relative overflow-hidden rounded-card bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {open ? (
@@ -355,7 +356,7 @@ export function CompareSlider({
 }) {
   const [pos, setPos] = useState(initial);
   return (
-    <div className="relative overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800/80">
+    <div className="relative overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80">
       <div className="relative">{before}</div>
       <div
         className="absolute inset-0"
@@ -447,7 +448,7 @@ export function MediaLightbox({
               <img
                 src={media.src}
                 alt={media.alt}
-                className="max-h-[80vh] w-full rounded-2xl bg-zinc-900 object-contain shadow-2xl"
+                className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl"
               />
             ) : (
               <video
@@ -456,7 +457,7 @@ export function MediaLightbox({
                 loop
                 controls
                 playsInline
-                className="max-h-[80vh] w-full rounded-2xl bg-black shadow-2xl"
+                className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl"
               />
             )}
             {media.caption && (
@@ -474,3 +475,35 @@ export function MediaLightbox({
 /** Dark glass surface used by the floating top bars on every page. */
 export const GLASS =
   "bg-zinc-950/70 text-white ring-1 ring-white/10 backdrop-blur-xl";
+
+/** One look for every device mock on the site: a quiet stage and a bezel that follow light and dark mode. */
+export const DEVICE_STAGE = "rounded-2xl bg-zinc-100 ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+export const DEVICE_BEZEL =
+  "bg-white ring-1 ring-zinc-200 shadow-[0_24px_60px_rgba(15,21,36,0.14)] dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
+export const DEVICE_SCREEN = "ring-1 ring-zinc-200 dark:ring-0";
+
+/** Height of the BrowserFrame bar, for fitting a framed shot inside a fixed-shape stage. */
+export const BROWSER_BAR = 36;
+
+/**
+ * The browser frame from the Output Builder study, shared by every web screenshot on the site.
+ * Spans only, so it can sit inside a button. Follows light and dark mode.
+ */
+export function BrowserFrame({ label, children, className, style }: { label?: string; children: ReactNode; className?: string; style?: CSSProperties }) {
+  return (
+    <span className={cn("block overflow-hidden rounded-xl bg-white text-left ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800", className)} style={style}>
+      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-3 dark:border-zinc-800 dark:bg-zinc-800/70" style={{ height: BROWSER_BAR }}>
+        <span className="flex shrink-0 gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        </span>
+        <span className="mx-auto flex h-5 w-full min-w-0 max-w-[320px] items-center justify-center truncate rounded-md bg-white px-2 text-[11px] leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+          {label}
+        </span>
+        <span className="w-[42px] shrink-0" />
+      </span>
+      {children}
+    </span>
+  );
+}
