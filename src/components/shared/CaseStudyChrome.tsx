@@ -88,7 +88,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
   const next = CASE_STUDIES.find((s) => s.id === nextId);
   const a = ACCENT[accent];
   return (
-    <footer className="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
+    <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
       {next && (
         <a
           {...linkProps(pathFor({ page: "case-study", id: next.id }), () => onOpenCaseStudy(next.id))}

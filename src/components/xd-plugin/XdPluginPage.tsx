@@ -423,7 +423,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
 
       <main>
         {/* ---------- Hero: dark stage + live before/after ---------- */}
-        <section className="dark relative overflow-hidden bg-zinc-950 pt-32 text-white sm:pt-40">
+        <section className="dark relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_50%_0%,rgba(14,165,233,0.35),transparent_70%),radial-gradient(40%_40%_at_90%_30%,rgba(168,85,247,0.25),transparent_70%)]"
@@ -457,8 +457,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 </span>
               </h1>
               <p className="mx-auto mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
-                Auto Layout, live components, variables and prototypes, made from your .xd file
-                inside Figma. Free, unlimited, and your file never leaves your computer.
+                Auto Layout, live components, variables and prototypes, derived from your .xd file in Figma. Unlimited and absolutely free. Your file stays on your computer.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 {installBtn("lg")}
@@ -486,7 +485,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               initial={{ opacity: 0, y: MOTION.travel * 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.2 }}
-              className="relative mx-auto mt-16 max-w-[1040px] scroll-mt-24 sm:mt-24"
+              className="relative mx-auto mt-10 max-w-[1040px] scroll-mt-24 sm:mt-24"
             >
               <div aria-hidden="true" className="absolute -inset-8 rounded-[48px] bg-sky-500/20 blur-3xl" />
               <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -518,7 +517,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                   <ArrowRight className="h-5 w-5" />
                 </span>
               </div>
-              <p className="relative mt-4 pb-16 text-center text-xs leading-[1.6] text-zinc-500 sm:pb-24">
+              <p className="relative mt-4 pb-10 text-center text-xs leading-[1.6] text-zinc-500 sm:pb-24">
                 The MusicBox{" "}
                 <a href={UI_KIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-zinc-300">
                   free UI kit
@@ -530,15 +529,14 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- Layers ---------- */}
-        <section id="layers" aria-labelledby="layers-title" className="scroll-mt-16 py-24 lg:py-32">
+        <section id="layers" aria-labelledby="layers-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="layers" title="Folders of Groups In. Real Auto Layout Out." />
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              A converter that only traces your screens leaves you a pile of absolutely positioned
-              layers. This one reads the structure and rebuilds it, the way a designer would.
+              A converter that copies your screens will just give you a set of layers placed absolutely in position. Ours interprets the architecture and recreates it, like a designer would do.
             </p>
 
-            <div className="relative mx-auto mt-16 grid max-w-[880px] grid-cols-1 items-start gap-8 md:grid-cols-2">
+            <div className="relative mx-auto mt-10 sm:mt-16 grid max-w-[880px] grid-cols-1 items-start gap-8 md:grid-cols-2">
               {[
                 { src: `${A}/layers-xd.webp`, ratio: "800 / 1861", label: "Adobe XD Layers", alt: "XD layer panel: folders named Recently played, Make monday more productive, with loose shapes inside" },
                 { src: `${A}/layers-figma.webp`, ratio: undefined, label: "Figma Layers After Import", alt: "Figma layer panel: Home frame with Stack, List and Row auto layout frames and a Quick Play instance" },
@@ -559,13 +557,13 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- How it works ---------- */}
-        <section id="how" aria-labelledby="how-title" className="scroll-mt-16 border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80">
+        <section id="how" aria-labelledby="how-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="how" title="See a Full Import, Start to Finish" />
-            <div className="mt-12">
+            <div className="mt-8 sm:mt-12">
               <WorkflowVideo onExpand={openVideo} />
             </div>
-            <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
               {[
                 { icon: FileSearch, t: "See What's Inside First", d: "Drop your .xd and get a summary of artboards, components and states, colors, text styles and prototype links. Pick the artboards you want, with search." },
                 { icon: MousePointerClick, t: "Choose How Far It Goes", d: "Four switches match the import to your file: Auto Layout, Components, Tokens & Variables and Prototype Links." },
@@ -582,10 +580,10 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- Features bento ---------- */}
-        <section id="features" aria-labelledby="features-title" className="scroll-mt-16 border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80">
+        <section id="features" aria-labelledby="features-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="features" title="The Details a Designer Would Fix by Hand, Done for You." />
-            <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
               <FeatureCard
                 className="lg:col-span-4"
                 icon={Grid2x2}
@@ -690,16 +688,14 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- Big files: dark band ---------- */}
-        <section id="scale" aria-labelledby="scale-title" className="dark scroll-mt-16 bg-zinc-950 py-24 text-white lg:py-32">
+        <section id="scale" aria-labelledby="scale-title" className="dark scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="scale" title="429 Artboards. One Run. No Artboard Limit." inverse />
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-400">
-              A real import of a large product file, start to finish inside Figma. The plugin
-              unzips and reads the XD file in its own window, so only a compact layer tree
-              reaches Figma.
+              Import of a whole product library in Figma. Plugin unpacks and imports the XD file in its own window, sending only the layer tree to Figma.
             </p>
 
-            <dl className="mt-12 grid grid-cols-2 gap-8 border-y border-white/10 py-8 lg:grid-cols-4">
+            <dl className="mt-8 sm:mt-12 grid grid-cols-2 gap-8 border-y border-white/10 py-8 lg:grid-cols-4">
               {[
                 { v: <CountUp to={10284} />, l: "Auto Layout Frames" },
                 { v: <CountUp to={134} />, l: "Components, With 2,944 Instances" },
@@ -715,7 +711,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               ))}
             </dl>
 
-            <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="mt-8 sm:mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
               <button
                 type="button"
                 onClick={() => zoom(`${A}/big-import.webp`, "Figma canvas with 429 imported artboards and the import report", "429 artboards imported in one run.")}
@@ -744,13 +740,12 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- Privacy ---------- */}
-        <section id="privacy" aria-labelledby="privacy-title" className="scroll-mt-16 py-24 lg:py-32">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+        <section id="privacy" aria-labelledby="privacy-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-32">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-2">
             <div>
               <ChapterHead id="privacy" title="Your File Never Leaves Your Computer." />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                The plugin has no network access at all, and Figma enforces it. It uploads
-                nothing and tracks nothing, so you can use it on client work under NDA.
+                It has absolutely no access to the Internet, and Figma enforces it. It doesn't upload anything and doesn't track anything, making it possible to use it for any client work under NDA.
               </p>
               <ul className="mt-8 space-y-3">
                 {[
@@ -790,17 +785,15 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- Comparison ---------- */}
-        <section id="compare-tools" aria-labelledby="vs-title" className="scroll-mt-16 border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80">
+        <section id="compare-tools" aria-labelledby="vs-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="vs" title="Why Not Just Use Any Converter?" />
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              Here's how it compares with the XD importers designers usually find, using only
-              what each one lists on its own site. Some of them are good tools. None of them are
-              free without a cap, and none list Auto Layout for flat screens or variables.
+              Here's how it stacks up against other importers of XD files for designers, based only on their own descriptions, available on their websites. They are good tools. But every free plan comes with a limit, and none supports Auto Layout for flat screens or variables.
             </p>
 
             {/* Feature table: scrolls sideways on small screens, first column stays put */}
-            <div className="relative mt-12 overflow-x-auto rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+            <div className="relative mt-8 sm:mt-12 overflow-x-auto rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
               <table className="w-full min-w-[1020px] border-collapse text-left lg:min-w-[1120px]">
                 <caption className="sr-only">Feature Comparison of Adobe XD to Figma Converters</caption>
                 <thead>
@@ -869,8 +862,8 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
         </section>
 
         {/* ---------- FAQ ---------- */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <ChapterHead id="faq" title="Questions, Answered." />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -911,21 +904,20 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(14,165,233,0.3),transparent_70%)]"
           />
-          <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-24 text-center sm:px-6 lg:pt-32">
+          <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-16 sm:pt-24 text-center sm:px-6 lg:pt-32">
             <img src={`${A}/plugin-icon.png`} alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-2xl ring-1 ring-white/10" />
             <h2 className="mx-auto mt-8 max-w-[760px] text-[40px] font-semibold leading-[1.5] sm:text-[56px]">
               Your XD Files, Ready to Work on in Figma.
             </h2>
             <p className="mx-auto mt-6 max-w-[560px] text-base leading-[1.6] text-zinc-400">
-              Install it free from the Figma Community and import your first file in a few minutes.
+              Get it for free in the Figma Community and start importing your files in a matter of minutes.
             </p>
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
-            <div className="mx-auto mt-16 max-w-[720px] rounded-[24px] bg-white/5 p-6 text-left ring-1 ring-white/10 sm:p-8">
+            <div className="mx-auto mt-10 sm:mt-16 max-w-[720px] rounded-[24px] bg-white/5 p-6 text-left ring-1 ring-white/10 sm:p-8">
               <h3 className="text-xl font-semibold leading-[1.5]">Moving a Big Design System?</h3>
               <p className="mt-2 text-base leading-[1.6] text-zinc-400">
-                I help teams migrate large XD libraries and clean up Figma design systems, and I
-                build custom Figma plugins.
+                I help teams to migrate large libraries from XD into Figma and optimize Figma design systems, and I develop custom plugins for Figma.
               </p>
               <button
                 type="button"
@@ -937,7 +929,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               </button>
             </div>
 
-            <div className="mt-16 flex flex-wrap items-center justify-center gap-4 text-xs leading-[1.6] text-zinc-500">
+            <div className="mt-10 sm:mt-16 flex flex-wrap items-center justify-center gap-4 text-xs leading-[1.6] text-zinc-500">
               <span>Made by {PROFILE.name}</span>
               <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-white">
                 <ArrowLeft className="h-3 w-3" />

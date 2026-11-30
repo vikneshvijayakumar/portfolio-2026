@@ -302,8 +302,8 @@ export function WorkbenchOption({
             className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-zinc-950"
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-32 sm:px-6 sm:pt-40 lg:pb-24">
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="relative z-10 mx-auto max-w-6xl px-4 pb-10 sm:pb-16 pt-24 sm:px-6 sm:pt-40 lg:pb-24">
+            <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <motion.div
                   initial={{ opacity: 0, y: MOTION.travel }}
@@ -383,7 +383,7 @@ export function WorkbenchOption({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.34 }}
-              className="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/10 pt-8 sm:mt-24 lg:grid-cols-4"
+              className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/10 pt-8 sm:mt-24 lg:grid-cols-4"
             >
               {HERO_METRICS.map((m) => {
                 const parts = splitMetric(m.value);
@@ -419,10 +419,10 @@ export function WorkbenchOption({
         </section>
 
         {/* ---------- 01 Work: stacked cards ---------- */}
-        <section id="work" aria-labelledby="work-title" className="scroll-mt-16 py-24 lg:py-32">
+        <section id="work" aria-labelledby="work-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="work" title="Systems, Workflows, and Shipped Products" />
-            <div ref={stackRef} className="mt-16 flex flex-col gap-8 lg:gap-24">
+            <div ref={stackRef} className="mt-10 sm:mt-16 flex flex-col gap-8 lg:gap-24">
               {WORK_STUDIES.map((s, i) => (
                 <WorkCard
                   key={s.id}
@@ -448,12 +448,12 @@ export function WorkbenchOption({
         <section
           id="testimonials"
           aria-labelledby="testimonials-title"
-          className="scroll-mt-16 border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80"
+          className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="testimonials" title="In Their Words" />
             <div
-              className="relative mt-16 overflow-hidden rounded-[32px] bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-12 lg:p-16 dark:bg-zinc-900 dark:ring-zinc-800"
+              className="relative mt-10 sm:mt-16 overflow-hidden rounded-[32px] bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-12 lg:p-16 dark:bg-zinc-900 dark:ring-zinc-800"
               onMouseEnter={() => setQuotePaused(true)}
               onMouseLeave={() => setQuotePaused(false)}
             >
@@ -533,7 +533,7 @@ export function WorkbenchOption({
         <section
           id="concepts"
           aria-labelledby="concepts-title"
-          className="scroll-mt-16 overflow-hidden border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80"
+          className="scroll-mt-16 overflow-hidden border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="concepts" title="3D Renders, Decks & Explorations" />
@@ -618,7 +618,7 @@ export function WorkbenchOption({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(99,102,241,0.3),transparent_70%)]"
           />
-          <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-24 sm:px-6 lg:pt-32">
+          <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-16 sm:pt-24 sm:px-6 lg:pt-32">
             <h2 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
               Let's Build Something{" "}
               <span className="font-serif font-medium italic text-zinc-500">Complex.</span>
@@ -627,7 +627,7 @@ export function WorkbenchOption({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group mt-12 inline-flex items-center gap-4 text-left text-xl font-semibold leading-[1.5] text-white sm:text-[28px] lg:text-[32px]"
+              className="group mt-8 sm:mt-12 inline-flex items-center gap-4 text-left text-xl font-semibold leading-[1.5] text-white sm:text-[28px] lg:text-[32px]"
             >
               <span className="break-all underline decoration-white/20 decoration-2 underline-offset-8 transition-colors group-hover:text-indigo-300 group-hover:decoration-indigo-400 sm:break-normal">
                 {PROFILE.email}
@@ -649,11 +649,11 @@ export function WorkbenchOption({
               )}
             </AnimatePresence>
 
-            <div className="mt-12">
+            <div className="mt-8 sm:mt-12">
               <AskAIWidget unboxed />
             </div>
 
-            <div className="mt-12 flex flex-col justify-between gap-8 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+            <div className="mt-8 sm:mt-12 flex flex-col justify-between gap-8 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
               <a
                 href={PROFILE.resumeUrl}
                 target="_blank"
@@ -683,7 +683,7 @@ export function WorkbenchOption({
               </nav>
             </div>
 
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-4 text-xs leading-[1.6] text-zinc-500">
+            <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 text-xs leading-[1.6] text-zinc-500">
               <span>© 2026 {PROFILE.name}</span>
               <span>Available · Remote Worldwide</span>
             </div>

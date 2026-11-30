@@ -481,7 +481,7 @@ export function AIStylistCaseStudy({
 
       <main>
         {/* ---------- Hero: dark stage, three phones fanning out ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-32 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(150,98,235,0.4),transparent_70%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -495,7 +495,7 @@ export function AIStylistCaseStudy({
                 <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Its Own Way</span>
               </h1>
               <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
-                Recently, I worked on an AI powered fashion styling app that reduces decision fatigue and builds personalized wardrobes curated on the user's physical attributes. The recommendation engine was their core value proposition. Users had to complete several steps before they even knew what they would get.
+                Recently, I worked on an AI-powered fashion styling app which decreases decision fatigue and builds a personalized wardrobe based on the user's physical attributes. Recommendation engine was their core value proposition. However, users needed to go through several actions before getting to know what they would get from this app.
               </p>
             </motion.div>
 
@@ -503,7 +503,7 @@ export function AIStylistCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
@@ -513,7 +513,7 @@ export function AIStylistCaseStudy({
               ))}
             </motion.dl>
 
-            <div ref={heroRef} className="mt-16 [perspective:1600px] sm:mt-24">
+            <div ref={heroRef} className="mt-10 [perspective:1600px] sm:mt-24">
               <motion.div style={{ rotateX: heroTilt }} className="relative mx-auto h-[380px] w-[170px] origin-bottom sm:h-[560px] sm:w-[250px] lg:h-[640px] lg:w-[290px]">
                 {fan.map((p, i) => (
                   <motion.button
@@ -542,7 +542,7 @@ export function AIStylistCaseStudy({
               <div
                 key={m.what}
                 className={cn(
-                  "px-4 py-12 sm:px-8",
+                  "px-4 py-8 sm:py-12 sm:px-8",
                   idx > 0 && "border-t border-zinc-200/80 dark:border-zinc-800/80",
                   idx === 1 && "sm:border-l sm:border-t-0",
                   idx === 2 && "lg:border-l lg:border-t-0",
@@ -560,18 +560,18 @@ export function AIStylistCaseStudy({
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* ---------- Overview ---------- */}
-          <section id="as-overview" aria-labelledby="as-overview-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-overview" aria-labelledby="as-overview-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-overview" title="A Consumer App Plays by Different Rules" />
             <Prose lead className="mt-4">
               <p>
-                Most of my experience is in enterprise SaaS and healthcare where users are trained, and won't leave a workflow because a screen annoyed them. But, for consumer apps, this is the opposite. People download it on a whim and get rid of it after just one minute if they're not satisfied.
+                My experience is mostly related to enterprise SaaS and healthcare where users are trained, and won't abandon a workflow just because a screen annoys them. However, for consumer apps users install apps spontaneously and uninstall them right away if they are not satisfied.
               </p>
               <p>
-                In enterprise I am reducing error and cognitive load across a long session. Here I had to shorten the distance to the first useful output, make the app less overwhelming and get the user to open it again. Here's how the app worked.
+                In enterprise, I am minimizing errors and cognitive load across a long user journey. In this case, I needed to reduce the distance to first useful output, make the app less intimidating and encourage users to use the app again. Here is how the app works.
               </p>
             </Prose>
 
-            <div ref={stepsRef} className="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <div ref={stepsRef} className="relative mt-8 sm:mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {/* The line that joins the four steps draws itself in. */}
               <motion.span
                 aria-hidden="true"
@@ -599,11 +599,11 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Audit ---------- */}
-          <section id="as-audit" aria-labelledby="as-audit-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-audit" aria-labelledby="as-audit-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-audit" title="What I Found Before I Changed Anything" />
             <Prose className="mt-4">
               <p>
-                I went through the full design as a new user and noted every issue, the stage of the journey it damaged and its rank based on its likely impact on activation and conversion. I also worked with the iOS and Android devs to make informed decisions based on tech stack limitations. A high-level review of the app's onboarding process and features compared to other similar apps revealed these issues.
+                As a new user, I went through the full design experience and wrote down every possible issue along with its importance for activating and converting the user. Also, I worked with iOS and Android developers on decisions based on tech stack restrictions. The initial review of the app's onboarding process and its features compared to other similar apps revealed the following issues.
               </p>
             </Prose>
             <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -627,13 +627,13 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Activation ---------- */}
-          <section id="as-activation" aria-labelledby="as-activation-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-activation" aria-labelledby="as-activation-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-activation" title="Onboarding and Sign In" />
             <ProblemChange
-              problem={<p>A new user was asked to register, verify, and then describe themselves before they even knew what the app was about or what they'd get from using it.</p>}
-              changed={<p>First explain what the app does and then have the user sign in with their social media account, which covers most of the registration details. Shorten the distance to first recommendation by collecting only the minimal info required for the styling engine.</p>}
+              problem={<p>A new user needed to register, verify and then describe themselves before knowing what this app does or what it is going to do for them.</p>}
+              changed={<p>First, explain what the app does and let the user sign up via his/her social media account which solves most of the registration steps. Second, shorten the distance to first recommendation and collect only the minimal information for styling engine.</p>}
             />
-            <div className="mt-12 space-y-10">
+            <div className="mt-8 sm:mt-12 space-y-10">
               <div>
                 <ScreenRun screens={ACTIVATION_OLD} label="Before · 9 screens to the style profile" doneLabel="Assessment still not started" />
                 <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm leading-[1.6] text-zinc-600 md:grid-cols-2 dark:text-zinc-400">
@@ -652,14 +652,14 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Assessment ---------- */}
-          <section id="as-assessment" aria-labelledby="as-assessment-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-assessment" aria-labelledby="as-assessment-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-assessment" title="Four Decisions Inside the Assessment" />
             <Prose className="mt-4">
               <p>
-                The assessment asks for your skin tone, face and body type, all of which affect the recommendations. But if the answers are incorrect, the app will still give bad advice and you'll never know why. So, I worked on four key parts of this section.
+                The assessment requires you to state your skin color, face and body type as those attributes define styling recommendations. However, if the user states those attributes incorrectly, the app will provide bad recommendations and he/she will not know the reasons. Therefore, I worked on four major aspects of this section.
               </p>
             </Prose>
-            <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-2">
+            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:gap-y-16 lg:grid-cols-2">
               {ASSESSMENT.map((d) => (
                 <div key={d.label}>
                   <h3 className="text-xl font-semibold leading-[1.5]">{d.label}</h3>
@@ -673,13 +673,13 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Conversion ---------- */}
-          <section id="as-conversion" aria-labelledby="as-conversion-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-conversion" aria-labelledby="as-conversion-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-conversion" title="Payment Flow" />
             <ProblemChange
-              problem={<p>Subscription was presented as an add-on feature after the assessment, which wasn't a great sales pitch.</p>}
-              changed={<p>Completing the assessment is a milestone in itself, and that's when the user is more likely to be willing to pay. This was a big bet, and I recommended we test it.</p>}
+              problem={<p>The subscription was introduced as an additional feature after completing the assessment, which wasn't a very good sales pitch.</p>}
+              changed={<p>Completion of the assessment is a major milestone in itself, and this is the moment when the user is more likely to pay. It was a huge bet, so I recommended testing this assumption.</p>}
             />
-            <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-6">
+            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-3 md:gap-6">
               <figure>
                 <Phone src={`${S}pay_old_sheet.webp`} alt="The old subscription sheet over the chosen outfit" onOpen={() => open(`${S}pay_old_sheet.webp`, "The old subscription sheet over the chosen outfit")} className="mx-auto max-w-[300px] md:max-w-none" tone="old" />
                 <figcaption className="mx-auto mt-4 max-w-[300px] md:max-w-none">
@@ -714,21 +714,21 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Engagement ---------- */}
-          <section id="as-engagement" aria-labelledby="as-engagement-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-engagement" aria-labelledby="as-engagement-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-engagement" title="Landing Page and Plan Outfit" />
             <ProblemChange
               problem={
                 <p>
-                  When the app opened, I'd see an empty wardrobe, which didn't help me understand what the app did. When planning the outfit, there was no sense of how much you'd accomplished or what was left to do, and you had to answer questions that you already answered.
+                  Initially, when opening the app, I saw an empty wardrobe which did not help me understand the concept of the app. While planning my outfit, there was no progress tracking and I had to answer questions I had already answered.
                 </p>
               }
               changed={
                 <p>
-                  I changed this with a dashboard that gives you a clear place to start. There's recommended styled outfits that you can look through or use the prominently placed CTA for a fresh new start. I also added a checklist to outfit choosing part to show the status, what's missing and what's coming up. I also removed the extra filters.
+                  I solved this issue by introducing a dashboard that helps the user to start. There are recommended styled outfits that the user can browse and a prominent CTA for starting from scratch. I also added a checklist for outfit choosing section which shows the status of the task, what is missing and what is coming next. Moreover, I removed extra filters.
                 </p>
               }
             />
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
               {[
                 { img: "pl_old_1_wardrobe", after: false, note: "The old landing page is an empty wardrobe with a search field, so planning an outfit starts by working out where it starts." },
                 { img: "pl_old_3_filters", after: false, note: "Six filter dimensions to work through before a single garment is chosen." },
@@ -750,17 +750,17 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Sia ---------- */}
-          <section id="as-sia" aria-labelledby="as-sia-title" className="scroll-mt-16 pt-20 lg:pt-28">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <section id="as-sia" aria-labelledby="as-sia-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+            <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
               <div>
                 <ChapterHead id="as-sia" title="Sia, the Assistant Who Waits" />
                 <Prose lead className="mt-4">
-                  <p>The client wanted an in app assistant. I defined and designed how it should behave when nobody was talking to it.</p>
+                  <p>The client wanted to introduce an in app assistant. I defined and designed how such assistant should behave when nobody interacts with it.</p>
                   <p>
-                    Newer AI assistants interrupt the flow and sit open all the time. I think AI should be a silent spectator but should help when I'm stuck. So Sia stays closed, with a badge that glows when she has something to offer. She appears on her own when someone is stuck or spending too long on a single screen, like good old Clippy from old MS Word but more helpful and less annoying.
+                    Modern AI assistants usually interrupt the user and remain active all the time. I think AI should be a silent spectator but come to help only if I need it. Therefore, Sia remains inactive, with a badge showing that she has something to share. She appears spontaneously if I am stuck somewhere or spend much time on a single screen, kind of old MS Word's Clippy but smarter and less annoying.
                   </p>
                   <p>
-                    How long before she appears was the tricky part. No, not based on a timer, it quickly becomes boring within 2 sessions. So the trigger is hesitation and not elapsed time.
+                    How long before she appears was a tricky question. Not on a timer, since that gets boring within two user sessions. Therefore, hesitation is a triggering factor, not elapsed time.
                   </p>
                 </Prose>
               </div>
@@ -802,14 +802,14 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Lookbook ---------- */}
-          <section id="as-lookbook" aria-labelledby="as-lookbook-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-lookbook" aria-labelledby="as-lookbook-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-lookbook" title="Lookbook" />
             <Prose className="mt-4">
               <p>
-                The lookbook is where the user gets to see what the AI has created for them. There was nothing but a placeholder for me to start with. After doing some research and discussion with the client, I suggested a simple lookbook page with an upsell card for StyleLite members and options for personalized and occasion looks for StylePremium. Since the user will already be looking at their own generated outfit, they'll understand what the upgrade will give them.
+                Lookbook is the place where user sees what AI has prepared for him/her. All I saw here was a placeholder. After researching and discussing the idea with the client, I proposed a simple lookbook page with upsell card for StyleLite members and personalized and occasion looks for StylePremium. As the user is already browsing his/her generated outfit, he/she will understand the benefit of upgrading.
               </p>
             </Prose>
-            <div className="mt-12 grid grid-cols-3 gap-3 sm:gap-6">
+            <div className="mt-8 sm:mt-12 grid grid-cols-3 gap-3 sm:gap-6">
               {LOOKBOOK.map((l, i) => (
                 <PanningPhone key={l.img} src={`${S}${l.img}.webp`} alt={l.alt} pan={l.pan} delay={i * 0.8} />
               ))}
@@ -817,24 +817,24 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Platform ---------- */}
-          <section id="as-platform" aria-labelledby="as-platform-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="as-platform" aria-labelledby="as-platform-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="as-platform" title="Web Experience and Dark Mode" />
             <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose>
                 <p>
-                  Originally, the app only had a mobile version. We needed a way for the users to access it on web without installing an app. I adapted the mobile designs with a better optimized layout for bigger screens, while keeping the core of the app the same.
+                  Initially, the app existed only as a mobile version. There was a need to create a web version where the users can access it without downloading an application. I adapted mobile designs in order to better optimize them for larger screens while keeping the essence of the app the same.
                 </p>
               </Prose>
               <Prose>
                 <p>
-                  I also added a dark mode, but had to be careful with the images and accessories that might not work well in the dark. I created a total of 108 screens split across both themes, covering account, style assessment, payment, the outfit flow, lookbooks and settings. It follows the system theme by default and keeps a manual override in profile.
+                  Also, I added the dark mode, but had to be very careful with images and accessories that can look ugly in dark. I created a total of 108 screens distributed among two themes including account, style assessment, payment, outfit flow, lookbooks and settings. It follows system theme by default and allows manual override from the profile.
                 </p>
               </Prose>
             </div>
             <button
               type="button"
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
-              className="mt-12 block w-full cursor-zoom-in overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+              className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
             >
               <img src="/assets/aistylist.webp" alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.02]" />
             </button>
@@ -864,14 +864,14 @@ export function AIStylistCaseStudy({
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* ---------- Handoff ---------- */}
-          <section id="as-handoff" aria-labelledby="as-handoff-title" className="scroll-mt-16 py-20 lg:py-28">
+          <section id="as-handoff" aria-labelledby="as-handoff-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28">
             <ChapterHead id="as-handoff" title="Rules Written as Ratios, Colors That Work Both Ways" />
             <Prose className="mt-4">
               <p>
-                For the handoff to the developers, I created a style guide with six sections: colour, typography, iconography, spacing, text fields and buttons. I wrote the guidelines in terms of ratios, so that if a developer needs to scale a component, they don't have to ask.
+                For handoff to the developers, I created a style guide with six sections: colour, typography, iconography, spacing, text fields and buttons. I wrote the guidelines in terms of proportions so that if a developer needs to rescale a component, he/she doesn't need to ask.
               </p>
             </Prose>
-            <div className="mt-12">
+            <div className="mt-8 sm:mt-12">
               <CompareSlider
                 beforeLabel="Light"
                 afterLabel="Dark"
@@ -914,14 +914,14 @@ export function AIStylistCaseStudy({
         </div>
 
         {/* ---------- Next steps + reflection: dark band ---------- */}
-        <section id="as-next" aria-labelledby="as-next-title" className="scroll-mt-16 bg-zinc-950 py-24 text-white lg:py-32">
+        <section id="as-next" aria-labelledby="as-next-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="as-next" title="What I Recommended They Do Next" inverse />
             <p className="mt-4 max-w-[680px] text-base leading-[1.6] text-zinc-400">
-              The client owned the analytics, so I set out what to measure and handed it over with the work: how long it takes from when someone first opens the app until they get my first suggestion, and also how long it takes to complete each part of the on-boarding and the assessment. I wanted to know where people are leaving the process, is it at a specific screen, or somewhere in the middle of the overall flow? And then there's the conversion rate at the screen where you choose a new plan, because essentially, this is the main part of the project. I mentioned this at the time, not after the fact. We should also conduct user testing on the new on-boarding process with people who aren't connected to each other.
+              Analytics belongs to the client, so I set what metrics to measure and handed them along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do user testing of the new on-boarding process with users who don't know each other.
             </p>
 
-            <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
               {OUTCOMES.map((o) => (
                 <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(150,98,235,0.18),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -931,20 +931,20 @@ export function AIStylistCaseStudy({
               ))}
             </div>
 
-            <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h3 className="text-base font-semibold leading-[1.6] text-violet-300">Reflection</h3>
                 <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-white">
-                  "This redesign wasn't about adding any new features. Most of the platform's best features were already there."
+                  "This redesign was about bringing out the platform's best features while simplifying the process."
                 </p>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-400">
-                  It was about making it easier for users to discover those features, understand them, and make it easier to use them. This particular project came the closest to my wish of doing a consumer UX project. I worked within the scope I had, and separated in my report what was evidence from what was design judgement.
+                  It was about making them easier to discover, understand and use. This particular project was the closest to my dream of working on a consumer UX project. I worked within the scope I had and separated in my report what is evidence from what is design judgment.
                 </p>
               </div>
               <div className="rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
                 <h3 className="text-base font-semibold leading-[1.6] text-violet-300">What I Would Change</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-200">
-                  What I would change about this project is its closure. I proposed a measurement plan and handed it over, but the engagement ended before the numbers came back. This is one project where formal UX research would have sharpened the work, and the shape of a freelance engagement is what stopped it. On the next one I am setting access to post launch data as part of the scope from the start.
+                  What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.
                 </p>
               </div>
             </div>

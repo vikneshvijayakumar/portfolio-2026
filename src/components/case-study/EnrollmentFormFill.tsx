@@ -71,11 +71,27 @@ const Row = ({ children, className }: { children: ReactNode; className?: string 
   <div className={cn("border-b border-zinc-300 px-3 py-1", className)}>{children}</div>
 );
 
-function Group({ title, start, options, cols = 2 }: { title: string; start: number; options: string[]; cols?: 1 | 2 | 3 }) {
+function Group({
+  title,
+  start,
+  options,
+  cols = 2,
+  long = false,
+  children,
+}: {
+  title: string;
+  start: number;
+  options: string[];
+  cols?: 1 | 2 | 3;
+  /** Options too long to sit two-up on a phone. */
+  long?: boolean;
+  children?: ReactNode; // shown under the title, above the options (the inline tooltip on small screens)
+}) {
   return (
     <div>
       <p>{title}</p>
-      <div className={cn("grid gap-x-4", cols === 3 ? "grid-cols-1 sm:grid-cols-3" : cols === 1 ? "grid-cols-1" : "grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-2")}>
+      {children}
+      <div className={cn("grid gap-x-4", cols === 3 ? "grid-cols-1 sm:grid-cols-3" : cols === 1 ? "grid-cols-2 sm:grid-cols-1" : long ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2")}>
         {options.map((o, k) => (
           <Check key={o} i={start + k} label={o} />
         ))}
@@ -86,78 +102,118 @@ function Group({ title, start, options, cols = 2 }: { title: string; start: numb
 
 type Spot = "ssn" | "race" | "devices";
 
-function Hotspot({
-  id,
-  label,
-  title,
-  open,
-  onToggle,
-  className,
-  children,
-}: {
-  id: Spot;
-  label: string;
-  title: string;
-  open: Spot | null;
-  onToggle: (id: Spot | null) => void;
-  className?: string;
-  children: ReactNode;
-}) {
+const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
+  ssn: {
+    label: "What the SSN field prints",
+    title: "Email's code went into SSN",
+    body: (
+      <>
+        <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/10">
+          <p className="text-zinc-500 dark:text-zinc-400">Printed on the signed contract</p>
+          <div className="mt-2 grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-2 border-b border-zinc-300 pb-1 dark:border-zinc-700">
+            <span className="font-semibold text-zinc-950 dark:text-zinc-50">SSN</span>
+            <span className="truncate font-mono text-rose-600 dark:text-rose-400">maria.lopez@gmail.com</span>
+          </div>
+        </div>
+        <p>Nothing flags it. In the PDF tool it looks like every other paste.</p>
+      </>
+    ),
+  },
+  race: {
+    label: "Mappings behind one question",
+    title: "One question, 6 mappings",
+    body: <p>Every option gets its own response code, pasted into its own box by hand. Race alone means six pastes, six chances to get one wrong.</p>,
+  },
+  devices: {
+    label: "Why the codes can't be checked",
+    title: "Six boxes, all reading Q_10",
+    body: <p>The PDF tool cuts every code down to its first few characters, so nobody can see which box holds which code. Mistakes only show up on the printed form.</p>,
+  },
+};
+
+type TipProps = { id: Spot; open: Spot | null; onToggle: (id: Spot | null) => void };
+
+const CARD =
+  "rounded-2xl bg-white p-4 text-left text-zinc-950 shadow-[0_16px_40px_rgba(15,21,36,0.16),0_2px_8px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-50 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] dark:ring-white/10";
+// 8px square turned 45°; the two bordered sides form the outward point and continue the card's ring.
+const ARROW = "absolute h-2 w-2 rotate-45 border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-900";
+
+function TipBody({ id, onToggle }: { id: Spot; onToggle: TipProps["onToggle"] }) {
+  const t = TIPS[id];
+  return (
+    <>
+      <div className="flex items-start gap-3">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
+          <AlertTriangle className="h-4 w-4" />
+        </span>
+        <p className="min-w-0 flex-1 pt-1 text-base font-semibold leading-[1.5]">{t.title}</p>
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => onToggle(null)}
+          className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+      <div className="mt-3 space-y-3 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{t.body}</div>
+    </>
+  );
+}
+
+/**
+ * The pulsing dot. On large screens its card floats to the right, outside the paper, so it never hides the
+ * field it explains or another dot. Below lg there's no room beside the form, so <InlineTip> opens in the flow.
+ */
+function Hotspot({ id, open, onToggle, className }: TipProps & { className?: string }) {
   const { reduce } = useContext(Fill);
   const isOpen = open === id;
-  const tipId = `form-tip-${id}`;
   return (
     <div data-hotspot className={cn("absolute z-10", isOpen && "z-20", className)}>
       <button
         type="button"
-        aria-label={label}
+        aria-label={TIPS[id].label}
         aria-expanded={isOpen}
-        aria-controls={tipId}
         onClick={() => onToggle(isOpen ? null : id)}
         className="relative flex h-6 w-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
       >
-        {!reduce && !isOpen && (
-          <motion.span
-            aria-hidden="true"
-            className="absolute inset-0 rounded-full bg-rose-500/40"
-            animate={{ scale: [1, 1.8], opacity: [0.6, 0] }}
-            transition={{ duration: MOTION.slow * 2, ease: "easeOut", repeat: Infinity }}
-          />
+        {!isOpen && (
+          <span aria-hidden="true" className="absolute inset-1 rounded-full bg-rose-500/50 motion-safe:animate-ping" />
         )}
         <span className="relative h-3 w-3 rounded-full bg-rose-500 ring-2 ring-white" />
       </button>
       {isOpen && (
         <motion.div
-          id={tipId}
           role="note"
-          // Opens to the left of its dot so it never covers another dot.
-          initial={reduce ? false : { opacity: 0, x: MOTION.travel, scale: 0.98 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
+          initial={reduce ? false : { opacity: 0, x: -MOTION.travel }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ duration: MOTION.base, ease: MOTION.ease }}
-          className="absolute right-full top-0 mr-3 w-[320px] max-w-[calc(100vw-120px)] origin-top-right rounded-2xl bg-white p-4 text-left text-zinc-950 shadow-[0_16px_40px_rgba(15,21,36,0.16),0_2px_8px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-50 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] dark:ring-white/10"
+          className={cn("absolute left-full top-0 ml-3 hidden w-[320px] lg:block", CARD)}
         >
-          <span
-            aria-hidden="true"
-            className="absolute -right-1 top-2 h-2 w-2 rotate-45 bg-white ring-1 ring-zinc-200 [clip-path:polygon(0_0,100%_0,100%_100%)] dark:bg-zinc-900 dark:ring-white/10"
-          />
-          <div className="flex items-start gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
-              <AlertTriangle className="h-4 w-4" />
-            </span>
-            <p className="min-w-0 flex-1 pt-1 text-base font-semibold leading-[1.5]">{title}</p>
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={() => onToggle(null)}
-              className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="mt-3 space-y-3 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{children}</div>
+          <span aria-hidden="true" className={cn(ARROW, "-left-1 top-2 border-b border-l")} />
+          <TipBody id={id} onToggle={onToggle} />
         </motion.div>
       )}
     </div>
+  );
+}
+
+/** Below lg: the same card, opened in the flow under its row with the arrow pointing up at the dot. */
+function InlineTip({ id, open, onToggle, arrowClass, className }: TipProps & { arrowClass: string; className?: string }) {
+  const { reduce } = useContext(Fill);
+  if (open !== id) return null;
+  return (
+    <motion.div
+      data-hotspot
+      role="note"
+      initial={reduce ? false : { opacity: 0, y: -MOTION.travel }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: MOTION.base, ease: MOTION.ease }}
+      className={cn("relative lg:hidden", CARD, className)}
+    >
+      <span aria-hidden="true" className={cn(ARROW, "-top-1 border-l border-t", arrowClass)} />
+      <TipBody id={id} onToggle={onToggle} />
+    </motion.div>
   );
 }
 
@@ -218,7 +274,7 @@ export function EnrollmentFormFill() {
 
   return (
     <Fill.Provider value={{ filled, revealed, reduce }}>
-      <div ref={ref} className="relative flex aspect-[210/297] flex-col bg-white p-4 text-xs leading-[1.6] text-zinc-900 sm:p-6">
+      <div ref={ref} className="relative flex aspect-[210/297] flex-col rounded-t-lg bg-white p-4 text-xs leading-[1.6] text-zinc-900 sm:p-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="flex items-center gap-1">
             <div>
@@ -238,26 +294,13 @@ export function EnrollmentFormFill() {
             {pair("Email", 4, 10239)}
             {pair("Student ID", 2, 10237)}
             {pair("SSN", SSN, 10240)}
-            {revealed && (
-              <Hotspot
-                id="ssn"
-                label="What the SSN field prints"
-                title="Email's code went into SSN"
-                open={open}
-                onToggle={toggle}
-                className="right-3 bottom-0 translate-y-1/2"
-              >
-                <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/10">
-                  <p className="text-zinc-500 dark:text-zinc-400">Printed on the signed contract</p>
-                  <div className="mt-2 grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-2 border-b border-zinc-300 pb-1 dark:border-zinc-700">
-                    <span className="font-semibold text-zinc-950 dark:text-zinc-50">SSN</span>
-                    <span className="truncate font-mono text-rose-600 dark:text-rose-400">maria.lopez@gmail.com</span>
-                  </div>
-                </div>
-                <p>Nothing flags it. In the PDF tool it looks like every other paste.</p>
-              </Hotspot>
-            )}
+            {revealed && <Hotspot id="ssn" open={open} onToggle={toggle} className="right-3 bottom-0 translate-y-1/2" />}
           </div>
+          {open === "ssn" && (
+            <div className="border-b border-zinc-300 p-2 pt-4 lg:hidden">
+              <InlineTip id="ssn" open={open} onToggle={toggle} arrowClass="right-3" />
+            </div>
+          )}
           <Row className="grid grid-cols-2 gap-x-4 gap-y-2">
             <span className="flex items-center gap-1">Address: <Box i={6} code="Q_10241_RESPONSE" /></span>
             <span className="flex items-center gap-1">City: <Box i={7} code="Q_10242_RESPONSE" /></span>
@@ -267,23 +310,14 @@ export function EnrollmentFormFill() {
           <Row className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
             <Group title="Ethnicity:" start={10} options={["Hispanic", "Not Hispanic", "Not Disclosed"]} cols={1} />
             <div className="relative">
-              <Group title="Race:" start={13} options={["American Indian", "Asian", "Black", "White", "Pacific Islander", "Not disclosed"]} />
-              {revealed && (
-                <Hotspot
-                  id="race"
-                  label="Mappings behind one question"
-                  title="One question, 6 mappings"
-                  open={open}
-                  onToggle={toggle}
-                  className="-top-1 right-0"
-                >
-                  <p>Every option gets its own response code, pasted into its own box by hand. Race alone means six pastes, six chances to get one wrong.</p>
-                </Hotspot>
-              )}
+              <Group title="Race:" start={13} options={["American Indian", "Asian", "Black", "White", "Pacific Islander", "Not disclosed"]}>
+                <InlineTip id="race" open={open} onToggle={toggle} arrowClass="right-2" className="my-3" />
+              </Group>
+              {revealed && <Hotspot id="race" open={open} onToggle={toggle} className="-top-1 right-0" />}
             </div>
           </Row>
           <Row>
-            <Group title="Are you a new, returning, or current student of ESL?" start={19} options={["New to Adult School", "Current Adult School student", "Returning Adult School student"]} />
+            <Group title="Are you a new, returning, or current student of ESL?" start={19} options={["New to Adult School", "Current Adult School student", "Returning Adult School student"]} long />
           </Row>
           <Row className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
             <Group title="Online or in person?" start={22} options={["Online", "In Person"]} cols={1} />
@@ -297,22 +331,13 @@ export function EnrollmentFormFill() {
           <Row className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
             <Group title="Internet access outside school?" start={30} options={["Yes", "No"]} />
             <div className="relative">
-              <Group title="Which devices do you have?" start={32} options={["Windows Laptop", "Cell Phone", "Windows PC", "Tablet", "Mac", "Mac Laptop"]} />
-              {revealed && (
-                <Hotspot
-                  id="devices"
-                  label="Why the codes can't be checked"
-                  title="Six boxes, all reading Q_10"
-                  open={open}
-                  onToggle={toggle}
-                  className="-top-1 right-0"
-                >
-                  <p>The PDF tool cuts every code down to its first few characters, so nobody can see which box holds which code. Mistakes only show up on the printed form.</p>
-                </Hotspot>
-              )}
+              <Group title="Which devices do you have?" start={32} options={["Windows Laptop", "Cell Phone", "Windows PC", "Tablet", "Mac", "Mac Laptop"]}>
+                <InlineTip id="devices" open={open} onToggle={toggle} arrowClass="right-2" className="my-3" />
+              </Group>
+              {revealed && <Hotspot id="devices" open={open} onToggle={toggle} className="-top-1 right-0" />}
             </div>
           </Row>
-          <Row className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
+          <Row className="grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-4">
             <Group title="Parent owns or rents home?" start={38} options={["Yes", "No"]} />
             <Group title="Parent/Guardian has email?" start={40} options={["Yes", "No"]} />
           </Row>

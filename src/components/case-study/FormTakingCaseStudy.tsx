@@ -179,13 +179,13 @@ function ArchOverlay({ onOpen }: { onOpen: (src: string, alt: string) => void })
 /** Section pattern used by every fix: heading, a one-line before and now, then one main visual. */
 function Fix({ id, title, before, now, last = false, children }: { id: string; title: string; before?: string; now: string; last?: boolean; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-16 border-t border-zinc-200/80 pt-16 dark:border-zinc-800/80 lg:pt-20", last ? "pb-20 lg:pb-28" : "", "mt-20 lg:mt-28")}>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-16 border-t border-zinc-200/80 pt-10 sm:pt-16 dark:border-zinc-800/80 lg:pt-20", last ? "pb-14 sm:pb-20 lg:pb-28" : "", "mt-12 sm:mt-20 lg:mt-28")}>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <ChapterHead id={id} title={title} />
         <dl className="space-y-3 text-base leading-[1.6]">
           {before && (
             <div className="flex gap-3">
-              <dt className="w-14 shrink-0 font-semibold text-rose-600 dark:text-rose-400">Before</dt>
+              <dt className="w-14 shrink-0 font-semibold text-zinc-500 dark:text-zinc-400">Before</dt>
               <dd className="text-pretty text-zinc-600 dark:text-zinc-400">{before}</dd>
             </div>
           )}
@@ -216,16 +216,18 @@ function Shot({ src, alt, onOpen, aspect }: { src: string; alt: string; onOpen: 
   );
 }
 
-// Radio positions inside the 700x600 signature dialog (from the Figma frame), as % of the image.
-const RADIO_Y = (197 / 600) * 100;
-const RADIO_X = [66, 190, 331, 413, 493].map((x) => ((x - 15) / 700) * 100);
+// Radio centres measured on the exported dialog images (1049x899 px), as % of the image.
+const SIG_W = 1049;
+const RADIO_Y = (294.5 / 899) * 100;
+const RADIO_X = [66.5, 252.5, 464, 587, 707].map((x) => (x / SIG_W) * 100);
+const RADIO_D = (29 / SIG_W) * 100;
 const HIT = [
-  [38, 120],
-  [162, 135],
-  [303, 76],
-  [385, 74],
-  [465, 170],
-].map(([x, w]) => [(x / 700) * 100, (w / 700) * 100]);
+  [51, 181],
+  [237, 206],
+  [449, 118],
+  [572, 115],
+  [692, 255],
+].map(([x, w]) => [(x / SIG_W) * 100, (w / SIG_W) * 100]);
 
 /** Signing: the signed document on the left; on the right the real dialog, switched by its own radio buttons. */
 function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => void }) {
@@ -267,8 +269,8 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
           {/* The selected radio slides to the new option as the dialog changes under it. */}
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute grid aspect-square w-[2.9%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-pink-600 bg-white"
-            style={{ top: `${RADIO_Y}%` }}
+            className="pointer-events-none absolute grid aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-pink-600 bg-white"
+            style={{ top: `${RADIO_Y}%`, width: `${RADIO_D}%` }}
             initial={false}
             animate={{ left: `${RADIO_X[active]}%` }}
             transition={reduce ? { duration: 0 } : MOTION.spring}
@@ -314,27 +316,126 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const [i, setI] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useEffect(
-    () =>
-      scrollYProgress.on("change", (v) => {
-        setI(Math.min(PHONE_FLOW.length - 1, Math.max(0, Math.floor(v * PHONE_FLOW.length))));
-      }),
-    [scrollYProgress],
-  );
-  const cur = PHONE_FLOW[i];
-  const outputsBg = PHONE_FLOW.find((p) => p.label === "Outputs")!.src;
-  const jump = (k: number) => {
+  const [h, setH] = useState(0);
+  const iRef = useRef(0);
+  const go = (k: number) => {
+    iRef.current = k;
+    setI(k);
+  };
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + ((k + 0.5) / PHONE_FLOW.length) * span, behavior: reduce ? "auto" : "smooth" });
-  };
+    const ro = new ResizeObserver(() => setH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Scroll lock: once the phone block is centred in the viewport, the page stops moving and the wheel,
+  // swipe or arrow keys step the phone through its screens instead. Past "Signed" (or before the first
+  // screen going back up) the page scrolls again.
+  useEffect(() => {
+    if (reduce) return;
+    const N = PHONE_FLOW.length;
+    let locked = false;
+    let acc = 0;
+    let lastStep = 0;
+    let lastY = window.scrollY;
+    let touchY = 0;
+    const offset = () => {
+      const r = ref.current!.getBoundingClientRect();
+      return r.top + r.height / 2 - window.innerHeight / 2;
+    };
+    const lock = () => {
+      locked = true;
+      acc = 0;
+      window.scrollTo({ top: window.scrollY + offset(), behavior: "instant" as ScrollBehavior });
+      lastY = window.scrollY;
+    };
+    const canStep = (dir: number) => iRef.current + dir >= 0 && iRef.current + dir <= N - 1;
+    const step = (dir: number) => {
+      const now = performance.now();
+      if (now - lastStep < 320) return;
+      lastStep = now;
+      go(iRef.current + dir);
+    };
+    // Returns true when the event was used to step (so the page must not scroll).
+    const handle = (dir: number) => {
+      if (!locked) return false;
+      if (!canStep(dir)) {
+        locked = false;
+        return false;
+      }
+      step(dir);
+      return true;
+    };
+    const onScroll = () => {
+      const y = window.scrollY;
+      const down = y > lastY;
+      lastY = y;
+      if (locked || !ref.current) return;
+      const off = offset();
+      const near = Math.abs(off) < window.innerHeight / 2;
+      if (near && down && off <= 0 && canStep(1)) lock();
+      else if (near && !down && off >= 0 && canStep(-1)) lock();
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (!locked || !e.deltaY) return;
+      const dir = Math.sign(e.deltaY);
+      if (!canStep(dir)) {
+        locked = false;
+        return;
+      }
+      e.preventDefault();
+      acc += e.deltaY;
+      if (Math.abs(acc) >= 40) {
+        acc = 0;
+        handle(dir);
+      }
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!locked) return;
+      const dy = touchY - e.touches[0].clientY;
+      const dir = Math.sign(dy);
+      if (!dir) return;
+      if (!canStep(dir)) {
+        locked = false;
+        return;
+      }
+      e.preventDefault();
+      if (Math.abs(dy) > 40) {
+        touchY = e.touches[0].clientY;
+        handle(dir);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
+      if (dir && handle(dir)) e.preventDefault();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce]);
+
+  const cur = PHONE_FLOW[i];
+  const outputsBg = PHONE_FLOW.find((p) => p.label === "Outputs")!.src;
+  const jump = (k: number) => go(k);
 
   return (
-    <div ref={ref} className="relative" style={{ height: `${PHONE_FLOW.length * 55 + 45}vh` }}>
-      <div className="sticky top-0 flex h-screen items-center">
+    <div>
+      <div ref={ref}>
         <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
           {/* Phone */}
           <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[320px] lg:justify-self-end">
@@ -418,7 +519,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                               )}
                             >
                               {k === i && (
-                                <motion.span layoutId="phone-marker" transition={MOTION.spring} className="absolute -left-[33px] top-1/2 h-6 w-0.5 -translate-y-1/2 rounded bg-pink-600" />
+                                <motion.span layoutId="phone-marker" transition={MOTION.spring} className="absolute -left-[30px] top-1/2 h-full w-0.5 -translate-y-1/2 bg-pink-600" />
                               )}
                               {p.label}
                             </button>
@@ -524,7 +625,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-32 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(219,39,119,0.32),transparent_70%)]" />
           <div
             aria-hidden="true"
@@ -537,7 +638,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 <span className="bg-gradient-to-r from-pink-300 to-fuchsia-300 bg-clip-text text-transparent">Finish</span>
               </h1>
               <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
-                I found the dead ends in a legacy enrollment form and redesigned it in React, without rewriting the .NET underneath.
+                I found the dead ends in a legacy enrollment form and redesigned it in React, without rewriting the .NET backend.
               </p>
             </motion.div>
 
@@ -545,7 +646,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8 lg:grid-cols-4"
+              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8 lg:grid-cols-4"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
@@ -555,7 +656,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               ))}
             </motion.dl>
 
-            <div ref={heroShotRef} className="mt-16 [perspective:1600px] sm:mt-24">
+            <div ref={heroShotRef} className="mt-10 [perspective:1600px] sm:mt-24">
               <motion.button
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
@@ -572,7 +673,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
         <section className="border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div className="mx-auto grid max-w-6xl grid-cols-1 sm:grid-cols-3">
             {TLDR.map((t, i) => (
-              <div key={t.label} className={cn("px-4 py-12 sm:px-8", i > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}>
+              <div key={t.label} className={cn("px-4 py-8 sm:py-12 sm:px-8", i > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}>
                 <h3 className={cn("text-base font-semibold leading-[1.6]", i === 2 ? "text-pink-600 dark:text-pink-400" : "text-zinc-950 dark:text-zinc-50")}>{t.label}</h3>
                 <p className={cn("mt-1 text-pretty text-base leading-[1.6]", i === 2 ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-600 dark:text-zinc-400")}>{t.text}</p>
               </div>
@@ -582,18 +683,18 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* Problem */}
-          <section id="ft-audit" aria-labelledby="ft-audit-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="ft-audit" aria-labelledby="ft-audit-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="ft-audit" title="Three Exits and No Way Back" />
             <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
                 <p>I went through the live enrollment form as a regular applicant, the way a student or a parent would. There was no Previous button anywhere, so one wrong answer meant living with it or starting over.</p>
               </Prose>
               <Prose>
-                <p>Every branching question went back to the server, so the page reloaded and jumped to the top after each answer. Then the form ended three different ways, and none of them got the applicant to a signature.</p>
+                <p>Every branching question went back to the server, so the page reloaded and jumped to the top after each answer. Then the form showed three different completion screens, and none of them directed the applicant to add their signature.</p>
               </Prose>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
               <motion.figure {...rise()} className="relative">
                 <Shot src={`${A}legacy-reload.webp`} alt="Legacy form reloading after an answer" onOpen={open} />
                 <span className="pointer-events-none absolute left-4 top-4">
@@ -614,7 +715,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               ))}
             </div>
 
-            <figure className="mx-auto mt-20 max-w-[880px] text-center lg:mt-24">
+            <figure className="mx-auto mt-12 sm:mt-20 max-w-[880px] text-center lg:mt-24">
               <blockquote className="text-balance font-serif text-2xl italic leading-[1.5] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
                 "The form was long, and that was fine.{" "}
                 <span className="text-pink-600 dark:text-pink-400">Nobody could tell what came next.</span>"
@@ -627,8 +728,8 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
           <Fix
             id="ft-flow"
             title="A Way Back From Every Step"
-            before="No Previous button. One wrong answer meant starting over."
-            now="Previous on every step, and a sidebar with every section and how much is left."
+            before="No Previous button. Start again to change an answer."
+            now="Previous on every step, and a sidebar that clearly shows the progress and the upcoming sections."
           >
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
               {[
@@ -650,7 +751,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
             id="ft-bridge"
             title="React on Top, .NET Underneath"
             before="Every answer went to the server, reloaded the page and jumped back to the top."
-            now="Each step is a React container, and the old .NET control loads inside it only where a question needs it. I suggested this on a call with engineering, so nothing had to be rewritten."
+            now="Each step is a React container, and the old .NET control loads inside it only where a question needs it. This idea that I proposed on a call directly addresses the engineering concern of a backend rewrite."
           >
             <ArchOverlay onOpen={open} />
           </Fix>
@@ -686,7 +787,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
             id="ft-signing"
             title="Signing Right on the Document"
             before="Applicants left the form to sign, and the success page said they already had."
-            now="The official document is generated inside the form, with five ways to sign right on it."
+            now="The official document is generated inside the form, with five different methods to sign."
           >
             <SignaturePicker onOpen={open} />
           </Fix>
@@ -726,13 +827,13 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
         </div>
 
         {/* Impact */}
-        <section id="ft-impact" aria-labelledby="ft-impact-title" className="scroll-mt-16 bg-zinc-950 py-24 text-white lg:py-32">
+        <section id="ft-impact" aria-labelledby="ft-impact-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="ft-impact" title="Nothing Left for Applicants to Guess" inverse />
             <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400">
               The redesign was still in development when I left, so I don't have numbers to share. This is what the design changes for the applicant.
             </p>
-            <dl className="mt-10 grid grid-cols-1 gap-12 border-y border-white/10 py-12 md:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
                 { label: "Dead Ends", value: <CountUp to={0} />, desc: "Three confusing exits became Complete, Review, Sign." },
                 { label: "Ways to Sign", value: <CountUp to={5} />, desc: "Saved, /s/ text, draw, type and upload." },
@@ -740,22 +841,22 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 bg-gradient-to-b from-white to-pink-300 bg-clip-text font-mono text-[48px] font-semibold leading-none text-transparent lg:text-[64px]">{s.value}</dd>
+                  <dd className="order-1 bg-gradient-to-b from-white to-pink-300 bg-clip-text font-mono text-[48px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[64px]">{s.value}</dd>
                   <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
                 </div>
               ))}
             </dl>
-            <div className="mt-16 max-w-[720px] rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
               <h3 className="text-base font-semibold leading-[1.6] text-pink-300">Reflection</h3>
               <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-200">
-                Suggesting the bridge early meant the team could build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.
+                Suggesting the React .NET bridge and collaborating early with the team enabled the engineers to build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.
               </p>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
+      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
         {nextStudy && (
           <button
             type="button"

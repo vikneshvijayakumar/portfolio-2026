@@ -41,7 +41,7 @@ export function MoreAboutSection() {
       <section
         id="about"
         aria-labelledby="about-title"
-        className="scroll-mt-16 py-24 lg:py-32"
+        className="scroll-mt-16 py-16 sm:py-24 lg:py-32"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ChapterHead
@@ -49,7 +49,7 @@ export function MoreAboutSection() {
             title="I Came for the Renders, Stayed for the Grid."
           />
 
-          <div className="mt-16 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="mt-10 sm:mt-16 grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12">
             <div className="mx-auto w-full max-w-[400px] lg:sticky lg:top-24 lg:col-span-5 lg:mx-0 lg:max-w-none">
               <div style={{ perspective: 1000 }}>
                 <motion.div
@@ -72,7 +72,7 @@ export function MoreAboutSection() {
                     style={{ background: sheen }}
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-linear-to-t from-zinc-950/80 via-zinc-950/30 to-transparent px-6 pb-6 pt-16 text-white">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-linear-to-t from-zinc-950/80 via-zinc-950/30 to-transparent px-6 pb-6 pt-10 sm:pt-16 text-white">
                     <div>
                       <div className="text-base font-semibold leading-[1.6]">
                         {PROFILE.name}
@@ -102,7 +102,7 @@ export function MoreAboutSection() {
       <section
         id="experience"
         aria-labelledby="experience-title"
-        className="scroll-mt-16 border-t border-zinc-200/80 py-24 lg:py-32 dark:border-zinc-800/80"
+        className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ChapterHead
@@ -110,7 +110,7 @@ export function MoreAboutSection() {
             title="12+ Years Across Startups and Enterprise"
           />
 
-          <div className="mt-16 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="mt-10 sm:mt-16 grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12">
             <div className="lg:sticky lg:top-24 lg:col-span-4">
               <p className="text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Healthcare AI, enterprise SaaS, and independent product design.
@@ -126,7 +126,7 @@ export function MoreAboutSection() {
                 <ArrowUpRight className="h-4 w-4" />
               </a>
 
-              <div className="mt-12 flex flex-wrap items-end gap-8">
+              <div className="mt-8 sm:mt-12 flex flex-wrap items-end gap-8">
                 {[
                   {
                     href: PROFILE.googleCertUrl,

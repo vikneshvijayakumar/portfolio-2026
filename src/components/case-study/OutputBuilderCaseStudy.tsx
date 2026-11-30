@@ -527,7 +527,7 @@ export function OutputBuilderCaseStudy({
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-32 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(99,102,241,0.35),transparent_70%)]"
@@ -557,7 +557,7 @@ export function OutputBuilderCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
@@ -571,7 +571,7 @@ export function OutputBuilderCaseStudy({
               ))}
             </motion.dl>
 
-            <div ref={heroShotRef} className="mt-16 [perspective:1600px] sm:mt-24">
+            <div ref={heroShotRef} className="mt-10 [perspective:1600px] sm:mt-24">
               <motion.button
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
@@ -601,7 +601,7 @@ export function OutputBuilderCaseStudy({
               <div
                 key={item.label}
                 className={cn(
-                  "px-4 py-12 sm:px-8",
+                  "px-4 py-8 sm:py-12 sm:px-8",
                   idx > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80",
                 )}
               >
@@ -628,7 +628,7 @@ export function OutputBuilderCaseStudy({
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* ---------- 01 Reality: legacy workflow, step by step ---------- */}
-          <section id="cs-reality" aria-labelledby="cs-reality-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="cs-reality" aria-labelledby="cs-reality-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="cs-reality" title="A Module With One Button, and the Purpose of a PDF" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -649,7 +649,7 @@ export function OutputBuilderCaseStudy({
               </Prose>
             </div>
 
-            <div className="mt-12">
+            <div className="mt-8 sm:mt-12">
               <LegacyCarousel
                 onOpen={(st) => setMedia({ type: "image", src: st.image, alt: st.alt, caption: `${st.title}. ${st.desc}` })}
               />
@@ -657,7 +657,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 02 Bottleneck ---------- */}
-          <section id="cs-bottleneck" aria-labelledby="cs-bottleneck-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="cs-bottleneck" aria-labelledby="cs-bottleneck-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="cs-bottleneck" title="Where the Time Went" />
             <Prose lead className="mt-6">
               <p>
@@ -678,7 +678,7 @@ export function OutputBuilderCaseStudy({
               <MappingMath />
             </div>
 
-            <figure className="mx-auto mt-20 max-w-[880px] text-center lg:mt-24">
+            <figure className="mx-auto mt-12 sm:mt-20 max-w-[880px] text-center lg:mt-24">
               <blockquote className="font-serif text-2xl italic leading-[1.5] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
                 "The PDF was never the problem.{" "}
                 <span className="text-indigo-600 dark:text-indigo-400">The response codes were.</span>"
@@ -689,7 +689,7 @@ export function OutputBuilderCaseStudy({
               </figcaption>
             </figure>
 
-            <div className="mt-16 grid grid-cols-1 gap-8 rounded-[24px] border border-dashed border-zinc-300 p-6 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 dark:border-zinc-700">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 rounded-[24px] border border-dashed border-zinc-300 p-6 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 dark:border-zinc-700">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
                   <X className="h-3.5 w-3.5" />
@@ -714,7 +714,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 03 Architecture: drag to compare ---------- */}
-          <section id="cs-architecture" aria-labelledby="cs-architecture-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="cs-architecture" aria-labelledby="cs-architecture-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="cs-architecture" title="Borrowing From Clinical Healthcare Work" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -729,7 +729,7 @@ export function OutputBuilderCaseStudy({
               </Prose>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-8">
+            <div className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-8">
               {(["before", "after"] as const).map((k) => (
                 <div key={k} className="flex flex-col">
                   <div className="flex-1 overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">
@@ -761,7 +761,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 04 Scoping: gallery + flip cards ---------- */}
-          <section id="cs-scoping" aria-labelledby="cs-scoping-title" className="scroll-mt-16 pt-20 lg:pt-28">
+          <section id="cs-scoping" aria-labelledby="cs-scoping-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
             <ChapterHead id="cs-scoping" title="Going Wide on v1, Then Cutting to What Mattered" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -811,7 +811,7 @@ export function OutputBuilderCaseStudy({
               ))}
             </div>
 
-            <div className="mt-16">
+            <div className="mt-10 sm:mt-16">
               <h3 className="text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">
                 What Each Team Worried About, and What I Did
               </h3>
@@ -824,13 +824,13 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 05 Solution: expanding bento ---------- */}
-          <section id="cs-solution" aria-labelledby="cs-solution-title" className="scroll-mt-16 py-20 lg:py-28">
+          <section id="cs-solution" aria-labelledby="cs-solution-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28">
             <ChapterHead id="cs-solution" title="From Manual Workflows to a Visual System" />
             <Prose lead className="mt-6">
               <p>Each feature removes a step from the old workflow.</p>
             </Prose>
 
-            <div className="mt-12 space-y-16 lg:space-y-24">
+            <div className="mt-8 sm:mt-12 space-y-10 sm:space-y-16 lg:space-y-24">
               {FEATURES.map((f, i) => {
                 const flip = i % 2 === 1;
                 return (
@@ -852,10 +852,21 @@ export function OutputBuilderCaseStudy({
                       onClick={() => setMedia({ type: "video", src: f.videoPath, title: f.title, caption: f.caption })}
                       aria-label={`Expand ${f.title} video`}
                       className={cn(
-                        "group relative block w-full overflow-hidden rounded-[24px] bg-black ring-1 ring-zinc-900",
+                        "group relative block w-full overflow-hidden rounded-xl bg-white ring-1 ring-zinc-200/80 dark:ring-zinc-800",
                         flip && "lg:order-2",
                       )}
                     >
+                      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+                        <span className="flex gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                        </span>
+                        <span className="mx-auto flex h-6 w-full max-w-[320px] items-center justify-center rounded-md bg-white text-xs leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+                          Output Builder
+                        </span>
+                        <span className="w-[42px]" />
+                      </span>
                       <LazyVideo
                         src={f.videoPath}
                         aria-hidden="true"
@@ -890,14 +901,14 @@ export function OutputBuilderCaseStudy({
         </div>
 
         {/* ---------- 06 Impact: dark band ---------- */}
-        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 bg-zinc-950 py-24 text-white lg:py-32">
+        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
             <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-400">
               A timed side-by-side test between manual PDF creation and the new builder resulted in building several templates in the new builder before the PDF was completed manually. As there is no code mapping, everyone who understands the form can create the template.
             </p>
 
-            <dl className="mt-16 grid grid-cols-1 gap-12 border-y border-white/10 py-12 md:grid-cols-3">
+            <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
                 { label: "Template Creation", value: <CountUp to={90} prefix="↓" suffix="%" />, desc: "Days of engineer time down to a few hours, even for engineers who knew the old process." },
                 { label: "Manual Mapping", value: "Zero", desc: "Removed along with the errors that came from mapping each field manually." },
@@ -913,7 +924,7 @@ export function OutputBuilderCaseStudy({
               ))}
             </dl>
 
-            <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">What's Next</h3>
                 <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-white">

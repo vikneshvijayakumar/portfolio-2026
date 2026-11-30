@@ -1756,7 +1756,7 @@ export function ClinicalDocumentationCaseStudy({
     transition: { duration: MOTION.slow, ease: MOTION.ease },
   } as const;
 
-  const section = "scroll-mt-16 pt-20 lg:pt-28";
+  const section = "scroll-mt-16 pt-14 sm:pt-20 lg:pt-28";
   const openImage = (src: string, alt: string) => setMedia({ type: "image", src, alt });
 
   return (
@@ -1802,7 +1802,7 @@ export function ClinicalDocumentationCaseStudy({
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-32 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(16,185,129,0.22),transparent_70%),radial-gradient(40%_40%_at_85%_20%,rgba(99,102,241,0.25),transparent_70%)]"
@@ -1826,7 +1826,7 @@ export function ClinicalDocumentationCaseStudy({
               </h1>
               <p className="mt-6 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 {/* NEW COPY */}
-                In 2018, before AI was a thing, we built an AI native clinical documentation platform at Auxo Labs. I was its founding designer and worked on the modules for every step of the process. This study focuses on patient intake: the form patients fill before the visit, and the builder used to make it.
+                In 2018, before AI was everywhere, we created an AI native clinical documentation platform at Auxo Labs. I was the founding designer of the platform and designed every module in the process. This case study covers the intake module, where patients fill their intake form before they visit the clinic, and the form builder used to create it.
               </p>
             </motion.div>
 
@@ -1834,7 +1834,7 @@ export function ClinicalDocumentationCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
@@ -1844,7 +1844,7 @@ export function ClinicalDocumentationCaseStudy({
               ))}
             </motion.dl>
 
-            <div ref={heroShotRef} className="mt-16 [perspective:1600px] sm:mt-24">
+            <div ref={heroShotRef} className="mt-10 [perspective:1600px] sm:mt-24">
               <motion.button
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
@@ -1863,7 +1863,7 @@ export function ClinicalDocumentationCaseStudy({
             {TLDR_ITEMS.map((item, idx) => (
               <div
                 key={item.label}
-                className={cn("px-4 py-12 sm:px-8", idx > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}
+                className={cn("px-4 py-8 sm:py-12 sm:px-8", idx > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}
               >
                 <h3 className={cn("text-base font-semibold leading-[1.6]", idx === 2 ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-950 dark:text-zinc-50")}>
                   {item.label}
@@ -1883,13 +1883,13 @@ export function ClinicalDocumentationCaseStudy({
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
                 <p>
-                  Manual clinical documentation steals time from providers and nurses. The platform listens to provider and patient conversations and produces realtime insights and reports as they happen.
+                  Clinical documentation is not only repetitive, it eats away the precious time of providers and nurses. The AI listens to provider and patient conversations and generates realtime insights and reports based on them.
                 </p>
               </Prose>
               <Prose>
                 <p>
                   {/* NEW COPY */}
-                  Intake is where it all starts. Everything the patient fills in before the visit is what the AI works from, so if the data going in is wrong, so is everything that comes out.
+                  It all starts with the intake. Every piece of information the patient enters before the visit becomes the basis for the AI, so if the data going in is wrong, so is the output.
                 </p>
               </Prose>
             </div>
@@ -1906,13 +1906,13 @@ export function ClinicalDocumentationCaseStudy({
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
                 <p>
-                  Physical intake forms are long and complex. Patients are expected to fill in a lot of fields, full of medical terms they cannot read or understand. So they end up needing a nurse to fill it in for them, or worse, enter incorrect information.
+                  Intake forms are complicated, with many fields full of medical terms that patients can neither read nor understand. So they need a nurse to fill in the form for them, or they end up entering incorrect data.
                 </p>
               </Prose>
               <Prose>
                 <p>
                   {/* NEW COPY */}
-                  This is the module I owned end to end. The CEO brought the requirements, and I sat with him to work out what each one really needed. Every design decision on how the form handles it was mine, and the form grew one real problem at a time.
+                  I was responsible for this module. The CEO gave me the requirements, and we debated what was really needed. I made the design decisions and kept improving it as the problems were found.
                 </p>
               </Prose>
             </div>
@@ -1923,21 +1923,21 @@ export function ClinicalDocumentationCaseStudy({
               Worked with Raj Sundar, CEO · John Pradeep, Product Manager · Joseph Andrews, EHR Specialist
             </p>
 
-            <div className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-12 sm:mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
                 {/* NEW COPY */}
                 Fill It In From Anywhere
               </h3>
               <Prose>
                 {/* NEW COPY */}
-                <p>Patients fill in the same form on a desktop, a tablet or a phone, wherever they are before the visit.</p>
+                <p>Patients complete the same form on the desktop computer, tablet, or smartphone, regardless of where they are prior to the appointment.</p>
               </Prose>
             </div>
             <motion.div {...reveal} className="mt-8">
               <DeviceMorph />
             </motion.div>
 
-            <h3 className="mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-12 sm:mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
               {/* NEW COPY */}
               How the Form Grew
             </h3>
@@ -1945,7 +1945,7 @@ export function ClinicalDocumentationCaseStudy({
               <IntakeSteps />
             </div>
 
-            <h3 className="mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-12 sm:mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
               {/* NEW COPY */}
               First Version, Then the Fix
             </h3>
@@ -1976,10 +1976,10 @@ export function ClinicalDocumentationCaseStudy({
             <Prose lead className="mt-6">
               <p>
                 {/* NEW COPY */}
-                I designed the form builder end to end as well. It is where the questions, their logic and the actions behind them are built, and it is how we put intake together from smaller forms.
+                Form builder was another area of UX I did entirely by myself. Form builder is the place where all the questions, rules behind them, and their logic are created; form builder allows for building intake from several forms.
               </p>
             </Prose>
-            <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
                 {/* NEW COPY */}
                 It Started as an EHR Mapping Tool
@@ -1987,7 +1987,7 @@ export function ClinicalDocumentationCaseStudy({
               <Prose>
                 <p>
                   {/* NEW COPY */}
-                  We first built it for ourselves, to map patient data between our product and the EHR. That is why any question can link straight to an EHR field. These were my first wireframes for it.
+                  We needed the form builder at first for mapping patients' data between our product and the EHR. That is the reason why each of the questions can connect to EHR fields. These are my first wireframes of the form builder.
                 </p>
               </Prose>
             </div>
@@ -1997,13 +1997,13 @@ export function ClinicalDocumentationCaseStudy({
               <WireCarousel onOpen={openImage} />
             </motion.div>
 
-            <h3 className="mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-12 sm:mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
               {/* NEW COPY */}
               What It Became
             </h3>
 
             {/* one feature at a time */}
-            <div className="mt-10 space-y-20 lg:space-y-28">
+            <div className="mt-10 space-y-12 sm:space-y-20 lg:space-y-28">
               {/* NEW COPY (captions) */}
               {[
                 { src: "builder-ehr.webp", label: "Link to the EHR", text: "Any question can map straight to a field in the hospital's EHR." },
@@ -2036,11 +2036,11 @@ export function ClinicalDocumentationCaseStudy({
               </p>
             </motion.div>
 
-            <div className="mt-16">
+            <div className="mt-10 sm:mt-16">
               <PcsGrid m={TRAINER} />
             </div>
 
-            <motion.div {...reveal} className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <motion.div {...reveal} className="mt-8 sm:mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
               {(["list", "canvas"] as const).map((k) => (
                 <figure key={k} className="flex flex-col">
                   <div className="flex-1 overflow-hidden rounded-[24px] ring-1 ring-zinc-200/80 dark:ring-zinc-800">{k === "list" ? <ListMock /> : <CanvasMock />}</div>
@@ -2059,7 +2059,7 @@ export function ClinicalDocumentationCaseStudy({
             </motion.div>
 
 
-            <div className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
+            <div className="mt-12 sm:mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
                 {/* NEW COPY */}
                 Small Forms, Linked Together
@@ -2067,7 +2067,7 @@ export function ClinicalDocumentationCaseStudy({
               <Prose>
                 <p>
                   {/* NEW COPY */}
-                  Some questions are the same for everyone, so they live in their own small form. Smoking cessation is one. In the builder, you link a question to that form, and it loads on its own for the right patient, like a smoker under 18. No one rebuilds it inside every intake.
+                  There are questions which are common to all patients, thus they are located in separate forms. Smoking cessation for example. In the builder, a question connects to this particular form, which loads separately for the appropriate patient (for instance, for young smokers). Nobody needs to rebuild it in each intake form.
                 </p>
               </Prose>
             </div>
@@ -2077,13 +2077,13 @@ export function ClinicalDocumentationCaseStudy({
           </section>
 
           {/* ---------- Team ---------- */}
-          <section id="cs-team" aria-labelledby="cs-team-title" className={cn(section, "pb-20 lg:pb-28")}>
+          <section id="cs-team" aria-labelledby="cs-team-title" className={cn(section, "pb-14 sm:pb-20 lg:pb-28")}>
             {/* NEW COPY */}
             <ChapterHead id="cs-team" title="From Solo Designer to Leading the Design Team" />
             <Prose lead className="mt-6">
               <p>
                 {/* NEW COPY */}
-                For the first stretch, I was the only designer. As the product and the client work grew, I grew the team around the design I had set up.
+                I was the only designer in the first stretch. With time, the more product and client work we had, the bigger the team I gathered around the design I'd created.
               </p>
             </Prose>
             <div className="mt-10">
@@ -2093,22 +2093,22 @@ export function ClinicalDocumentationCaseStudy({
         </div>
 
         {/* ---------- Outcome: dark band ---------- */}
-        <section id="cs-outcome" aria-labelledby="cs-outcome-title" className="scroll-mt-16 bg-zinc-950 py-24 text-white lg:py-32">
+        <section id="cs-outcome" aria-labelledby="cs-outcome-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             {/* NEW COPY */}
             <ChapterHead id="cs-outcome" title="Reflection and Takeaways" inverse />
             <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <p className="text-pretty text-lg leading-[1.5] text-zinc-100">
                 {/* NEW COPY */}
-                The design I did for the clinical platform was the direct reason we won client projects.
+                The design of the clinical platform was one of the major factors in winning our clients' projects.
               </p>
               <p className="text-pretty text-base leading-[1.6] text-zinc-400">
                 {/* NEW COPY */}
-                The investors liked it enough to bring in their own ideas and give them to us to build completely. Designing this also gave me a rare, early view of how AI can live inside a clinical product, and that is what I bring to healthcare design now.
+                Our investors were happy enough with it to bring in their own vision, which they wanted us to develop. Creating this design gave me a unique opportunity to see how AI works in a clinical product.
               </p>
             </div>
 
-            <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {TAKEAWAYS.map((t) => (
                 <motion.div key={t.title} {...reveal} className="rounded-[24px] bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
@@ -2120,7 +2120,7 @@ export function ClinicalDocumentationCaseStudy({
               ))}
             </div>
 
-            <figure className="mx-auto mt-24 max-w-[880px] text-center lg:mt-32">
+            <figure className="mx-auto mt-14 sm:mt-24 max-w-[880px] text-center lg:mt-32">
               <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-white sm:text-[40px]">
                 "AI can be on every screen, but the human should be the{" "}
                 <span className="bg-gradient-to-r from-emerald-300 to-indigo-300 bg-clip-text pr-[0.12em] text-transparent">decision maker</span>."
@@ -2134,7 +2134,7 @@ export function ClinicalDocumentationCaseStudy({
       </main>
 
       {/* Up next */}
-      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-16 sm:px-6">
+      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
         {nextStudy && (
           <button
             type="button"

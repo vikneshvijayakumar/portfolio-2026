@@ -12,7 +12,7 @@ interface NotFoundPageProps {
 
 export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps) {
   return (
-    <main className="min-h-screen bg-white px-4 py-24 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 sm:px-6">
+    <main className="min-h-screen bg-white px-4 py-16 sm:py-24 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 sm:px-6">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
         <BrandMark className="h-7" />
         <h1 className="text-3xl font-semibold leading-[1.3] sm:text-4xl">This page doesn't exist</h1>
@@ -32,7 +32,7 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
         </a>
       </div>
 
-      <ul className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
+      <ul className="mx-auto mt-10 sm:mt-16 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
         {STUDIES.map((s) => (
           <li key={s.id}>
             <a
