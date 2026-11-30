@@ -259,7 +259,7 @@ export function WorkbenchOption({
           </a>
 
           <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
-            <span className="hidden items-center gap-2 px-3 text-xs font-medium leading-[1.6] text-zinc-300 lg:inline-flex">
+            <span className="hidden items-center gap-2 px-3 text-xs font-medium leading-[1.6] text-zinc-300 xl:inline-flex">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />

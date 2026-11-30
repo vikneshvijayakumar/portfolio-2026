@@ -238,7 +238,8 @@ export function IslandNav({
     sections.findIndex((s) => s.id === activeId),
   );
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4">
+    // Phones/tablets: floating at the bottom, in thumb reach. Desktop: centred in the top bar.
+    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4 lg:bottom-auto lg:top-2">
       <motion.nav
         layout
         transition={reduce ? { duration: 0 } : MOTION.spring}
@@ -249,7 +250,7 @@ export function IslandNav({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-[28px] bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 ring-1 ring-white/10 backdrop-blur-xl"
+        className="pointer-events-auto relative overflow-hidden rounded-[28px] bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {open ? (

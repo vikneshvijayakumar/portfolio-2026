@@ -402,23 +402,12 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               <ArrowLeft className="h-3.5 w-3.5" />
               <BrandMark className="h-4 text-white" />
             </button>
-            <span className="hidden items-center gap-2 whitespace-nowrap text-xs font-semibold leading-[1.6] sm:flex">
+            <span className="hidden items-center gap-2 whitespace-nowrap text-xs font-semibold leading-[1.6] sm:flex lg:hidden xl:flex">
               <img src={`${A}/plugin-icon.png`} alt="" className="h-4 w-4 rounded-sm" />
               {PLUGIN_NAME}
             </span>
           </div>
           <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
-            <nav aria-label="Page sections" className="hidden items-center lg:flex">
-              {SECTIONS.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="rounded-full px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  {s.label}
-                </a>
-              ))}
-            </nav>
             <button
               type="button"
               onClick={onToggleTheme}
@@ -514,7 +503,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                     <img src={img.src} alt={img.alt} className="block w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span className={cn("absolute left-4 top-4 inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-semibold leading-[1.6] text-white ring-1 ring-white/10 backdrop-blur-sm", img.tone)}>
                       {img.logo === "xd" ? (
-                        <span className="inline-flex h-6 w-6 overflow-hidden rounded-full"><XdLogo className="h-full w-full scale-[1.15]" /></span>
+                        <span className="inline-flex h-6 w-6 overflow-hidden rounded-full"><XdLogo className="h-full w-full" /></span>
                       ) : (
                         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white"><FigmaLogo className="h-3.5 w-auto" /></span>
                       )}
