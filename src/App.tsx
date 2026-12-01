@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { GALLERY_ITEMS, type CaseStudy } from "./data/portfolio";
 import { CaseStudySheet } from "./components/shared/CaseStudySheet";
@@ -55,6 +55,10 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
   const [quickOverviewStudy, setQuickOverviewStudy] = useState<CaseStudy | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  // Where the visitor was on the home page, so coming back lands on the card they clicked.
+  const homeY = useRef(0);
+  const routeRef = useRef(route);
+  routeRef.current = route;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -69,7 +73,11 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
     if (route.page !== "not-found" && window.location.pathname !== canonical) {
       window.history.replaceState({}, "", canonical + window.location.hash);
     }
-    const onPopState = () => setRoute(currentRoute());
+    window.history.scrollRestoration = "manual";
+    const onPopState = () => {
+      if (routeRef.current.page === "home") homeY.current = window.scrollY;
+      setRoute(currentRoute());
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -85,10 +93,22 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   }, [route]);
 
   const navigate = (next: Route) => {
+    if (route.page === "home") homeY.current = window.scrollY;
     preloadRoute(next);
     setRoute(next);
     window.history.pushState({}, "", pathFor(next));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Runs once the old page has faded out. The new page may still be loading or laying out,
+  // so keep nudging for up to ~1s until the scroll position sticks.
+  const restoreScroll = () => {
+    const y = routeRef.current.page === "home" ? homeY.current : 0;
+    let tries = 0;
+    const go = () => {
+      window.scrollTo({ top: y, behavior: "instant" });
+      if (Math.abs(window.scrollY - y) > 2 && tries++ < 60) requestAnimationFrame(go);
+    };
+    go();
   };
 
   const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
@@ -100,7 +120,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
 
   return (
     <>
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait" initial={false} onExitComplete={restoreScroll}>
         <motion.div
           key={routeKey}
           initial={{ opacity: 0 }}
