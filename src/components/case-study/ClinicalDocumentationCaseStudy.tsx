@@ -2066,7 +2066,7 @@ export function ClinicalDocumentationCaseStudy({
                 onClick={() => setMedia({ type: "video", src: "/assets/clinical-documentation/intake.mp4", title: "Patient Intake", caption: "One question or one group at a time, in the patient's language." })}
                 className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-white/10"
               >
-                <video src="/assets/clinical-documentation/intake.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
+                <video src="/assets/clinical-documentation/intake.mp4" poster="/assets/clinical-documentation/intake-poster.webp" width={1920} height={1080} autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
               </motion.button>
             </div>
           </div>
