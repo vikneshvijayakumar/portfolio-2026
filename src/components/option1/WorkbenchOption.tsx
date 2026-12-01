@@ -582,20 +582,12 @@ export function WorkbenchOption({
                 key={item.id}
                 style={{ rotate: reduce ? 0 : item.rot * 2 }}
                 whileHover={{ rotate: 0, y: -8, scale: 1.02 }}
-                whileFocus={{ rotate: 0, y: -8, scale: 1.02 }}
                 transition={MOTION.spring}
+                // The whole card opens the lightbox on click; keyboard and screen readers use the image button.
                 onClick={() => onOpenLightbox(idx)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onOpenLightbox(idx);
-                  }
-                }}
-                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 focus-within:ring-2 focus-within:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
               >
-                <div className="relative overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+                <button type="button" aria-label={`View ${item.label} full size`} className="relative block w-full overflow-hidden bg-zinc-100 outline-none dark:bg-zinc-950">
                   <img
                     src={item.src}
                     alt={item.alt}
@@ -605,7 +597,7 @@ export function WorkbenchOption({
                   <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/70 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" />
                   </span>
-                </div>
+                </button>
                 <div className="flex items-center justify-between gap-3 p-4">
                   <div className="min-w-0">
                     <div className="truncate text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">{item.label}</div>
