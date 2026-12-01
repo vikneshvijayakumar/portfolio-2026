@@ -207,6 +207,8 @@ export function WorkbenchOption({
   // so it never competes with the first paint or the first tap.
   const [showGrid, setShowGrid] = useState(false);
   useEffect(() => {
+    // It's a mouse-follow effect, so touch devices skip it (and its download) entirely.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const start = () => ("requestIdleCallback" in window ? requestIdleCallback(() => setShowGrid(true), { timeout: 3000 }) : setTimeout(() => setShowGrid(true), 1500));
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
