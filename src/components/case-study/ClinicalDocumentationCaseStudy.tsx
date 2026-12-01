@@ -1305,6 +1305,22 @@ function LogicTree() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduce, userTook, inView]);
 
+  // Trackpad pinch arrives as ctrl+wheel. React's onWheel is passive, so the browser would zoom the
+  // whole page; a non-passive listener lets the canvas take it instead.
+  const canvasRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      takeOver();
+      zoomBy(Math.exp(-e.deltaY * 0.01));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  });
+
   const takeOver = () => {
     if (!userTook) {
       setUserTook(true);
@@ -1349,6 +1365,7 @@ function LogicTree() {
 
         {/* the canvas */}
         <div
+          ref={canvasRef}
           className={cn("absolute overflow-hidden", dragging ? "cursor-grabbing" : "cursor-grab")}
           style={{ left: LB.cv.x, top: LB.cv.y, width: LB.cv.w, height: LB.cv.h, touchAction: "pan-y" }}
           onPointerDown={(e) => {
@@ -1368,11 +1385,6 @@ function LogicTree() {
           onPointerUp={() => {
             drag.current = null;
             setTimeout(() => setDragging(false), 0);
-          }}
-          onWheel={(e) => {
-            if (!e.ctrlKey && !e.metaKey) return;
-            e.preventDefault();
-            zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1);
           }}
         >
           <motion.div
