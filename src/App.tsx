@@ -1,16 +1,23 @@
-import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
+import { AnimatePresence, LazyMotion, m as motion } from "motion/react";
 import { GALLERY_ITEMS, type CaseStudy } from "./data/portfolio";
 import { CaseStudySheet } from "./components/shared/CaseStudySheet";
 import { LightboxModal } from "./components/shared/LightboxModal";
 import { metaFor, pathFor, resolve, type Route } from "./routes";
 import { trackPageView } from "./lib/analytics";
 
+const motionFeatures = () => import("./lib/motionFeatures").then((r) => r.default);
+
 /* Each page is its own chunk, so a visitor only downloads the page they open. */
 type PageModule = Record<string, ComponentType<any>>;
-const pick = (load: () => Promise<PageModule>, name: string) => {
-  const Comp = lazy(() => load().then((m) => ({ default: m[name] })));
-  return { Comp, load };
+const pick = (importer: () => Promise<PageModule>, name: string) => {
+  const entry: { Comp: ComponentType<any>; load: () => Promise<PageModule> } = {
+    Comp: lazy(() => importer().then((m) => ({ default: m[name] }))),
+    // Once loaded, render the component directly. React.lazy would otherwise suspend for a
+    // render and show the blank fallback for ~300ms even though the code is already here.
+    load: () => importer().then((m) => ((entry.Comp = m[name]), m)),
+  };
+  return entry;
 };
 
 const PAGES_BY_KEY = {
@@ -55,6 +62,10 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   const [theme, setTheme] = useState<"light" | "dark">(getInitialTheme);
   const [quickOverviewStudy, setQuickOverviewStudy] = useState<CaseStudy | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  // Where the visitor was on the home page, so coming back lands on the card they clicked.
+  const homeY = useRef(0);
+  const routeRef = useRef(route);
+  routeRef.current = route;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -69,7 +80,12 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
     if (route.page !== "not-found" && window.location.pathname !== canonical) {
       window.history.replaceState({}, "", canonical + window.location.hash);
     }
-    const onPopState = () => setRoute(currentRoute());
+    window.history.scrollRestoration = "manual";
+    const onPopState = () => {
+      if (routeRef.current.page === "home") homeY.current = window.scrollY;
+      const next = currentRoute();
+      preloadRoute(next).finally(() => setRoute(next));
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -85,10 +101,22 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   }, [route]);
 
   const navigate = (next: Route) => {
-    preloadRoute(next);
-    setRoute(next);
+    if (route.page === "home") homeY.current = window.scrollY;
     window.history.pushState({}, "", pathFor(next));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Keep the current page up until the next page's code has arrived, so there's no blank gap.
+    preloadRoute(next).finally(() => setRoute(next));
+  };
+
+  // Runs once the old page has faded out. The new page may still be loading or laying out,
+  // so keep nudging for up to ~1s until the scroll position sticks.
+  const restoreScroll = () => {
+    const y = routeRef.current.page === "home" ? homeY.current : 0;
+    let tries = 0;
+    const go = () => {
+      window.scrollTo({ top: y, behavior: "instant" });
+      if (Math.abs(window.scrollY - y) > 2 && tries++ < 60) requestAnimationFrame(go);
+    };
+    go();
   };
 
   const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
@@ -99,13 +127,13 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   const routeKey = route.page === "case-study" ? `case-study-${route.id}` : route.page;
 
   return (
-    <>
-      <AnimatePresence mode="wait" initial={false}>
+    <LazyMotion features={motionFeatures} strict>
+      <AnimatePresence mode="wait" initial={false} onExitComplete={restoreScroll}>
         <motion.div
           key={routeKey}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
           transition={{ duration: 0.2 }}
         >
           <Suspense fallback={<div className="min-h-screen" />}>
@@ -134,7 +162,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
         onClose={() => setLightboxIndex(null)}
         onChangeIndex={setLightboxIndex}
       />
-    </>
+    </LazyMotion>
   );
 }
 

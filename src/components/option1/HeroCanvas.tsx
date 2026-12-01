@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { ArrowUpRight, Cpu, Wand2 } from "lucide-react";
 import { PLUGINS_AND_EXTENSIONS } from "../../data/plugins";
 import { cn } from "../../lib/utils";
 import { Collapse } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -60,7 +61,7 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: () => void
               >
                 <div className="flex items-center gap-3">
                   {p.icon ? (
-                    <img src={p.icon} alt="" className="h-8 w-8 shrink-0 rounded-lg" />
+                    <img src={p.icon} srcSet={srcSetFor(p.icon)} sizes={SIZES} alt="" className="h-8 w-8 shrink-0 rounded-lg" />
                   ) : (
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-950">
                       {PLUGIN_ICONS[p.id]}
@@ -139,8 +140,10 @@ export function WorkPeek({
         {studies.slice(0, 3).map((s, i) => (
           <motion.img
             key={s.id}
-            src={s.img}
+            src={s.img} srcSet={srcSetFor(s.img)} sizes={SIZES}
             alt=""
+            // Lazy, so phones (where this peek is hidden) never download these.
+            loading="lazy"
             initial={false}
             animate={
               open

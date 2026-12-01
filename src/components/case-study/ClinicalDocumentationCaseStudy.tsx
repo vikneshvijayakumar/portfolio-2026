@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence,
-  motion,
+  m as motion,
   useInView,
   useReducedMotion,
   useScroll,
@@ -50,6 +50,7 @@ import {
   useActiveId,
   type MediaState,
 } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 /*
  * Copy comes from the live viknesh.me/clinical-documentation page and from what
@@ -200,7 +201,7 @@ function Waveform({ bars = 5, className }: { bars?: number; className?: string }
 
 /** Big edge-to-edge image, click to open full screen. */
 function Shot({ src, alt, onOpen, bare }: { src: string; alt: string; onOpen: () => void; bare?: boolean }) {
-  const img = <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />;
+  const img = <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt={alt} loading="lazy" className="block h-auto w-full" />;
   return (
     <button type="button" onClick={onOpen} className="group relative block w-full">
       {/* bare: the image already has its own frame */}
@@ -256,7 +257,7 @@ function WireCarousel({ onOpen }: { onOpen: (src: string, alt: string) => void }
             <figure key={src} className="w-[85%] shrink-0 snap-start md:w-[70%] lg:w-[62%]">
               <button type="button" onClick={() => onOpen(src, cap)} className="block w-full">
                 <BrowserFrame label="Form Builder">
-                  <img src={src} alt={`Wireframe: ${cap}`} loading="lazy" width={1366} height={768} className="block h-auto w-full" />
+                  <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt={`Wireframe: ${cap}`} loading="lazy" width={1366} height={768} className="block h-auto w-full" />
                 </BrowserFrame>
               </button>
               <figcaption className="mt-2 text-sm leading-[1.5] text-zinc-600 dark:text-zinc-400">{cap}</figcaption>
@@ -2066,7 +2067,7 @@ export function ClinicalDocumentationCaseStudy({
                 onClick={() => setMedia({ type: "video", src: "/assets/clinical-documentation/intake.mp4", title: "Patient Intake", caption: "One question or one group at a time, in the patient's language." })}
                 className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-white/10"
               >
-                <video src="/assets/clinical-documentation/intake.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
+                <video src="/assets/clinical-documentation/intake.mp4" poster="/assets/clinical-documentation/intake-poster.webp" width={1920} height={1080} autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
               </motion.button>
             </div>
           </div>

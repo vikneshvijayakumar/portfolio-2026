@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence,
   animate,
-  motion,
+  m as motion,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -29,6 +29,7 @@ import { BrowserFrame,
   useReached,
   type MediaState,
 } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface AIStylistCaseStudyProps {
   theme: "light" | "dark";
@@ -212,10 +213,10 @@ function Phone({
       {tone && <Pill tone={tone} />}
       {onOpen ? (
         <button type="button" onClick={onOpen} className="block h-full w-full cursor-zoom-in" aria-label={`Enlarge: ${alt}`}>
-          <img src={src} alt={alt} loading="lazy" decoding="async" className={img} />
+          <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt={alt} loading="lazy" decoding="async" className={img} />
         </button>
       ) : (
-        <img src={src} alt={alt} loading="lazy" decoding="async" className={img} />
+        <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt={alt} loading="lazy" decoding="async" className={img} />
       )}
       {children}
     </div>
@@ -331,7 +332,7 @@ function ScreenRun({
               className="w-[92px] shrink-0 sm:w-[104px] lg:w-[112px]"
             >
               <img
-                src={`${S}${s}.webp`}
+                src={`${S}${s}.webp`} srcSet={srcSetFor(`${S}${s}.webp`)} sizes={SIZES}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -363,9 +364,9 @@ function SwapImage({ a, b, alt, old = false }: { a: string; b: string; alt: stri
   }, [reduce]);
   return (
     <>
-      <img src={`${S}${a}.webp`} alt={alt} loading="lazy" decoding="async" className={cn("block h-full w-full object-contain", old && OLD_IMG)} />
+      <img src={`${S}${a}.webp`} srcSet={srcSetFor(`${S}${a}.webp`)} sizes={SIZES} alt={alt} loading="lazy" decoding="async" className={cn("block h-full w-full object-contain", old && OLD_IMG)} />
       <motion.img
-        src={`${S}${b}.webp`}
+        src={`${S}${b}.webp`} srcSet={srcSetFor(`${S}${b}.webp`)} sizes={SIZES}
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -387,12 +388,12 @@ function AssessmentSide({ side, after }: { side: Side; after: boolean }) {
         {side.swap ? (
           <SwapImage a={side.img} b={side.swap} alt={side.alt} old={!after} />
         ) : (
-          <img src={`${S}${side.img}.webp`} alt={side.alt} loading="lazy" decoding="async" className={cn("block h-full w-full object-contain", !after && OLD_IMG)} />
+          <img src={`${S}${side.img}.webp`} srcSet={srcSetFor(`${S}${side.img}.webp`)} sizes={SIZES} alt={side.alt} loading="lazy" decoding="async" className={cn("block h-full w-full object-contain", !after && OLD_IMG)} />
         )}
         {side.overlay && (
           // The popup comes and goes on its own: one definition at a time, the problem itself.
           <motion.img
-            src={`${S}${side.overlay}.webp`}
+            src={`${S}${side.overlay}.webp`} srcSet={srcSetFor(`${S}${side.overlay}.webp`)} sizes={SIZES}
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -417,7 +418,7 @@ function PanningPhone({ src, alt, pan, delay = 0, tone }: { src: string; alt: st
     <div className={frame(tone)}>
       {tone && <Pill tone={tone} />}
       <motion.img
-        src={src}
+        src={src} srcSet={srcSetFor(src)} sizes={SIZES}
         alt={alt}
         loading="lazy"
         decoding="async"
@@ -527,7 +528,7 @@ export function AIStylistCaseStudy({
                     style={{ zIndex: p.z }}
                     className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-violet-950/60 ring-1 ring-white/15"
                   >
-                    <img src={p.src} alt={p.alt} className="block w-full" />
+                    <img src={p.src} srcSet={srcSetFor(p.src)} sizes={SIZES} alt={p.alt} className="block w-full" />
                   </motion.button>
                 ))}
               </motion.div>
@@ -767,7 +768,7 @@ export function AIStylistCaseStudy({
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 <figure>
                   <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
-                    <img src={`${S}ret_dashboard.webp`} alt="The landing page, with Sia's badge glowing in the tab bar" loading="lazy" className="block w-full" />
+                    <img src={`${S}ret_dashboard.webp`} srcSet={srcSetFor(`${S}ret_dashboard.webp`)} sizes={SIZES} alt="The landing page, with Sia's badge glowing in the tab bar" loading="lazy" className="block w-full" />
                     <motion.span
                       aria-hidden="true"
                       animate={reduce ? undefined : { scale: [1.4, 2.4, 1.4], opacity: [0.35, 0.7, 0.35] }}
@@ -781,10 +782,10 @@ export function AIStylistCaseStudy({
                 </figure>
                 <figure>
                   <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
-                    <img src={`${S}pay_new_premium.webp`} alt="The plan screen, with Sia opening by herself over it" loading="lazy" className="block w-full" />
+                    <img src={`${S}pay_new_premium.webp`} srcSet={srcSetFor(`${S}pay_new_premium.webp`)} sizes={SIZES} alt="The plan screen, with Sia opening by herself over it" loading="lazy" className="block w-full" />
                     {/* She waits a beat on the plan screen, then rises. */}
                     <motion.img
-                      src={`${S}sia_panel.webp`}
+                      src={`${S}sia_panel.webp`} srcSet={srcSetFor(`${S}sia_panel.webp`)} sizes={SIZES}
                       alt="Sia offering a one line comparison of the two plans"
                       loading="lazy"
                       initial={{ y: "110%" }}
@@ -836,7 +837,7 @@ export function AIStylistCaseStudy({
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
               className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
             >
-              <img src="/assets/aistylist.webp" alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.02]" />
+              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.02]" />
             </button>
           </section>
         </div>
@@ -856,7 +857,7 @@ export function AIStylistCaseStudy({
                   className="block w-[300px] shrink-0 cursor-zoom-in sm:w-[520px]"
                 >
                   <BrowserFrame label="AI Stylist">
-                    <img src={src} alt={alt} loading="lazy" decoding="async" className="block w-full" />
+                    <img src={src} srcSet={srcSetFor(src)} sizes={SIZES} alt={alt} loading="lazy" decoding="async" className="block w-full" />
                   </BrowserFrame>
                 </button>
               );
@@ -877,8 +878,8 @@ export function AIStylistCaseStudy({
               <CompareSlider
                 beforeLabel="Light"
                 afterLabel="Dark"
-                before={<img src={`${S}sys_1_colors_light.webp`} alt="Colour tokens, light theme" className="block w-full" />}
-                after={<img src={`${S}sys_1_colors_dark.webp`} alt="Colour tokens, dark theme" className="block h-full w-full object-cover" />}
+                before={<img src={`${S}sys_1_colors_light.webp`} srcSet={srcSetFor(`${S}sys_1_colors_light.webp`)} sizes={SIZES} alt="Colour tokens, light theme" className="block w-full" />}
+                after={<img src={`${S}sys_1_colors_dark.webp`} srcSet={srcSetFor(`${S}sys_1_colors_dark.webp`)} sizes={SIZES} alt="Colour tokens, dark theme" className="block h-full w-full object-cover" />}
               />
               <p className="mt-4 max-w-[640px] text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 A purple primary and secondary, four semantic states tuned to sit beside them, a six step grey ramp and two gradients. Light and dark use the same palette, so there is only one set of colors to set up.
@@ -898,7 +899,7 @@ export function AIStylistCaseStudy({
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.img
                           key={src}
-                          src={src}
+                          src={src} srcSet={srcSetFor(src)} sizes={SIZES}
                           alt={`${s.label}, ${theme} theme`}
                           loading="lazy"
                           initial={{ opacity: 0 }}

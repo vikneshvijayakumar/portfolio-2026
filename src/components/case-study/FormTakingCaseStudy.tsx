@@ -7,13 +7,14 @@
  * (Working Design + Mobile Version sections).
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, m as motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Moon, RotateCw, Sun } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
 import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface FormTakingCaseStudyProps {
   theme: "light" | "dark";
@@ -129,7 +130,7 @@ function ArchOverlay({ onOpen }: { onOpen: (src: string, alt: string) => void })
     <div className="relative mx-auto max-w-[920px] [container-type:inline-size]">
       <button type="button" onClick={() => onOpen(`${A}bridge-arch.webp`, "A form step with React containers around a legacy .NET container")} className="block w-full">
         <img
-          src={`${A}bridge-arch.webp`}
+          src={`${A}bridge-arch.webp`} srcSet={srcSetFor(`${A}bridge-arch.webp`)} sizes={SIZES}
           alt="A form step with React containers around a legacy .NET container"
           loading="lazy"
           className="block h-auto w-full rounded-[2.5%] shadow-[0_24px_60px_rgba(15,21,36,0.18)] ring-1 ring-zinc-950/5 dark:ring-white/10"
@@ -208,7 +209,7 @@ function Shot({ src, alt, onOpen, aspect, tag }: { src: string; alt: string; onO
   const label = /legacy|deadend/.test(src) ? "Legacy .NET App" : "Application Form";
   const img = (
     <img
-      src={src}
+      src={src} srcSet={srcSetFor(src)} sizes={SIZES}
       alt={alt}
       loading="lazy"
       onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
@@ -287,7 +288,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
           {SIG_MODES.map((s, i) => (
             <motion.img
               key={s.src}
-              src={s.src}
+              src={s.src} srcSet={srcSetFor(s.src)} sizes={SIZES}
               alt={i === active ? `${s.label} signing option` : ""}
               aria-hidden={i !== active}
               initial={false}
@@ -371,15 +372,20 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
     let lastStep = 0;
     let lastY = window.scrollY;
     let touchY = 0;
+    // Centre in the part of the window below the fixed 64px header, not the whole window.
+    const HEADER = 64;
     const offset = () => {
       const r = ref.current!.getBoundingClientRect();
-      return r.top + r.height / 2 - window.innerHeight / 2;
+      return r.top + r.height / 2 - (HEADER + (window.innerHeight - HEADER) / 2);
     };
     const lock = () => {
       locked = true;
       acc = 0;
       window.scrollTo({ top: window.scrollY + offset(), behavior: "instant" as ScrollBehavior });
       lastY = window.scrollY;
+      // Trackpad momentum keeps firing wheel events after the lock; give it a beat so it
+      // doesn't flick through several screens at once.
+      lastStep = performance.now() + 150;
     };
     const canStep = (dir: number) => iRef.current + dir >= 0 && iRef.current + dir <= N - 1;
     const step = (dir: number) => {
@@ -468,7 +474,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
       <div ref={ref}>
         <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
           {/* Phone */}
-          <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[320px] lg:justify-self-end">
+          <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[min(320px,calc((100svh-8rem)*0.43))] lg:justify-self-end">
             <div className={cn("relative rounded-[44px] p-2.5 sm:p-3", DEVICE_BEZEL)}>
               <div className={cn("relative aspect-[402/874] overflow-hidden rounded-[34px] bg-white", DEVICE_SCREEN)}>
                 <AnimatePresence initial={false}>
@@ -484,10 +490,10 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                   >
                     {"overlay" in cur && cur.overlay ? (
                       <>
-                        <img src={outputsBg} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                        <img src={outputsBg} srcSet={srcSetFor(outputsBg)} sizes={SIZES} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
                         <span className="absolute inset-0 bg-zinc-950/50" />
                         <motion.img
-                          src={cur.src}
+                          src={cur.src} srcSet={srcSetFor(cur.src)} sizes={SIZES}
                           alt={`Mobile: ${cur.label}`}
                           initial={reduce ? false : { y: 40, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
@@ -496,7 +502,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                         />
                       </>
                     ) : (
-                      <img src={cur.src} alt={`Mobile: ${cur.label}`} className="h-full w-full object-cover object-top" />
+                      <img src={cur.src} srcSet={srcSetFor(cur.src)} sizes={SIZES} alt={`Mobile: ${cur.label}`} className="h-full w-full object-cover object-top" />
                     )}
                   </motion.button>
                 </AnimatePresence>
@@ -694,7 +700,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 className="block w-full origin-top"
               >
                 <BrowserFrame label="Application Form" className="rounded-b-none">
-                  <img src={`${A}web-general.webp`} alt="The redesigned application form with section sidebar and progress" className="block w-full" />
+                  <img src={`${A}web-general.webp`} srcSet={srcSetFor(`${A}web-general.webp`)} sizes={SIZES} alt="The redesigned application form with section sidebar and progress" className="block w-full" />
                 </BrowserFrame>
               </motion.button>
             </div>
@@ -841,7 +847,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                     onClick={() => open(g.src, g.title)}
                     className={cn(FRAME, "aspect-[4/3]")}
                   >
-                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
+                    <motion.img {...pop(i)} src={g.src} srcSet={srcSetFor(g.src)} sizes={SIZES} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
                   </button>
                   <Caption title={g.title}>{g.desc}</Caption>
                 </figure>

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { m as motion, useInView, useReducedMotion } from "motion/react";
 import { AlertTriangle, Leaf, RotateCcw, X } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";

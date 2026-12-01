@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  motion,
+  m as motion,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -47,6 +47,7 @@ import {
   IslandNav,
   useActiveId,
 } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface WorkbenchOptionProps {
   theme: "light" | "dark";
@@ -124,7 +125,7 @@ function WorkCard({
             <span className="text-indigo-600 dark:text-indigo-400">{study.company}</span>
             <span>·</span>
             <span>{study.year}</span>
-            <span className="rounded-full bg-zinc-100 px-3 py-1 dark:bg-zinc-800">
+            <span className="rounded-full bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
               {study.category}
             </span>
           </div>
@@ -181,6 +182,9 @@ function WorkCard({
         >
           <img
             src={study.img}
+            // Phones get the 800px copy; laptops and retina screens still get the full image.
+            srcSet={srcSetFor(study.img)}
+            sizes="auto, (min-width: 1024px) 640px, 100vw"
             alt={study.alt}
             loading="lazy"
             className="h-full min-h-[240px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.04]"
@@ -203,6 +207,17 @@ export function WorkbenchOption({
 }: WorkbenchOptionProps) {
   const reduce = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  // The 3D dot grid (three + gsap, ~500 KB) waits until the page has loaded and gone idle,
+  // so it never competes with the first paint or the first tap.
+  const [showGrid, setShowGrid] = useState(false);
+  useEffect(() => {
+    // It's a mouse-follow effect, so touch devices skip it (and its download) entirely.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const start = () => ("requestIdleCallback" in window ? requestIdleCallback(() => setShowGrid(true), { timeout: 3000 }) : setTimeout(() => setShowGrid(true), 1500));
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [quotePaused, setQuotePaused] = useState(false);
 
@@ -291,7 +306,7 @@ export function WorkbenchOption({
         {/* ---------- Hero: dark stage in both themes ---------- */}
         <section className="dark relative overflow-hidden bg-zinc-950 text-white">
           <Suspense fallback={null}>
-            <HeroDotGrid theme="dark" />
+            {showGrid && <HeroDotGrid theme="dark" />}
           </Suspense>
           <div
             aria-hidden="true"
@@ -405,7 +420,7 @@ export function WorkbenchOption({
         <section aria-label="Domains and tools" className="marquee-wrapper overflow-hidden border-b border-zinc-200/80 py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] dark:border-zinc-800/80">
           {[
             { items: TICKER_WORK, cls: "animate-marquee-left", tone: "text-zinc-950 dark:text-zinc-50 text-xl leading-[1.5] font-semibold" },
-            { items: TICKER_SKILLS, cls: "animate-marquee-right", tone: "text-zinc-400 dark:text-zinc-500 text-base leading-[1.6]" },
+            { items: TICKER_SKILLS, cls: "animate-marquee-right", tone: "text-zinc-500 dark:text-zinc-400 text-base leading-[1.6]" },
           ].map((row, r) => (
             <div key={r} className={cn("flex w-max", r === 1 && "mt-4", row.cls)}>
               {[...row.items, ...row.items].map((t, i) => (
@@ -475,7 +490,8 @@ export function WorkbenchOption({
                     <blockquote className="max-w-[880px] font-serif text-xl italic leading-[1.5] text-zinc-950 sm:text-[28px] dark:text-zinc-50">
                       "{quote.quote}"
                     </blockquote>
-                    <figcaption className="mt-8 flex items-center gap-1" aria-label="Rated 5 out of 5">
+                    <figcaption className="mt-8 flex items-center gap-1">
+                      <span className="sr-only">Rated 5 out of 5</span>
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} aria-hidden="true" className="h-5 w-5 fill-amber-400 text-amber-400" />
                       ))}
@@ -536,8 +552,9 @@ export function WorkbenchOption({
           className="scroll-mt-16 overflow-hidden border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
             <ChapterHead id="concepts" title="3D Renders, Decks & Explorations" />
-            <div className="mt-8 flex flex-wrap items-center justify-end gap-2">
+            <div className="flex items-center gap-2">
               <button type="button" onClick={() => scrollGallery(-1)} aria-label="Scroll gallery left" className={roundBtn}>
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -554,6 +571,7 @@ export function WorkbenchOption({
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
+            </div>
           </div>
 
           <div
@@ -565,22 +583,14 @@ export function WorkbenchOption({
                 key={item.id}
                 style={{ rotate: reduce ? 0 : item.rot * 2 }}
                 whileHover={{ rotate: 0, y: -8, scale: 1.02 }}
-                whileFocus={{ rotate: 0, y: -8, scale: 1.02 }}
                 transition={MOTION.spring}
+                // The whole card opens the lightbox on click; keyboard and screen readers use the image button.
                 onClick={() => onOpenLightbox(idx)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onOpenLightbox(idx);
-                  }
-                }}
-                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 focus-within:ring-2 focus-within:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
               >
-                <div className="relative overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+                <button type="button" aria-label={`View ${item.label} full size`} className="relative block w-full overflow-hidden bg-zinc-100 outline-none dark:bg-zinc-950">
                   <img
-                    src={item.src}
+                    src={item.src} srcSet={srcSetFor(item.src)} sizes={SIZES}
                     alt={item.alt}
                     loading="lazy"
                     className="aspect-4/3 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
@@ -588,7 +598,7 @@ export function WorkbenchOption({
                   <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/70 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" />
                   </span>
-                </div>
+                </button>
                 <div className="flex items-center justify-between gap-3 p-4">
                   <div className="min-w-0">
                     <div className="truncate text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">{item.label}</div>
