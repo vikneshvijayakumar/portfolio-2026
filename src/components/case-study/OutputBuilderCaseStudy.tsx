@@ -157,7 +157,7 @@ const CONCERNS = [
       "The drag & drop will confuse the admins. Not everyone using this will be technical.",
     outcomeLabel: "What I Did",
     outcome:
-      "I kept a manual way to add fields along with drag and drop. The visual builder became the default, and the PDF route stayed for legacy users.",
+      "I kept a way to add questions from a list along with drag and drop. The visual builder became the default, and the PDF route stayed for legacy users.",
   },
   {
     team: "Engineers",
@@ -202,7 +202,7 @@ const FEATURES = [
   {
     id: "builder",
     title: "Visual Builder",
-    body: "Template building now happens inside the product. Just like in Google Forms or Microsoft Forms, users drag and drop form questions on the canvas and the output gets generated automatically. The manual method for adding questions stayed for non-technical admins, and the PDF upload stayed for legacy users.",
+    body: "Template building now happens inside the product. Just like in Google Forms or Microsoft Forms, users drag and drop form questions on the canvas and the output gets generated automatically. Admins who don't want to drag can add questions from a list, and the PDF upload stayed for legacy users.",
     helps: [
       "Live Preview While Building",
       "No Switching to PDF Tools",
