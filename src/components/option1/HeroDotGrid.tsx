@@ -339,7 +339,7 @@ export function HeroDotGrid({ theme }: HeroDotGridProps) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_95%)]"
+      className="pointer-events-none absolute inset-0 overflow-hidden animate-[fade-in_0.8s_ease-out] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_95%)]"
     />
   );
 }

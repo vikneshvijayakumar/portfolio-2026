@@ -203,6 +203,15 @@ export function WorkbenchOption({
 }: WorkbenchOptionProps) {
   const reduce = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  // The 3D dot grid (three + gsap, ~500 KB) waits until the page has loaded and gone idle,
+  // so it never competes with the first paint or the first tap.
+  const [showGrid, setShowGrid] = useState(false);
+  useEffect(() => {
+    const start = () => ("requestIdleCallback" in window ? requestIdleCallback(() => setShowGrid(true), { timeout: 3000 }) : setTimeout(() => setShowGrid(true), 1500));
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [quotePaused, setQuotePaused] = useState(false);
 
@@ -291,7 +300,7 @@ export function WorkbenchOption({
         {/* ---------- Hero: dark stage in both themes ---------- */}
         <section className="dark relative overflow-hidden bg-zinc-950 text-white">
           <Suspense fallback={null}>
-            <HeroDotGrid theme="dark" />
+            {showGrid && <HeroDotGrid theme="dark" />}
           </Suspense>
           <div
             aria-hidden="true"
