@@ -10,6 +10,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { ABOUT_PARAGRAPHS, EXPERIENCE, PROFILE } from "../../data/portfolio";
 import { cn } from "../../lib/utils";
 import { ChapterHead, Collapse, Prose } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 export function MoreAboutSection() {
   const [openId, setOpenId] = useState<string>(EXPERIENCE[0].id);
@@ -62,7 +63,7 @@ export function MoreAboutSection() {
                   className="group relative overflow-hidden rounded-card bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
                 >
                   <img
-                    src="/assets/profile.webp"
+                    src="/assets/profile.webp" srcSet={srcSetFor("/assets/profile.webp")} sizes={SIZES}
                     alt="Viknesh Vijayakumar"
                     loading="lazy"
                     className="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -154,7 +155,7 @@ export function MoreAboutSection() {
                     className="group flex flex-col items-center outline-none"
                   >
                     <img
-                      src={b.src}
+                      src={b.src} srcSet={srcSetFor(b.src)} sizes={SIZES}
                       alt={b.alt}
                       className={cn(
                         "h-28 w-auto drop-shadow-[0_12px_20px_rgba(15,21,36,0.2)] transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-0 group-hover:scale-110",

@@ -30,6 +30,7 @@ import { BrowserFrame,
   useActiveId,
   type MediaState,
 } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface OutputBuilderCaseStudyProps {
   theme: "light" | "dark";
@@ -457,7 +458,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
               </span>
               <span className="flex aspect-[2.2/1] w-full items-center justify-center p-2 sm:p-3">
                 <img
-                  src={s.image}
+                  src={s.image} srcSet={srcSetFor(s.image)} sizes={SIZES}
                   alt={s.alt}
                   loading="lazy"
                   className="max-h-full max-w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.01]"
@@ -585,7 +586,7 @@ export function OutputBuilderCaseStudy({
                 className="block w-full origin-top"
               >
                 <BrowserFrame label="Output Builder" className="rounded-b-none">
-                  <img src="/assets/output-builder.webp" alt="The Output Builder: dragging form fields onto a template layout" className="block w-full" />
+                  <img src="/assets/output-builder.webp" srcSet={srcSetFor("/assets/output-builder.webp")} sizes={SIZES} alt="The Output Builder: dragging form fields onto a template layout" className="block w-full" />
                 </BrowserFrame>
               </motion.button>
             </div>
@@ -796,7 +797,7 @@ export function OutputBuilderCaseStudy({
                     className="group block w-full"
                   >
                     <BrowserFrame label="Output Builder">
-                      <img src={e.image} alt={e.alt} loading="lazy" className="block h-auto w-full" />
+                      <img src={e.image} srcSet={srcSetFor(e.image)} sizes={SIZES} alt={e.alt} loading="lazy" className="block h-auto w-full" />
                     </BrowserFrame>
                   </button>
                   <figcaption className="mt-4 flex items-baseline gap-2 text-base leading-[1.6]">

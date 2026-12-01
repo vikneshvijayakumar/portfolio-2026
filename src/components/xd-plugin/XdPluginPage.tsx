@@ -45,6 +45,7 @@ import {
   useActiveId,
   type MediaState,
 } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface XdPluginPageProps {
   theme: "light" | "dark";
@@ -414,7 +415,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               <BrandMark className="h-4 text-white" />
             </button>
             <span className="hidden items-center gap-2 whitespace-nowrap text-xs font-semibold leading-[1.6] sm:flex lg:hidden xl:flex">
-              <img src={`${A}/plugin-icon.webp`} alt="" className="h-4 w-4 rounded-sm" />
+              <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="h-4 w-4 rounded-sm" />
               {PLUGIN_NAME}
             </span>
           </div>
@@ -510,7 +511,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                     onClick={() => zoom(img.src, img.alt, img.label)}
                     className="group relative overflow-hidden rounded-card ring-1 ring-white/10"
                   >
-                    <img src={img.src} alt={img.alt} className="block w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={img.src} srcSet={srcSetFor(img.src)} sizes={SIZES} alt={img.alt} className="block w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                     <span className={cn("absolute left-4 top-4 inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-semibold leading-[1.6] text-white ring-1 ring-white/10 backdrop-blur-sm", img.tone)}>
                       {img.logo === "xd" ? (
                         <span className="inline-flex h-6 w-6 overflow-hidden rounded-full"><XdLogo className="h-full w-full" /></span>
@@ -559,7 +560,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                     onClick={() => zoom(panel.src, panel.alt, panel.label)}
                     className="block w-full overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
                   >
-                    <img src={panel.src} alt={panel.alt} loading="lazy" style={{ aspectRatio: panel.ratio }} className="block w-full object-cover object-top" />
+                    <img src={panel.src} srcSet={srcSetFor(panel.src)} sizes={SIZES} alt={panel.alt} loading="lazy" style={{ aspectRatio: panel.ratio }} className="block w-full object-cover object-top" />
                   </button>
                 </figure>
               ))}
@@ -728,7 +729,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 onClick={() => zoom(`${A}/big-import.webp`, "Figma canvas with 429 imported artboards and the import report", "429 artboards imported in one run.")}
                 className="group relative overflow-hidden rounded-card ring-1 ring-white/10 lg:col-span-8"
               >
-                <img src={`${A}/big-import.webp`} alt="Figma canvas showing 429 imported artboards linked by prototype flows, with the import report open" loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
+                <img src={`${A}/big-import.webp`} srcSet={srcSetFor(`${A}/big-import.webp`)} sizes={SIZES} alt="Figma canvas showing 429 imported artboards linked by prototype flows, with the import report open" loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
                 <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
@@ -822,7 +823,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                         )}
                       >
                         <span className="flex items-center gap-2">
-                          {"us" in r && r.us && <img src={`${A}/plugin-icon.webp`} alt="" className="h-5 w-5 rounded" />}
+                          {"us" in r && r.us && <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="h-5 w-5 rounded" />}
                           {r.name}
                         </span>
                       </th>
@@ -916,7 +917,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(14,165,233,0.3),transparent_70%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-16 sm:pt-24 text-center sm:px-6 lg:pt-32">
-            <img src={`${A}/plugin-icon.webp`} alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-2xl ring-1 ring-white/10" />
+            <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-2xl ring-1 ring-white/10" />
             <h2 className="mx-auto mt-8 max-w-[760px] text-[40px] font-semibold leading-[1.5] sm:text-[56px]">
               Your XD Files, Ready to Work on in Figma.
             </h2>

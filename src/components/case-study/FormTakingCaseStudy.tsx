@@ -14,6 +14,7 @@ import { BrandMark } from "../shared/BrandMark";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
 import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface FormTakingCaseStudyProps {
   theme: "light" | "dark";
@@ -129,7 +130,7 @@ function ArchOverlay({ onOpen }: { onOpen: (src: string, alt: string) => void })
     <div className="relative mx-auto max-w-[920px] [container-type:inline-size]">
       <button type="button" onClick={() => onOpen(`${A}bridge-arch.webp`, "A form step with React containers around a legacy .NET container")} className="block w-full">
         <img
-          src={`${A}bridge-arch.webp`}
+          src={`${A}bridge-arch.webp`} srcSet={srcSetFor(`${A}bridge-arch.webp`)} sizes={SIZES}
           alt="A form step with React containers around a legacy .NET container"
           loading="lazy"
           className="block h-auto w-full rounded-[2.5%] shadow-[0_24px_60px_rgba(15,21,36,0.18)] ring-1 ring-zinc-950/5 dark:ring-white/10"
@@ -208,7 +209,7 @@ function Shot({ src, alt, onOpen, aspect, tag }: { src: string; alt: string; onO
   const label = /legacy|deadend/.test(src) ? "Legacy .NET App" : "Application Form";
   const img = (
     <img
-      src={src}
+      src={src} srcSet={srcSetFor(src)} sizes={SIZES}
       alt={alt}
       loading="lazy"
       onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
@@ -287,7 +288,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
           {SIG_MODES.map((s, i) => (
             <motion.img
               key={s.src}
-              src={s.src}
+              src={s.src} srcSet={srcSetFor(s.src)} sizes={SIZES}
               alt={i === active ? `${s.label} signing option` : ""}
               aria-hidden={i !== active}
               initial={false}
@@ -489,10 +490,10 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                   >
                     {"overlay" in cur && cur.overlay ? (
                       <>
-                        <img src={outputsBg} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                        <img src={outputsBg} srcSet={srcSetFor(outputsBg)} sizes={SIZES} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
                         <span className="absolute inset-0 bg-zinc-950/50" />
                         <motion.img
-                          src={cur.src}
+                          src={cur.src} srcSet={srcSetFor(cur.src)} sizes={SIZES}
                           alt={`Mobile: ${cur.label}`}
                           initial={reduce ? false : { y: 40, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
@@ -501,7 +502,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                         />
                       </>
                     ) : (
-                      <img src={cur.src} alt={`Mobile: ${cur.label}`} className="h-full w-full object-cover object-top" />
+                      <img src={cur.src} srcSet={srcSetFor(cur.src)} sizes={SIZES} alt={`Mobile: ${cur.label}`} className="h-full w-full object-cover object-top" />
                     )}
                   </motion.button>
                 </AnimatePresence>
@@ -699,7 +700,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 className="block w-full origin-top"
               >
                 <BrowserFrame label="Application Form" className="rounded-b-none">
-                  <img src={`${A}web-general.webp`} alt="The redesigned application form with section sidebar and progress" className="block w-full" />
+                  <img src={`${A}web-general.webp`} srcSet={srcSetFor(`${A}web-general.webp`)} sizes={SIZES} alt="The redesigned application form with section sidebar and progress" className="block w-full" />
                 </BrowserFrame>
               </motion.button>
             </div>
@@ -846,7 +847,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                     onClick={() => open(g.src, g.title)}
                     className={cn(FRAME, "aspect-[4/3]")}
                   >
-                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
+                    <motion.img {...pop(i)} src={g.src} srcSet={srcSetFor(g.src)} sizes={SIZES} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
                   </button>
                   <Caption title={g.title}>{g.desc}</Caption>
                 </figure>

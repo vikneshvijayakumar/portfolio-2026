@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { AnimatePresence, m as motion } from "motion/react";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import type { CaseStudy } from "../../data/portfolio";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface CaseStudySheetProps {
   study: CaseStudy | null;
@@ -72,7 +73,7 @@ export function CaseStudySheet({
             <div className="flex-1 overflow-y-auto px-6 py-6">
               <div className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-800 dark:bg-zinc-900">
                 <img
-                  src={study.img}
+                  src={study.img} srcSet={srcSetFor(study.img)} sizes={SIZES}
                   alt={study.alt}
                   className="aspect-4/3 w-full rounded-lg object-cover object-top"
                 />

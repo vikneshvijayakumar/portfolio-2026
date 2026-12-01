@@ -47,6 +47,7 @@ import {
   IslandNav,
   useActiveId,
 } from "../shared/primitives";
+import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface WorkbenchOptionProps {
   theme: "light" | "dark";
@@ -182,8 +183,8 @@ function WorkCard({
           <img
             src={study.img}
             // Phones get the 800px copy; laptops and retina screens still get the full image.
-            srcSet={study.img.endsWith(".webp") ? `${study.img.replace(".webp", "-800.webp")} 800w, ${study.img} 1448w` : undefined}
-            sizes="(min-width: 1024px) 640px, 100vw"
+            srcSet={srcSetFor(study.img)}
+            sizes="auto, (min-width: 1024px) 640px, 100vw"
             alt={study.alt}
             loading="lazy"
             className="h-full min-h-[240px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.04]"
@@ -589,7 +590,7 @@ export function WorkbenchOption({
               >
                 <button type="button" aria-label={`View ${item.label} full size`} className="relative block w-full overflow-hidden bg-zinc-100 outline-none dark:bg-zinc-950">
                   <img
-                    src={item.src}
+                    src={item.src} srcSet={srcSetFor(item.src)} sizes={SIZES}
                     alt={item.alt}
                     loading="lazy"
                     className="aspect-4/3 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
