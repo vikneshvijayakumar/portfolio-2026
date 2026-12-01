@@ -388,7 +388,7 @@ function MappingMath() {
             </div>
           ))}
           <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
-            <dd className="bg-gradient-to-b from-zinc-950 to-rose-600 bg-clip-text font-mono text-[40px] dark:from-white dark:to-rose-300 font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent">
+            <dd className="font-mono text-[40px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-rose-600 dark:bg-gradient-to-b dark:from-white dark:to-rose-300 dark:bg-clip-text dark:text-transparent">
               470
             </dd>
             <dt className="text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
