@@ -93,7 +93,7 @@ const TLDR_ITEMS = [
   },
   {
     label: "The Twist",
-    text: "Engineers spent 2 to 3 days manually mapping 45+ response codes per form into the external PDF.",
+    text: "The PDF wasn't the bottleneck. Mapping the 47 response codes per form by hand was.",
   },
   {
     label: "The Outcome",
@@ -188,7 +188,7 @@ const FEATURES = [
   {
     id: "mapping",
     title: "Automated Code Mapping",
-    body: "Questions for the forms are selected from a list directly. In the backend, response codes are connected and nobody would see or even type something like Q_10235_RESPONSE.",
+    body: "Admins pick form questions from a plain language list, in the words they already know. The system wires up the response codes in the background, so nobody sees or types a string like Q_10235_RESPONSE.",
     helps: [
       "Less Cognitive Load",
       "No Memorization of Codes",
@@ -202,7 +202,7 @@ const FEATURES = [
   {
     id: "builder",
     title: "Visual Builder",
-    body: "Template building now happens inside the product. Just like in Google Forms or Microsoft Forms, users drag and drop form questions on the canvas and the output gets generated automatically. The manual method for adding questions was also retained for legacy instances.",
+    body: "Template building now happens inside the product. Just like in Google Forms or Microsoft Forms, users drag and drop form questions on the canvas and the output gets generated automatically. The manual method for adding questions stayed for non-technical admins, and the PDF upload stayed for legacy users.",
     helps: [
       "Live Preview While Building",
       "No Switching to PDF Tools",
@@ -634,7 +634,7 @@ export function OutputBuilderCaseStudy({
                   Organizations used forms to gather information about students and then print their responses as outputs. During the .NET to React migration, the first task was to audit the outputs module and I noticed one button there that was doing the whole work – upload a PDF.
                 </p>
                 <p>
-                  As a technical user, if I could not understand the setup process, organization admin could not do it either. So I decided to sit together with the engineers and observe them creating one of the templates. I asked why they needed a PDF template to build an output.
+                  As a technical user, if I could not understand the setup process, an organization's admin had no chance either. So I decided to sit together with the engineers and observe them creating one of the templates. I asked why they needed a PDF template to build an output.
                 </p>
               </Prose>
               <Prose>
@@ -702,10 +702,10 @@ export function OutputBuilderCaseStudy({
               </div>
               <Prose>
                 <p>
-                  Once I modernized the staff dashboard with a drag-and-drop approach and custom widgets, I started thinking about the template builder with the same visual drag and drop without response codes and using React to generate the PDF directly from the responses.
+                  Having just modernized the staff dashboard with a drag-and-drop approach and custom widgets, I started thinking about the template builder with the same visual drag and drop without response codes and using React to generate the PDF directly from the responses.
                 </p>
                 <p>
-                  The developers and stakeholders explained how the legacy system was set up – both modules were not related, and the templates and forms had no common elements except for the response codes, which couldn’t be dropped as that would require rewriting the whole backend and break all legacy instances. So I needed to think of a different solution.
+                  The developers and stakeholders explained how the legacy system was set up – the two modules were completely separate, and the templates and forms had no common elements except for the response codes, which couldn’t be dropped as that would require rewriting the whole backend and break all legacy instances. So I needed to think of a different solution.
                 </p>
               </Prose>
             </div>
@@ -900,7 +900,7 @@ export function OutputBuilderCaseStudy({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
             <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-400">
-              A timed side-by-side test between manual PDF creation and the new builder resulted in building several templates in the new builder before the PDF was completed manually. As there is no code mapping, everyone who understands the form can create the template.
+              A timed side-by-side test between manual PDF creation and the new builder showed that several templates were done in the new builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
             </p>
 
             <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
@@ -933,7 +933,7 @@ export function OutputBuilderCaseStudy({
               <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
                 <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">Reflection</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-200">
-                  An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. This change in mapping model has saved much more time than anything else would have.
+                  An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
                 </p>
               </div>
             </div>
