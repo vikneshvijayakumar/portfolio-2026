@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -201,7 +202,12 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement | null>(null);
   const reached = useReached(ref) || immediate;
   const reduce = useReducedMotion();
-  const [value, setValue] = useState(0);
+  // Start at the real number so the prerendered HTML (what crawlers and AI tools read) is right,
+  // then drop to 0 before the first paint so the count-up still plays in the browser.
+  const [value, setValue] = useState(to);
+  useLayoutEffect(() => {
+    if (!reduce) setValue(0);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!reached) return;
     if (reduce) return setValue(to);
