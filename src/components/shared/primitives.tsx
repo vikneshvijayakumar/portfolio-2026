@@ -15,7 +15,7 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "motion/react";
-import { ChevronsLeftRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeftRight, X } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { MOTION, TRIGGER_LINE, TRIGGER_ROOT_MARGIN } from "../../lib/motion";
 
@@ -407,6 +407,27 @@ export type MediaState =
   | { type: "video"; src: string; title: string; caption?: string }
   | null;
 
+type Shot = { src: string; alt: string; caption?: string };
+
+/**
+ * The other zoomable images next to the one that was opened: walk up from its thumbnail to the
+ * smallest container (within its section) that holds more than one clickable image.
+ * ponytail: DOM lookup instead of passing a list from every call site; pass groups explicitly if this guesses wrong.
+ */
+function findGroup(src: string): Shot[] {
+  const thumb = [...document.querySelectorAll<HTMLImageElement>("button img, [role=button] img")].find(
+    (img) => img.getAttribute("src") === src,
+  );
+  let el: HTMLElement | null = thumb?.parentElement ?? null;
+  while (el && el.tagName !== "SECTION" && el !== document.body) {
+    const imgs = [...el.querySelectorAll<HTMLImageElement>("button img, [role=button] img")];
+    const unique = imgs.filter((img, i) => imgs.findIndex((o) => o.getAttribute("src") === img.getAttribute("src")) === i);
+    if (unique.length > 1) return unique.map((img) => ({ src: img.getAttribute("src")!, alt: img.alt }));
+    el = el.parentElement;
+  }
+  return [];
+}
+
 export function MediaLightbox({
   media,
   onClose,
@@ -414,12 +435,38 @@ export function MediaLightbox({
   media: MediaState;
   onClose: () => void;
 }) {
+  const [group, setGroup] = useState<Shot[]>([]);
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (media?.type !== "image") return setGroup([]);
+    const g = findGroup(media.src);
+    setGroup(g);
+    setIndex(Math.max(0, g.findIndex((s) => s.src === media.src)));
+  }, [media]);
+
+  const hasGroup = group.length > 1;
+  const step = (d: number) => setIndex((i) => (i + d + group.length) % group.length);
+  // The opened image keeps its caption; its neighbours show their alt text.
+  const shot: Shot | null =
+    media?.type === "image"
+      ? hasGroup && group[index].src !== media.src
+        ? { ...group[index], caption: group[index].alt }
+        : media
+      : null;
+
   useEffect(() => {
     if (!media) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (hasGroup && e.key === "ArrowRight") step(1);
+      if (hasGroup && e.key === "ArrowLeft") step(-1);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [media, onClose]);
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const navBtn =
+    "absolute top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition-colors hover:bg-white/20";
 
   return (
     <AnimatePresence>
@@ -434,13 +481,23 @@ export function MediaLightbox({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 p-4 backdrop-blur-sm sm:p-8"
         >
+          {hasGroup && (
+            <>
+              <button type="button" aria-label="Previous image" onClick={(e) => (e.stopPropagation(), step(-1))} className={cn(navBtn, "left-2 sm:left-4")}>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button type="button" aria-label="Next image" onClick={(e) => (e.stopPropagation(), step(1))} className={cn(navBtn, "right-2 sm:right-4")}>
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
           <motion.div
             initial={{ scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.96, opacity: 0 }}
             transition={{ duration: MOTION.fast, ease: MOTION.ease }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-6xl"
+            className={cn("relative w-full max-w-6xl", hasGroup && "px-12 sm:px-16")}
           >
             <button
               type="button"
@@ -450,13 +507,14 @@ export function MediaLightbox({
             >
               <X className="h-4 w-4" />
             </button>
-            {media.type === "image" ? (
+            {shot ? (
               <img
-                src={media.src}
-                alt={media.alt}
+                key={shot.src}
+                src={shot.src}
+                alt={shot.alt}
                 className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl"
               />
-            ) : (
+            ) : media.type === "video" ? (
               <video
                 src={media.src}
                 autoPlay
@@ -465,10 +523,10 @@ export function MediaLightbox({
                 playsInline
                 className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl"
               />
-            )}
-            {media.caption && (
+            ) : null}
+            {(shot?.caption ?? media.caption) && (
               <p className="mt-4 text-center text-base leading-[1.6] text-zinc-300">
-                {media.caption}
+                {shot ? shot.caption : media.caption}
               </p>
             )}
           </motion.div>

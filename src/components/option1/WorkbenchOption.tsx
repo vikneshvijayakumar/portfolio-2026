@@ -536,8 +536,9 @@ export function WorkbenchOption({
           className="scroll-mt-16 overflow-hidden border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
             <ChapterHead id="concepts" title="3D Renders, Decks & Explorations" />
-            <div className="mt-8 flex flex-wrap items-center justify-end gap-2">
+            <div className="flex items-center gap-2">
               <button type="button" onClick={() => scrollGallery(-1)} aria-label="Scroll gallery left" className={roundBtn}>
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -553,6 +554,7 @@ export function WorkbenchOption({
                 Dribbble
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+            </div>
             </div>
           </div>
 
