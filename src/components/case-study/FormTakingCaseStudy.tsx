@@ -7,7 +7,7 @@
  * (Working Design + Mobile Version sections).
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, m as motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Moon, RotateCw, Sun } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";

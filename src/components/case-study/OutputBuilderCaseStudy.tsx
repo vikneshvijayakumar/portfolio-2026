@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import {
-  motion,
+  m as motion,
   useReducedMotion,
   useScroll,
   useSpring,

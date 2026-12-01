@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { ArrowUpRight, Cpu, Wand2 } from "lucide-react";
 import { PLUGINS_AND_EXTENSIONS } from "../../data/plugins";
 import { cn } from "../../lib/utils";

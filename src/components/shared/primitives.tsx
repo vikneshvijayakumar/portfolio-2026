@@ -11,7 +11,7 @@ import {
 import {
   AnimatePresence,
   animate,
-  motion,
+  m as motion,
   useReducedMotion,
   type MotionValue,
 } from "motion/react";

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence,
-  motion,
+  m as motion,
   useInView,
   useReducedMotion,
   useScroll,

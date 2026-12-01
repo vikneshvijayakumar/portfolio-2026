@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { Check, Copy, Sparkles } from "lucide-react";
 import { cn } from "../../lib/utils";
 

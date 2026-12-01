@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, LazyMotion, m as motion } from "motion/react";
 import { GALLERY_ITEMS, type CaseStudy } from "./data/portfolio";
 import { CaseStudySheet } from "./components/shared/CaseStudySheet";
 import { LightboxModal } from "./components/shared/LightboxModal";
 import { metaFor, pathFor, resolve, type Route } from "./routes";
 import { trackPageView } from "./lib/analytics";
+
+const motionFeatures = () => import("./lib/motionFeatures").then((r) => r.default);
 
 /* Each page is its own chunk, so a visitor only downloads the page they open. */
 type PageModule = Record<string, ComponentType<any>>;
@@ -125,7 +127,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   const routeKey = route.page === "case-study" ? `case-study-${route.id}` : route.page;
 
   return (
-    <>
+    <LazyMotion features={motionFeatures} strict>
       <AnimatePresence mode="wait" initial={false} onExitComplete={restoreScroll}>
         <motion.div
           key={routeKey}
@@ -160,7 +162,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
         onClose={() => setLightboxIndex(null)}
         onChangeIndex={setLightboxIndex}
       />
-    </>
+    </LazyMotion>
   );
 }
 
