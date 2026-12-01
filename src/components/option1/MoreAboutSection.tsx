@@ -155,7 +155,7 @@ export function MoreAboutSection() {
                     className="group flex flex-col items-center outline-none"
                   >
                     <img
-                      src={b.src} srcSet={srcSetFor(b.src)} sizes={SIZES}
+                      src={b.src}
                       alt={b.alt}
                       className={cn(
                         "h-28 w-auto drop-shadow-[0_12px_20px_rgba(15,21,36,0.2)] transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-0 group-hover:scale-110",
