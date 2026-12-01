@@ -184,7 +184,7 @@ function WorkCard({
             src={study.img}
             // Phones get the 800px copy; laptops and retina screens still get the full image.
             srcSet={srcSetFor(study.img)}
-            sizes="auto, (min-width: 1024px) 640px, 100vw"
+            sizes="(min-width: 1024px) 640px, 100vw"
             alt={study.alt}
             loading="lazy"
             className="h-full min-h-[240px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.04]"

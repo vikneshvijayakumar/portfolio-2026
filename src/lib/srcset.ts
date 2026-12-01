@@ -9,4 +9,4 @@ export function srcSetFor(src?: string): string | undefined {
 }
 
 /** "auto" lets Chrome pick by the image's real layout width (lazy images only); others assume full width. */
-export const SIZES = "auto, (min-width: 1152px) 1152px, 100vw";
+export const SIZES = "(min-width: 1152px) 1152px, 100vw";

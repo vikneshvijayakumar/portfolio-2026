@@ -4,6 +4,7 @@ import {
   m as motion,
   useInView,
   useReducedMotion,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -1044,106 +1045,23 @@ function DeviceMorph() {
   );
 }
 
+const TB_PX = 120;
+
 function IntakeSteps() {
   const isLg = useMinWidth(1024);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const [target, setTarget] = useState(0);
   const [shown, setShown] = useState(0);
-  const shownRef = useRef(0);
-  const targetRef = useRef(0);
-  shownRef.current = shown;
-  targetRef.current = target;
 
-  // Scroll lock: once the tablet block is centred in the viewport the page stops moving, and the wheel,
-  // swipe or arrow keys play the intake frames instead. After the last frame (or before the first one,
-  // going back up) the page scrolls again. Content above and below stays where it is the whole time.
-  useEffect(() => {
-    if (!isLg || reduce) return;
-    const LAST = TB_ALL.length - 1;
-    const PER = 70; // wheel distance per frame
-    let locked = false;
-    let v = targetRef.current * PER;
-    let lastY = window.scrollY;
-    let touchY = 0;
-    let lastKey = 0;
-    const offset = () => {
-      const r = ref.current!.getBoundingClientRect();
-      return r.top + r.height / 2 - window.innerHeight / 2;
-    };
-    const lock = () => {
-      locked = true;
-      v = targetRef.current * PER;
-      window.scrollTo({ top: window.scrollY + offset(), behavior: "instant" as ScrollBehavior });
-      lastY = window.scrollY;
-    };
-    // Can this direction still play frames (including frames still animating towards the target)?
-    const canMove = (dir: number) =>
-      dir > 0 ? targetRef.current < LAST || shownRef.current < LAST : targetRef.current > 0 || shownRef.current > 0;
-    const move = (delta: number) => {
-      v = Math.min(LAST * PER, Math.max(0, v + delta));
-      setTarget(Math.round(v / PER));
-    };
-    const onScroll = () => {
-      const y = window.scrollY;
-      const down = y > lastY;
-      lastY = y;
-      if (locked || !ref.current) return;
-      const off = offset();
-      if (Math.abs(off) >= window.innerHeight / 2) return;
-      if (down && off <= 0 && canMove(1)) lock();
-      else if (!down && off >= 0 && canMove(-1)) lock();
-    };
-    const onWheel = (e: WheelEvent) => {
-      if (!locked || !e.deltaY) return;
-      if (!canMove(Math.sign(e.deltaY))) {
-        locked = false;
-        return;
-      }
-      e.preventDefault();
-      move(e.deltaY);
-    };
-    const onTouchStart = (e: TouchEvent) => {
-      touchY = e.touches[0].clientY;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (!locked) return;
-      const dy = touchY - e.touches[0].clientY;
-      if (!dy) return;
-      if (!canMove(Math.sign(dy))) {
-        locked = false;
-        return;
-      }
-      e.preventDefault();
-      touchY = e.touches[0].clientY;
-      move(dy);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
-      if (!dir || !locked) return;
-      if (!canMove(dir)) {
-        locked = false;
-        return;
-      }
-      e.preventDefault();
-      const now = performance.now();
-      if (now - lastKey < 200) return;
-      lastKey = now;
-      move(dir * PER);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [isLg, reduce]);
+  // Sticky scroll: the section is taller than the screen, the tablet stays pinned while the page scrolls
+  // normally, and scroll position picks the frame. Nothing intercepts the wheel, touch or keys.
+  const LAST = TB_ALL.length - 1;
+  const sticky = isLg && !reduce;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (sticky) setTarget(Math.round(p * LAST));
+  });
 
   // the screen walks to the target one frame at a time, so every flow plays out even on a fast scroll
   useEffect(() => {
@@ -1158,7 +1076,9 @@ function IntakeSteps() {
   const activeStep = TB_START.reduce((st, start, i) => (frame >= start ? i : st), 0);
 
   return (
-    <div ref={ref} className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+    // ponytail: TB_PX of scroll per frame; tune if it feels too fast or slow
+    <div ref={ref} style={sticky ? { height: `calc(100svh + ${LAST * TB_PX}px)` } : undefined}>
+    <div className={cn("grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16", sticky && "sticky top-16 h-[calc(100svh-4rem)] content-center")}>
       <div>
         <TabletIntake frame={frame} />
       </div>
@@ -1181,6 +1101,7 @@ function IntakeSteps() {
         </ol>
       )}
     </div>
+    </div>
   );
 }
 
@@ -1193,7 +1114,7 @@ type LbBox = [number, number, number, number];
 const LB_CARDS: Record<string, LbBox> = {
   q1: [146, 242, 626, 507.5], q2: [812, 57, 626, 386], q3: [812, 463, 626, 508], q4: [812, 991, 626, 386],
   q5: [1518, 106, 626, 386], q6: [1518, 512, 626, 450], q7: [1518, 982, 626, 386],
-  s5: [2185, 146, 238, 40], s6: [2185, 552, 238, 40], s7: [2185, 1022, 238, 40],
+  s5: [2185, 166, 238, 40], s6: [2185, 552, 238, 40], s7: [2185, 1002, 238, 40],
 };
 // The answer row each link starts from (x, y, w, h).
 const LB_ROWS: Record<string, LbBox> = {
@@ -1384,6 +1305,22 @@ function LogicTree() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduce, userTook, inView]);
 
+  // Trackpad pinch arrives as ctrl+wheel. React's onWheel is passive, so the browser would zoom the
+  // whole page; a non-passive listener lets the canvas take it instead.
+  const canvasRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      takeOver();
+      zoomBy(Math.exp(-e.deltaY * 0.01));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  });
+
   const takeOver = () => {
     if (!userTook) {
       setUserTook(true);
@@ -1428,6 +1365,7 @@ function LogicTree() {
 
         {/* the canvas */}
         <div
+          ref={canvasRef}
           className={cn("absolute overflow-hidden", dragging ? "cursor-grabbing" : "cursor-grab")}
           style={{ left: LB.cv.x, top: LB.cv.y, width: LB.cv.w, height: LB.cv.h, touchAction: "pan-y" }}
           onPointerDown={(e) => {
@@ -1447,11 +1385,6 @@ function LogicTree() {
           onPointerUp={() => {
             drag.current = null;
             setTimeout(() => setDragging(false), 0);
-          }}
-          onWheel={(e) => {
-            if (!e.ctrlKey && !e.metaKey) return;
-            e.preventDefault();
-            zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1);
           }}
         >
           <motion.div

@@ -7,7 +7,7 @@
  * (Working Design + Mobile Version sections).
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, m as motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, m as motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Moon, RotateCw, Sun } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
@@ -343,136 +343,39 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
 }
 
 /** Mobile: scrolling through the section walks the phone through every real screen in order. */
+const PHONE_PX = 220;
+
 function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const [i, setI] = useState(0);
-  const [h, setH] = useState(0);
   const iRef = useRef(0);
   const go = (k: number) => {
     iRef.current = k;
     setI(k);
   };
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setH(el.offsetHeight));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  // Scroll lock: once the phone block is centred in the viewport, the page stops moving and the wheel,
-  // swipe or arrow keys step the phone through its screens instead. Past "Signed" (or before the first
-  // screen going back up) the page scrolls again.
-  useEffect(() => {
-    if (reduce) return;
-    const N = PHONE_FLOW.length;
-    let locked = false;
-    let acc = 0;
-    let lastStep = 0;
-    let lastY = window.scrollY;
-    let touchY = 0;
-    // Centre in the part of the window below the fixed 64px header, not the whole window.
-    const HEADER = 64;
-    const offset = () => {
-      const r = ref.current!.getBoundingClientRect();
-      return r.top + r.height / 2 - (HEADER + (window.innerHeight - HEADER) / 2);
-    };
-    const lock = () => {
-      locked = true;
-      acc = 0;
-      window.scrollTo({ top: window.scrollY + offset(), behavior: "instant" as ScrollBehavior });
-      lastY = window.scrollY;
-      // Trackpad momentum keeps firing wheel events after the lock; give it a beat so it
-      // doesn't flick through several screens at once.
-      lastStep = performance.now() + 150;
-    };
-    const canStep = (dir: number) => iRef.current + dir >= 0 && iRef.current + dir <= N - 1;
-    const step = (dir: number) => {
-      const now = performance.now();
-      if (now - lastStep < 320) return;
-      lastStep = now;
-      go(iRef.current + dir);
-    };
-    // Returns true when the event was used to step (so the page must not scroll).
-    const handle = (dir: number) => {
-      if (!locked) return false;
-      if (!canStep(dir)) {
-        locked = false;
-        return false;
-      }
-      step(dir);
-      return true;
-    };
-    const onScroll = () => {
-      const y = window.scrollY;
-      const down = y > lastY;
-      lastY = y;
-      if (locked || !ref.current) return;
-      const off = offset();
-      const near = Math.abs(off) < window.innerHeight / 2;
-      if (near && down && off <= 0 && canStep(1)) lock();
-      else if (near && !down && off >= 0 && canStep(-1)) lock();
-    };
-    const onWheel = (e: WheelEvent) => {
-      if (!locked || !e.deltaY) return;
-      const dir = Math.sign(e.deltaY);
-      if (!canStep(dir)) {
-        locked = false;
-        return;
-      }
-      e.preventDefault();
-      acc += e.deltaY;
-      if (Math.abs(acc) >= 40) {
-        acc = 0;
-        handle(dir);
-      }
-    };
-    const onTouchStart = (e: TouchEvent) => {
-      touchY = e.touches[0].clientY;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (!locked) return;
-      const dy = touchY - e.touches[0].clientY;
-      const dir = Math.sign(dy);
-      if (!dir) return;
-      if (!canStep(dir)) {
-        locked = false;
-        return;
-      }
-      e.preventDefault();
-      if (Math.abs(dy) > 40) {
-        touchY = e.touches[0].clientY;
-        handle(dir);
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
-      if (dir && handle(dir)) e.preventDefault();
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKey);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce]);
+  // Sticky scroll: the section is taller than the screen, the phone stays pinned while the page scrolls
+  // normally, and scroll position picks the screen. Nothing intercepts the wheel, touch or keys.
+  const LAST = PHONE_FLOW.length - 1;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!reduce) go(Math.min(LAST, Math.floor(p * (LAST + 1))));
+  });
 
   const cur = PHONE_FLOW[i];
   const outputsBg = PHONE_FLOW.find((p) => p.label === "Outputs")!.src;
-  const jump = (k: number) => go(k);
+  // Clicking a step scrolls to that step's spot, so the page and the phone stay in sync.
+  const jump = (k: number) => {
+    if (reduce || !ref.current) return go(k);
+    const top = ref.current.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + ((k + 0.5) / (LAST + 1)) * (ref.current.offsetHeight - window.innerHeight), behavior: "smooth" });
+  };
 
   return (
     <div>
-      <div ref={ref}>
-        <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16">
+      {/* ponytail: PHONE_PX of scroll per screen; tune if it feels too fast or slow */}
+      <div ref={ref} style={reduce ? undefined : { height: `calc(100svh + ${LAST * PHONE_PX}px)` }}>
+        <div className={cn("grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-16", !reduce && "sticky top-16 h-[calc(100svh-4rem)] content-center")}>
           {/* Phone */}
           <div className="mx-auto w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[min(320px,calc((100svh-8rem)*0.43))] lg:justify-self-end">
             <div className={cn("relative rounded-[44px] p-2.5 sm:p-3", DEVICE_BEZEL)}>
