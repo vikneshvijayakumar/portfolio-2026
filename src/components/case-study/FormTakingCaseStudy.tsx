@@ -847,7 +847,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                     onClick={() => open(g.src, g.title)}
                     className={cn(FRAME, "aspect-[4/3]")}
                   >
-                    <motion.img {...pop(i)} src={g.src} srcSet={srcSetFor(g.src)} sizes={SIZES} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
+                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
                   </button>
                   <Caption title={g.title}>{g.desc}</Caption>
                 </figure>
