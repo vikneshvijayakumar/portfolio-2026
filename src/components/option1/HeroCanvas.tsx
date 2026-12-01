@@ -139,8 +139,10 @@ export function WorkPeek({
         {studies.slice(0, 3).map((s, i) => (
           <motion.img
             key={s.id}
-            src={s.img}
+            src={s.img.endsWith(".webp") ? s.img.replace(".webp", "-800.webp") : s.img}
             alt=""
+            // Lazy, so phones (where this peek is hidden) never download these.
+            loading="lazy"
             initial={false}
             animate={
               open

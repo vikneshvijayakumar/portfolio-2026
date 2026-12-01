@@ -24,7 +24,7 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     description:
       "Rebuilds Adobe XD files into nested Auto Layout, native Figma grids, linked component variants, variables, theme modes, and Smart Animate prototypes. Runs completely offline in Figma Design and Figma Slides.",
     chips: ["Auto Layout engine", "Variants & Variables", "Figma Design + Slides", "100% Local"],
-    icon: "/assets/xd-to-figma/plugin-icon.png",
+    icon: "/assets/xd-to-figma/plugin-icon.webp",
     thumbnail: "/assets/xd-to-figma/community-thumbnail.png",
     hasDedicatedPage: true,
     externalUrl: PROFILE.pluginCommunityUrl,

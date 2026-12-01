@@ -45,6 +45,8 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
             >
               <img
                 src={s.img}
+                srcSet={s.img.endsWith(".webp") ? `${s.img.replace(".webp", "-800.webp")} 800w, ${s.img} 1448w` : undefined}
+                sizes="(min-width: 640px) 500px, 100vw"
                 alt={s.alt}
                 loading="lazy"
                 className="block h-auto w-full rounded-card transition-transform group-hover:-translate-y-1"

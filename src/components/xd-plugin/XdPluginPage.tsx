@@ -414,7 +414,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               <BrandMark className="h-4 text-white" />
             </button>
             <span className="hidden items-center gap-2 whitespace-nowrap text-xs font-semibold leading-[1.6] sm:flex lg:hidden xl:flex">
-              <img src={`${A}/plugin-icon.png`} alt="" className="h-4 w-4 rounded-sm" />
+              <img src={`${A}/plugin-icon.webp`} alt="" className="h-4 w-4 rounded-sm" />
               {PLUGIN_NAME}
             </span>
           </div>
@@ -822,7 +822,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                         )}
                       >
                         <span className="flex items-center gap-2">
-                          {"us" in r && r.us && <img src={`${A}/plugin-icon.png`} alt="" className="h-5 w-5 rounded" />}
+                          {"us" in r && r.us && <img src={`${A}/plugin-icon.webp`} alt="" className="h-5 w-5 rounded" />}
                           {r.name}
                         </span>
                       </th>
@@ -916,7 +916,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(14,165,233,0.3),transparent_70%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-16 sm:pt-24 text-center sm:px-6 lg:pt-32">
-            <img src={`${A}/plugin-icon.png`} alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-2xl ring-1 ring-white/10" />
+            <img src={`${A}/plugin-icon.webp`} alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-2xl ring-1 ring-white/10" />
             <h2 className="mx-auto mt-8 max-w-[760px] text-[40px] font-semibold leading-[1.5] sm:text-[56px]">
               Your XD Files, Ready to Work on in Figma.
             </h2>

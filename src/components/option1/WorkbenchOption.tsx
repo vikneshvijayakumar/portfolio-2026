@@ -124,7 +124,7 @@ function WorkCard({
             <span className="text-indigo-600 dark:text-indigo-400">{study.company}</span>
             <span>·</span>
             <span>{study.year}</span>
-            <span className="rounded-full bg-zinc-100 px-3 py-1 dark:bg-zinc-800">
+            <span className="rounded-full bg-zinc-100 px-3 py-1 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
               {study.category}
             </span>
           </div>
@@ -181,6 +181,9 @@ function WorkCard({
         >
           <img
             src={study.img}
+            // Phones get the 800px copy; laptops and retina screens still get the full image.
+            srcSet={study.img.endsWith(".webp") ? `${study.img.replace(".webp", "-800.webp")} 800w, ${study.img} 1448w` : undefined}
+            sizes="(min-width: 1024px) 640px, 100vw"
             alt={study.alt}
             loading="lazy"
             className="h-full min-h-[240px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.04]"
@@ -416,7 +419,7 @@ export function WorkbenchOption({
         <section aria-label="Domains and tools" className="marquee-wrapper overflow-hidden border-b border-zinc-200/80 py-8 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] dark:border-zinc-800/80">
           {[
             { items: TICKER_WORK, cls: "animate-marquee-left", tone: "text-zinc-950 dark:text-zinc-50 text-xl leading-[1.5] font-semibold" },
-            { items: TICKER_SKILLS, cls: "animate-marquee-right", tone: "text-zinc-400 dark:text-zinc-500 text-base leading-[1.6]" },
+            { items: TICKER_SKILLS, cls: "animate-marquee-right", tone: "text-zinc-500 dark:text-zinc-400 text-base leading-[1.6]" },
           ].map((row, r) => (
             <div key={r} className={cn("flex w-max", r === 1 && "mt-4", row.cls)}>
               {[...row.items, ...row.items].map((t, i) => (
@@ -486,7 +489,8 @@ export function WorkbenchOption({
                     <blockquote className="max-w-[880px] font-serif text-xl italic leading-[1.5] text-zinc-950 sm:text-[28px] dark:text-zinc-50">
                       "{quote.quote}"
                     </blockquote>
-                    <figcaption className="mt-8 flex items-center gap-1" aria-label="Rated 5 out of 5">
+                    <figcaption className="mt-8 flex items-center gap-1">
+                      <span className="sr-only">Rated 5 out of 5</span>
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} aria-hidden="true" className="h-5 w-5 fill-amber-400 text-amber-400" />
                       ))}

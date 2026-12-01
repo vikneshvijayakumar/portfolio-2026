@@ -203,7 +203,7 @@ export function MoreAboutSection() {
                       className="group flex w-full items-start justify-between gap-4 py-6 text-left"
                     >
                       <span className="min-w-0">
-                        <span className="block font-mono text-xs leading-[1.6] text-zinc-400">
+                        <span className="block font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
                           {item.period}
                         </span>
                         <span
@@ -244,7 +244,7 @@ export function MoreAboutSection() {
                       </span>
                     </button>
                     <Collapse open={open} className="pb-8">
-                            <div className="mb-2 text-xs leading-[1.6] text-zinc-400">
+                            <div className="mb-2 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
                               {item.locationLine}
                             </div>
                             <p className="text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
