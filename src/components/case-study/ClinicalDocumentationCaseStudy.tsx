@@ -1114,7 +1114,7 @@ type LbBox = [number, number, number, number];
 const LB_CARDS: Record<string, LbBox> = {
   q1: [146, 242, 626, 507.5], q2: [812, 57, 626, 386], q3: [812, 463, 626, 508], q4: [812, 991, 626, 386],
   q5: [1518, 106, 626, 386], q6: [1518, 512, 626, 450], q7: [1518, 982, 626, 386],
-  s5: [2185, 146, 238, 40], s6: [2185, 552, 238, 40], s7: [2185, 1022, 238, 40],
+  s5: [2185, 166, 238, 40], s6: [2185, 552, 238, 40], s7: [2185, 1002, 238, 40],
 };
 // The answer row each link starts from (x, y, w, h).
 const LB_ROWS: Record<string, LbBox> = {
