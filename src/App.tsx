@@ -8,9 +8,14 @@ import { trackPageView } from "./lib/analytics";
 
 /* Each page is its own chunk, so a visitor only downloads the page they open. */
 type PageModule = Record<string, ComponentType<any>>;
-const pick = (load: () => Promise<PageModule>, name: string) => {
-  const Comp = lazy(() => load().then((m) => ({ default: m[name] })));
-  return { Comp, load };
+const pick = (importer: () => Promise<PageModule>, name: string) => {
+  const entry: { Comp: ComponentType<any>; load: () => Promise<PageModule> } = {
+    Comp: lazy(() => importer().then((m) => ({ default: m[name] }))),
+    // Once loaded, render the component directly. React.lazy would otherwise suspend for a
+    // render and show the blank fallback for ~300ms even though the code is already here.
+    load: () => importer().then((m) => ((entry.Comp = m[name]), m)),
+  };
+  return entry;
 };
 
 const PAGES_BY_KEY = {
@@ -76,7 +81,8 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
     window.history.scrollRestoration = "manual";
     const onPopState = () => {
       if (routeRef.current.page === "home") homeY.current = window.scrollY;
-      setRoute(currentRoute());
+      const next = currentRoute();
+      preloadRoute(next).finally(() => setRoute(next));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -94,9 +100,9 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
 
   const navigate = (next: Route) => {
     if (route.page === "home") homeY.current = window.scrollY;
-    preloadRoute(next);
-    setRoute(next);
     window.history.pushState({}, "", pathFor(next));
+    // Keep the current page up until the next page's code has arrived, so there's no blank gap.
+    preloadRoute(next).finally(() => setRoute(next));
   };
 
   // Runs once the old page has faded out. The new page may still be loading or laying out,
@@ -125,7 +131,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
           key={routeKey}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.1 } }}
           transition={{ duration: 0.2 }}
         >
           <Suspense fallback={<div className="min-h-screen" />}>
