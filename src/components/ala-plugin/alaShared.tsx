@@ -10,7 +10,6 @@ export const ALA_NAME = "Auto Layout Anything";
 export const PRICE = "$19";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
-export const OFFLINE_DAYS = 7;
 export const REFUND_DAYS = 7;
 export const SUPPORT_EMAIL = "support@viknesh.me";
 /** The product's Dodo Payments link, the same one the plugin opens. */

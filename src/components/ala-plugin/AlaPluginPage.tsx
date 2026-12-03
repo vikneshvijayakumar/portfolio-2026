@@ -41,7 +41,6 @@ import {
   CHECKOUT_URL,
   DEVICES,
   FREE_PER_DAY,
-  OFFLINE_DAYS,
   PRICE,
   REFUND_DAYS,
   SUPPORT_EMAIL,
@@ -58,7 +57,7 @@ const SECTIONS = [
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
-const TRUST = [`${FREE_PER_DAY} Free Frames Every Day`, `Pro Is ${PRICE}, Paid Once`, "No Account Needed", "Undo Puts It All Back"];
+const TRUST = [`${FREE_PER_DAY} Free Frames Every Day`, `Pro Is ${PRICE}, Paid Once`, "No Account Needed", "One Undo Reverts a Run"];
 
 const chip =
   "rounded-lg px-3 py-1 font-mono text-xs leading-[1.6] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
@@ -489,7 +488,7 @@ const FAQ = [
   },
   {
     q: "Can I Undo a Conversion?",
-    a: "Yes. One Undo reverts it. When you convert a whole page, the plugin also saves a version named “Before Auto Layout Anything” in the file's history first.",
+    a: "Yes. One Undo reverts the layout changes. The free frames that run used stay used, though, so Undo won't give them back. When you convert a whole page, the plugin also saves a version named “Before Auto Layout Anything” in the file's history first.",
   },
   {
     q: "Will It Touch Frames That Already Use Auto Layout?",
@@ -680,7 +679,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 },
                 {
                   t: "Review, and Undo if You Want",
-                  d: "The converted frames stay selected so you can look them over. One Undo reverts the run, and a whole page gets a saved version first.",
+                  d: "The converted frames stay selected so you can look them over. One Undo reverts the layout, though free frames used stay used. A whole page gets a saved version first.",
                   ui: (
                     <PluginWindow
                       foot={
@@ -895,7 +894,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     "Unlimited frames, no daily limit",
                     `Use it on ${DEVICES} devices`,
                     "License key right after checkout, and by email",
-                    `Keeps working offline for ${OFFLINE_DAYS} days between checks`,
                     `Full refund within ${REFUND_DAYS} days`,
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-violet-300" />{f}</li>

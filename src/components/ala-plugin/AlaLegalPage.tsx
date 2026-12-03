@@ -13,7 +13,6 @@ import {
   FREE_PER_DAY,
   LEGAL_LINKS,
   LEGAL_UPDATED,
-  OFFLINE_DAYS,
   PRICE,
   REFUND_DAYS,
   SELLER,
@@ -51,7 +50,7 @@ const TERMS: Doc = {
       body: (
         <>
           <p>The plugin turns frames, groups and loose layers in your Figma file into Auto Layout. It has two plans.</p>
-          <p>The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time.</p>
+          <p>The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time. A frame counts once a run finishes, and undoing the run doesn't give it back.</p>
           <p>A Pro license costs {PRICE} USD, paid once. It removes the daily limit and can be activated on up to {DEVICES} devices. It doesn't expire and doesn't renew.</p>
         </>
       ),
@@ -115,7 +114,7 @@ const TERMS: Doc = {
       h: "No Warranty",
       body: (
         <p>
-          The plugin is provided as is. I test it on real files, but layouts vary a lot, so review the result before you hand it off, and keep Figma's version history on. Converting a whole page saves a version first, and Undo reverts a run.
+          The plugin is provided as is. I test it on real files, but layouts vary a lot, so review the result before you hand it off, and keep Figma's version history on. Converting a whole page saves a version first, and Undo reverts a run, though not the free frames it used.
         </p>
       ),
     },
@@ -170,7 +169,7 @@ const PRIVACY: Doc = {
       h: "What the Plugin Sends",
       body: (
         <p>
-          When you activate a key, and later when the plugin checks it again, it sends your license key, its activation ID and the label “Figma plugin” to Dodo Payments at live.dodopayments.com. That's the only network request it can make. Figma enforces this through the plugin's manifest. If the check can't connect, Pro keeps working for {OFFLINE_DAYS} days.
+          When you activate a key, and later when the plugin checks it again, it sends your license key, its activation ID and the label “Figma plugin” to Dodo Payments at live.dodopayments.com. That's the only network request it can make. Figma enforces this through the plugin's manifest.
         </p>
       ),
     },
@@ -302,8 +301,8 @@ const SUPPORT: Doc = {
         <ul>
           <li><b>The key won't activate.</b> Copy the whole key from your receipt email, with no spaces. It works on {DEVICES} devices, so if you've used both, email me to free one.</li>
           <li><b>Free frames say they're paused.</b> Your computer's clock moved back. They come back once the clock passes the latest time the plugin saw.</li>
-          <li><b>Pro went back to free after a trip.</b> The key needs to reach Dodo Payments once every {OFFLINE_DAYS} days. Open the plugin while online and it checks again on its own.</li>
-          <li><b>The result isn't what I expected.</b> Undo reverts it. Send me a screenshot of the frame before and after, and I'll look into it.</li>
+          <li><b>Pro went back to free after a trip.</b> The plugin checks your key with Dodo Payments from time to time. Open the plugin while online and it checks again on its own.</li>
+          <li><b>The result isn't what I expected.</b> Undo reverts the layout. Send me a screenshot of the frame before and after, and I'll look into it.</li>
         </ul>
       ),
     },
