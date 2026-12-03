@@ -13,9 +13,7 @@ import {
   FREE_PER_DAY,
   LEGAL_LINKS,
   LEGAL_UPDATED,
-  OFFLINE_DAYS,
   PRICE,
-  REFUND_DAYS,
   SELLER,
   SELLER_LOCATION,
   SUPPORT_EMAIL,
@@ -51,7 +49,7 @@ const TERMS: Doc = {
       body: (
         <>
           <p>The plugin turns frames, groups and loose layers in your Figma file into Auto Layout. It has two plans.</p>
-          <p>The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time.</p>
+          <p>The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time. A frame counts once a run finishes, and undoing the run doesn't give it back.</p>
           <p>A Pro license costs {PRICE} USD, paid once. It removes the daily limit and can be activated on up to {DEVICES} devices. It doesn't expire and doesn't renew.</p>
         </>
       ),
@@ -98,7 +96,7 @@ const TERMS: Doc = {
       h: "Refunds",
       body: (
         <p>
-          You can get a full refund within {REFUND_DAYS} days of buying. The details are in the{" "}
+          Pro purchases are final, except for billing mistakes and keys that never work. The details are in the{" "}
           <a href={`${BASE}/refunds`} className="font-medium text-violet-600 underline-offset-4 hover:underline dark:text-violet-400">Refund and Cancellation Policy</a>.
         </p>
       ),
@@ -115,7 +113,7 @@ const TERMS: Doc = {
       h: "No Warranty",
       body: (
         <p>
-          The plugin is provided as is. I test it on real files, but layouts vary a lot, so review the result before you hand it off, and keep Figma's version history on. Converting a whole page saves a version first, and Undo reverts a run.
+          The plugin is provided as is. I test it on real files, but layouts vary a lot, so review the result before you hand it off, and keep Figma's version history on. Converting a whole page saves a version first, and Undo reverts a run, though not the free frames it used.
         </p>
       ),
     },
@@ -170,7 +168,7 @@ const PRIVACY: Doc = {
       h: "What the Plugin Sends",
       body: (
         <p>
-          When you activate a key, and later when the plugin checks it again, it sends your license key, its activation ID and the label “Figma plugin” to Dodo Payments at live.dodopayments.com. That's the only network request it can make. Figma enforces this through the plugin's manifest. If the check can't connect, Pro keeps working for {OFFLINE_DAYS} days.
+          When you activate a key, and later when the plugin checks it again, it sends your license key, its activation ID and the label “Figma plugin” to Dodo Payments at live.dodopayments.com. That's the only network request it can make. Figma enforces this through the plugin's manifest.
         </p>
       ),
     },
@@ -229,30 +227,23 @@ const REFUNDS: Doc = {
   title: "Refund and Cancellation Policy",
   intro: (
     <p>
-      If Pro isn't working for you, you get your money back. You can also try every feature on the free plan first, {FREE_PER_DAY} frames a day, before you pay anything.
+      You can use every feature on the free plan, {FREE_PER_DAY} frames a day, before you pay anything. Because of that, Pro purchases are final and I don't offer refunds for a change of mind. The exceptions are below.
     </p>
   ),
   sections: [
     {
-      h: `Full Refund Within ${REFUND_DAYS} Days`,
+      h: "When I Do Refund",
       body: (
         <>
+          <p>I'll refund the full amount, including any tax charged, if:</p>
+          <ul>
+            <li>You were charged more than once for the same license.</li>
+            <li>Your key never activated and I can't fix it for you.</li>
+          </ul>
           <p>
-            Email {mail} within {REFUND_DAYS} days of your purchase with the email address you paid with, or your order ID from the receipt. You don't have to give a reason, but if something didn't work, telling me helps me fix it for everyone.
+            Email {mail} with the email address you paid with, or your order ID from the receipt. The refund goes through Dodo Payments back to the card or account you paid with, and usually shows up in 5 to 10 business days, depending on your bank. Once refunded, the license key is deactivated.
           </p>
-          <p>
-            I'll process the refund within 2 business days. It goes through Dodo Payments back to the card or account you paid with, and usually shows up in 5 to 10 business days, depending on your bank. The refund covers the full amount, including any tax charged.
-          </p>
-          <p>Once refunded, the license key is deactivated.</p>
         </>
-      ),
-    },
-    {
-      h: `After ${REFUND_DAYS} Days`,
-      body: (
-        <p>
-          Write to me anyway. If you were charged twice, if the plugin stopped working because of a change I can't fix, or if something else went wrong on my side, I'll refund you.
-        </p>
       ),
     },
     {
@@ -264,8 +255,12 @@ const REFUNDS: Doc = {
       ),
     },
     {
+      h: "Your Rights Under Law",
+      body: <p>Nothing here limits a refund right you have under the consumer law where you live.</p>,
+    },
+    {
       h: "Before a Chargeback",
-      body: <p>Please email me first. A refund is faster for you than a dispute through your bank, and I'll never argue with a fair request.</p>,
+      body: <p>Please email me first. If something went wrong on my side, I'll sort it out faster than a dispute through your bank would.</p>,
     },
     { h: "Free Plan", body: <p>The free plan has no payment, so there's nothing to refund.</p> },
   ],
@@ -302,8 +297,8 @@ const SUPPORT: Doc = {
         <ul>
           <li><b>The key won't activate.</b> Copy the whole key from your receipt email, with no spaces. It works on {DEVICES} devices, so if you've used both, email me to free one.</li>
           <li><b>Free frames say they're paused.</b> Your computer's clock moved back. They come back once the clock passes the latest time the plugin saw.</li>
-          <li><b>Pro went back to free after a trip.</b> The key needs to reach Dodo Payments once every {OFFLINE_DAYS} days. Open the plugin while online and it checks again on its own.</li>
-          <li><b>The result isn't what I expected.</b> Undo reverts it. Send me a screenshot of the frame before and after, and I'll look into it.</li>
+          <li><b>Pro went back to free after a trip.</b> The plugin checks your key with Dodo Payments from time to time. Open the plugin while online and it checks again on its own.</li>
+          <li><b>The result isn't what I expected.</b> Undo reverts the layout. Send me a screenshot of the frame before and after, and I'll look into it.</li>
         </ul>
       ),
     },

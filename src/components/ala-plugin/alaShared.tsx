@@ -1,4 +1,4 @@
-import { useId, type MouseEvent, type ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { ArrowLeft, Moon, Sun } from "lucide-react";
 import { PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
@@ -10,8 +10,6 @@ export const ALA_NAME = "Auto Layout Anything";
 export const PRICE = "$19";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
-export const OFFLINE_DAYS = 7;
-export const REFUND_DAYS = 7;
 export const SUPPORT_EMAIL = "support@viknesh.me";
 /** The product's Dodo Payments link, the same one the plugin opens. */
 export const CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0NtH23nUDqR57RWrLr7np?quantity=1";
@@ -65,37 +63,9 @@ export function AppLink({
   );
 }
 
-/** The plugin's icon: loose blocks settled into a layout. */
+/** The plugin's icon (icon.png from the plugin folder). The earlier drawn version is in public/assets/auto-layout-anything/icon-concept.svg. */
 export function AlaMark({ className }: { className?: string }) {
-  // Unique gradient ids: a shared id breaks when the first copy sits in a hidden element.
-  const u = useId().replace(/:/g, "");
-  const id = (k: string) => `ala-${k}-${u}`;
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id={id("bg")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3b0fd1" />
-          <stop offset="1" stopColor="#1d0a6b" />
-        </linearGradient>
-        <linearGradient id={id("c")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#67e8f9" />
-          <stop offset="1" stopColor="#0ea5e9" />
-        </linearGradient>
-        <linearGradient id={id("v")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#c4b5fd" />
-          <stop offset="1" stopColor="#7c3aed" />
-        </linearGradient>
-        <linearGradient id={id("p")} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f9a8d4" />
-          <stop offset="1" stopColor="#d946ef" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="11" fill={`url(#${id("bg")})`} />
-      <rect x="9" y="10" width="19" height="13" rx="3.5" fill={`url(#${id("c")})`} />
-      <rect x="9" y="26" width="19" height="12" rx="3.5" fill={`url(#${id("v")})`} />
-      <rect x="31" y="10" width="8" height="28" rx="3.5" fill={`url(#${id("p")})`} />
-    </svg>
-  );
+  return <img src="/assets/auto-layout-anything/icon.png" alt="" width={128} height={128} className={cn("rounded-[22%]", className)} />;
 }
 
 export function AlaTopBar({
