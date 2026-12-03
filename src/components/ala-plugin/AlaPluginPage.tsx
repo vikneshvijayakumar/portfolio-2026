@@ -42,7 +42,6 @@ import {
   DEVICES,
   FREE_PER_DAY,
   PRICE,
-  REFUND_DAYS,
   SUPPORT_EMAIL,
   type AlaPageProps,
 } from "./alaShared";
@@ -496,7 +495,7 @@ const FAQ = [
   },
   {
     q: "Is Pro a Subscription?",
-    a: `No. You pay ${PRICE} once and the key doesn't expire. There's nothing to cancel. If it doesn't work for you, email me within ${REFUND_DAYS} days for a full refund.`,
+    a: `No. You pay ${PRICE} once and the key doesn't expire. There's nothing to cancel. Try it on the free plan first, since Pro purchases are final.`,
   },
   {
     q: "I Got a New Computer. Will My Key Work?",
@@ -847,7 +846,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   "editorType": ["figma"],
   `}<span className="rounded bg-emerald-500/15 px-1 text-emerald-300">{`"networkAccess": {
     "allowedDomains": [
-      "https://test.dodopayments.com",
       "https://live.dodopayments.com"
     ]
   }`}</span>{`
@@ -894,7 +892,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     "Unlimited frames, no daily limit",
                     `Use it on ${DEVICES} devices`,
                     "License key right after checkout, and by email",
-                    `Full refund within ${REFUND_DAYS} days`,
                   ].map((f) => (
                     <li key={f} className="flex items-start gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-violet-300" />{f}</li>
                   ))}
@@ -907,7 +904,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               {[
                 { icon: KeyRound, t: "How You Get It", d: "Pay on the Dodo Payments checkout. Your key shows on the receipt page and arrives by email. Paste it into the plugin's Pro screen." },
                 { icon: Receipt, t: "Who Handles Payment", d: "Dodo Payments is the merchant of record. They take the payment, send the invoice and add sales tax or VAT where your country needs it." },
-                { icon: History, t: "Refunds and Cancellation", d: `Email me within ${REFUND_DAYS} days for a full refund. Pro never renews, so there's nothing to cancel.` },
+                { icon: History, t: "Refunds and Cancellation", d: `Purchases are final, so try it free first. Double charges get refunded. Pro never renews, so there's nothing to cancel.` },
               ].map((s) => (
                 <div key={s.t} className="rounded-card bg-white/5 p-6 ring-1 ring-white/10">
                   <s.icon className="h-5 w-5 text-violet-300" />

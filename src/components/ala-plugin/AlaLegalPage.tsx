@@ -14,7 +14,6 @@ import {
   LEGAL_LINKS,
   LEGAL_UPDATED,
   PRICE,
-  REFUND_DAYS,
   SELLER,
   SELLER_LOCATION,
   SUPPORT_EMAIL,
@@ -97,7 +96,7 @@ const TERMS: Doc = {
       h: "Refunds",
       body: (
         <p>
-          You can get a full refund within {REFUND_DAYS} days of buying. The details are in the{" "}
+          Pro purchases are final, except for billing mistakes and keys that never work. The details are in the{" "}
           <a href={`${BASE}/refunds`} className="font-medium text-violet-600 underline-offset-4 hover:underline dark:text-violet-400">Refund and Cancellation Policy</a>.
         </p>
       ),
@@ -228,30 +227,23 @@ const REFUNDS: Doc = {
   title: "Refund and Cancellation Policy",
   intro: (
     <p>
-      If Pro isn't working for you, you get your money back. You can also try every feature on the free plan first, {FREE_PER_DAY} frames a day, before you pay anything.
+      You can use every feature on the free plan, {FREE_PER_DAY} frames a day, before you pay anything. Because of that, Pro purchases are final and I don't offer refunds for a change of mind. The exceptions are below.
     </p>
   ),
   sections: [
     {
-      h: `Full Refund Within ${REFUND_DAYS} Days`,
+      h: "When I Do Refund",
       body: (
         <>
+          <p>I'll refund the full amount, including any tax charged, if:</p>
+          <ul>
+            <li>You were charged more than once for the same license.</li>
+            <li>Your key never activated and I can't fix it for you.</li>
+          </ul>
           <p>
-            Email {mail} within {REFUND_DAYS} days of your purchase with the email address you paid with, or your order ID from the receipt. You don't have to give a reason, but if something didn't work, telling me helps me fix it for everyone.
+            Email {mail} with the email address you paid with, or your order ID from the receipt. The refund goes through Dodo Payments back to the card or account you paid with, and usually shows up in 5 to 10 business days, depending on your bank. Once refunded, the license key is deactivated.
           </p>
-          <p>
-            I'll process the refund within 2 business days. It goes through Dodo Payments back to the card or account you paid with, and usually shows up in 5 to 10 business days, depending on your bank. The refund covers the full amount, including any tax charged.
-          </p>
-          <p>Once refunded, the license key is deactivated.</p>
         </>
-      ),
-    },
-    {
-      h: `After ${REFUND_DAYS} Days`,
-      body: (
-        <p>
-          Write to me anyway. If you were charged twice, if the plugin stopped working because of a change I can't fix, or if something else went wrong on my side, I'll refund you.
-        </p>
       ),
     },
     {
@@ -263,8 +255,12 @@ const REFUNDS: Doc = {
       ),
     },
     {
+      h: "Your Rights Under Law",
+      body: <p>Nothing here limits a refund right you have under the consumer law where you live.</p>,
+    },
+    {
       h: "Before a Chargeback",
-      body: <p>Please email me first. A refund is faster for you than a dispute through your bank, and I'll never argue with a fair request.</p>,
+      body: <p>Please email me first. If something went wrong on my side, I'll sort it out faster than a dispute through your bank would.</p>,
     },
     { h: "Free Plan", body: <p>The free plan has no payment, so there's nothing to refund.</p> },
   ],
