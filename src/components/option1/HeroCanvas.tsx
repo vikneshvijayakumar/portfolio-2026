@@ -14,7 +14,7 @@ const PLUGIN_ICONS: Record<string, ReactNode> = {
 };
 
 /* Figma-style "Plugins" panel built from the shared plugin data. */
-export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: () => void }) {
+export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: string) => void }) {
   const [openId, setOpenId] = useState<string>(PLUGINS_AND_EXTENSIONS[0].id);
 
   return (
@@ -44,13 +44,13 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: () => void
 
       <ul className="p-2">
         {PLUGINS_AND_EXTENSIONS.map((p) => {
-          const live = p.status === "Released";
+          const live = !!p.hasDedicatedPage;
           const open = openId === p.id;
           return (
             <li key={p.id}>
               <button
                 type="button"
-                onClick={() => (live && open ? onOpenPluginPage() : setOpenId(p.id))}
+                onClick={() => (live && open ? onOpenPluginPage(p.id) : setOpenId(p.id))}
                 onMouseEnter={() => setOpenId(p.id)}
                 onFocus={() => setOpenId(p.id)}
                 aria-expanded={open}

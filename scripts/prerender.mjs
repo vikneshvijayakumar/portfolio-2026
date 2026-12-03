@@ -17,6 +17,11 @@ const manifest = JSON.parse(readFileSync(resolve(dist, ".vite/manifest.json"), "
 const SOURCE = {
   home: "src/components/option1/WorkbenchOption.tsx",
   "xd-to-figma": "src/components/xd-plugin/XdPluginPage.tsx",
+  "auto-layout-anything": "src/components/ala-plugin/AlaPluginPage.tsx",
+  "ala-terms": "src/components/ala-plugin/AlaLegalPage.tsx",
+  "ala-privacy": "src/components/ala-plugin/AlaLegalPage.tsx",
+  "ala-refunds": "src/components/ala-plugin/AlaLegalPage.tsx",
+  "ala-support": "src/components/ala-plugin/AlaLegalPage.tsx",
   "output-builder": "src/components/case-study/OutputBuilderCaseStudy.tsx",
   "ambient-scribe": "src/components/case-study/ClinicalDocumentationCaseStudy.tsx",
   aistylist: "src/components/case-study/AIStylistCaseStudy.tsx",
@@ -59,18 +64,18 @@ function schemaFor(page) {
     return {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "XD to Figma - Import & Rebuild",
+      name: page.app.name,
       applicationCategory: "DesignApplication",
       operatingSystem: "Figma",
       description: page.description,
       url,
       image,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      offers: { "@type": "Offer", price: page.app.price, priceCurrency: "USD" },
       author: { "@type": "Person", name: PROFILE.name, url: SITE_URL },
     };
   return {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": page.schema,
     name: page.title,
     headline: page.title,
     description: page.description,

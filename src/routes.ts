@@ -9,6 +9,11 @@ export const SITE_URL = "https://viknesh.me";
 export type Route =
   | { page: "home" }
   | { page: "xd-to-figma" }
+  | { page: "auto-layout-anything" }
+  | { page: "ala-terms" }
+  | { page: "ala-privacy" }
+  | { page: "ala-refunds" }
+  | { page: "ala-support" }
   | { page: "case-study"; id: string }
   | { page: "not-found" };
 
@@ -19,7 +24,9 @@ export interface PageMeta {
   description: string;
   ogImage: string;
   /** schema.org type for the JSON-LD block */
-  schema: "Person" | "CreativeWork" | "SoftwareApplication";
+  schema: "Person" | "CreativeWork" | "SoftwareApplication" | "WebPage";
+  /** SoftwareApplication pages: the app's name and price in USD for JSON-LD. */
+  app?: { name: string; price: string };
 }
 
 export const PAGES: PageMeta[] = [
@@ -76,6 +83,49 @@ export const PAGES: PageMeta[] = [
       "A free, local-first Figma plugin that converts Adobe XD files into nested Auto Layout, native grids, component variants and variables. No artboard limits.",
     ogImage: "/og/xd-to-figma.jpg",
     schema: "SoftwareApplication",
+    app: { name: "XD to Figma - Import & Rebuild", price: "0" },
+  },
+  {
+    path: "/auto-layout-anything",
+    route: { page: "auto-layout-anything" },
+    title: "Auto Layout Anything | Figma Plugin for Clean Auto Layout",
+    description:
+      "A Figma plugin that turns loose frames, groups and layers into clean Auto Layout with rows, grids, real names and spacing on your scale. 3 free frames a day, or $19 once for unlimited.",
+    ogImage: "/og/auto-layout-anything.jpg",
+    schema: "SoftwareApplication",
+    app: { name: "Auto Layout Anything", price: "19" },
+  },
+  {
+    path: "/auto-layout-anything/terms",
+    route: { page: "ala-terms" },
+    title: "Terms of Service | Auto Layout Anything",
+    description: "The terms you agree to when you use Auto Layout Anything or buy a Pro license.",
+    ogImage: "/og/auto-layout-anything.jpg",
+    schema: "WebPage",
+  },
+  {
+    path: "/auto-layout-anything/privacy",
+    route: { page: "ala-privacy" },
+    title: "Privacy Policy | Auto Layout Anything",
+    description: "What Auto Layout Anything stores, what it sends, and what it never touches.",
+    ogImage: "/og/auto-layout-anything.jpg",
+    schema: "WebPage",
+  },
+  {
+    path: "/auto-layout-anything/refunds",
+    route: { page: "ala-refunds" },
+    title: "Refund and Cancellation Policy | Auto Layout Anything",
+    description: "How to get a refund for an Auto Layout Anything Pro license, and how cancellation works.",
+    ogImage: "/og/auto-layout-anything.jpg",
+    schema: "WebPage",
+  },
+  {
+    path: "/auto-layout-anything/support",
+    route: { page: "ala-support" },
+    title: "Support and Contact | Auto Layout Anything",
+    description: "Get help with Auto Layout Anything, your license key, or a payment.",
+    ogImage: "/og/auto-layout-anything.jpg",
+    schema: "WebPage",
   },
 ];
 
