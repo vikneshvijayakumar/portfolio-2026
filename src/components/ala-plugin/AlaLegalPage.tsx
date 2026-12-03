@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 import { cn } from "../../lib/utils";
 import {
+  ALA_LIVE,
   ALA_NAME,
   AlaFooter,
   AlaTopBar,
@@ -345,7 +346,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
       <AlaTopBar
         {...props}
         right={
-          <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center whitespace-nowrap rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950">
+          ALA_LIVE && <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center whitespace-nowrap rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950">
             Buy Pro · {PRICE}
           </a>
         }

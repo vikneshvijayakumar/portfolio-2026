@@ -539,7 +539,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       </span>
     );
 
-  const buyBtn = (
+  const buyBtn = !ALA_LIVE ? (
+    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-full bg-white/10 px-6 text-base font-semibold leading-[1.6] text-white ring-1 ring-white/20">
+      Pro Opens at Launch
+    </span>
+  ) : (
     <a
       href={CHECKOUT_URL}
       target="_blank"
