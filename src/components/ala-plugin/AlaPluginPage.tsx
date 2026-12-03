@@ -56,7 +56,7 @@ const SECTIONS = [
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
-const TRUST = [`${FREE_PER_DAY} Free Frames Every Day`, `Pro Is ${PRICE}, Paid Once`, "No Account Needed", "One Undo Reverts a Run"];
+const TRUST = [`${FREE_PER_DAY} Free Frames Every Day`, `Pro Is ${PRICE}, Paid Once`, "No Account Needed", "Runs Inside Figma"];
 
 const chip =
   "rounded-lg px-3 py-1 font-mono text-xs leading-[1.6] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
@@ -486,10 +486,6 @@ const FAQ = [
     a: "No. All the layout work happens inside Figma on your computer. The only thing that goes over the network is your license key, when you activate Pro and when the plugin checks it again.",
   },
   {
-    q: "Can I Undo a Conversion?",
-    a: "Yes. One Undo reverts the layout changes. The free frames that run used stay used, though, so Undo won't give them back. When you convert a whole page, the plugin also saves a version named “Before Auto Layout Anything” in the file's history first.",
-  },
-  {
     q: "Will It Touch Frames That Already Use Auto Layout?",
     a: "No. Frames that already have Auto Layout are left as they are, and scrolling frames keep their fixed viewport.",
   },
@@ -677,8 +673,8 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   ui: <ProgressWindow />,
                 },
                 {
-                  t: "Review, and Undo if You Want",
-                  d: "The converted frames stay selected so you can look them over. One Undo reverts the layout, though free frames used stay used. A whole page gets a saved version first.",
+                  t: "Review the Result",
+                  d: "The converted frames stay selected so you can look them over. Converting a whole page saves a version in the file's history first.",
                   ui: (
                     <PluginWindow
                       foot={
