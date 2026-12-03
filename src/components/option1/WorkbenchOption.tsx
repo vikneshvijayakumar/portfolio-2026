@@ -55,7 +55,7 @@ interface WorkbenchOptionProps {
   onQuickOverview: (study: CaseStudy) => void;
   onOpenCaseStudy: (id: string) => void;
   onOpenLightbox: (index: number) => void;
-  onOpenPluginPage: () => void;
+  onOpenPluginPage: (id?: string) => void;
 }
 
 const WORK_STUDIES = CASE_STUDIES.filter(
@@ -685,7 +685,7 @@ export function WorkbenchOption({
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
                   </a>
                 ))}
-                <button type="button" onClick={onOpenPluginPage} className="inline-flex items-center gap-1 text-indigo-300 transition-colors hover:text-indigo-200">
+                <button type="button" onClick={() => onOpenPluginPage()} className="inline-flex items-center gap-1 text-indigo-300 transition-colors hover:text-indigo-200">
                   <Puzzle className="h-3.5 w-3.5" />
                   {PLUGIN_NAME}
                   <ArrowUpRight className="h-3.5 w-3.5" />

@@ -23,6 +23,11 @@ const pick = (importer: () => Promise<PageModule>, name: string) => {
 const PAGES_BY_KEY = {
   home: pick(() => import("./components/option1/WorkbenchOption"), "WorkbenchOption"),
   "xd-to-figma": pick(() => import("./components/xd-plugin/XdPluginPage"), "XdPluginPage"),
+  "auto-layout-anything": pick(() => import("./components/ala-plugin/AlaPluginPage"), "AlaPluginPage"),
+  "ala-terms": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaTerms"),
+  "ala-privacy": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaPrivacy"),
+  "ala-refunds": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaRefunds"),
+  "ala-support": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaSupport"),
   "output-builder": pick(() => import("./components/case-study/OutputBuilderCaseStudy"), "OutputBuilderCaseStudy"),
   "ambient-scribe": pick(() => import("./components/case-study/ClinicalDocumentationCaseStudy"), "ClinicalDocumentationCaseStudy"),
   aistylist: pick(() => import("./components/case-study/AIStylistCaseStudy"), "AIStylistCaseStudy"),
@@ -144,7 +149,8 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
               onOpenCaseStudy={openCaseStudy}
               onQuickOverview={setQuickOverviewStudy}
               onOpenLightbox={setLightboxIndex}
-              onOpenPluginPage={() => navigate({ page: "xd-to-figma" })}
+              onOpenPluginPage={(id?: string) => navigate(id === "autolayout-anything" ? { page: "auto-layout-anything" } : { page: "xd-to-figma" })}
+              onNavigatePath={(path: string) => navigate(resolve(path))}
             />
           </Suspense>
         </motion.div>

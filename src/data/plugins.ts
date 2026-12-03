@@ -37,7 +37,8 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     tagline: "Select flat frames or messy groups in Figma and rebuild them cleanly in one click.",
     description:
       "Brings the same deterministic layout engine to frames already inside your Figma canvas. Detects rows, columns, and native grids, snaps spacing to a 4/8px scale, and renames generic layers automatically.",
-    chips: ["Row & grid detection", "4/8px snapping", "Semantic renaming", "100% Local"],
+    chips: ["Row & grid detection", "4/8px snapping", "Semantic renaming", "Runs locally"],
+    hasDedicatedPage: true,
   },
   {
     id: "figma-autolayout-skill",
