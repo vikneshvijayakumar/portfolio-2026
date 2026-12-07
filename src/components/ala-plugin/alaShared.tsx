@@ -14,8 +14,8 @@ export const SUPPORT_EMAIL = "support@viknesh.me";
 /** The product's Dodo Payments link, the same one the plugin opens. */
 export const CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0NtH23nUDqR57RWrLr7np?quantity=1";
 /** Flip to true and fill in the Community URL once Figma approves the plugin. Until then the Buy Pro buttons are hidden. */
-export const ALA_LIVE = true;
-export const ALA_COMMUNITY_URL = "https://www.figma.com/community/plugin/1710279482600626521/unmess-smart-auto-layout-in-one-click";
+export const ALA_LIVE = false;
+export const ALA_COMMUNITY_URL = "";
 export const LEGAL_UPDATED = "December 6, 2026";
 export const SELLER = PROFILE.name;
 export const SELLER_LOCATION = "Chennai, Tamil Nadu, India";
