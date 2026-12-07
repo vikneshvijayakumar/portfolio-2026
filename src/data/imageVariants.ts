@@ -57,125 +57,60 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
   800,
   1402
  ],
- "/assets/clinical-documentation/builder-ehr.webp": [
-  400,
-  800,
-  1400,
-  1800
- ],
- "/assets/clinical-documentation/builder-field-type.webp": [
-  400,
-  800,
-  1400,
-  1800
- ],
- "/assets/clinical-documentation/builder-logic.webp": [
-  400,
-  800,
-  1400,
-  2000
- ],
- "/assets/clinical-documentation/builder-settings.webp": [
-  400,
-  800,
-  1400,
-  1800
- ],
- "/assets/clinical-documentation/builder-variations.webp": [
-  400,
-  800,
-  1400,
-  1800
- ],
- "/assets/clinical-documentation/companion-app.webp": [
-  400,
-  800,
-  1400,
-  1920
- ],
- "/assets/clinical-documentation/device-desktop.webp": [
+ "/assets/output-builder/initial-exploration.webp": [
   400,
   800,
   1600
  ],
- "/assets/clinical-documentation/device-phone.webp": [
+ "/assets/output-builder/initialversion1.webp": [
   400,
   800,
   1600
  ],
- "/assets/clinical-documentation/device-tablet.webp": [
+ "/assets/output-builder/initialversion2.webp": [
   400,
   800,
   1600
  ],
- "/assets/clinical-documentation/intake-after.webp": [
+ "/assets/output-builder/responsemapping-form.webp": [
   400,
   800,
-  1600
+  1400
  ],
- "/assets/clinical-documentation/intake-before.webp": [
+ "/assets/output-builder/responsemapping-paper.webp": [
   400,
   800,
-  1600
+  1400
  ],
- "/assets/clinical-documentation/intake-poster.webp": [
-  400,
-  800,
-  1280
- ],
- "/assets/clinical-documentation/trainer.webp": [
+ "/assets/output-builder/responsemapping.webp": [
   400,
   800,
   1400,
-  1920
+  3200
  ],
- "/assets/clinical-documentation/wireframes.webp": [
+ "/assets/output-builder/step1-questionnaire.webp": [
   400,
   800,
   1400,
-  2000
+  2716
  ],
- "/assets/xd-to-figma/big-import.webp": [
+ "/assets/output-builder/step2-response-codes.webp": [
   400,
   800,
   1400,
-  2400
+  2298
  ],
- "/assets/xd-to-figma/community-thumbnail.png": [
+ "/assets/output-builder/step3-createpdf.webp": [
   400,
   800,
   1400,
-  1920
+  1944
  ],
- "/assets/xd-to-figma/compare-figma.webp": [
+ "/assets/output-builder/step4-outputentry.webp": [
   400,
   800,
   1400,
-  2400
- ],
- "/assets/xd-to-figma/compare-xd.webp": [
-  400,
-  800,
-  1400,
-  2400
- ],
- "/assets/xd-to-figma/import-report.webp": [
-  400,
-  800,
-  1000
- ],
- "/assets/xd-to-figma/layers-figma.webp": [
-  400,
-  800
- ],
- "/assets/xd-to-figma/layers-xd.webp": [
-  400,
-  800
- ],
- "/assets/xd-to-figma/plugin-workflow-poster.webp": [
-  400,
-  800,
-  1600
+  2600
  ],
  "/assets/aistylist/01_splash.webp": [
   400,
@@ -428,60 +363,56 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
   800,
   1440
  ],
- "/assets/output-builder/initial-exploration.webp": [
-  400,
-  800,
-  1600
- ],
- "/assets/output-builder/initialversion1.webp": [
-  400,
-  800,
-  1600
- ],
- "/assets/output-builder/initialversion2.webp": [
-  400,
-  800,
-  1600
- ],
- "/assets/output-builder/responsemapping-form.webp": [
-  400,
-  800,
-  1400
- ],
- "/assets/output-builder/responsemapping-paper.webp": [
-  400,
-  800,
-  1400
- ],
- "/assets/output-builder/responsemapping.webp": [
+ "/assets/xd-to-figma/big-import.webp": [
   400,
   800,
   1400,
-  3200
+  2400
  ],
- "/assets/output-builder/step1-questionnaire.webp": [
+ "/assets/xd-to-figma/community-thumbnail.png": [
   400,
   800,
   1400,
-  2716
+  1920
  ],
- "/assets/output-builder/step2-response-codes.webp": [
+ "/assets/xd-to-figma/compare-figma.webp": [
   400,
   800,
   1400,
-  2298
+  2400
  ],
- "/assets/output-builder/step3-createpdf.webp": [
+ "/assets/xd-to-figma/compare-xd.webp": [
   400,
   800,
   1400,
-  1944
+  2400
  ],
- "/assets/output-builder/step4-outputentry.webp": [
+ "/assets/xd-to-figma/import-report.webp": [
+  400,
+  800,
+  1000
+ ],
+ "/assets/xd-to-figma/layers-figma.webp": [
+  400,
+  800
+ ],
+ "/assets/xd-to-figma/layers-xd.webp": [
+  400,
+  800
+ ],
+ "/assets/xd-to-figma/plugin-icon.png": [
+  400,
+  512
+ ],
+ "/assets/xd-to-figma/plugin-icon.webp": [
+  400,
+  512
+ ],
+ "/assets/xd-to-figma/plugin-workflow-poster.webp": [
   400,
   800,
   1400,
-  2600
+  1832
  ],
  "/assets/form-taking/bridge-arch.webp": [
   400,
@@ -634,5 +565,83 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
   400,
   800,
   1440
+ ],
+ "/assets/clinical-documentation/builder-ehr.webp": [
+  400,
+  800,
+  1400,
+  1800
+ ],
+ "/assets/clinical-documentation/builder-field-type.webp": [
+  400,
+  800,
+  1400,
+  1800
+ ],
+ "/assets/clinical-documentation/builder-logic.webp": [
+  400,
+  800,
+  1400,
+  2000
+ ],
+ "/assets/clinical-documentation/builder-settings.webp": [
+  400,
+  800,
+  1400,
+  1800
+ ],
+ "/assets/clinical-documentation/builder-variations.webp": [
+  400,
+  800,
+  1400,
+  1800
+ ],
+ "/assets/clinical-documentation/companion-app.webp": [
+  400,
+  800,
+  1400,
+  1920
+ ],
+ "/assets/clinical-documentation/device-desktop.webp": [
+  400,
+  800,
+  1600
+ ],
+ "/assets/clinical-documentation/device-phone.webp": [
+  400,
+  800,
+  1600
+ ],
+ "/assets/clinical-documentation/device-tablet.webp": [
+  400,
+  800,
+  1600
+ ],
+ "/assets/clinical-documentation/intake-after.webp": [
+  400,
+  800,
+  1600
+ ],
+ "/assets/clinical-documentation/intake-before.webp": [
+  400,
+  800,
+  1600
+ ],
+ "/assets/clinical-documentation/intake-poster.webp": [
+  400,
+  800,
+  1280
+ ],
+ "/assets/clinical-documentation/trainer.webp": [
+  400,
+  800,
+  1400,
+  1920
+ ],
+ "/assets/clinical-documentation/wireframes.webp": [
+  400,
+  800,
+  1400,
+  2000
  ]
 };

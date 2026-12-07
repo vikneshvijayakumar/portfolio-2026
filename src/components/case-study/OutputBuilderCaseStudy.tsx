@@ -20,7 +20,7 @@ import {
 import { EnrollmentFormFill } from "./EnrollmentFormFill";
 import { CaseStudyFooter, CaseStudyHeader, LazyVideo } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
-import { MOTION } from "../../lib/motion";
+import { MOTION, REVEAL_ROOT_MARGIN } from "../../lib/motion";
 import { BrowserFrame,
   ChapterHead,
   CountUp,
@@ -444,9 +444,10 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
             <button
               type="button"
               onClick={() => onOpen(s)}
-              className="group block w-full overflow-hidden rounded-card bg-zinc-100 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800"
+              className="group block w-full sm:overflow-hidden sm:rounded-card sm:bg-zinc-100 sm:ring-1 sm:ring-zinc-200/80 dark:sm:bg-zinc-900 dark:sm:ring-zinc-800"
             >
-              <span className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-950">
+              {/* Window frame only from sm up; on phones the screenshot stands on its own. */}
+              <span className="hidden items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 sm:flex dark:border-zinc-800 dark:bg-zinc-950">
                 <span aria-hidden="true" className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
@@ -456,12 +457,12 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
                   Legacy .NET App
                 </span>
               </span>
-              <span className="flex aspect-[2.2/1] w-full items-center justify-center p-2 sm:p-3">
+              <span className="flex aspect-[2.2/1] w-full items-center justify-center sm:p-3">
                 <img
                   src={s.image} srcSet={srcSetFor(s.image)} sizes={SIZES}
                   alt={s.alt}
                   loading="lazy"
-                  className="max-h-full max-w-full rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 transition-transform duration-500 group-hover:scale-[1.01] sm:ring-0 dark:ring-zinc-800"
                 />
               </span>
             </button>
@@ -834,7 +835,7 @@ export function OutputBuilderCaseStudy({
                     key={f.id}
                     initial={reduce ? false : { opacity: 0, y: MOTION.travel }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-10% 0px" }}
+                    viewport={{ once: true, margin: REVEAL_ROOT_MARGIN }}
                     transition={{ duration: MOTION.slow, ease: MOTION.ease }}
                     className={cn(
                       "grid grid-cols-1 gap-8 lg:items-center lg:gap-12",

@@ -17,7 +17,7 @@ import {
 } from "motion/react";
 import { ChevronLeft, ChevronRight, ChevronsLeftRight, X } from "lucide-react";
 import { cn } from "../../lib/utils";
-import { MOTION, TRIGGER_LINE, TRIGGER_ROOT_MARGIN } from "../../lib/motion";
+import { MOTION, REVEAL_LINE, TRIGGER_ROOT_MARGIN } from "../../lib/motion";
 
 /* Shared case-study primitives. Pages compose these; nothing here is page-specific. */
 
@@ -105,7 +105,7 @@ export function useActiveId(
   return active;
 }
 
-/** True once `ref`'s top is at or above the shared trigger line (or the page bottomed out). */
+/** True once `ref`'s top is at or above the shared reveal line (or the page bottomed out). */
 export function useReached(ref: RefObject<HTMLElement | null>) {
   const [reached, setReached] = useState(false);
   useEffect(() => {
@@ -118,7 +118,7 @@ export function useReached(ref: RefObject<HTMLElement | null>) {
       const bottomedOut =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 4;
-      if (top <= window.innerHeight * TRIGGER_LINE || bottomedOut) setReached(true);
+      if (top <= window.innerHeight * REVEAL_LINE || bottomedOut) setReached(true);
     };
     check();
     window.addEventListener("scroll", check, { passive: true });
@@ -186,7 +186,7 @@ export function Collapse({
   );
 }
 
-/** Number that counts up once it reaches the trigger line. */
+/** Number that counts up once it reaches the reveal line. */
 export function CountUp({
   to,
   prefix = "",
@@ -196,7 +196,7 @@ export function CountUp({
   to: number;
   prefix?: string;
   suffix?: string;
-  /** Count on mount instead of at the trigger line (for numbers already on screen at load). */
+  /** Count on mount instead of at the reveal line (for numbers already on screen at load). */
   immediate?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);

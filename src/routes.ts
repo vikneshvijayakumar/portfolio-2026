@@ -86,44 +86,44 @@ export const PAGES: PageMeta[] = [
     app: { name: "XD to Figma - Import & Rebuild", price: "0" },
   },
   {
-    path: "/auto-layout-anything",
+    path: "/unmess",
     route: { page: "auto-layout-anything" },
-    title: "Auto Layout Anything | Figma Plugin for Clean Auto Layout",
+    title: "Unmess | Smart Auto Layout for Figma",
     description:
-      "A Figma plugin that turns loose frames, groups and layers into clean Auto Layout with rows, grids, real names and spacing on your scale. 3 free frames a day, or $19 once for unlimited.",
+      "Unmess is a local, deterministic reconstruction engine for Figma. It turns loose layers into responsive Auto Layout, recognizes repeated patterns, and protects visual fidelity. 3 free frames a day, or $19 once for unlimited.",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "SoftwareApplication",
-    app: { name: "Auto Layout Anything", price: "19" },
+    app: { name: "Unmess", price: "19" },
   },
   {
-    path: "/auto-layout-anything/terms",
+    path: "/unmess/terms",
     route: { page: "ala-terms" },
-    title: "Terms of Service | Auto Layout Anything",
-    description: "The terms you agree to when you use Auto Layout Anything or buy a Pro license.",
+    title: "Terms of Service | Unmess",
+    description: "The terms you agree to when you use Unmess or buy a Pro license.",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "WebPage",
   },
   {
-    path: "/auto-layout-anything/privacy",
+    path: "/unmess/privacy",
     route: { page: "ala-privacy" },
-    title: "Privacy Policy | Auto Layout Anything",
-    description: "What Auto Layout Anything stores, what it sends, and what it never touches.",
+    title: "Privacy Policy | Unmess",
+    description: "What Unmess stores, what it sends, and what it never touches.",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "WebPage",
   },
   {
-    path: "/auto-layout-anything/refunds",
+    path: "/unmess/refunds",
     route: { page: "ala-refunds" },
-    title: "Refund and Cancellation Policy | Auto Layout Anything",
-    description: "How to get a refund for an Auto Layout Anything Pro license, and how cancellation works.",
+    title: "Refund and Cancellation Policy | Unmess",
+    description: "How to get a refund for an Unmess Pro license, and how cancellation works.",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "WebPage",
   },
   {
-    path: "/auto-layout-anything/support",
+    path: "/unmess/support",
     route: { page: "ala-support" },
-    title: "Support and Contact | Auto Layout Anything",
-    description: "Get help with Auto Layout Anything, your license key, or a payment.",
+    title: "Support and Contact | Unmess",
+    description: "Get help with Unmess, your license key, or a payment.",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "WebPage",
   },
@@ -139,7 +139,14 @@ export const NOT_FOUND: PageMeta = {
 };
 
 /** Old URLs that should land somewhere else. */
-export const REDIRECTS: Record<string, string> = { "/ai-stylist": "/aistylist" };
+export const REDIRECTS: Record<string, string> = {
+  "/ai-stylist": "/aistylist",
+  "/auto-layout-anything": "/unmess",
+  "/auto-layout-anything/terms": "/unmess/terms",
+  "/auto-layout-anything/privacy": "/unmess/privacy",
+  "/auto-layout-anything/refunds": "/unmess/refunds",
+  "/auto-layout-anything/support": "/unmess/support",
+};
 
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p).toLowerCase();
 

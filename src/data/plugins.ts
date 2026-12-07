@@ -31,13 +31,14 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
   },
   {
     id: "autolayout-anything",
-    name: "Auto Layout Anything",
+    name: "Unmess",
     kind: "Figma Plugin",
     status: "In Development",
-    tagline: "Select flat frames or messy groups in Figma and rebuild them cleanly in one click.",
+    tagline: "Select flat frames or messy groups in Figma and rebuild them into clean Auto Layout.",
     description:
-      "Brings the same deterministic layout engine to frames already inside your Figma canvas. Detects rows, columns, and native grids, snaps spacing to a 4/8px scale, and renames generic layers automatically.",
+      "A local, deterministic reconstruction engine for frames already inside Figma. Detects rows, columns, and native grids, snaps spacing to your file's scale, and renames generic layers automatically.",
     chips: ["Row & grid detection", "4/8px snapping", "Semantic renaming", "Runs locally"],
+    icon: "/assets/unmess/icon.png",
     hasDedicatedPage: true,
   },
   {
