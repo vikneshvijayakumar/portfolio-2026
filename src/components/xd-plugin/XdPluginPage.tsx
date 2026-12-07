@@ -73,13 +73,6 @@ const TRUST = ["Free Forever", "No Sign-up", "No Artboard Limit", "No Network Ac
 
 /* ---------- Data from the README, listing and a real 429-artboard import ---------- */
 
-const RENAMES = [
-  ["Group 45", "Card"],
-  ["Path 354", "Icon"],
-  ["Group 12", "Button"],
-  ["Rectangle 8", "Divider"],
-] as const;
-
 /* Competitor facts as each vendor lists them on its own site, checked 28 Nov 2026.
    "na" = the vendor's site doesn't say. Update COMPARED_ON when re-checking. */
 const COMPARED_ON = "28 Nov 2026";
@@ -196,6 +189,10 @@ const FAQ = [
     a: "They still get Auto Layout. The engine splits flat screens into rows, columns and native grids by position, keeping close layers together, like a label and the field under it.",
   },
   {
+    q: "What Are Minimal and Smart?",
+    a: "Two Auto Layout levels. Minimal adds it only where the layout is obvious and never moves a layer more than 2px. Smart goes all the way, with fill and hug, grids and tables.",
+  },
+  {
     q: "Does It Work in Figma Slides?",
     a: "Yes. Drop an XD deck into Figma Slides and the plugin scales every slide to 1920 × 1080.",
   },
@@ -206,46 +203,6 @@ const FAQ = [
 ];
 
 /* ---------- Small pieces ---------- */
-
-function RenameTicker() {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI((n) => (n + 1) % RENAMES.length), 2200);
-    return () => clearInterval(t);
-  }, [reduce]);
-  const [from, to] = RENAMES[i];
-  return (
-    <div className="flex items-center gap-3 font-mono text-xs leading-[1.6]">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={from}
-          initial={{ opacity: 0, y: MOTION.travel }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -MOTION.travel }}
-          transition={{ duration: MOTION.fast }}
-          className="rounded-lg bg-zinc-100 px-3 py-1 text-zinc-500 line-through dark:bg-zinc-800"
-        >
-          {from}
-        </motion.span>
-      </AnimatePresence>
-      <ArrowRight className="h-4 w-4 text-zinc-400" />
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={to}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.9 }}
-          transition={MOTION.spring}
-          className="rounded-lg bg-sky-500 px-3 py-1 font-semibold text-white"
-        >
-          {to}
-        </motion.span>
-      </AnimatePresence>
-    </div>
-  );
-}
 
 function FeatureCard({
   icon: Icon,
@@ -319,7 +276,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             className="inline-flex h-10 items-center gap-2 rounded-full bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span className="font-mono">0:47</span>
+            <span className="font-mono">1:00</span>
           </button>
           <button
             type="button"
@@ -619,7 +576,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 className="lg:col-span-2"
                 icon={Minus}
                 title="Spacing That Keeps Its Hierarchy"
-                body="Gaps snap to a 4/8 scale, and an outer gap never ends up tighter than an inner one."
+                body="Spacing stays exact unless you turn on Snap to File Grid, which follows the rhythm your file already uses. An outer gap never ends up tighter than an inner one."
                 visual={
                   <div className="flex flex-wrap gap-2">
                     {["17 → 16", "13 / 17 → 12 / 16", "31.2 → 31"].map((g) => (
@@ -631,9 +588,16 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               <FeatureCard
                 className="lg:col-span-2"
                 icon={Type}
-                title="Names That Mean Something"
-                body="Generic layers become Card, Row, Stack, Button, Field, Icon or Divider. Names you set in XD stay."
-                visual={<RenameTicker />}
+                title="Your Layer Names Stay Yours"
+                body="Names you set in XD come through untouched. The frames the plugin adds get plain names like Stack, Row and List."
+                visual={
+                  <div className="flex flex-wrap items-center gap-2">
+                    {["Recently played", "Quick Play", "Deep Focus"].map((n) => (
+                      <span key={n} className={chip}>{n}</span>
+                    ))}
+                    <span className="rounded-lg bg-violet-500 px-3 py-1 font-mono text-xs font-semibold leading-[1.6] text-white">+ Stack</span>
+                  </div>
+                }
               />
               <FeatureCard
                 className="lg:col-span-4"
@@ -668,7 +632,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 className="lg:col-span-3"
                 icon={MousePointerClick}
                 title="Prototypes That Still Click"
-                body="Tap, drag, hover, time and keyboard triggers. Go to, overlay and back. Dissolve, slide, push and Smart Animate, with duration and easing. Flow starting points too."
+                body="Tap, drag, hover, time and keyboard triggers. Go to, overlay and back. Dissolve, slide, push and Smart Animate, with duration and easing. Flow starting points too. Layers that match across Smart Animate screens keep their names and nesting, so Figma moves them instead of crossfading."
                 visual={
                   <div className="flex flex-wrap gap-2">
                     {["On Tap", "While Hovering", "After Delay", "Smart Animate"].map((s) => (
@@ -709,8 +673,8 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
 
             <dl className="mt-8 sm:mt-12 grid grid-cols-2 gap-8 border-y border-white/10 py-8 lg:grid-cols-4">
               {[
-                { v: <CountUp to={10284} />, l: "Auto Layout Frames" },
-                { v: <CountUp to={134} />, l: "Components, With 2,944 Instances" },
+                { v: <CountUp to={11617} />, l: "Auto Layout Frames" },
+                { v: <CountUp to={151} />, l: "Components, With 4,238 Instances" },
                 { v: <CountUp to={46} />, l: "Variables and Styles" },
                 { v: <CountUp to={336} />, l: "Prototype Links" },
               ].map((s) => (
@@ -736,10 +700,10 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               </button>
               <div className="flex flex-col gap-4 lg:col-span-4">
                 {[
-                  { k: "22:34", t: "From drop to done, for all 429 artboards." },
-                  { k: "262 MB → 44 MB", t: "XD data reaching Figma for IBM's Carbon design system." },
-                  { k: "0 of 1,256", t: "Layers moved more than 1px in the exact-mode test." },
-                  { k: "1,071", t: "Omitted layers kept hidden on live instances instead of detaching." },
+                  { k: "19:02", t: "From drop to done, for all 429 artboards." },
+                  { k: "38,270", t: "Redundant wrapper layers cleaned up." },
+                  { k: "9,615", t: "Fills and strokes linked to color variables." },
+                  { k: "17", t: "Repeat grids rebuilt as lists or grids." },
                 ].map((f) => (
                   <div key={f.k} className="rounded-card bg-white/5 p-4 ring-1 ring-white/10">
                     <div className="font-mono text-xl font-semibold leading-[1.5] text-sky-300">{f.k}</div>

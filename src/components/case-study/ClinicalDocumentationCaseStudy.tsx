@@ -347,6 +347,24 @@ function Beam({ delay }: { delay: number }) {
   );
 }
 
+/** Mobile only: the same split, top to bottom, into two side by side columns. */
+function MobileFork({ merge = false, delay }: { merge?: boolean; delay: number }) {
+  const reduce = useReducedMotion();
+  const paths = merge ? ["M25 0 C25 16 50 16 50 32", "M75 0 C75 16 50 16 50 32"] : ["M50 0 C50 16 25 16 25 32", "M50 0 C50 16 75 16 75 32"];
+  return (
+    <svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" className="h-8 w-full lg:hidden">
+      {paths.map((d) => (
+        <g key={d}>
+          <path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-zinc-300 dark:stroke-zinc-700" strokeWidth={1} />
+          {!reduce && (
+            <motion.path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-emerald-500" strokeWidth={1.5} pathLength={1} strokeDasharray="0.25 1" initial={{ strokeDashoffset: 0.25 }} animate={{ strokeDashoffset: -1 }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay, repeatDelay: 0.6 }} />
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Desktop only: one line splitting into two (speech to AI and NLP), or two merging into one (into human in the loop). */
 function Fork({ merge = false, delay }: { merge?: boolean; delay: number }) {
   const reduce = useReducedMotion();
@@ -381,16 +399,19 @@ function PipeNode({
   title,
   desc,
   tone = "base",
+  stack = false,
 }: {
   icon: typeof Mic;
   title: string;
   desc: string;
   tone?: "base" | "warn" | "done";
+  stack?: boolean;
 }) {
   return (
     <div
       className={cn(
         "flex w-full items-center gap-3 rounded-card bg-white p-4 shadow-[0_8px_24px_rgba(15,21,36,0.06)] ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
+        stack && "flex-col items-start gap-2",
         tone === "warn"
           ? "ring-amber-300 dark:ring-amber-500/40"
           : tone === "done"
@@ -431,15 +452,16 @@ function Pipeline() {
             {i > 0 && !("split" in n) && !("split" in PIPELINE[i - 1]) && <Beam delay={i * 0.45} />}
             {"split" in n ? (
               <div className="flex flex-col lg:flex-row lg:items-stretch">
-                <div className="lg:hidden"><Beam delay={i * 0.45} /></div>
+                <MobileFork delay={i * 0.45} />
                 <Fork delay={i * 0.45} />
-                <div className="flex flex-col justify-center gap-3">
+                {/* side by side on mobile, stacked on desktop */}
+                <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:justify-center">
                   {n.split.map((s) => (
-                    <PipeNode key={s.title} icon={s.icon} title={s.title} desc={s.desc} />
+                    <PipeNode key={s.title} icon={s.icon} title={s.title} desc={s.desc} stack />
                   ))}
                 </div>
                 <Fork merge delay={(i + 1) * 0.45} />
-                <div className="lg:hidden"><Beam delay={(i + 1) * 0.45} /></div>
+                <MobileFork merge delay={(i + 1) * 0.45} />
               </div>
             ) : (
               <PipeNode icon={n.icon} title={n.title} desc={n.desc} tone={"tone" in n ? n.tone : "base"} />
@@ -933,23 +955,24 @@ function DeviceMorph() {
       <div ref={wrapRef} className={cn("relative overflow-hidden", DEVICE_STAGE)} style={{ height: DM_STAGE.h * s + DM_BAR }}>
         <div className="absolute left-1/2 top-0 flex origin-top items-center justify-center" style={{ width: DM_STAGE.w, height: DM_STAGE.h, transform: `translateX(-50%) scale(${s})` }}>
           {/* device */}
-          <motion.div layout transition={spring} className={cn("relative", DEVICE_BEZEL)} style={{ width: d.w, height: d.h, borderRadius: d.r, padding: d.bez }}>
-            <motion.div layout transition={spring} className={cn("flex h-full w-full flex-col overflow-hidden bg-[#fbfbfe] font-[Inter,ui-sans-serif,system-ui] text-[#302d59]", DEVICE_SCREEN)} style={{ borderRadius: d.r - d.bez + 2 }}>
+          {/* size animates directly, not with projection, which breaks inside the scaled stage on phones */}
+          <motion.div initial={false} animate={{ width: d.w, height: d.h, borderRadius: d.r, padding: d.bez }} transition={spring} className={cn("relative", DEVICE_BEZEL)}>
+            <motion.div initial={false} animate={{ borderRadius: d.r - d.bez + 2 }} transition={spring} className={cn("flex h-full w-full flex-col overflow-hidden bg-[#fbfbfe] font-[Inter,ui-sans-serif,system-ui] text-[#302d59]", DEVICE_SCREEN)}>
               {/* header */}
-              <motion.div layout transition={spring} className={cn("shrink-0 transition-colors duration-500", phone ? "bg-[#2f2a6b] text-white" : "bg-white")}>
-                <motion.div layout transition={spring} className="flex h-10 items-center justify-between px-4">
-                  <motion.span layout transition={spring} className="flex items-center gap-1.5 text-[12px] font-semibold">
+              <motion.div transition={spring} className={cn("shrink-0 transition-colors duration-500", phone ? "bg-[#2f2a6b] text-white" : "bg-white")}>
+                <motion.div transition={spring} className="flex h-10 items-center justify-between px-4">
+                  <motion.span transition={spring} className="flex items-center gap-1.5 text-[12px] font-semibold">
                     <ShLogo className="h-3.5 w-3.5" />
                     Stanley Hospitals
                   </motion.span>
-                  <motion.span layout transition={spring} className={cn("flex items-center gap-3 text-[10px]", phone ? "text-white/80" : "text-[#9e9cb8]")}>
+                  <motion.span transition={spring} className={cn("flex items-center gap-3 text-[10px]", phone ? "text-white/80" : "text-[#9e9cb8]")}>
                     <b className={phone ? "text-white" : "text-[#302d59]"}>En</b>
                     Help
                   </motion.span>
                 </motion.div>
                 <AnimatePresence initial={false} mode="wait">
                   {phone ? (
-                    <motion.div key="ph" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="flex flex-col items-center pb-4 pt-1">
+                    <motion.div key="ph" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="flex flex-col items-center pb-4 pt-1">
                       <span className="flex items-center gap-3">
                         <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
                         <span className="h-3 w-3 rounded-full border-2 border-[#9d97ff]" />
@@ -958,7 +981,7 @@ function DeviceMorph() {
                       <span className="mt-1.5 text-[10px]">Personal Information</span>
                     </motion.div>
                   ) : (
-                    <motion.div key="tb" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={cn("grid border-y border-[#ecebf3]", desk ? "grid-cols-[minmax(0,2fr)_minmax(0,5fr)]" : "grid-cols-2")}>
+                    <motion.div key="tb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={cn("grid border-y border-[#ecebf3]", desk ? "grid-cols-[minmax(0,2fr)_minmax(0,5fr)]" : "grid-cols-2")}>
                       <span className="flex items-center gap-2.5 border-r border-[#ecebf3] px-4 py-2.5">
                         <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#dcdae8] text-[11px] font-medium">JQ</span>
                         <span className="min-w-0 leading-tight">
@@ -979,14 +1002,14 @@ function DeviceMorph() {
                 </AnimatePresence>
               </motion.div>
               {/* question, centered in the space between header and footer */}
-              <motion.div layout transition={spring} className={cn("flex flex-1 items-center justify-center", phone ? "rounded-t-[18px] bg-[#fbfbfe] px-5" : "px-8")}>
-                <motion.div layout transition={spring} className={desk ? "max-w-[460px]" : "max-w-[320px]"}>
-                  <motion.div layout="position" transition={spring} className="text-[14px] leading-[1.4]">
+              <motion.div transition={spring} className={cn("flex flex-1 items-center justify-center", phone ? "rounded-t-[18px] bg-[#fbfbfe] px-5" : "px-8")}>
+                <motion.div transition={spring} className={desk ? "max-w-[460px]" : "max-w-[320px]"}>
+                  <motion.div transition={spring} className="text-[14px] leading-[1.4]">
                     Have you ever consumed any of the following substances?
                   </motion.div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {["Cigarette / Cigar", "Alcohol", "None of these"].map((c, n) => (
-                      <motion.span key={c} layout="position" transition={spring} className={cn("inline-flex h-7 items-center rounded-[3px] border px-2.5 text-[11px]", n === 2 ? "border-[#7167f1] bg-[#7167f1] text-white" : "border-[#e4e2ee] bg-white")}>
+                      <motion.span key={c} transition={spring} className={cn("inline-flex h-7 items-center rounded-[3px] border px-2.5 text-[11px]", n === 2 ? "border-[#7167f1] bg-[#7167f1] text-white" : "border-[#e4e2ee] bg-white")}>
                         {c}
                       </motion.span>
                     ))}
@@ -994,21 +1017,21 @@ function DeviceMorph() {
                 </motion.div>
               </motion.div>
               {/* footer */}
-              <motion.div layout transition={spring} className="shrink-0 border-t border-[#ecebf3] bg-white px-4 py-2.5 text-[10px] font-semibold">
+              <motion.div transition={spring} className="shrink-0 border-t border-[#ecebf3] bg-white px-4 py-2.5 text-[10px] font-semibold">
                 <AnimatePresence initial={false}>
                   {phone && (
-                    <motion.div key="links" layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex justify-center gap-4 overflow-hidden pb-2 text-[#6e6b8f]">
+                    <motion.div key="links" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex justify-center gap-4 overflow-hidden pb-2 text-[#6e6b8f]">
                       <span>Restart</span>
                       <span>Save Progress</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
-                <motion.div layout transition={spring} className="flex items-center justify-between gap-2">
-                  {!phone && <motion.span layout transition={spring} className="inline-flex h-6 items-center rounded-[3px] bg-[#a09db5] px-2.5 text-white">Restart</motion.span>}
-                  <motion.span layout transition={spring} className={cn("flex items-center gap-2", phone && "w-full justify-between")}>
-                    {!phone && <motion.span layout transition={spring} className="px-1">Save Progress</motion.span>}
-                    <motion.span layout transition={spring} className="inline-flex h-6 items-center rounded-[3px] bg-[#a09db5] px-2.5 text-white">Previous</motion.span>
-                    <motion.span layout transition={spring} className="inline-flex h-6 items-center rounded-[3px] bg-[#7167f1] px-3 text-white">Next</motion.span>
+                <motion.div transition={spring} className="flex items-center justify-between gap-2">
+                  {!phone && <motion.span transition={spring} className="inline-flex h-6 items-center rounded-[3px] bg-[#a09db5] px-2.5 text-white">Restart</motion.span>}
+                  <motion.span transition={spring} className={cn("flex items-center gap-2", phone && "w-full justify-between")}>
+                    {!phone && <motion.span transition={spring} className="px-1">Save Progress</motion.span>}
+                    <motion.span transition={spring} className="inline-flex h-6 items-center rounded-[3px] bg-[#a09db5] px-2.5 text-white">Previous</motion.span>
+                    <motion.span transition={spring} className="inline-flex h-6 items-center rounded-[3px] bg-[#7167f1] px-3 text-white">Next</motion.span>
                   </motion.span>
                 </motion.div>
               </motion.div>

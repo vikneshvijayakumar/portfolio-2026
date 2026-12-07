@@ -23,12 +23,12 @@ import {
 /* Policy pages Dodo Payments checks before approving the store: terms, privacy, refunds, contact. */
 
 const mail = (
-  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-violet-600 underline-offset-4 hover:underline dark:text-violet-400">
+  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
     {SUPPORT_EMAIL}
   </a>
 );
 const ext = (href: string, label: string) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-violet-600 underline-offset-4 hover:underline dark:text-violet-400">
+  <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
     {label}
   </a>
 );
@@ -96,8 +96,8 @@ const TERMS: Doc = {
       h: "Refunds",
       body: (
         <p>
-          Pro purchases are final, except for billing mistakes and keys that never work. The details are in the{" "}
-          <a href={`${BASE}/refunds`} className="font-medium text-violet-600 underline-offset-4 hover:underline dark:text-violet-400">Refund and Cancellation Policy</a>.
+          Pro license sales are final because every feature is available to test on the free plan ({FREE_PER_DAY} frames a day). Exceptions for duplicate charges or billing errors are covered in the{" "}
+          <a href={`${BASE}/refunds`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">Refund and Cancellation Policy</a>.
         </p>
       ),
     },
@@ -227,22 +227,31 @@ const REFUNDS: Doc = {
   title: "Refund and Cancellation Policy",
   intro: (
     <p>
-      You can use every feature on the free plan, {FREE_PER_DAY} frames a day, before you pay anything. Because of that, Pro purchases are final and I don't offer refunds for a change of mind. The exceptions are below.
+      All Pro license sales are final. Every feature of {ALA_NAME} is unlocked on the free plan for {FREE_PER_DAY} frames every day, so please test it on your real Figma files before buying.
     </p>
   ),
   sections: [
     {
-      h: "When I Do Refund",
+      h: "All Sales Are Final",
       body: (
         <>
-          <p>I'll refund the full amount, including any tax charged, if:</p>
-          <ul>
-            <li>You were charged more than once for the same license.</li>
-            <li>Your key never activated and I can't fix it for you.</li>
-          </ul>
           <p>
-            Email {mail} with the email address you paid with, or your order ID from the receipt. The refund goes through Dodo Payments back to the card or account you paid with, and usually shows up in 5 to 10 business days, depending on your bank. Once refunded, the license key is deactivated.
+            Because {ALA_NAME} is a digital license key delivered immediately and you can test the full feature set for free every day, purchases are non-refundable once completed.
           </p>
+          <p>
+            Nothing in this policy limits consumer refund rights that cannot be waived under the laws where you live.
+          </p>
+        </>
+      ),
+    },
+    {
+      h: "Exceptions",
+      body: (
+        <>
+          <p>
+            Email {mail} with the email address you paid with or your order ID if you were charged twice, hit a billing error, or the plugin stopped working due to a technical issue on my side that I cannot fix. I will review it and issue a refund through Dodo Payments within 2 business days (usually appearing in 5 to 10 business days, depending on your bank).
+          </p>
+          <p>When a refund is issued, the associated license key is deactivated.</p>
         </>
       ),
     },
@@ -255,12 +264,8 @@ const REFUNDS: Doc = {
       ),
     },
     {
-      h: "Your Rights Under Law",
-      body: <p>Nothing here limits a refund right you have under the consumer law where you live.</p>,
-    },
-    {
       h: "Before a Chargeback",
-      body: <p>Please email me first. If something went wrong on my side, I'll sort it out faster than a dispute through your bank would.</p>,
+      body: <p>Please email me first. A refund is faster for you than a dispute through your bank, and I'll never argue with a fair request.</p>,
     },
     { h: "Free Plan", body: <p>The free plan has no payment, so there's nothing to refund.</p> },
   ],
@@ -280,7 +285,7 @@ const SUPPORT: Doc = {
       body: (
         <>
           <p className="!mt-0">
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-base font-semibold leading-[1.6] text-white no-underline transition-colors hover:bg-violet-500">
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex items-center gap-2 rounded-full bg-lime-700 px-6 py-3 text-base font-semibold leading-[1.6] text-white no-underline transition-colors hover:bg-lime-600">
               <Mail className="h-4 w-4" />
               {SUPPORT_EMAIL}
             </a>
@@ -321,7 +326,7 @@ const SUPPORT: Doc = {
             ["Email", SUPPORT_EMAIL],
             ["Price", `Free plan, or Pro for ${PRICE} USD paid once`],
             ["Payments", "Dodo Payments, merchant of record"],
-            ["Website", "viknesh.me/auto-layout-anything"],
+            ["Website", "viknesh.me/unmess"],
           ].map(([k, v]) => (
             <div key={k} className="contents">
               <dt className="font-medium text-zinc-950 dark:text-zinc-50">{k}</dt>

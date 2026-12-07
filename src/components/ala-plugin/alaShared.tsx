@@ -6,7 +6,7 @@ import { GLASS } from "../shared/primitives";
 import { cn } from "../../lib/utils";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
-export const ALA_NAME = "Auto Layout Anything";
+export const ALA_NAME = "Unmess";
 export const PRICE = "$19";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
@@ -16,11 +16,11 @@ export const CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0NtH23nUD
 /** Flip to true and fill in the Community URL once Figma approves the plugin. Until then the Buy Pro buttons are hidden. */
 export const ALA_LIVE = false;
 export const ALA_COMMUNITY_URL = "";
-export const LEGAL_UPDATED = "December 3, 2026";
+export const LEGAL_UPDATED = "December 6, 2026";
 export const SELLER = PROFILE.name;
 export const SELLER_LOCATION = "Chennai, Tamil Nadu, India";
 
-export const BASE = "/auto-layout-anything";
+export const BASE = "/unmess";
 export const LEGAL_LINKS = [
   { href: `${BASE}#pricing`, label: "Pricing" },
   { href: `${BASE}/terms`, label: "Terms of Service" },
@@ -63,9 +63,9 @@ export function AppLink({
   );
 }
 
-/** The plugin's icon (icon.png from the plugin folder). The earlier drawn version is in public/assets/auto-layout-anything/icon-concept.svg. */
+/** The Unmess mark is shared by the plugin and website. */
 export function AlaMark({ className }: { className?: string }) {
-  return <img src="/assets/auto-layout-anything/icon.png" alt="" width={128} height={128} className={cn("rounded-[22%]", className)} />;
+  return <img src="/assets/unmess/icon.png" alt="" width={512} height={512} className={cn("rounded-[22%]", className)} />;
 }
 
 export function AlaTopBar({
@@ -128,7 +128,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           </p>
           <p className="mt-2">
             Questions or problems:{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-sky-300 underline-offset-4 hover:underline">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-300 underline-offset-4 hover:underline">
               {SUPPORT_EMAIL}
             </a>
           </p>

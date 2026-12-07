@@ -24,6 +24,11 @@ export const SWAP = {
   transition: { duration: MOTION.fast, ease: MOTION.ease },
 };
 
-// One trigger line for the whole site: an element is "reached" when its top crosses 40% of the viewport.
+// Which chapter is "active": the one whose top has crossed 40% of the viewport.
 export const TRIGGER_LINE = 0.4;
 export const TRIGGER_ROOT_MARGIN = `-${TRIGGER_LINE * 100}% 0px -${100 - TRIGGER_LINE * 100}% 0px`;
+
+// When something plays (count-ups, reveals, the form fill): its top crosses 85% of the viewport,
+// so it starts while it's fully in view, not as it scrolls off the top on a short phone screen.
+export const REVEAL_LINE = 0.85;
+export const REVEAL_ROOT_MARGIN: `0px 0px ${number}% 0px` = `0px 0px ${-Math.round((1 - REVEAL_LINE) * 100)}% 0px`;
