@@ -33,7 +33,7 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     id: "autolayout-anything",
     name: "Unmess",
     kind: "Figma Plugin",
-    status: "In Development",
+    status: "Released",
     tagline: "Select flat frames or messy groups in Figma and rebuild them into clean Auto Layout.",
     description:
       "A local, deterministic reconstruction engine for frames already inside Figma. Detects rows, columns, and native grids, snaps spacing to your file's scale, and renames generic layers automatically.",
