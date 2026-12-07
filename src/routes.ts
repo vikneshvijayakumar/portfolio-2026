@@ -78,12 +78,12 @@ export const PAGES: PageMeta[] = [
   {
     path: "/xd-to-figma",
     route: { page: "xd-to-figma" },
-    title: "XD to Figma - Import & Rebuild | Free Figma Plugin",
+    title: "XD Converter - Import & Rebuild | Free Figma Plugin",
     description:
       "A free, local-first Figma plugin that converts Adobe XD files into nested Auto Layout, native grids, component variants and variables. No artboard limits.",
     ogImage: "/og/xd-to-figma.jpg",
     schema: "SoftwareApplication",
-    app: { name: "XD to Figma - Import & Rebuild", price: "0" },
+    app: { name: "XD Converter - Import & Rebuild", price: "0" },
   },
   {
     path: "/unmess",

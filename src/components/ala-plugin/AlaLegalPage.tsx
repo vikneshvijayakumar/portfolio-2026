@@ -105,7 +105,7 @@ const TERMS: Doc = {
       h: "Changes and Availability",
       body: (
         <p>
-          The plugin runs on Figma's plugin platform, which Figma can change at any time. I update the plugin to keep up, but I can't promise every feature will keep working after a change on Figma's side. If I ever stop selling the plugin, I'll tell Pro buyers by email first, where I can.
+          The plugin is built on Figma's official Plugin API and is maintained on a reasonable-effort basis for compatibility with Figma updates. A one-time Pro license does not include a guarantee of lifetime updates or perpetual availability if Figma discontinues or materially changes its plugin platform. If I ever stop maintaining or selling the plugin, I will notify Pro buyers by email in advance where possible.
         </p>
       ),
     },

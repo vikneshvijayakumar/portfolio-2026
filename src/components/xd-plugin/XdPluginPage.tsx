@@ -748,7 +748,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 </div>
                 <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-300 sm:text-base sm:leading-[1.6]">
 {`{
-  "name": "XD to Figma - Import & Rebuild",
+  "name": "XD Converter - Import & Rebuild",
   "editorType": ["figma", "slides"],
   `}<span className="rounded bg-emerald-500/15 px-1 text-emerald-300">{`"networkAccess": {
     "allowedDomains": ["none"]

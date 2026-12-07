@@ -61,7 +61,7 @@ export interface AboutChapter {
 }
 
 /** Official plugin name, as listed on Figma Community. Use this everywhere. */
-export const PLUGIN_NAME = "XD to Figma - Import & Rebuild";
+export const PLUGIN_NAME = "XD Converter - Import & Rebuild";
 
 export const PROFILE = {
   name: "Viknesh Vijayakumar",
@@ -220,7 +220,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       "Built and shipped a free, local-first Figma plugin with zero artboard limits. Converts Adobe XD files into nested Auto Layout, native grids, linked component variants, variables, and Smart Animate prototypes.",
     highlights: [
-      "Deterministic layout engine with Minimal, Balanced, and Full Auto Layout modes",
+      "Deterministic layout engine with Minimal and Smart Auto Layout modes",
       "Full design system mode: variants, component properties, variables, and theme modes",
       "Zero network calls enforced by Figma: safe for enterprise and NDA workflows",
     ],
