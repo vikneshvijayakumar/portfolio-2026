@@ -16,7 +16,7 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
     <main className="min-h-screen bg-white px-4 py-16 sm:py-24 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 sm:px-6">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
         <BrandMark className="h-7" />
-        <h1 className="text-3xl font-semibold leading-[1.3] sm:text-4xl">This page doesn't exist</h1>
+        <h1 className="text-3xl font-semibold leading-[1.3] sm:text-4xl">This Page Doesn't Exist</h1>
         <p className="max-w-md text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
           The link may be old or mistyped. Here's my work instead.
         </p>
@@ -29,7 +29,7 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
           className="inline-flex h-12 items-center gap-2 rounded-full bg-zinc-950 px-6 text-base font-semibold text-white dark:bg-white dark:text-zinc-950"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to home
+          Back to Home
         </a>
       </div>
 

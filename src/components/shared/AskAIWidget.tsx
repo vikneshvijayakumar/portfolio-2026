@@ -121,7 +121,7 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
             <Copy className="h-3.5 w-3.5" />
           )}
           <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-zinc-800 opacity-0 shadow-sm transition-all group-hover:-translate-y-0.5 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-            {copied ? "Copied prompt" : "Copy prompt"}
+            {copied ? "Copied Prompt" : "Copy Prompt"}
           </span>
         </button>
       </div>

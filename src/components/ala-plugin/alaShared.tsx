@@ -88,14 +88,25 @@ export function AlaTopBar({
             <ArrowLeft className="h-3.5 w-3.5" />
             <BrandMark className="h-4 text-white" />
           </button>
-          <AppLink
-            href={BASE}
-            onNavigatePath={onNavigatePath}
-            className="hidden items-center gap-2 whitespace-nowrap text-xs font-semibold leading-[1.6] text-white sm:flex lg:hidden xl:flex"
-          >
-            <AlaMark className="h-4 w-4" />
-            {ALA_NAME}
-          </AppLink>
+          <nav aria-label="Plugins" className="hidden items-center gap-1 sm:flex">
+            <AppLink
+              href={BASE}
+              onNavigatePath={onNavigatePath}
+              aria-current="page"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-white"
+            >
+              <AlaMark className="h-3.5 w-3.5" />
+              {ALA_NAME}
+            </AppLink>
+            <AppLink
+              href="/xd-to-figma"
+              onNavigatePath={onNavigatePath}
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium leading-[1.6] text-zinc-400 transition-colors hover:bg-white/8 hover:text-white"
+            >
+              <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
+              XD to Figma
+            </AppLink>
+          </nav>
         </div>
         <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
           <button
@@ -145,6 +156,10 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-4 lg:justify-end">
             <span>© 2026 {SELLER}</span>
+            <AppLink href="/xd-to-figma" onNavigatePath={onNavigatePath} className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition-colors hover:text-white">
+              <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
+              XD to Figma
+            </AppLink>
             <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-white">
               <ArrowLeft className="h-3 w-3" />
               Back to Portfolio

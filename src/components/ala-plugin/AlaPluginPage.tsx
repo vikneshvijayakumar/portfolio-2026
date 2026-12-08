@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   Circle,
   Columns3,
   Component,
@@ -48,7 +49,7 @@ import {
 
 const SECTIONS = [
   { id: "layers", label: "Layers" },
-  { id: "how", label: "How it works" },
+  { id: "how", label: "How It Works" },
   { id: "features", label: "Features" },
   { id: "privacy", label: "Privacy" },
   { id: "pricing", label: "Pricing" },
@@ -57,10 +58,10 @@ const SECTIONS = [
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
 const TRUST = [
-  "100% local in Figma",
-  "Deterministic engine",
-  "Works offline",
-  "Single-step undo",
+  "100% Local in Figma",
+  "Deterministic Engine",
+  "Works Offline",
+  "Single-Step Undo",
 ];
 
 const chip =
@@ -168,12 +169,12 @@ const HERO_LAYERS_AFTER: Layer[] = [
   { name: "Row", depth: 1, kind: "cols" },
   { name: "Card", depth: 2, kind: "rows" },
   { name: "Card", depth: 2, kind: "rows" },
-  { name: "Follow", depth: 1, kind: "cols", tag: "Name kept", toneTag: "kept" },
+  { name: "Follow", depth: 1, kind: "cols", tag: "Name Kept", toneTag: "kept" },
 ];
 
 /* Distinct screen comparison for the Layers section: Figma Shift+A vs. Unmess on a full settings screen. */
 const SHIFT_A_LAYERS: Layer[] = [
-  { name: "Frame 14", depth: 0, kind: "rows", tag: "1 flat stack", toneTag: "muted" },
+  { name: "Frame 14", depth: 0, kind: "rows", tag: "1 Flat Stack", toneTag: "muted" },
   { name: "Top Bar", depth: 1, kind: "group" },
   { name: "Rectangle 8", depth: 1, kind: "frame" },
   { name: "Group 12", depth: 1, kind: "group" },
@@ -187,15 +188,15 @@ const SHIFT_A_LAYERS: Layer[] = [
 
 const UNMESS_SCREEN_LAYERS: Layer[] = [
   { name: "Settings", depth: 0, kind: "rows", tag: "Fill / Hug", toneTag: "lime" },
-  { name: "Top Bar", depth: 1, kind: "cols", tag: "Name kept", toneTag: "kept" },
+  { name: "Top Bar", depth: 1, kind: "cols", tag: "Name Kept", toneTag: "kept" },
   { name: "Body", depth: 1, kind: "cols" },
   { name: "Sidebar", depth: 2, kind: "rows" },
   { name: "Main", depth: 2, kind: "rows" },
   { name: "Metric Grid", depth: 3, kind: "grid", tag: "2 × 2 Grid", toneTag: "lime" },
-  { name: "Plan List", depth: 3, kind: "rows", tag: "3 matched rows", toneTag: "lime" },
+  { name: "Plan List", depth: 3, kind: "rows", tag: "3 Matched Rows", toneTag: "lime" },
   { name: "List Item", depth: 4, kind: "cols" },
   { name: "List Item", depth: 4, kind: "cols" },
-  { name: "Footer Bar", depth: 1, kind: "cols", tag: "Name kept", toneTag: "kept" },
+  { name: "Footer Bar", depth: 1, kind: "cols", tag: "Name Kept", toneTag: "kept" },
 ];
 
 const LAYER_ICON: Record<LayerKind, typeof Hash> = {
@@ -208,27 +209,49 @@ const LAYER_ICON: Record<LayerKind, typeof Hash> = {
   grid: Grid2x2,
 };
 
-function LayerList({ layers, tone }: { layers: Layer[]; tone: "before" | "after" }) {
+function LayerList({ layers, tone, selectedRoot = true }: { layers: Layer[]; tone: "before" | "after"; selectedRoot?: boolean }) {
   return (
-    <ul className="space-y-0.5 font-mono text-xs leading-[1.6]">
+    <ul className="space-y-px text-[11.5px] leading-[1.35]">
       {layers.map((l, i) => {
         const Icon = LAYER_ICON[l.kind];
+        const hasChildren = i + 1 < layers.length && layers[i + 1].depth > l.depth;
+        const isRoot = i === 0 && selectedRoot;
+        const inSelection = selectedRoot && i > 0;
         const al = l.kind === "rows" || l.kind === "cols" || l.kind === "grid";
         return (
           <li
             key={`${l.name}-${i}`}
-            className="flex items-center gap-2 rounded-md px-2 py-1 text-zinc-700 dark:text-zinc-300"
-            style={{ paddingLeft: 8 + l.depth * 16 }}
+            className={cn(
+              "relative flex h-7 items-center gap-1.5 rounded-[5px] pr-2 transition-colors",
+              isRoot
+                ? "bg-[#0d99ff]/16 font-medium text-[#1e1e1e] dark:bg-[#0d99ff]/28 dark:text-white"
+                : inSelection
+                  ? "bg-[#0d99ff]/[0.05] text-[#1e1e1e] dark:bg-[#0d99ff]/[0.07] dark:text-[#e5e5e5]"
+                  : "text-[#1e1e1e] dark:text-[#e5e5e5]",
+            )}
+            style={{ paddingLeft: 6 + l.depth * 14 }}
           >
-            <Icon className={cn("h-3.5 w-3.5 shrink-0", al ? "text-lime-600 dark:text-lime-400" : "text-zinc-400")} />
-            <span className={cn("truncate", tone === "before" && /\d$/.test(l.name) && "text-zinc-500")}>{l.name}</span>
+            <span className="flex h-3 w-3 shrink-0 items-center justify-center text-[#757575] dark:text-[#8c8c8c]">
+              {hasChildren && <ChevronDown className="h-2.5 w-2.5" />}
+            </span>
+            <Icon
+              className={cn(
+                "h-3 w-3 shrink-0",
+                isRoot
+                  ? "text-[#0d99ff] dark:text-white"
+                  : al
+                    ? "text-[#0d99ff] dark:text-[#7cc4fa]"
+                    : "text-[#757575] dark:text-[#9e9e9e]",
+              )}
+            />
+            <span className={cn("truncate", tone === "before" && !isRoot && /\d$/.test(l.name) && "text-[#757575] dark:text-[#a3a3a3]")}>{l.name}</span>
             {l.tag && (
               <span
                 className={cn(
-                  "ml-auto shrink-0 rounded-full px-2 py-0.5 font-sans text-[11px] font-medium leading-none",
-                  l.toneTag === "kept" && "bg-zinc-950/8 text-zinc-700 dark:bg-white/10 dark:text-zinc-200",
-                  l.toneTag === "lime" && "bg-lime-400/20 text-lime-800 dark:text-lime-300",
-                  l.toneTag === "muted" && "bg-zinc-200/80 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400",
+                  "ml-auto shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium leading-none",
+                  l.toneTag === "kept" && "bg-zinc-950/6 text-zinc-700 dark:bg-white/10 dark:text-[#d4d4d4]",
+                  l.toneTag === "lime" && "bg-[#0d99ff]/14 text-[#007be5] dark:bg-[#0d99ff]/20 dark:text-[#7cc4fa]",
+                  l.toneTag === "muted" && "bg-zinc-950/6 text-zinc-500 dark:bg-white/8 dark:text-[#9e9e9e]",
                 )}
               >
                 {l.tag}
@@ -257,34 +280,73 @@ function HeroDemo() {
 
   return (
     <div className="relative">
-      <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-lime-300/12 blur-3xl" />
-      <div className="relative grid grid-cols-1 overflow-hidden rounded-card bg-zinc-900 ring-1 ring-white/10 lg:grid-cols-12">
-        {/* Canvas */}
+      <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-[#0d99ff]/12 blur-3xl" />
+      <div className="relative grid grid-cols-1 overflow-hidden rounded-[14px] bg-[#1e1e1e] shadow-2xl shadow-black/50 ring-1 ring-[#383838] lg:grid-cols-12">
+        {/* Left: Figma UI3 Layers Panel */}
+        <div className="order-2 flex flex-col border-t border-[#383838] bg-[#2c2c2c] lg:order-1 lg:col-span-4 lg:border-r lg:border-t-0">
+          <div className="flex items-center justify-between border-b border-[#383838] px-3 py-2.5">
+            <div className="flex items-center gap-2 text-[11.5px] font-semibold text-white">
+              <FigmaLogo className="h-3.5 w-auto" />
+              <span>Profile Card</span>
+            </div>
+            <span className="rounded bg-[#383838] px-1.5 py-0.5 text-[10px] font-medium text-[#b3b3b3]">
+              {after ? "Rebuilt" : "Original"}
+            </span>
+          </div>
+          <div className="flex items-center gap-4 border-b border-[#383838] px-3 text-[11px] font-medium">
+            <span className="border-b-[1.5px] border-white py-2 text-white">Layers</span>
+            <span className="py-2 text-[#8c8c8c]">Assets</span>
+          </div>
+          <div className="flex items-center gap-1.5 border-b border-[#383838] px-3 py-1.5 text-[11px] font-medium text-[#d4d4d4]">
+            <ChevronDown className="h-3 w-3 text-[#8c8c8c]" />
+            <span>Page 1</span>
+          </div>
+          <div className="min-h-[300px] flex-1 p-2">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={after ? "a" : "b"} {...SWAP}>
+                <LayerList layers={after ? HERO_LAYERS_AFTER : HERO_LAYERS_BEFORE} tone={after ? "after" : "before"} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Right: Figma Dark Canvas */}
         <div
-          className="relative flex min-h-[380px] items-center justify-center overflow-hidden px-4 py-16 [background-image:radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:16px_16px] sm:min-h-[460px] lg:col-span-8"
+          className="relative order-1 flex min-h-[390px] items-center justify-center overflow-hidden bg-[#1e1e1e] px-4 pb-20 pt-16 sm:min-h-[470px] lg:order-2 lg:col-span-8"
           role="img"
           aria-label="A profile card in Figma. Before: loose layers with uneven gaps of 17, 18 and 20 pixels. After: an Auto Layout card with 24 pixel padding and 16 pixel gaps, every layer in the same place."
         >
-          <div className="origin-center scale-[0.86] sm:scale-110 lg:scale-[1.18]">
+          <div className="origin-center scale-[0.86] sm:scale-110 lg:scale-[1.15]">
             <div className="relative" style={{ width: 320, height: 229 }}>
-              <span
-                className={cn(
-                  "absolute -top-7 left-0 inline-flex items-center gap-1 rounded px-1.5 font-mono text-[11px] font-medium leading-5 transition-colors",
-                  after ? "bg-lime-300 text-zinc-950" : "bg-white/10 text-zinc-300",
-                )}
-              >
+              {/* Figma blue frame name above top-left */}
+              <span className="absolute -top-6 left-0 inline-flex items-center gap-1 text-[11px] font-medium leading-4 text-[#0d99ff]">
                 {after ? <Rows3 className="h-3 w-3" /> : <Hash className="h-3 w-3" />}
                 {after ? "Card" : "Frame 3"}
               </span>
+
+              {/* Card frame with Figma #0d99ff selection outline */}
               <motion.div
                 animate={{ width: card.w, height: card.h }}
                 transition={spring}
-                className={cn(
-                  "absolute left-0 top-0 rounded-2xl bg-white shadow-2xl shadow-black/45 ring-2 transition-[--tw-ring-color]",
-                  after ? "ring-lime-300" : "ring-transparent",
-                )}
+                className="absolute left-0 top-0 rounded-2xl bg-white shadow-2xl shadow-black/45"
               />
-              {/* After: padding and gap bands */}
+              <motion.div
+                animate={{ width: card.w, height: card.h }}
+                transition={spring}
+                className="pointer-events-none absolute left-0 top-0 z-20 border-[1.5px] border-[#0d99ff]"
+              >
+                {/* 4 Figma corner resize handles */}
+                <span className="absolute -left-[4px] -top-[4px] h-[7px] w-[7px] border-[1.5px] border-[#0d99ff] bg-white" />
+                <span className="absolute -right-[4px] -top-[4px] h-[7px] w-[7px] border-[1.5px] border-[#0d99ff] bg-white" />
+                <span className="absolute -bottom-[4px] -left-[4px] h-[7px] w-[7px] border-[1.5px] border-[#0d99ff] bg-white" />
+                <span className="absolute -bottom-[4px] -right-[4px] h-[7px] w-[7px] border-[1.5px] border-[#0d99ff] bg-white" />
+                {/* Figma blue dimension pill centered underneath */}
+                <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[3px] bg-[#0d99ff] px-1.5 py-[1px] text-[10px] font-medium leading-4 text-white tabular-nums">
+                  {card.w} × {card.h}
+                </span>
+              </motion.div>
+
+              {/* After: Figma Auto Layout pink padding & gap overlays */}
               <AnimatePresence>
                 {after && (
                   <motion.div
@@ -293,27 +355,36 @@ function HeroDemo() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: MOTION.base, delay: reduce ? 0 : 0.3 }}
+                    className="pointer-events-none absolute inset-0 z-10"
                   >
-                    <span className="absolute inset-x-0 top-0 h-6 bg-[repeating-linear-gradient(-45deg,rgba(236,72,153,0.22)_0_2px,transparent_2px_6px)]" />
+                    <span className="absolute inset-x-0 top-0 flex h-6 items-center justify-center bg-[repeating-linear-gradient(-45deg,rgba(255,36,189,0.22)_0_2px,transparent_2px_6px)]">
+                      <span className="h-[2px] w-3 rounded-full bg-[#ff24bd]" />
+                    </span>
                     <span
-                      className="absolute inset-x-0 bottom-0 h-6 bg-[repeating-linear-gradient(-45deg,rgba(236,72,153,0.22)_0_2px,transparent_2px_6px)]"
+                      className="absolute inset-x-0 flex h-6 items-center justify-center bg-[repeating-linear-gradient(-45deg,rgba(255,36,189,0.22)_0_2px,transparent_2px_6px)]"
                       style={{ top: CARD_AFTER.h - 24 }}
-                    />
+                    >
+                      <span className="h-[2px] w-3 rounded-full bg-[#ff24bd]" />
+                    </span>
                     <span
-                      className="absolute left-0 top-6 w-6 bg-[repeating-linear-gradient(-45deg,rgba(236,72,153,0.22)_0_2px,transparent_2px_6px)]"
+                      className="absolute left-0 top-6 flex w-6 items-center justify-center bg-[repeating-linear-gradient(-45deg,rgba(255,36,189,0.22)_0_2px,transparent_2px_6px)]"
                       style={{ height: CARD_AFTER.h - 48 }}
-                    />
+                    >
+                      <span className="h-3 w-[2px] rounded-full bg-[#ff24bd]" />
+                    </span>
                     <span
-                      className="absolute right-0 top-6 w-6 bg-[repeating-linear-gradient(-45deg,rgba(236,72,153,0.22)_0_2px,transparent_2px_6px)]"
+                      className="absolute right-0 top-6 flex w-6 items-center justify-center bg-[repeating-linear-gradient(-45deg,rgba(255,36,189,0.22)_0_2px,transparent_2px_6px)]"
                       style={{ height: CARD_AFTER.h - 48 }}
-                    />
+                    >
+                      <span className="h-3 w-[2px] rounded-full bg-[#ff24bd]" />
+                    </span>
                     {GAPS.map((g) => (
                       <span
                         key={`${g.x}-${g.y}`}
-                        className="absolute flex items-center justify-center bg-pink-500/20"
+                        className="absolute flex items-center justify-center bg-[#ff24bd]/16"
                         style={{ left: g.x, top: g.y, width: g.w, height: g.h }}
                       >
-                        <span className="rounded bg-pink-500 px-1 font-mono text-[10px] font-semibold leading-4 text-white">
+                        <span className="rounded-[3px] bg-[#ff24bd] px-1 text-[9.5px] font-semibold leading-[14px] text-white tabular-nums">
                           {g.label}
                         </span>
                       </span>
@@ -321,13 +392,14 @@ function HeroDemo() {
                     {FRAMES.map((f) => (
                       <span
                         key={`${f.x}-${f.y}`}
-                        className="absolute rounded-sm ring-1 ring-lime-400/80"
+                        className="absolute border border-[#0d99ff]/65"
                         style={{ left: f.x, top: f.y, width: f.w, height: f.h }}
                       />
                     ))}
                   </motion.div>
                 )}
               </AnimatePresence>
+
               {PIECES.map((p) => {
                 const b = after ? p.after : p.before;
                 return (
@@ -342,7 +414,8 @@ function HeroDemo() {
                   </motion.div>
                 );
               })}
-              {/* Before: uneven measurements */}
+
+              {/* Before: Figma red Smart Guide measurements */}
               <AnimatePresence>
                 {!after && (
                   <motion.div
@@ -351,6 +424,7 @@ function HeroDemo() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: MOTION.fast }}
+                    className="pointer-events-none absolute inset-0 z-10"
                   >
                     {MEASURES.map((m) => (
                       <span
@@ -358,8 +432,8 @@ function HeroDemo() {
                         className="absolute flex items-center justify-center"
                         style={{ left: m.x, top: m.y, width: Math.max(m.w, 1), height: Math.max(m.h, 1) }}
                       >
-                        <span className={cn("absolute bg-rose-500", m.w ? "inset-x-0 top-0 h-px" : "inset-y-0 left-0 w-px")} />
-                        <span className="relative rounded bg-rose-500 px-1 font-mono text-[10px] font-semibold leading-4 text-white">
+                        <span className={cn("absolute bg-[#f24822]", m.w ? "inset-x-0 top-0 h-px" : "inset-y-0 left-0 w-px")} />
+                        <span className="relative rounded-[3px] bg-[#f24822] px-1 text-[9.5px] font-semibold leading-[14px] text-white tabular-nums">
                           {m.label}
                         </span>
                       </span>
@@ -370,46 +444,45 @@ function HeroDemo() {
             </div>
           </div>
 
-          <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-zinc-950/80 px-3 py-1 text-xs font-medium leading-[1.6] text-white ring-1 ring-white/10 backdrop-blur-sm">
-              <span className={cn("h-2 w-2 rounded-full", after ? "bg-lime-300" : "bg-rose-400")} />
-              {after ? "After: Auto Layout (24 / 16px)" : "Before: loose layers"}
-            </span>
-            <span className="flex gap-1.5">
+          {/* Bottom-center Figma UI3 floating toolbar */}
+          <div className="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-[12px] bg-[#2c2c2c] p-1 shadow-xl shadow-black/50 ring-1 ring-[#444444]">
+            <div className="flex items-center rounded-[8px] bg-[#1e1e1e] p-0.5" role="group" aria-label="Before and After View">
               <button
                 type="button"
                 onClick={() => {
                   setPaused(true);
-                  setAfter((a) => !a);
+                  setAfter(false);
                 }}
-                className="inline-flex h-8 items-center whitespace-nowrap rounded-full bg-zinc-950/80 px-3 text-xs font-medium leading-[1.6] text-white ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-lime-300 hover:text-zinc-950"
+                className={cn(
+                  "h-7 rounded-[6px] px-3 text-[11.5px] font-medium transition-colors",
+                  !after ? "bg-[#0d99ff] text-white" : "text-[#b3b3b3] hover:text-white",
+                )}
               >
-                Show {after ? "before" : "after"}
+                Before
               </button>
               <button
                 type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? "Play animation" : "Pause animation"}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/80 text-white ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-lime-300 hover:text-zinc-950"
+                onClick={() => {
+                  setPaused(true);
+                  setAfter(true);
+                }}
+                className={cn(
+                  "h-7 rounded-[6px] px-3 text-[11.5px] font-medium transition-colors",
+                  after ? "bg-[#0d99ff] text-white" : "text-[#b3b3b3] hover:text-white",
+                )}
               >
-                {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                After
               </button>
-            </span>
-          </div>
-        </div>
-
-        {/* Layers panel */}
-        <div className="border-t border-white/10 bg-zinc-950/70 p-4 lg:col-span-4 lg:border-l lg:border-t-0">
-          <div className="mb-3 flex items-center justify-between px-2 text-xs font-semibold leading-[1.6] text-white">
-            Layers
-            <span className="font-mono text-[11px] font-normal text-zinc-500">{after ? "Rebuilt" : "As drawn"}</span>
-          </div>
-          <div className="dark min-h-[300px]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={after ? "a" : "b"} {...SWAP}>
-                <LayerList layers={after ? HERO_LAYERS_AFTER : HERO_LAYERS_BEFORE} tone={after ? "after" : "before"} />
-              </motion.div>
-            </AnimatePresence>
+            </div>
+            <span className="h-4 w-px bg-[#444444]" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Play Animation" : "Pause Animation"}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] text-[#d4d4d4] transition-colors hover:bg-[#383838] hover:text-white"
+            >
+              {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            </button>
           </div>
         </div>
       </div>
@@ -613,27 +686,27 @@ function GridSettle() {
 
 const FAQ = [
   {
-    q: "What counts as a frame?",
+    q: "What Counts as a Frame?",
     a: `Each top-level frame, group, or component you convert counts as one. A page with 12 screens uses 12. Loose layers selected together get wrapped into one frame, so they count as one. The ${FREE_PER_DAY} free frames reset at midnight your local time.`,
   },
   {
-    q: "Is my design uploaded anywhere?",
+    q: "Is My Design Uploaded Anywhere?",
     a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Dodo Payments.",
   },
   {
-    q: "Can I undo a conversion?",
+    q: "Can I Undo a Conversion?",
     a: 'Yes. One Undo reverts the layout changes. Free frames used by that run stay counted, so Undo does not restore them. When you convert an entire page, Unmess saves a version named "Before Unmess" in the file history first.',
   },
   {
-    q: "Will it touch frames that already use Auto Layout?",
+    q: "Will It Touch Frames That Already Use Auto Layout?",
     a: "No. Frames with existing Auto Layout stay untouched, and scrolling frames keep their fixed viewport.",
   },
   {
-    q: "Is Pro a subscription?",
+    q: "Is Pro a Subscription?",
     a: `No. You pay ${PRICE} once and the key never expires. There is nothing to cancel. Try the free plan first (${FREE_PER_DAY} full-featured frames a day), since Pro sales are final.`,
   },
   {
-    q: "Will my key work on a new computer?",
+    q: "Will My Key Work on a New Computer?",
     a: `One key covers ${DEVICES} devices. If you switch machines, email ${SUPPORT_EMAIL} and I will free up a slot.`,
   },
 ];
@@ -657,7 +730,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Try it free
+        Try It Free
         <ArrowUpRight className={size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5"} />
       </a>
     ) : (
@@ -668,13 +741,13 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Coming soon to Figma
+        Coming Soon to Figma
       </span>
     );
 
   const buyBtn = !ALA_LIVE ? (
     <span className="flex h-12 w-full cursor-default items-center justify-center rounded-full bg-white/10 px-6 text-base font-semibold leading-[1.6] text-white ring-1 ring-white/15">
-      Pro opens at launch
+      Pro Opens at Launch
     </span>
   ) : (
     <a
@@ -712,7 +785,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-                <span className="text-lime-300">Auto Layout</span> for messy Figma files.
+                <span className="text-lime-300">Auto Layout</span> for Messy Figma Files.
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-400 lg:text-lg lg:leading-[1.6]">
                 Select loose layers or flat frames and turn them into clean, responsive Auto Layout. Unmess detects rows, grids, and repeated patterns while keeping every element where you placed it.
@@ -723,7 +796,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   href="#pricing"
                   className="inline-flex h-12 items-center gap-2 rounded-full bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
                 >
-                  See pricing
+                  See Pricing
                 </a>
               </div>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-400">
@@ -753,29 +826,28 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         {/* ---------- Layers ---------- */}
         <section id="layers" aria-labelledby="layers-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="layers" title="Clean hierarchy, without shifting the screen" />
+            <ChapterHead id="layers" title="Clean Hierarchy, Without Shifting the Screen" />
             <p className="mt-4 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               Shift+A wraps everything you selected into one flat stack. Unmess reads how elements relate on the canvas, finds headers, sidebars, grids, and repeated rows, and builds the nested frames you would have made by hand.
             </p>
             <div className="mx-auto mt-10 grid max-w-[920px] grid-cols-1 items-stretch gap-6 sm:mt-14 md:grid-cols-2">
               {[
-                { label: "Figma Shift+A", sub: "Flat stack", layers: SHIFT_A_LAYERS, tone: "before" as const },
-                { label: "Unmess", sub: "Nested hierarchy", layers: UNMESS_SCREEN_LAYERS, tone: "after" as const },
+                { label: "Figma Shift+A", sub: "Flat Stack", layers: SHIFT_A_LAYERS, tone: "before" as const },
+                { label: "Unmess", sub: "Nested Hierarchy", layers: UNMESS_SCREEN_LAYERS, tone: "after" as const },
               ].map((p) => (
                 <figure key={p.label} className="flex flex-col">
                   <figcaption className="mb-3 flex items-baseline justify-between gap-2">
                     <span className="text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{p.label}</span>
-                    <span className="font-mono text-xs text-zinc-500">{p.sub}</span>
+                    <span className="text-xs font-medium text-zinc-500">{p.sub}</span>
                   </figcaption>
-                  <div
-                    className={cn(
-                      "flex-1 rounded-card p-4 ring-1",
-                      p.tone === "after"
-                        ? "bg-zinc-50 ring-lime-500/35 dark:bg-zinc-900 dark:ring-lime-300/25"
-                        : "bg-zinc-50/70 ring-zinc-200/80 dark:bg-zinc-900/60 dark:ring-zinc-800",
-                    )}
-                  >
-                    <LayerList layers={p.layers} tone={p.tone} />
+                  <div className="flex-1 overflow-hidden rounded-[12px] bg-white shadow-lg shadow-zinc-950/6 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:shadow-black/25 dark:ring-[#383838]">
+                    <div className="flex items-center justify-between border-b border-[#e5e5e5] px-3 py-2 text-[11px] font-medium dark:border-[#383838]">
+                      <span className="text-[#1e1e1e] dark:text-white">Layers</span>
+                      <span className="text-[#757575] dark:text-[#8c8c8c]">{p.sub}</span>
+                    </div>
+                    <div className="p-2">
+                      <LayerList layers={p.layers} tone={p.tone} />
+                    </div>
                   </div>
                 </figure>
               ))}
@@ -794,7 +866,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 <SquareDashed className="h-3.5 w-3.5 text-zinc-400" /> Group
               </li>
               <li className="inline-flex items-center gap-2">
-                <Hash className="h-3.5 w-3.5 text-zinc-400" /> Plain frame
+                <Hash className="h-3.5 w-3.5 text-zinc-400" /> Plain Frame
               </li>
             </ul>
           </div>
@@ -803,12 +875,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         {/* ---------- How it works ---------- */}
         <section id="how" aria-labelledby="how-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="how" title="Select, run, and check" />
+            <ChapterHead id="how" title="Select, Run, and Check" />
             <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 sm:mt-14 md:grid-cols-3 md:grid-rows-[auto_auto]">
               {[
                 {
                   n: "01",
-                  t: "Pick what needs fixing",
+                  t: "Pick What Needs Fixing",
                   d: "Select frames, groups, or loose layers. Select nothing and Unmess converts every top-level frame on the page. Three switches control how far it goes.",
                   ui: (
                     <PluginWindow
@@ -827,13 +899,13 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 },
                 {
                   n: "02",
-                  t: "Let it rebuild each frame",
+                  t: "Let It Rebuild Each Frame",
                   d: "Unmess maps layer relationships, detects repeated rows and grids, applies sizing and alignment, and verifies positions. Cancel at any point.",
                   ui: <ProgressWindow />,
                 },
                 {
                   n: "03",
-                  t: "Inspect, or undo in one step",
+                  t: "Inspect, or Undo in One Step",
                   d: "Converted frames stay selected so you can check the result right away. One Undo reverts the layout, and full-page runs save a file version first.",
                   ui: (
                     <PluginWindow
@@ -869,20 +941,20 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         {/* ---------- Features ---------- */}
         <section id="features" aria-labelledby="features-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="features" title="Built for screens that need more than a stack" />
+            <ChapterHead id="features" title="Built for Screens That Need More Than a Stack" />
             <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-2 lg:grid-cols-6">
               <FeatureCard
                 className="lg:col-span-4"
                 icon={Grid2x2}
-                title="Rows, columns, and native grids"
+                title="Rows, Columns, and Native Grids"
                 body="Cards arranged in a 4 by 2 block become one Figma grid instead of nested rows. Labels stay paired with their fields, and the grid resizes cleanly."
                 visual={<GridSettle />}
               />
               <FeatureCard
                 className="lg:col-span-2"
                 icon={Minus}
-                title="Spacing on your scale"
-                body="With Snap to file grid turned on, gaps match your file's spacing variables. No variables? Unmess detects your 4, 5, or 8px rhythm."
+                title="Spacing on Your Scale"
+                body="With Snap to File Grid turned on, gaps match your file's spacing variables. No variables? Unmess detects your 4, 5, or 8px rhythm."
                 visual={
                   <div className="flex flex-wrap gap-2">
                     {["17 → 16", "13 → 12", "space/24"].map((g) => (
@@ -894,14 +966,14 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <FeatureCard
                 className="lg:col-span-2"
                 icon={Type}
-                title="Names that make sense"
+                title="Names That Make Sense"
                 body="Default Figma names like Frame 3 or Group 12 become Card, Header, Row, Details, or Footer. Anything you named yourself stays untouched."
                 visual={<RenameTicker />}
               />
               <FeatureCard
                 className="lg:col-span-4"
                 icon={Component}
-                title="Consistent repeated layouts"
+                title="Consistent Repeated Layouts"
                 body="Unmess compares matching items and shared column slots before building the hierarchy. A stack of list rows becomes one uniform List instead of five frames with slightly different gaps."
                 visual={
                   <div className="flex flex-wrap items-center gap-2">
@@ -910,7 +982,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     ))}
                     <ArrowRight className="h-4 w-4 text-zinc-400" />
                     <span className="rounded-lg bg-lime-300 px-3 py-1 font-mono text-xs font-semibold leading-[1.5] text-zinc-950">
-                      List · 3 matched rows
+                      List · 3 Matched Rows
                     </span>
                   </div>
                 }
@@ -918,20 +990,20 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <FeatureCard
                 className="lg:col-span-3"
                 icon={Pin}
-                title="Your constraints carry over"
-                body="Unmess reads the constraints you already set. A layer pinned left and right becomes Fill container, so the screen resizes the way you intended."
+                title="Your Constraints Carry Over"
+                body="Unmess reads the constraints you already set. A layer pinned left and right becomes Fill Container, so the screen resizes the way you intended."
                 visual={
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={chip}>Left + Right</span>
                     <ArrowRight className="h-4 w-4 text-zinc-400" />
-                    <span className={chip}>Fill container</span>
+                    <span className={chip}>Fill Container</span>
                   </div>
                 }
               />
               <FeatureCard
                 className="lg:col-span-3"
                 icon={LayoutTemplate}
-                title="Finds page landmarks first"
+                title="Finds Page Landmarks First"
                 body="Headers, sidebars, and footers get identified before the content between them is grouped. A bar pinned to the bottom stays a Footer."
                 visual={
                   <div className="grid h-24 grid-cols-[64px_1fr] grid-rows-[20px_1fr_16px] gap-1.5 font-mono text-[10px] leading-none text-lime-900 dark:text-lime-300">
@@ -949,17 +1021,17 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               {[
                 {
                   icon: MousePointerClick,
-                  title: "Loose layers wrapped in place",
+                  title: "Loose Layers Wrapped in Place",
                   body: "Select a few cards or shapes right on the canvas. Unmess wraps them into one new frame and keeps their exact spot in the layer order.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Existing Auto Layout untouched",
-                  body: "Frames that already use Auto Layout are skipped, and scrolling frames keep their fixed viewport. Turn on My groups only to stay inside your own grouping.",
+                  title: "Existing Auto Layout Untouched",
+                  body: "Frames that already use Auto Layout are skipped, and scrolling frames keep their fixed viewport. Turn on My Groups Only to stay inside your own grouping.",
                 },
                 {
                   icon: History,
-                  title: "Drift-checked before it finishes",
+                  title: "Drift-Checked Before It Finishes",
                   body: "Before committing, Unmess checks where individual layers landed and repairs small regions that shifted off their original coordinates.",
                 },
               ].map((item) => (
@@ -977,15 +1049,15 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         <section id="privacy" aria-labelledby="privacy-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2">
             <div>
-              <ChapterHead id="privacy" title="Your designs stay inside Figma" />
+              <ChapterHead id="privacy" title="Your Designs Stay Inside Figma" />
               <p className="mt-5 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Dodo Payments, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA.
               </p>
               <ul className="mt-7 space-y-3">
                 {[
-                  "No uploads of your files or layers",
-                  "No account and no analytics",
-                  "Stores only today's free count and your license key",
+                  "No Uploads of Your Files or Layers",
+                  "No Account and No Analytics",
+                  "Stores Only Today's Free Count and Your License Key",
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-[15px] leading-[1.6] text-zinc-700 dark:text-zinc-300">
                     <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-lime-700 dark:text-lime-300" />
@@ -998,25 +1070,25 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 onNavigatePath={onNavigatePath}
                 className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-700 underline-offset-4 hover:underline dark:text-lime-300"
               >
-                Read the privacy policy
+                Read the Privacy Policy
                 <ArrowRight className="h-4 w-4" />
               </AppLink>
             </div>
             <div className="relative">
               <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-lime-300/12 blur-3xl" />
-              <div className="relative overflow-hidden rounded-card bg-zinc-950 shadow-2xl ring-1 ring-zinc-800">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                  <span className="font-mono text-xs leading-[1.6] text-zinc-400">manifest.json</span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-lime-300/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-300 ring-1 ring-lime-300/20">
+              <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/6 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-zinc-800">
+                <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
+                  <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
                     <Lock className="h-3 w-3" />
-                    License check only
+                    License Check Only
                   </span>
                 </div>
-                <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-300 sm:text-sm sm:leading-[1.6]">
+                <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-800 sm:text-sm sm:leading-[1.6] dark:text-zinc-300">
 {`{
   "name": "Unmess",
   "editorType": ["figma"],
-  `}<span className="rounded bg-lime-300/15 px-1 text-lime-300">{`"networkAccess": {
+  `}<span className="rounded bg-lime-400/25 px-1 text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">{`"networkAccess": {
     "allowedDomains": [
       "https://live.dodopayments.com"
     ]
@@ -1031,7 +1103,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         {/* ---------- Pricing ---------- */}
         <section id="pricing" aria-labelledby="pricing-title" className="dark scroll-mt-16 bg-zinc-950 py-16 text-white sm:py-24 lg:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="pricing" title="Free every day. Unlimited for one payment." inverse />
+            <ChapterHead id="pricing" title="Free Every Day. Unlimited for One Payment." inverse />
             <p className="mt-4 max-w-[600px] text-base leading-[1.6] text-zinc-400">
               Both plans include every feature. The free plan has a daily frame limit; Pro removes it with a single payment.
             </p>
@@ -1088,17 +1160,17 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               {[
                 {
                   icon: KeyRound,
-                  t: "How you get your key",
+                  t: "How You Get Your Key",
                   d: "Pay on Dodo Payments checkout. Your key appears on the receipt page and arrives by email. Paste it into the plugin's Pro screen.",
                 },
                 {
                   icon: Receipt,
-                  t: "Billing and tax",
+                  t: "Billing and Tax",
                   d: "Dodo Payments is the merchant of record. They process the payment, issue the invoice, and handle sales tax or VAT for your region.",
                 },
                 {
                   icon: History,
-                  t: "Refunds and cancellation",
+                  t: "Refunds and Cancellation",
                   d: `Pro sales are final, so test every feature with your ${FREE_PER_DAY} free frames a day first. Duplicate charges get refunded, and Pro never renews.`,
                 },
               ].map((s) => (
@@ -1127,7 +1199,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-28">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <ChapterHead id="faq" title="Questions, answered" />
+              <ChapterHead id="faq" title="Questions, Answered" />
               <p className="mt-4 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
                 <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
@@ -1156,7 +1228,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:pt-28">
             <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />
             <h2 className="mx-auto mt-7 max-w-[700px] text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[52px]">
-              Stop rebuilding frames by hand.
+              Stop Rebuilding Frames by Hand.
             </h2>
             <p className="mx-auto mt-5 max-w-[540px] text-base leading-[1.6] text-zinc-400">
               {ALA_LIVE
@@ -1166,7 +1238,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
             <div className={cn("mx-auto mt-12 max-w-[700px] rounded-card p-6 text-left sm:mt-16 sm:p-8", GLASS)}>
-              <h3 className="text-lg font-semibold leading-[1.4]">Got a whole library to clean up?</h3>
+              <h3 className="text-lg font-semibold leading-[1.4]">Got a Whole Library to Clean Up?</h3>
               <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-400">
                 I help teams tidy up large Figma files and design systems, and I build custom Figma plugins. Tell me what you are working with.
               </p>

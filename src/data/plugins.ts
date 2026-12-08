@@ -23,7 +23,7 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     tagline: "Free, 100% local, and unlimited Adobe XD to Figma converter.",
     description:
       "Rebuilds Adobe XD files into nested Auto Layout, native Figma grids, linked component variants, variables, theme modes, and Smart Animate prototypes. Runs completely offline in Figma Design and Figma Slides.",
-    chips: ["Auto Layout engine", "Variants & Variables", "Figma Design + Slides", "100% Local"],
+    chips: ["Auto Layout Engine", "Variants & Variables", "Figma Design + Slides", "100% Local"],
     icon: "/assets/xd-to-figma/plugin-icon.webp",
     thumbnail: "/assets/xd-to-figma/community-thumbnail.png",
     hasDedicatedPage: true,
@@ -37,7 +37,7 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     tagline: "Select flat frames or messy groups in Figma and rebuild them into clean Auto Layout.",
     description:
       "A local, deterministic reconstruction engine for frames already inside Figma. Detects rows, columns, and native grids, snaps spacing to your file's scale, and renames generic layers automatically.",
-    chips: ["Row & grid detection", "4/8px snapping", "Semantic renaming", "Runs locally"],
+    chips: ["Row & Grid Detection", "4/8px Snapping", "Semantic Renaming", "Runs Locally"],
     icon: "/assets/unmess/icon.png",
     hasDedicatedPage: true,
   },
@@ -49,7 +49,7 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     tagline: "Deterministic Auto Layout heuristics and frame inspection packaged for AI coding agents.",
     description:
       "Encodes layout-shift thresholds, header/footer/grid recognition, modal peeling rules, and live Figma frame verification into a reusable skill so AI agents can debug and build real Auto Layout reliably.",
-    chips: ["Agent workflow", "Figma MCP", "Deterministic heuristics", "Design systems"],
+    chips: ["Agent Workflow", "Figma MCP", "Deterministic Heuristics", "Design Systems"],
   },
 ];
 

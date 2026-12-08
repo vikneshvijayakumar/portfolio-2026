@@ -78,7 +78,7 @@ export const PAGES: PageMeta[] = [
   {
     path: "/xd-to-figma",
     route: { page: "xd-to-figma" },
-    title: "XD Converter - Import & Rebuild | Free Figma Plugin",
+    title: "XD Converter | Free Adobe XD to Figma Plugin",
     description:
       "A free, local-first Figma plugin that converts Adobe XD files into nested Auto Layout, native grids, component variants and variables. No artboard limits.",
     ogImage: "/og/xd-to-figma.jpg",
@@ -132,7 +132,7 @@ export const PAGES: PageMeta[] = [
 export const NOT_FOUND: PageMeta = {
   path: "/404",
   route: { page: "not-found" },
-  title: "Page not found | Viknesh Vijayakumar",
+  title: "Page Not Found | Viknesh Vijayakumar",
   description: "This page doesn't exist. Head back to the home page to see my work.",
   ogImage: "/og/home.jpg",
   schema: "Person",

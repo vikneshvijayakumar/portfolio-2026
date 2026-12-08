@@ -51,6 +51,7 @@ interface XdPluginPageProps {
   theme: "light" | "dark";
   onToggleTheme: () => void;
   onBackHome: () => void;
+  onNavigatePath?: (path: string) => void;
 }
 
 const INSTALL_URL = PROFILE.pluginCommunityUrl;
@@ -304,7 +305,7 @@ const chip =
 
 /* ---------- Page ---------- */
 
-export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageProps) {
+export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath }: XdPluginPageProps) {
   const [media, setMedia] = useState<MediaState>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
@@ -371,10 +372,24 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
               <ArrowLeft className="h-3.5 w-3.5" />
               <BrandMark className="h-4 text-white" />
             </button>
-            <span className="hidden items-center gap-2 whitespace-nowrap text-xs font-semibold leading-[1.6] sm:flex lg:hidden xl:flex">
-              <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="h-4 w-4 rounded-sm" />
-              {PLUGIN_NAME}
-            </span>
+            <nav aria-label="Plugins" className="hidden items-center gap-1 sm:flex">
+              <span className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-white">
+                <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="h-3.5 w-3.5 rounded-[3px]" />
+                XD to Figma
+              </span>
+              <a
+                href="/unmess"
+                onClick={(e) => {
+                  if (!onNavigatePath || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigatePath("/unmess");
+                }}
+                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium leading-[1.6] text-zinc-400 transition-colors hover:bg-white/8 hover:text-white"
+              >
+                <img src="/assets/unmess/icon.png" alt="" className="h-3.5 w-3.5 rounded-[22%]" />
+                Unmess
+              </a>
+            </nav>
           </div>
           <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
             <button
@@ -657,7 +672,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
                 className="lg:col-span-2"
                 icon={ScanSearch}
                 title="Use Only the Groups You Made"
-                body="Turn on “Use XD groups only” and just what you grouped in XD becomes Auto Layout. Everything else stays as drawn."
+                body="Turn on “Use XD groups only” and just what you grouped in XD becomes Auto Layout. Everything else stays untouched."
               />
             </div>
           </div>
@@ -738,19 +753,19 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
             </div>
             <div className="relative">
               <div aria-hidden="true" className="absolute -inset-8 rounded-[48px] bg-emerald-500/10 blur-3xl" />
-              <div className="relative overflow-hidden rounded-card bg-zinc-950 shadow-2xl ring-1 ring-zinc-800">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                  <span className="font-mono text-xs leading-[1.6] text-zinc-400">manifest.json</span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-300">
+              <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/6 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-zinc-800">
+                <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
+                  <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-800 ring-1 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/20">
                     <Lock className="h-3 w-3" />
                     Offline by Design
                   </span>
                 </div>
-                <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-300 sm:text-base sm:leading-[1.6]">
+                <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-800 sm:text-base sm:leading-[1.6] dark:text-zinc-300">
 {`{
   "name": "XD Converter - Import & Rebuild",
   "editorType": ["figma", "slides"],
-  `}<span className="rounded bg-emerald-500/15 px-1 text-emerald-300">{`"networkAccess": {
+  `}<span className="rounded bg-emerald-500/15 px-1 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300">{`"networkAccess": {
     "allowedDomains": ["none"]
   }`}</span>{`
 }`}
@@ -907,6 +922,18 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome }: XdPluginPageP
 
             <div className="mt-10 sm:mt-16 flex flex-wrap items-center justify-center gap-4 text-xs leading-[1.6] text-zinc-500">
               <span>Made by {PROFILE.name}</span>
+              <a
+                href="/unmess"
+                onClick={(e) => {
+                  if (!onNavigatePath || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigatePath("/unmess");
+                }}
+                className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition-colors hover:text-white"
+              >
+                <img src="/assets/unmess/icon.png" alt="" className="h-3.5 w-3.5 rounded-[22%]" />
+                Unmess
+              </a>
               <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-white">
                 <ArrowLeft className="h-3 w-3" />
                 Back to Portfolio

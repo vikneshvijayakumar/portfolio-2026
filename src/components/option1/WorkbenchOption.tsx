@@ -17,7 +17,6 @@ import {
   FileText,
   Maximize2,
   Moon,
-  Puzzle,
   Star,
   Sun,
 } from "lucide-react";
@@ -25,7 +24,6 @@ import {
   CASE_STUDIES,
   GALLERY_ITEMS,
   HERO_METRICS,
-  PLUGIN_NAME,
   PROFILE,
   TESTIMONIALS,
   TICKER_SKILLS,
@@ -673,7 +671,7 @@ export function WorkbenchOption({
                 Download Resume
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <nav aria-label="Social and external links" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium leading-[1.6] text-zinc-400">
+              <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium leading-[1.6] text-zinc-400">
                 {[
                   { label: "LinkedIn", href: PROFILE.linkedinUrl },
                   { label: "Dribbble", href: PROFILE.dribbbleUrl },
@@ -685,16 +683,38 @@ export function WorkbenchOption({
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
                   </a>
                 ))}
-                <button type="button" onClick={() => onOpenPluginPage()} className="inline-flex items-center gap-1 text-indigo-300 transition-colors hover:text-indigo-200">
-                  <Puzzle className="h-3.5 w-3.5" />
-                  {PLUGIN_NAME}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
               </nav>
             </div>
 
             <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 text-xs leading-[1.6] text-zinc-500">
               <span>© 2026 {PROFILE.name}</span>
+              <nav aria-label="Figma Plugins" className="flex flex-wrap items-center gap-4 text-zinc-400">
+                <span className="text-zinc-500">Plugins</span>
+                <a
+                  href="/unmess"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onOpenPluginPage("autolayout-anything");
+                  }}
+                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
+                >
+                  <img src="/assets/unmess/icon.png" alt="" className="h-3.5 w-3.5 rounded-[22%]" />
+                  Unmess
+                </a>
+                <a
+                  href="/xd-to-figma"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onOpenPluginPage("xd-to-figma");
+                  }}
+                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
+                >
+                  <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
+                  XD to Figma
+                </a>
+              </nav>
               <span>Available · Remote Worldwide</span>
             </div>
           </div>
