@@ -40,6 +40,7 @@ import {
   AppLink,
   BASE,
   CHECKOUT_URL,
+  LICENSE_HOST,
   DEVICES,
   FREE_PER_DAY,
   PRICE,
@@ -691,7 +692,7 @@ const FAQ = [
   },
   {
     q: "Is My Design Uploaded Anywhere?",
-    a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Dodo Payments.",
+    a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Creem.",
   },
   {
     q: "Can I Undo a Conversion?",
@@ -1051,7 +1052,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             <div>
               <ChapterHead id="privacy" title="Your Designs Stay Inside Figma" />
               <p className="mt-5 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Dodo Payments, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA.
+                Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Creem, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA.
               </p>
               <ul className="mt-7 space-y-3">
                 {[
@@ -1090,7 +1091,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   "editorType": ["figma"],
   `}<span className="rounded bg-lime-400/25 px-1 text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">{`"networkAccess": {
     "allowedDomains": [
-      "https://live.dodopayments.com"
+      "https://${LICENSE_HOST}"
     ]
   }`}</span>{`
 }`}
@@ -1161,12 +1162,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {
                   icon: KeyRound,
                   t: "How You Get Your Key",
-                  d: "Pay on Dodo Payments checkout. Your key appears on the receipt page and arrives by email. Paste it into the plugin's Pro screen.",
+                  d: "Pay on Creem checkout. Your key shows on the order confirmation page and arrives by email. Paste it into the plugin's Pro screen.",
                 },
                 {
                   icon: Receipt,
                   t: "Billing and Tax",
-                  d: "Dodo Payments is the merchant of record. They process the payment, issue the invoice, and handle sales tax or VAT for your region.",
+                  d: "Creem is the merchant of record. They process the payment, issue the invoice, and handle sales tax or VAT for your region.",
                 },
                 {
                   icon: History,

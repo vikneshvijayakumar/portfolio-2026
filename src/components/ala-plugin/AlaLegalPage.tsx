@@ -13,6 +13,7 @@ import {
   FREE_PER_DAY,
   LEGAL_LINKS,
   LEGAL_UPDATED,
+  LICENSE_HOST,
   PRICE,
   SELLER,
   SELLER_LOCATION,
@@ -20,7 +21,7 @@ import {
   type AlaPageProps,
 } from "./alaShared";
 
-/* Policy pages Dodo Payments checks before approving the store: terms, privacy, refunds, contact. */
+/* Policy pages Creem checks before approving the store: terms, privacy, refunds, contact. */
 
 const mail = (
   <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
@@ -59,7 +60,7 @@ const TERMS: Doc = {
       body: (
         <>
           <p>
-            Purchases are processed by Dodo Payments, who act as the merchant of record. They take the payment, issue the invoice and collect any sales tax or VAT your country requires, so tax may be added to the price at checkout. Their {ext("https://dodopayments.com/buyer-terms", "Buyer Terms")} also apply to the purchase.
+            Purchases are processed by Creem, who act as the merchant of record. They take the payment, issue the invoice and collect any sales tax or VAT your country requires, so tax may be added to the price at checkout. The charge shows on your statement as CREEM.IO* STORE.
           </p>
           <p>Prices are in US dollars. Your bank may charge a currency conversion fee, which I don't control.</p>
         </>
@@ -146,7 +147,7 @@ const PRIVACY: Doc = {
   title: "Privacy Policy",
   intro: (
     <p>
-      Short version: the plugin never sends your designs anywhere. It talks to one service, Dodo Payments, and only to check a Pro license key. Below is everything it stores and sends, and what happens to your details when you buy.
+      Short version: the plugin never sends your designs anywhere. It talks to one service, Creem, and only to check a Pro license key. Below is everything it stores and sends, and what happens to your details when you buy.
     </p>
   ),
   sections: [
@@ -168,7 +169,7 @@ const PRIVACY: Doc = {
       h: "What the Plugin Sends",
       body: (
         <p>
-          When you activate a key, and later when the plugin checks it again, it sends your license key, its activation ID and the label “Figma plugin” to Dodo Payments at live.dodopayments.com. That's the only network request it can make. Figma enforces this through the plugin's manifest.
+          When you activate a key, and later when the plugin checks it again, it sends your license key and its activation ID to Creem at {LICENSE_HOST}. That's the only network request it can make. Figma enforces this through the plugin's manifest.
         </p>
       ),
     },
@@ -185,10 +186,10 @@ const PRIVACY: Doc = {
       body: (
         <>
           <p>
-            Checkout runs on Dodo Payments. As merchant of record, they collect your name, email, billing country or address and payment details, and handle them under their own {ext("https://dodopayments.com/privacy-policy", "Privacy Policy")}. I never see your card details.
+            Checkout runs on Creem. As merchant of record, they collect your name, email, billing country or address and payment details, and handle them under their own {ext("https://www.creem.io/privacy", "Privacy Policy")}. I never see your card details.
           </p>
           <p>
-            From Dodo, I get your name, email, country, what you bought, and the status of your key. I use that to deliver your key, help you when you write in, process refunds, and keep the records tax law requires. I don't send marketing emails and I never sell or share your details.
+            From Creem, I get your name, email, country, what you bought, and the status of your key. I use that to deliver your key, help you when you write in, process refunds, and keep the records tax law requires. I don't send marketing emails and I never sell or share your details.
           </p>
         </>
       ),
@@ -249,7 +250,7 @@ const REFUNDS: Doc = {
       body: (
         <>
           <p>
-            Email {mail} with the email address you paid with or your order ID if you were charged twice, hit a billing error, or the plugin stopped working due to a technical issue on my side that I cannot fix. I will review it and issue a refund through Dodo Payments within 2 business days (usually appearing in 5 to 10 business days, depending on your bank).
+            Email {mail} with the email address you paid with or your order ID if you were charged twice, hit a billing error, or the plugin stopped working due to a technical issue on my side that I cannot fix. I will review it and issue a refund through Creem within 2 business days (usually appearing in 5 to 10 business days, depending on your bank).
           </p>
           <p>When a refund is issued, the associated license key is deactivated.</p>
         </>
@@ -302,7 +303,7 @@ const SUPPORT: Doc = {
         <ul>
           <li><b>The key won't activate.</b> Copy the whole key from your receipt email, with no spaces. It works on {DEVICES} devices, so if you've used both, email me to free one.</li>
           <li><b>Free frames say they're paused.</b> Your computer's clock moved back. They come back once the clock passes the latest time the plugin saw.</li>
-          <li><b>Pro went back to free after a trip.</b> The plugin checks your key with Dodo Payments from time to time. Open the plugin while online and it checks again on its own.</li>
+          <li><b>Pro went back to free after a trip.</b> The plugin checks your key with Creem from time to time. Open the plugin while online and it checks again on its own.</li>
           <li><b>The result isn't what I expected.</b> Undo reverts the layout. Send me a screenshot of the frame before and after, and I'll look into it.</li>
         </ul>
       ),
@@ -311,7 +312,7 @@ const SUPPORT: Doc = {
       h: "Payments and Invoices",
       body: (
         <p>
-          Dodo Payments handles checkout, invoices and tax as merchant of record. Your invoice is in the receipt email. For a payment question, you can write to me or to Dodo Payments at {ext("mailto:support@dodopayments.com", "support@dodopayments.com")}.
+          Creem handles checkout, invoices and tax as merchant of record. Your receipt email has the invoice, and you can find past orders at {ext("https://creem.io/my-orders/login", "creem.io/my-orders")} with the email you paid with. For a payment question, write to me, or to Creem through their {ext("https://www.creem.io/contact", "contact page")}.
         </p>
       ),
     },
@@ -325,7 +326,7 @@ const SUPPORT: Doc = {
             ["Location", SELLER_LOCATION],
             ["Email", SUPPORT_EMAIL],
             ["Price", `Free plan, or Pro for ${PRICE} USD paid once`],
-            ["Payments", "Dodo Payments, merchant of record"],
+            ["Payments", "Creem, merchant of record"],
             ["Website", "viknesh.me/unmess"],
           ].map(([k, v]) => (
             <div key={k} className="contents">
