@@ -7,9 +7,9 @@ import { cn } from "../../lib/utils";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
 export const ALA_NAME = "Unmess";
-/** Launch offer until the end of Jan 31 2027 (UTC): $19 instead of FULL_PRICE ($10 off), via the Creem discount code below. */
+/** Launch offer until the end of Jan 31 2027 IST (18:30 UTC, when Creem expires UNMESS2027): $19 instead of FULL_PRICE ($10 off), via the Creem discount code below. */
 // ponytail: date check at render; the prerendered HTML and meta keep the offer until the next deploy after Feb 1.
-export const OFFER = Date.now() < Date.UTC(2027, 1, 1);
+export const OFFER = Date.now() < Date.UTC(2027, 0, 31, 18, 30);
 export const FULL_PRICE = "$29";
 export const OFFER_PRICE = "$19";
 export const PRICE = OFFER ? OFFER_PRICE : FULL_PRICE;
