@@ -172,7 +172,7 @@ const PRIVACY: Doc = {
       h: "What the Plugin Sends",
       body: (
         <p>
-          When you activate a key, and later when the plugin checks it again, it sends your license key and its activation ID to Creem at {LICENSE_HOST}. That's the only network request it can make. Figma enforces this through the plugin's manifest.
+          When you activate a key, and later when the plugin checks it again, it sends your license key, its activation ID and the label “Figma plugin” to Creem at {LICENSE_HOST}. That's the only network request it can make. Figma enforces this through the plugin's manifest.
         </p>
       ),
     },
