@@ -17,7 +17,7 @@ export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
 export const SUPPORT_EMAIL = "support@viknesh.me";
 /** The product's Creem checkout link, the same one the plugin opens. Fill in before flipping ALA_LIVE. */
-export const CHECKOUT_URL = "";
+export const CHECKOUT_URL = "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq";
 /** The one host the plugin's manifest allows, used only for license checks. */
 export const LICENSE_HOST = "api.creem.io";
 /** Flip to true and fill in the Community URL once Figma approves the plugin. Until then the Buy Pro buttons are hidden. */
