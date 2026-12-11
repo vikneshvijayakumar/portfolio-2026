@@ -46,6 +46,8 @@ import {
   DEVICES,
   FULL_PRICE,
   FREE_PER_DAY,
+  OFFER_ENDS,
+  OFFER_SAVING,
   PRICE,
   SUPPORT_EMAIL,
   type AlaPageProps,
@@ -1111,11 +1113,60 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             <p className="mt-4 max-w-[600px] text-base leading-[1.6] text-zinc-400">
               Both plans include every feature. The free plan has a daily frame limit; Pro removes it with a single payment.
             </p>
-            <div className="mt-10 grid grid-cols-1 items-stretch gap-4 sm:mt-14 lg:grid-cols-2">
-              <div className="flex flex-col rounded-card bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-8">
+            <div className="mt-10 grid grid-cols-1 items-stretch gap-4 sm:mt-14 lg:grid-cols-5">
+              {/* Pro leads: wider card, shown first on phones. Free sits beside it as the no-risk start. */}
+              <div className="relative flex flex-col overflow-hidden rounded-card bg-linear-to-b from-lime-300/15 via-lime-300/5 to-transparent p-6 ring-1 ring-lime-300/35 sm:p-8 lg:order-2 lg:col-span-3">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime-300/20 blur-3xl" />
+                <div className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <h3 className="text-lg font-semibold leading-[1.5]">Pro</h3>
+                  <span className="rounded-full bg-lime-300/15 px-3 py-0.5 text-xs font-medium leading-[1.6] text-lime-200 ring-1 ring-lime-300/25">
+                    Pay once, no subscription
+                  </span>
+                </div>
+                <div className="relative mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  {OFFER && (
+                    <s className="font-mono text-2xl font-medium leading-none text-zinc-500">
+                      <span className="sr-only">Was </span>
+                      {FULL_PRICE}
+                    </s>
+                  )}
+                  <span className="font-mono text-[56px] font-semibold leading-none tracking-tight">{PRICE}</span>
+                  <span className="text-sm leading-[1.6] text-zinc-400">USD, one time</span>
+                </div>
+                {OFFER && (
+                  <div className="relative mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-lime-300/10 px-4 py-3 ring-1 ring-lime-300/20">
+                    <span className="rounded-full bg-lime-300 px-2.5 py-0.5 text-xs font-semibold leading-[1.6] text-zinc-950">
+                      Save {OFFER_SAVING}
+                    </span>
+                    <p className="text-pretty text-sm leading-[1.6] text-lime-100">
+                      Christmas and New Year launch price, until {OFFER_ENDS}. Code {DISCOUNT_CODE} is applied for you at checkout.
+                    </p>
+                  </div>
+                )}
+                <ul className="relative mt-7 grid grid-cols-1 gap-x-6 gap-y-3 text-[15px] leading-[1.6] text-zinc-200 sm:grid-cols-2">
+                  {[
+                    "Unlimited frames, no daily cap",
+                    "Every feature in the free plan",
+                    `Activates on up to ${DEVICES} devices`,
+                    "Key on screen after checkout and by email",
+                  ].map((f) => (
+                    <li key={f} className="flex items-start gap-3">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-lime-300" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <div className="relative mt-auto pt-8">
+                  {buyBtn}
+                  <p className="mt-3 text-center text-xs leading-[1.6] text-zinc-500">Secure checkout by Creem, who also handle invoices and tax.</p>
+                </div>
+              </div>
+
+              <div className="flex flex-col rounded-card bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-8 lg:order-1 lg:col-span-2">
                 <h3 className="text-lg font-semibold leading-[1.5]">Free</h3>
                 <div className="mt-4 flex items-baseline gap-2">
                   <span className="font-mono text-[44px] font-semibold leading-none">$0</span>
+                  <span className="text-sm leading-[1.6] text-zinc-400">forever</span>
                 </div>
                 <ul className="mt-7 space-y-3 text-[15px] leading-[1.6] text-zinc-300">
                   {[
@@ -1130,44 +1181,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   ))}
                 </ul>
                 <div className="mt-auto pt-8">{installBtn("lg")}</div>
-              </div>
-
-              <div className="relative flex flex-col overflow-hidden rounded-card bg-linear-to-b from-lime-300/15 via-lime-300/5 to-transparent p-6 ring-1 ring-lime-300/35 sm:p-8">
-                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime-300/20 blur-3xl" />
-                <div className="relative flex items-center justify-between gap-4">
-                  <h3 className="text-lg font-semibold leading-[1.5]">Pro</h3>
-                  <span className="rounded-full bg-lime-300/15 px-3 py-0.5 text-xs font-medium leading-[1.6] text-lime-200 ring-1 ring-lime-300/25">
-                    One-time
-                  </span>
-                </div>
-                <div className="relative mt-4 flex items-baseline gap-2">
-                  {OFFER && (
-                    <s className="font-mono text-2xl font-medium leading-none text-zinc-500">
-                      <span className="sr-only">Was </span>
-                      {FULL_PRICE}
-                    </s>
-                  )}
-                  <span className="font-mono text-[44px] font-semibold leading-none">{PRICE}</span>
-                  <span className="text-sm leading-[1.6] text-zinc-400">USD, paid once</span>
-                </div>
-                {OFFER && (
-                  <p className="relative mt-3 text-sm leading-[1.6] text-lime-200">
-                    Christmas and New Year launch price, until Jan 31. Code {DISCOUNT_CODE} is already applied when you check out.
-                  </p>
-                )}
-                <ul className="relative mt-7 space-y-3 text-[15px] leading-[1.6] text-zinc-200">
-                  {[
-                    "Unlimited frames, no daily cap",
-                    `Activates on up to ${DEVICES} devices`,
-                    "License key shown right after checkout and sent by email",
-                  ].map((f) => (
-                    <li key={f} className="flex items-start gap-3">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-lime-300" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="relative mt-auto pt-8">{buyBtn}</div>
               </div>
             </div>
 

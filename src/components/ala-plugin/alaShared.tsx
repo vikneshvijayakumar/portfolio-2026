@@ -13,6 +13,7 @@ export const OFFER = Date.now() < Date.UTC(2027, 0, 31, 18, 30);
 export const FULL_PRICE = "$29";
 export const OFFER_PRICE = "$19";
 export const PRICE = OFFER ? OFFER_PRICE : FULL_PRICE;
+export const OFFER_SAVING = "$10";
 export const OFFER_ENDS = "January 31, 2027";
 export const DISCOUNT_CODE = "UNMESS2027";
 export const FREE_PER_DAY = 3;
