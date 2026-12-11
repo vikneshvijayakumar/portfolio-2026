@@ -39,8 +39,12 @@ import {
   AlaTopBar,
   AppLink,
   BASE,
+  DISCOUNT_CODE,
+  OFFER,
   CHECKOUT_URL,
+  LICENSE_HOST,
   DEVICES,
+  FULL_PRICE,
   FREE_PER_DAY,
   PRICE,
   SUPPORT_EMAIL,
@@ -691,7 +695,7 @@ const FAQ = [
   },
   {
     q: "Is My Design Uploaded Anywhere?",
-    a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Dodo Payments.",
+    a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Creem.",
   },
   {
     q: "Can I Undo a Conversion?",
@@ -1051,7 +1055,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             <div>
               <ChapterHead id="privacy" title="Your Designs Stay Inside Figma" />
               <p className="mt-5 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Dodo Payments, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA.
+                Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Creem, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA.
               </p>
               <ul className="mt-7 space-y-3">
                 {[
@@ -1090,7 +1094,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   "editorType": ["figma"],
   `}<span className="rounded bg-lime-400/25 px-1 text-lime-900 dark:bg-lime-300/15 dark:text-lime-300">{`"networkAccess": {
     "allowedDomains": [
-      "https://live.dodopayments.com"
+      "https://${LICENSE_HOST}"
     ]
   }`}</span>{`
 }`}
@@ -1137,9 +1141,20 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </span>
                 </div>
                 <div className="relative mt-4 flex items-baseline gap-2">
+                  {OFFER && (
+                    <s className="font-mono text-2xl font-medium leading-none text-zinc-500">
+                      <span className="sr-only">Was </span>
+                      {FULL_PRICE}
+                    </s>
+                  )}
                   <span className="font-mono text-[44px] font-semibold leading-none">{PRICE}</span>
                   <span className="text-sm leading-[1.6] text-zinc-400">USD, paid once</span>
                 </div>
+                {OFFER && (
+                  <p className="relative mt-3 text-sm leading-[1.6] text-lime-200">
+                    Christmas and New Year launch price, until Jan 31. Code {DISCOUNT_CODE} is already applied when you check out.
+                  </p>
+                )}
                 <ul className="relative mt-7 space-y-3 text-[15px] leading-[1.6] text-zinc-200">
                   {[
                     "Unlimited frames, no daily cap",
@@ -1161,12 +1176,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {
                   icon: KeyRound,
                   t: "How You Get Your Key",
-                  d: "Pay on Dodo Payments checkout. Your key appears on the receipt page and arrives by email. Paste it into the plugin's Pro screen.",
+                  d: "Pay on Creem checkout. Your key shows on the order confirmation page and arrives by email. Paste it into the plugin's Pro screen.",
                 },
                 {
                   icon: Receipt,
                   t: "Billing and Tax",
-                  d: "Dodo Payments is the merchant of record. They process the payment, issue the invoice, and handle sales tax or VAT for your region.",
+                  d: "Creem is the merchant of record. They process the payment, issue the invoice, and handle sales tax or VAT for your region.",
                 },
                 {
                   icon: History,

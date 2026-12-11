@@ -7,16 +7,27 @@ import { cn } from "../../lib/utils";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
 export const ALA_NAME = "Unmess";
-export const PRICE = "$19";
+/** Launch offer until the end of Jan 31 2027 (UTC): $19 instead of FULL_PRICE ($10 off), via the Creem discount code below. */
+// ponytail: date check at render; the prerendered HTML and meta keep the offer until the next deploy after Feb 1.
+export const OFFER = Date.now() < Date.UTC(2027, 1, 1);
+export const FULL_PRICE = "$29";
+export const OFFER_PRICE = "$19";
+export const PRICE = OFFER ? OFFER_PRICE : FULL_PRICE;
+export const OFFER_ENDS = "January 31, 2027";
+export const DISCOUNT_CODE = "UNMESS2027";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
 export const SUPPORT_EMAIL = "support@viknesh.me";
-/** The product's Dodo Payments link, the same one the plugin opens. */
-export const CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0NtH23nUDqR57RWrLr7np?quantity=1";
+/** The product's Creem checkout link, the same one the plugin opens. Fill in before flipping ALA_LIVE. */
+// Creem payment links take ?discount_code= and apply it server-side (docs.creem.io/features/checkout/checkout-link).
+export const CHECKOUT_URL =
+  "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq" + (OFFER ? `?discount_code=${DISCOUNT_CODE}` : "");
+/** The one host the plugin's manifest allows, used only for license checks. */
+export const LICENSE_HOST = "api.creem.io";
 /** Flip to true and fill in the Community URL once Figma approves the plugin. Until then the Buy Pro buttons are hidden. */
 export const ALA_LIVE = false;
 export const ALA_COMMUNITY_URL = "";
-export const LEGAL_UPDATED = "December 6, 2026";
+export const LEGAL_UPDATED = "December 10, 2026";
 export const SELLER = PROFILE.name;
 export const SELLER_LOCATION = "Chennai, Tamil Nadu, India";
 
@@ -124,7 +135,7 @@ export function AlaTopBar({
   );
 }
 
-/** Pricing, policies and contact, reachable from every plugin page (Dodo's review asks for this). */
+/** Pricing, policies and contact, reachable from every plugin page (Creem's store review asks for this). */
 export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (path: string) => void; onBackHome: () => void }) {
   return (
     <footer className="dark border-t border-white/10 bg-zinc-950 text-zinc-400">
@@ -135,7 +146,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
             {ALA_NAME}
           </div>
           <p className="mt-4 max-w-[420px]">
-            Made and sold by {SELLER}, an independent product designer in {SELLER_LOCATION}. Payments are processed by Dodo Payments, the merchant of record.
+            Made and sold by {SELLER}, an independent product designer in {SELLER_LOCATION}. Payments are processed by Creem, the merchant of record.
           </p>
           <p className="mt-2">
             Questions or problems:{" "}
