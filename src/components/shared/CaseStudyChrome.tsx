@@ -1,5 +1,5 @@
 import { useEffect, useRef, type VideoHTMLAttributes } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, Moon, Sun } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { pathFor } from "../../routes";
 import { BrandMark } from "./BrandMark";
@@ -89,6 +89,29 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
   const a = ACCENT[accent];
   return (
     <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
+      <div className="mb-6 flex flex-col justify-between gap-6 border-y border-zinc-200 py-8 sm:flex-row sm:items-center sm:py-10 dark:border-zinc-800">
+        <p className="text-balance text-xl font-semibold leading-[1.5] text-zinc-950 sm:text-2xl dark:text-zinc-50">
+          If your team needs this kind of work, I'd like to hear about it.
+        </p>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-zinc-950 px-5 text-sm font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+          >
+            <Mail className="h-4 w-4" />
+            {PROFILE.email}
+          </a>
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold leading-[1.6] text-zinc-950 ring-1 ring-zinc-300 transition-colors hover:bg-zinc-100 dark:text-zinc-50 dark:ring-zinc-700 dark:hover:bg-zinc-900"
+          >
+            Resume
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
       {next && (
         <a
           {...linkProps(pathFor({ page: "case-study", id: next.id }), () => onOpenCaseStudy(next.id))}

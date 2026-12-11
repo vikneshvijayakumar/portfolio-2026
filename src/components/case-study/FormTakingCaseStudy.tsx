@@ -11,6 +11,7 @@ import { AnimatePresence, m as motion, useMotionValueEvent, useReducedMotion, us
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Moon, RotateCw, Sun } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
+import { CaseStudyFooter } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
 import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
@@ -499,7 +500,6 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
   const open = (src: string, alt: string, caption?: string) => setMedia({ type: "image", src, alt, caption });
 
-  const nextStudy = CASE_STUDIES.find((s) => s.id === "output-builder");
 
   const rise = (i = 0) =>
     reduce
@@ -799,31 +799,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
         </section>
       </main>
 
-      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
-        {nextStudy && (
-          <button
-            type="button"
-            onClick={() => onOpenCaseStudy(nextStudy.id)}
-            className="group flex w-full flex-col justify-between gap-8 rounded-card bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-pink-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-pink-600"
-          >
-            <div>
-              <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">{nextStudy.title}</div>
-              <div className="mt-1 text-base leading-[1.6] text-zinc-600 group-hover:text-pink-100 dark:text-zinc-400">Next Case Study</div>
-            </div>
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white group-hover:text-pink-600 dark:bg-white dark:text-zinc-950">
-              <ArrowRight className="h-5 w-5" />
-            </span>
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to All Work
-        </button>
-      </footer>
+      <CaseStudyFooter nextId="output-builder" accent="pink" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
       <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
