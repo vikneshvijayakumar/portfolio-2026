@@ -8,6 +8,7 @@ import {
   AlaTopBar,
   AppLink,
   BASE,
+  DISCOUNT_CODE,
   OFFER,
   OFFER_ENDS,
   CHECKOUT_URL,
@@ -54,7 +55,7 @@ const TERMS: Doc = {
         <>
           <p>The plugin turns frames, groups and loose layers in your Figma file into Auto Layout. It has two plans.</p>
           <p>The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time. A frame counts once a run finishes, and undoing the run doesn't give it back.</p>
-          <p>A Pro license costs {PRICE} USD, paid once.{OFFER && ` That is the Christmas and New Year launch price, which ends on ${OFFER_ENDS}. After that, Pro costs ${FULL_PRICE} USD. If you bought at the launch price, you pay nothing more.`} It removes the daily limit and can be activated on up to {DEVICES} devices. It doesn't expire and doesn't renew.</p>
+          <p>A Pro license costs {PRICE} USD, paid once.{OFFER && ` That is the Christmas and New Year launch price, which ends on ${OFFER_ENDS}. The Buy Pro button applies the discount code ${DISCOUNT_CODE} for you. After that date, Pro costs ${FULL_PRICE} USD. If you bought at the launch price, you pay nothing more.`} It removes the daily limit and can be activated on up to {DEVICES} devices. It doesn't expire and doesn't renew.</p>
         </>
       ),
     },

@@ -39,6 +39,7 @@ import {
   AlaTopBar,
   AppLink,
   BASE,
+  DISCOUNT_CODE,
   OFFER,
   CHECKOUT_URL,
   LICENSE_HOST,
@@ -1151,7 +1152,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 </div>
                 {OFFER && (
                   <p className="relative mt-3 text-sm leading-[1.6] text-lime-200">
-                    Christmas and New Year launch price. Goes back to {FULL_PRICE} after Jan 31.
+                    Christmas and New Year launch price, until Jan 31. Code {DISCOUNT_CODE} is already applied when you check out.
                   </p>
                 )}
                 <ul className="relative mt-7 space-y-3 text-[15px] leading-[1.6] text-zinc-200">

@@ -7,17 +7,21 @@ import { cn } from "../../lib/utils";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
 export const ALA_NAME = "Unmess";
-/** Launch offer, same dates as the plugin's ui.js: $19 until the end of Jan 31 2027 (UTC), then $29. */
-// ponytail: date check at render; the prerendered HTML and meta still say $19 until the next deploy after Feb 1.
+/** Launch offer until the end of Jan 31 2027 (UTC): $29 instead of FULL_PRICE, via the Creem discount code below. */
+// ponytail: date check at render; the prerendered HTML and meta keep the offer until the next deploy after Feb 1.
 export const OFFER = Date.now() < Date.UTC(2027, 1, 1);
-export const FULL_PRICE = "$29";
-export const PRICE = OFFER ? "$19" : FULL_PRICE;
+export const FULL_PRICE = "$39";
+export const OFFER_PRICE = "$29";
+export const PRICE = OFFER ? OFFER_PRICE : FULL_PRICE;
 export const OFFER_ENDS = "January 31, 2027";
+export const DISCOUNT_CODE = "UNMESS2027";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
 export const SUPPORT_EMAIL = "support@viknesh.me";
 /** The product's Creem checkout link, the same one the plugin opens. Fill in before flipping ALA_LIVE. */
-export const CHECKOUT_URL = "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq";
+// Creem payment links take ?discount_code= and apply it server-side (docs.creem.io/features/checkout/checkout-link).
+export const CHECKOUT_URL =
+  "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq" + (OFFER ? `?discount_code=${DISCOUNT_CODE}` : "");
 /** The one host the plugin's manifest allows, used only for license checks. */
 export const LICENSE_HOST = "api.creem.io";
 /** Flip to true and fill in the Community URL once Figma approves the plugin. Until then the Buy Pro buttons are hidden. */
