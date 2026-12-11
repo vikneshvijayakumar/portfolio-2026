@@ -39,8 +39,10 @@ import {
   AlaTopBar,
   AppLink,
   BASE,
+  OFFER,
   CHECKOUT_URL,
   DEVICES,
+  FULL_PRICE,
   FREE_PER_DAY,
   PRICE,
   SUPPORT_EMAIL,
@@ -1137,9 +1139,20 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </span>
                 </div>
                 <div className="relative mt-4 flex items-baseline gap-2">
+                  {OFFER && (
+                    <s className="font-mono text-2xl font-medium leading-none text-zinc-500">
+                      <span className="sr-only">Was </span>
+                      {FULL_PRICE}
+                    </s>
+                  )}
                   <span className="font-mono text-[44px] font-semibold leading-none">{PRICE}</span>
                   <span className="text-sm leading-[1.6] text-zinc-400">USD, paid once</span>
                 </div>
+                {OFFER && (
+                  <p className="relative mt-3 text-sm leading-[1.6] text-lime-200">
+                    Christmas and New Year launch price. Goes back to {FULL_PRICE} after Jan 31.
+                  </p>
+                )}
                 <ul className="relative mt-7 space-y-3 text-[15px] leading-[1.6] text-zinc-200">
                   {[
                     "Unlimited frames, no daily cap",

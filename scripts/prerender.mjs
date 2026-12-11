@@ -70,7 +70,7 @@ function schemaFor(page) {
       description: page.description,
       url,
       image,
-      offers: { "@type": "Offer", price: page.app.price, priceCurrency: "USD" },
+      offers: { "@type": "Offer", price: page.app.price, priceCurrency: "USD", priceValidUntil: page.app.priceValidUntil },
       author: { "@type": "Person", name: PROFILE.name, url: SITE_URL },
     };
   return {

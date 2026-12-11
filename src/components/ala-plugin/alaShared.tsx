@@ -7,7 +7,12 @@ import { cn } from "../../lib/utils";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
 export const ALA_NAME = "Unmess";
-export const PRICE = "$19";
+/** Launch offer, same dates as the plugin's ui.js: $19 until the end of Jan 31 2027 (UTC), then $29. */
+// ponytail: date check at render; the prerendered HTML and meta still say $19 until the next deploy after Feb 1.
+export const OFFER = Date.now() < Date.UTC(2027, 1, 1);
+export const FULL_PRICE = "$29";
+export const PRICE = OFFER ? "$19" : FULL_PRICE;
+export const OFFER_ENDS = "January 31, 2027";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
 export const SUPPORT_EMAIL = "support@viknesh.me";

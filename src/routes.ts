@@ -26,7 +26,7 @@ export interface PageMeta {
   /** schema.org type for the JSON-LD block */
   schema: "Person" | "CreativeWork" | "SoftwareApplication" | "WebPage";
   /** SoftwareApplication pages: the app's name and price in USD for JSON-LD. */
-  app?: { name: string; price: string };
+  app?: { name: string; price: string; priceValidUntil?: string };
 }
 
 export const PAGES: PageMeta[] = [
@@ -90,10 +90,10 @@ export const PAGES: PageMeta[] = [
     route: { page: "auto-layout-anything" },
     title: "Unmess | Smart Auto Layout for Figma",
     description:
-      "Unmess is a local, deterministic reconstruction engine for Figma. It turns loose layers into responsive Auto Layout, recognizes repeated patterns, and protects visual fidelity. 3 free frames a day, or $19 once for unlimited.",
+      "Unmess is a local, deterministic reconstruction engine for Figma. It turns loose layers into responsive Auto Layout, recognizes repeated patterns, and protects visual fidelity. 3 free frames a day, or $19 once for unlimited (launch price until Jan 31, then $29).",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "SoftwareApplication",
-    app: { name: "Unmess", price: "19" },
+    app: { name: "Unmess", price: "19", priceValidUntil: "2027-01-31" },
   },
   {
     path: "/unmess/terms",
