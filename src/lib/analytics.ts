@@ -35,12 +35,18 @@ function start() {
   else window.addEventListener("load", () => setTimeout(load, 0), { once: true });
 }
 
+// The page the visitor is on now, so its reading time can be closed out before the next page_view.
+let current: { title: string; location: string } | null = null;
+
 export function trackPageView(title: string) {
   if (!GA_ID || typeof window === "undefined") return;
   start();
-  window.gtag!("event", "page_view", {
-    page_title: title,
-    page_location: window.location.href,
-    page_path: window.location.pathname,
-  });
+  const location = window.location.href;
+  if (current?.location === location) return;
+  // gtag adds the engagement time collected so far to whatever event it sends next. Without this,
+  // the time spent reading a page rode on the next page's page_view and was credited to that page,
+  // so pages people read last (like /form-taking and /unmess) showed close to 0s.
+  if (current) window.gtag!("event", "page_leave", { page_title: current.title, page_location: current.location });
+  window.gtag!("event", "page_view", { page_title: title, page_location: location });
+  current = { title, location };
 }

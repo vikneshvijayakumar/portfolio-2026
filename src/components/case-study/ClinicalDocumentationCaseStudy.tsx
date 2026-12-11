@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
+import { CaseStudyFooter } from "../shared/CaseStudyChrome";
 import { LB_DEFS, LB_FLOW_TF, LB_PIECES, LB_SCREEN } from "./logicBuilderData";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
@@ -79,6 +80,7 @@ const NAV_IDS = NAV_SECTIONS.map((s) => s.id);
 const META = [
   { label: "Role", value: "Founding / Lead Product Designer" },
   { label: "Duration", value: "2018 - 2021" },
+  { label: "Shipped", value: "30+ Clinical Modules" },
   { label: "Platform", value: "Web, iOS, Android" },
   { label: "I Owned", value: "Every Step of the Process" },
   { label: "This Study", value: "Intake + Its Builder" },
@@ -2006,7 +2008,7 @@ export function ClinicalDocumentationCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-12 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-3"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
@@ -2287,32 +2289,7 @@ export function ClinicalDocumentationCaseStudy({
         </section>
       </main>
 
-      {/* Up next */}
-      <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
-        {nextStudy && (
-          <button
-            type="button"
-            onClick={() => onOpenCaseStudy(nextStudy.id)}
-            className="group flex w-full flex-col justify-between gap-8 rounded-card bg-zinc-50 p-6 text-left ring-1 ring-zinc-200/80 transition-colors hover:bg-emerald-600 sm:flex-row sm:items-end sm:p-12 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-emerald-600"
-          >
-            <div>
-              <div className="text-2xl font-semibold leading-[1.25] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">{nextStudy.title}</div>
-              <div className="mt-1 text-base leading-[1.6] text-zinc-600 group-hover:text-emerald-100 dark:text-zinc-400 dark:group-hover:text-emerald-100">Next Case Study</div>
-            </div>
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white group-hover:text-emerald-600 dark:bg-white dark:text-zinc-950">
-              <ArrowRight className="h-5 w-5" />
-            </span>
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to All Work
-        </button>
-      </footer>
+      <CaseStudyFooter nextId={nextStudy.id} accent="emerald" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
       <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
