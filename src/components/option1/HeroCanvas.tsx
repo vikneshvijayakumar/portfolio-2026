@@ -27,11 +27,11 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
     >
       {/* Panel header, like Figma's plugin window chrome */}
       <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
-        <div className="flex items-center gap-2">
-          <span className="flex gap-1">
-            <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="flex gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57] ring-1 ring-inset ring-black/10" />
+            <span className="h-3 w-3 rounded-full bg-[#febc2e] ring-1 ring-inset ring-black/10" />
+            <span className="h-3 w-3 rounded-full bg-[#28c840] ring-1 ring-inset ring-black/10" />
           </span>
           <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
             Plugins
