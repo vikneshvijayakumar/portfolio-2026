@@ -93,22 +93,22 @@ export function AlaTopBar({
   return (
     <header className="fixed inset-x-0 top-0 z-30">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-        <div className={cn("flex items-center gap-2 rounded-full p-1 sm:pr-4", GLASS)}>
+        <div className={cn("flex items-center gap-2 rounded-xl p-1 sm:pr-4", GLASS)}>
           <button
             type="button"
             onClick={onBackHome}
             aria-label="Back to portfolio"
-            className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <BrandMark className="h-4 text-white" />
+            <BrandMark className="h-4 text-zinc-950 dark:text-white" />
           </button>
           <nav aria-label="Plugins" className="hidden items-center gap-1 sm:flex">
             <AppLink
               href={BASE}
               onNavigatePath={onNavigatePath}
               aria-current="page"
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-white"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white"
             >
               <AlaMark className="h-3.5 w-3.5" />
               {ALA_NAME}
@@ -116,19 +116,19 @@ export function AlaTopBar({
             <AppLink
               href="/xd-to-figma"
               onNavigatePath={onNavigatePath}
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium leading-[1.6] text-zinc-400 transition-colors hover:bg-white/8 hover:text-white"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
               XD to Figma
             </AppLink>
           </nav>
         </div>
-        <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+        <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
           >
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
@@ -142,19 +142,19 @@ export function AlaTopBar({
 /** Pricing, policies and contact, reachable from every plugin page (Creem's store review asks for this). */
 export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (path: string) => void; onBackHome: () => void }) {
   return (
-    <footer className="dark border-t border-white/10 bg-zinc-950 text-zinc-400">
+    <footer className="border-t border-zinc-950/10 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pb-32 pt-12 text-xs leading-[1.6] sm:px-6 lg:grid-cols-12 lg:pb-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-2 text-base font-semibold leading-[1.6] text-white">
+          <div className="flex items-center gap-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">
             <AlaMark className="h-6 w-6" />
             {ALA_NAME}
           </div>
           <p className="mt-4 max-w-[420px]">
-            Made and sold by {SELLER}, an independent product designer in {SELLER_LOCATION}. Payments are processed by Creem, the merchant of record.
+            Made and sold by {SELLER}, an independent product designer from India. Payments are processed by Creem, the merchant of record.
           </p>
           <p className="mt-2">
             Questions or problems:{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-300 underline-offset-4 hover:underline">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 dark:text-lime-300 underline-offset-4 hover:underline">
               {SUPPORT_EMAIL}
             </a>
           </p>
@@ -163,7 +163,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:justify-end">
             {LEGAL_LINKS.map((l) => (
               <li key={l.href}>
-                <AppLink href={l.href} onNavigatePath={onNavigatePath} className="transition-colors hover:text-white">
+                <AppLink href={l.href} onNavigatePath={onNavigatePath} className="transition-colors hover:text-zinc-950 dark:hover:text-white">
                   {l.label}
                 </AppLink>
               </li>
@@ -171,11 +171,11 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-4 lg:justify-end">
             <span>© 2026 {SELLER}</span>
-            <AppLink href="/xd-to-figma" onNavigatePath={onNavigatePath} className="inline-flex items-center gap-1.5 font-medium text-zinc-300 transition-colors hover:text-white">
+            <AppLink href="/xd-to-figma" onNavigatePath={onNavigatePath} className="inline-flex items-center gap-1.5 font-medium text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-950 dark:hover:text-white">
               <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
               XD to Figma
             </AppLink>
-            <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-white">
+            <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-white">
               <ArrowLeft className="h-3 w-3" />
               Back to Portfolio
             </button>

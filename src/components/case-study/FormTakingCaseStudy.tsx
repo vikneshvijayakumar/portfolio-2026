@@ -14,7 +14,7 @@ import { BrandMark } from "../shared/BrandMark";
 import { CaseStudyFooter } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
+import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface FormTakingCaseStudyProps {
@@ -26,7 +26,7 @@ interface FormTakingCaseStudyProps {
 
 const A = "/assets/form-taking/";
 // Shared frame for images that sit side by side: same shape on both sides, image contained, nothing cropped.
-const FRAME = "grid w-full place-items-center overflow-hidden rounded-card bg-zinc-100 p-3 sm:p-6 dark:bg-zinc-900";
+const FRAME = cn(STAGE, "grid w-full place-items-center overflow-hidden p-3 sm:p-6");
 const ROW_ASPECT = "5 / 4";
 
 const NAV_SECTIONS = [
@@ -94,7 +94,7 @@ function Chip({ tone, children }: { tone: "bad" | "good"; children: ReactNode })
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold leading-[1.6] shadow-sm backdrop-blur",
+        "inline-flex items-center gap-2 rounded-lg px-3 py-1 text-xs font-semibold leading-[1.6] shadow-sm backdrop-blur",
         tone === "bad"
           ? "bg-rose-50/95 text-rose-700 ring-1 ring-rose-200 dark:bg-rose-950/90 dark:text-rose-300 dark:ring-rose-500/30"
           : "bg-pink-50/95 text-pink-700 ring-1 ring-pink-200 dark:bg-pink-950/90 dark:text-pink-300 dark:ring-pink-500/30",
@@ -134,14 +134,14 @@ function ArchOverlay({ onOpen }: { onOpen: (src: string, alt: string) => void })
           src={`${A}bridge-arch.webp`} srcSet={srcSetFor(`${A}bridge-arch.webp`)} sizes={SIZES}
           alt="A form step with React containers around a legacy .NET container"
           loading="lazy"
-          className="block h-auto w-full rounded-[2.5%] shadow-[0_24px_60px_rgba(15,21,36,0.18)] ring-1 ring-zinc-950/5 dark:ring-white/10"
+          className="block h-auto w-full rounded-[2.5%] shadow-2xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:ring-white/10"
         />
       </button>
       {ARCH.map((c, i) => {
         const react = c.kind === "react";
         const dim = hover !== null && hover !== i;
         const color = react ? "border-pink-500 bg-pink-500/[0.06]" : "border-emerald-600 bg-emerald-600/[0.06]";
-        const text = react ? "text-pink-600" : "text-emerald-700";
+        const text = react ? "text-pink-700" : "text-emerald-700";
         return (
           <div key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
             <motion.span
@@ -192,7 +192,7 @@ function Fix({ id, title, before, now, last = false, children }: { id: string; t
             </div>
           )}
           <div className="flex gap-3">
-            <dt className="w-14 shrink-0 font-semibold text-pink-600 dark:text-pink-400">Now</dt>
+            <dt className="w-14 shrink-0 font-semibold text-pink-700 dark:text-pink-400">Now</dt>
             <dd className="text-pretty text-zinc-950 dark:text-zinc-50">{now}</dd>
           </div>
         </dl>
@@ -223,7 +223,7 @@ function Shot({ src, alt, onOpen, aspect, tag }: { src: string; alt: string; onO
       {tag}
     </span>
   );
-  const frameCls = "shadow-[0_12px_32px_rgba(15,21,36,0.10)] transition-transform duration-500 group-hover:scale-[1.01]";
+  const frameCls = "shadow-xl shadow-zinc-950/10 dark:shadow-black/40 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]";
   if (aspect)
     return (
       <button type="button" onClick={() => onOpen(src, alt)} style={{ aspectRatio: aspect }} className={cn(FRAME, "group [container-type:size]")}>
@@ -285,7 +285,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
       </div>
       <figure onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className={FRAME} style={{ aspectRatio: ROW_ASPECT }}>
-        <div className="relative aspect-[700/600] h-full max-w-full overflow-hidden rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10">
+        <div className="relative aspect-[700/600] h-full max-w-full overflow-hidden rounded-lg shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:ring-white/10">
           {SIG_MODES.map((s, i) => (
             <motion.img
               key={s.src}
@@ -309,7 +309,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
           >
             <motion.span
               key={active}
-              className="block h-1/2 w-1/2 rounded-full bg-pink-600"
+              className="block h-1/2 w-1/2 rounded-full bg-pink-700"
               initial={reduce ? false : { scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ ...MOTION.spring, delay: 0.12 }}
@@ -322,7 +322,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
               aria-label={`Show ${s.label}`}
               aria-pressed={active === i}
               onClick={() => setActive(i)}
-              className="absolute -translate-y-1/2 rounded-md focus-visible:outline-2 focus-visible:outline-pink-600"
+              className="absolute -translate-y-1/2 rounded-lg focus-visible:outline-2 focus-visible:outline-pink-600"
               style={{ left: `${HIT[i][0]}%`, width: `${HIT[i][1]}%`, top: `${RADIO_Y}%`, height: "7%" }}
             />
           ))}
@@ -335,7 +335,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
         </div>
         </div>
         <figcaption className="mt-3 text-base leading-[1.6]">
-          <span className="font-semibold text-pink-600 dark:text-pink-400">{m.label}</span>{" "}
+          <span className="font-semibold text-pink-700 dark:text-pink-400">{m.label}</span>{" "}
           <span className="text-zinc-600 dark:text-zinc-400">{m.desc}. Tap an option in the dialog to switch.</span>
         </figcaption>
       </figure>
@@ -419,12 +419,12 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
             <div className="flex items-center gap-4">
               <div className="relative h-1.5 flex-1 rounded-full bg-pink-100 dark:bg-pink-500/15">
                 <motion.div
-                  className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-600"
+                  className="absolute inset-y-0 left-0 rounded-full bg-pink-700"
                   animate={{ width: `${cur.pct}%` }}
                   transition={{ duration: 0.6, ease: MOTION.ease }}
                 />
               </div>
-              <span className="w-10 text-right font-mono text-sm text-zinc-600 dark:text-zinc-400">{cur.pct}%</span>
+              <span className="w-10 text-right text-sm text-zinc-600 dark:text-zinc-400">{cur.pct}%</span>
             </div>
 
             <ol className="mt-6 hidden space-y-6 lg:block">
@@ -437,16 +437,16 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                       <span
                         className={cn(
                           "inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold transition-colors duration-300",
-                          done || on ? "bg-pink-600 text-white" : "bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
+                          done || on ? "bg-pink-700 text-white" : "bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
                         )}
                       >
                         {done ? <Check className="h-4 w-4" /> : s + 1}
                       </span>
-                      <span className={cn("text-xl font-semibold leading-[1.4]", on || done ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-500")}>
+                      <span className={cn("text-xl font-semibold leading-[1.4]", on || done ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-500 dark:text-zinc-400")}>
                         {stage}
                       </span>
                     </div>
-                    <ul className="ml-4 mt-2 border-l-2 border-zinc-200 pl-7 dark:border-zinc-800">
+                    <ul className="ml-4 mt-2 border-l-2 border-zinc-950/10 pl-7 dark:border-white/10">
                       {PHONE_FLOW.map((p, k) =>
                         p.step !== s ? null : (
                           <li key={p.src}>
@@ -455,11 +455,11 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                               onClick={() => jump(k)}
                               className={cn(
                                 "relative block py-1 text-left text-lg leading-[1.5] transition-colors",
-                                k === i ? "font-medium text-pink-600 dark:text-pink-400" : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50",
+                                k === i ? "font-medium text-pink-700 dark:text-pink-400" : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white",
                               )}
                             >
                               {k === i && (
-                                <motion.span layoutId="phone-marker" transition={MOTION.spring} className="absolute -left-[30px] top-1/2 h-full w-0.5 -translate-y-1/2 bg-pink-600" />
+                                <motion.span layoutId="phone-marker" transition={MOTION.spring} className="absolute -left-[30px] top-1/2 h-full w-0.5 -translate-y-1/2 bg-pink-700" />
                               )}
                               {p.label}
                             </button>
@@ -526,26 +526,26 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
+          <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Portfolio
             </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-white" />
+            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
+              <BrandMark className="h-4 text-zinc-950 dark:text-white" />
               Empyra · 2025
             </span>
           </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -553,7 +553,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -564,19 +564,15 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(219,39,119,0.32),transparent_70%)]" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
-          />
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
+          <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div initial={{ opacity: 0, y: MOTION.travel }} animate={{ opacity: 1, y: 0 }} transition={{ duration: MOTION.slow, ease: MOTION.ease }}>
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.2] sm:text-[56px] lg:text-[64px]">
                 A Form People Could{" "}
-                <span className="bg-gradient-to-r from-pink-300 to-fuchsia-300 bg-clip-text text-transparent">Finish</span>
+                <span className="text-pink-700 dark:text-pink-300">Finish</span>
               </h1>
-              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 I found the dead ends in a legacy enrollment form and redesigned it in React, without rewriting the .NET backend.
               </p>
             </motion.div>
@@ -585,12 +581,12 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8 lg:grid-cols-4"
+              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8 lg:grid-cols-4"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">{m.label}</dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">{m.value}</dd>
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.label}</dt>
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">{m.value}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -615,7 +611,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
           <div className="mx-auto grid max-w-6xl grid-cols-1 sm:grid-cols-3">
             {TLDR.map((t, i) => (
               <div key={t.label} className={cn("px-4 py-8 sm:py-12 sm:px-8", i > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}>
-                <h3 className={cn("text-base font-semibold leading-[1.6]", i === 2 ? "text-pink-600 dark:text-pink-400" : "text-zinc-950 dark:text-zinc-50")}>{t.label}</h3>
+                <h3 className={cn("text-base font-semibold leading-[1.6]", i === 2 ? "text-pink-700 dark:text-pink-400" : "text-zinc-950 dark:text-zinc-50")}>{t.label}</h3>
                 <p className={cn("mt-1 text-pretty text-base leading-[1.6]", i === 2 ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-600 dark:text-zinc-400")}>{t.text}</p>
               </div>
             ))}
@@ -660,7 +656,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
             <figure className="mx-auto mt-12 sm:mt-20 max-w-[880px] text-center lg:mt-24">
               <blockquote className="text-balance font-serif text-2xl italic leading-[1.5] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
                 "The form was long, and that was fine.{" "}
-                <span className="text-pink-600 dark:text-pink-400">Nobody could tell what came next.</span>"
+                <span className="text-pink-700 dark:text-pink-400">Nobody could tell what came next.</span>"
               </blockquote>
               <figcaption className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">So every fix below answers one question: what happens next?</figcaption>
             </figure>
@@ -750,7 +746,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                     onClick={() => open(g.src, g.title)}
                     className={cn(FRAME, "aspect-[4/3]")}
                   >
-                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
+                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:ring-white/10" />
                   </button>
                   <Caption title={g.title}>{g.desc}</Caption>
                 </figure>
@@ -770,28 +766,28 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
         </div>
 
         {/* Impact */}
-        <section id="ft-impact" aria-labelledby="ft-impact-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="ft-impact" aria-labelledby="ft-impact-title" className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800/80 dark:bg-zinc-900/40 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="ft-impact" title="Nothing Left for Applicants to Guess" inverse />
-            <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400">
+            <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               The redesign was still in development when I left, so I don't have numbers to share. This is what the design changes for the applicant.
             </p>
-            <dl className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 border-y border-zinc-950/10 dark:border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
                 { label: "Scattered Modules, Now One Flow", value: <CountUp to={1} prefix="5 → " />, desc: "Form, review, outputs, signing and completion now sit in one place." },
                 { label: "Ways to Sign", value: <CountUp to={5} />, desc: "Saved, /s/ text, draw, type and upload." },
                 { label: "Form Model", value: <CountUp to={1} />, desc: "Desktop and mobile share the same flow." },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 bg-gradient-to-b from-white to-pink-300 bg-clip-text font-mono text-[48px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[64px]">{s.value}</dd>
-                  <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
+                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-pink-800 to-pink-500 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-pink-300 lg:text-[64px]">{s.value}</dd>
+                  <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
                 </div>
               ))}
             </dl>
-            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-              <h3 className="text-base font-semibold leading-[1.6] text-pink-300">Reflection</h3>
-              <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-200">
+            <div className={cn(CARD, "mt-10 max-w-[720px] sm:mt-16")}>
+              <h3 className="text-base font-semibold leading-[1.6] text-pink-700 dark:text-pink-300">Reflection</h3>
+              <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                 Suggesting the React .NET bridge and collaborating early with the team enabled the engineers to build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.
               </p>
             </div>
@@ -801,7 +797,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
       <CaseStudyFooter nextId="output-builder" accent="pink" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
-      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
+      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="pink" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );

@@ -21,15 +21,7 @@ import { EnrollmentFormFill } from "./EnrollmentFormFill";
 import { CaseStudyFooter, CaseStudyHeader, LazyVideo } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION, REVEAL_ROOT_MARGIN } from "../../lib/motion";
-import { BrowserFrame,
-  ChapterHead,
-  CountUp,
-  IslandNav,
-  MediaLightbox,
-  Prose,
-  useActiveId,
-  type MediaState,
-} from "../shared/primitives";
+import { BrowserFrame, ChapterHead, CountUp, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE, LIFT } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface OutputBuilderCaseStudyProps {
@@ -253,27 +245,27 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
     <div
       className={cn(
         "flex h-full flex-col gap-4 p-6 sm:p-8",
-        before ? "bg-rose-50 dark:bg-zinc-900" : "bg-indigo-50 dark:bg-indigo-950",
+        before ? "bg-rose-50 dark:bg-zinc-900" : "bg-navy-50 dark:bg-navy-950",
       )}
     >
       <span
         className={cn(
           "text-xs font-semibold leading-[1.6]",
-          before ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+          before ? "text-rose-700 dark:text-rose-400" : "text-navy-600 dark:text-navy-400",
         )}
       >
         {before ? "Before · One Stored PDF" : "After · Layout + JSON, Joined at Runtime"}
       </span>
 
-      <div className="rounded-card bg-white p-6 shadow-xl ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-100 pb-4 dark:border-zinc-800">
+      <div className="rounded-card bg-white p-6 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-100 pb-4 dark:border-white/10">
           <span className="min-w-0 truncate font-mono text-xs font-semibold leading-[1.6] text-zinc-900 dark:text-zinc-100">
             {before ? "AEL-Enrollment-template-final-v5.pdf" : "Layout · Owned by the App"}
           </span>
           <span
             className={cn(
               "shrink-0 font-mono text-xs leading-[1.6]",
-              before ? "text-rose-600 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+              before ? "text-rose-700 dark:text-rose-400" : "text-navy-600 dark:text-navy-400",
             )}
           >
             {before ? "Fused Asset" : "No Codes Inside"}
@@ -288,7 +280,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
                   "truncate rounded-lg px-3 py-2 font-mono text-xs leading-[1.6] ring-1",
                   before
                     ? "bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-500/30"
-                    : "bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30",
+                    : "bg-navy-50 text-navy-700 ring-navy-200 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/30",
                 )}
               >
                 {before ? b.code : `{ ${b.json} }`}
@@ -298,21 +290,21 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
         </div>
         {before && (
           <div className="mt-6 rounded-lg bg-rose-50 p-4 font-mono text-xs leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
-            Layout + response codes locked in one file
+            Layout + Response Codes Locked in One File
           </div>
         )}
       </div>
 
       {!before && (
         <>
-          <div aria-hidden="true" className="flex justify-center text-indigo-500">
+          <div aria-hidden="true" className="flex justify-center text-navy-500">
             <Plus className="h-5 w-5" />
           </div>
-          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-indigo-100 shadow-xl ring-1 ring-white/10 dark:bg-black">
-            <div className="text-indigo-400">bindings.json · stored</div>
+          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-navy-100 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-white/10 dark:bg-black">
+            <div className="text-navy-400">bindings.json · stored</div>
             {BINDINGS.map((b) => (
               <div key={b.key}>
-                <span className="text-indigo-300">"{b.key}"</span>
+                <span className="text-navy-300">"{b.key}"</span>
                 {" → "}
                 <span className="text-emerald-300">"{b.json}"</span>
               </div>
@@ -325,7 +317,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
         {before ? (
           <Database className="h-4 w-4 shrink-0 text-rose-500" />
         ) : (
-          <Zap className="h-4 w-4 shrink-0 text-indigo-500" />
+          <Zap className="h-4 w-4 shrink-0 text-navy-500" />
         )}
         {before
           ? "Uploaded and stored as a static binary for every version"
@@ -341,9 +333,9 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-4 rounded-lg p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-[rotate,scale,box-shadow] duration-300 hover:z-10 hover:rotate-0 hover:scale-[1.03] hover:shadow-xl motion-reduce:transition-none",
+        "relative flex flex-col gap-4 rounded-card p-6 pt-8 shadow-sm shadow-zinc-950/5 ring-1",
+        LIFT,
         n.paper,
-        n.tilt,
       )}
     >
       <span
@@ -353,7 +345,7 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
           n.tape,
         )}
       />
-      <span className={cn("self-start rounded px-2.5 py-1 text-xs font-semibold leading-[1.6] ring-1", n.badge)}>
+      <span className={cn("self-start rounded-full px-3 py-1 text-xs font-semibold leading-[1.6] ring-1", n.badge)}>
         {concern.team}
       </span>
       <p className={cn("font-serif text-xl font-semibold leading-[1.5]", n.text)}>"{concern.worry}"</p>
@@ -367,8 +359,8 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
 
 /** 23 questions → 47 codes × 10 forms = 470, with the engineer time it costs. */
 const MAPPING_STATS = [
-  { value: "23", label: "Questions on One Form", desc: "What the admin actually builds and sees.", tone: "text-indigo-600 dark:text-indigo-300" },
-  { value: "47", label: "Codes to Map", desc: "Every possible answer gets its own code, so one question with six choices needs six. Plus four for signatures and dates.", tone: "text-rose-600 dark:text-rose-400" },
+  { value: "23", label: "Questions on One Form", desc: "What the admin actually builds and sees.", tone: "text-navy-600 dark:text-navy-300" },
+  { value: "47", label: "Codes to Map", desc: "Every possible answer gets its own code, so one question with six choices needs six. Plus four for signatures and dates.", tone: "text-rose-700 dark:text-rose-400" },
   { value: "×10", label: "Forms in a Typical Organization", desc: "Enrollment, intake, distance learning contracts and more.", tone: "text-zinc-950 dark:text-zinc-100" },
 ] as const;
 
@@ -376,7 +368,7 @@ function MappingMath() {
   const row = "grid grid-cols-[88px_minmax(0,1fr)] items-center gap-4";
   return (
     <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-card bg-zinc-50 p-6 text-zinc-950 ring-1 ring-zinc-200/80 sm:p-8 dark:bg-zinc-950 dark:text-white dark:ring-zinc-900">
+      <div className={cn(CARD, "text-zinc-950 dark:text-white")}>
         <dl className="space-y-6">
           {MAPPING_STATS.map((s) => (
             <div key={s.label} className={row}>
@@ -387,15 +379,15 @@ function MappingMath() {
               </dt>
             </div>
           ))}
-          <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
-            <dd className="font-mono text-[40px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-rose-600 dark:bg-gradient-to-b dark:from-white dark:to-rose-300 dark:bg-clip-text dark:text-transparent">
+          <div className={cn(row, "border-t border-zinc-950/10 pt-6 dark:border-white/10")}>
+            <dd className="font-mono text-[40px] font-semibold leading-none tabular-nums text-rose-700 dark:text-rose-400">
               470
             </dd>
             <dt className="text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
           </div>
         </dl>
       </div>
-      <div className="rounded-card p-6 ring-1 ring-zinc-200/80 sm:p-8 dark:ring-zinc-800">
+      <div className={CARD}>
         <p className="font-mono text-[32px] font-semibold leading-none text-zinc-950 dark:text-zinc-50">2 to 3 Days</p>
         <p className="mt-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">Engineer Time per Template</p>
         <p className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -418,7 +410,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
     el?.scrollBy({ left: dir * ((card?.offsetWidth ?? 600) + 16), behavior: "smooth" });
   };
   const btn =
-    "inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
+    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-950/10 text-zinc-700 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 dark:ring-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white";
   return (
     <div>
       <div className="flex items-end justify-between gap-4">
@@ -447,7 +439,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
               className="group block w-full sm:overflow-hidden sm:rounded-card sm:bg-zinc-100 sm:ring-1 sm:ring-zinc-200/80 dark:sm:bg-zinc-900 dark:sm:ring-zinc-800"
             >
               {/* Window frame only from sm up; on phones the screenshot stands on its own. */}
-              <span className="hidden items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 sm:flex dark:border-zinc-800 dark:bg-zinc-950">
+              <span className="hidden items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 sm:flex dark:border-white/10 dark:bg-zinc-950">
                 <span aria-hidden="true" className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
@@ -462,7 +454,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
                   src={s.image} srcSet={srcSetFor(s.image)} sizes={SIZES}
                   alt={s.alt}
                   loading="lazy"
-                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 transition-transform duration-500 group-hover:scale-[1.01] sm:ring-0 dark:ring-zinc-800"
+                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-950/10 transition-transform duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03] sm:ring-0 dark:ring-white/10"
                 />
               </span>
             </button>
@@ -520,7 +512,7 @@ export function OutputBuilderCaseStudy({
   };
 
   const roundBtn =
-    "inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
+    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-950/10 text-zinc-700 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 dark:ring-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white";
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
@@ -529,14 +521,10 @@ export function OutputBuilderCaseStudy({
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(99,102,241,0.35),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -546,11 +534,11 @@ export function OutputBuilderCaseStudy({
             >
               <h1 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 The Legacy Workaround We Almost Rebuilt in{" "}
-                <span className="bg-gradient-to-r from-indigo-300 to-sky-300 bg-clip-text text-transparent">
+                <span className="text-navy-600 dark:text-navy-300">
                   React
                 </span>
               </h1>
-              <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 How one legacy .NET issue turned an in-app PDF editor requirement into a workflow redesign, reducing template creation from days to hours.
               </p>
             </motion.div>
@@ -559,14 +547,14 @@ export function OutputBuilderCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                     {m.label}
                   </dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">
                     {m.value}
                   </dd>
                 </div>
@@ -608,7 +596,7 @@ export function OutputBuilderCaseStudy({
                 <h3
                   className={cn(
                     "text-base font-semibold leading-[1.6]",
-                    idx === 2 ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-950 dark:text-zinc-50",
+                    idx === 2 ? "text-navy-600 dark:text-navy-400" : "text-zinc-950 dark:text-zinc-50",
                   )}
                 >
                   {item.label}
@@ -657,7 +645,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 02 Bottleneck ---------- */}
-          <section id="cs-bottleneck" aria-labelledby="cs-bottleneck-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="cs-bottleneck" aria-labelledby="cs-bottleneck-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-bottleneck" title="Where the Time Went" />
             <Prose lead className="mt-6">
               <p>
@@ -666,8 +654,8 @@ export function OutputBuilderCaseStudy({
             </Prose>
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
               <figure className="relative z-10">
-                <div className="rounded-card bg-zinc-100 p-2 ring-1 ring-zinc-200/80 sm:p-4 dark:bg-zinc-900 dark:ring-zinc-800">
-                  <div className="rounded-lg shadow-[0_8px_24px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200/80">
+                <div className={cn(STAGE, "p-2 sm:p-4")}>
+                  <div className="rounded-lg shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10">
                     <EnrollmentFormFill />
                   </div>
                 </div>
@@ -681,7 +669,7 @@ export function OutputBuilderCaseStudy({
             <figure className="mx-auto mt-12 sm:mt-20 max-w-[880px] text-center lg:mt-24">
               <blockquote className="font-serif text-2xl italic leading-[1.5] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
                 "The PDF was never the problem.{" "}
-                <span className="text-indigo-600 dark:text-indigo-400">The response codes were.</span>"
+                <span className="text-navy-600 dark:text-navy-400">The response codes were.</span>"
               </blockquote>
               <figcaption className="mx-auto mt-6 max-w-[520px] text-base leading-[1.6] text-zinc-500 dark:text-zinc-400">
                 The brief asked for an in-app PDF editor, so I looked for a way to
@@ -698,7 +686,7 @@ export function OutputBuilderCaseStudy({
                 <h3 className="mt-4 text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">
                   The Idea We Ruled Out
                 </h3>
-                <p className="mt-2 font-mono text-xs leading-[1.6] text-zinc-400 line-through">
+                <p className="mt-2 font-mono text-xs leading-[1.6] text-zinc-500 line-through dark:text-zinc-400">
                   WYSIWYG Builder · Drop the Response Codes
                 </p>
               </div>
@@ -714,7 +702,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 03 Architecture: drag to compare ---------- */}
-          <section id="cs-architecture" aria-labelledby="cs-architecture-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="cs-architecture" aria-labelledby="cs-architecture-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-architecture" title="Borrowing From Clinical Healthcare Work" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -732,16 +720,16 @@ export function OutputBuilderCaseStudy({
             <div className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-8">
               {(["before", "after"] as const).map((k) => (
                 <div key={k} className="flex flex-col">
-                  <div className="flex-1 overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+                  <div className="flex-1 overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
                     <DocMock variant={k} />
                   </div>
                   <h3
                     className={cn(
                       "mt-8 text-base font-semibold leading-[1.6]",
-                      k === "before" ? "text-rose-600 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+                      k === "before" ? "text-rose-700 dark:text-rose-400" : "text-navy-600 dark:text-navy-400",
                     )}
                   >
-                    {k === "before" ? "Why This Slowed Teams Down" : "What Decoupling Unlocked"}
+                    {k === "before" ? "Why This Slowed Teams Down" : "What Decoupling Changed"}
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {ARCH_POINTS[k].map((p) => (
@@ -749,7 +737,7 @@ export function OutputBuilderCaseStudy({
                         {k === "before" ? (
                           <X className="mt-1 h-4 w-4 shrink-0 text-rose-500" />
                         ) : (
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-navy-600 dark:text-navy-400" />
                         )}
                         {p}
                       </li>
@@ -761,7 +749,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 04 Scoping: gallery + flip cards ---------- */}
-          <section id="cs-scoping" aria-labelledby="cs-scoping-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="cs-scoping" aria-labelledby="cs-scoping-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-scoping" title="Going Wide on v1, Then Cutting to What Mattered" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -821,7 +809,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 05 Solution: expanding bento ---------- */}
-          <section id="cs-solution" aria-labelledby="cs-solution-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28">
+          <section id="cs-solution" aria-labelledby="cs-solution-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-solution" title="From Manual Workflows to a Visual System" />
             <Prose lead className="mt-6">
               <p>Each feature removes a step from the old workflow.</p>
@@ -849,17 +837,17 @@ export function OutputBuilderCaseStudy({
                       onClick={() => setMedia({ type: "video", src: f.videoPath, title: f.title, caption: f.caption })}
                       aria-label={`Expand ${f.title} video`}
                       className={cn(
-                        "group relative block w-full overflow-hidden rounded-card bg-white ring-1 ring-zinc-200/80 dark:ring-zinc-800",
+                        "group relative block w-full overflow-hidden rounded-card bg-white ring-1 ring-zinc-950/10 dark:ring-white/10",
                         flip && "lg:order-2",
                       )}
                     >
-                      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+                      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-4 py-2.5 dark:border-white/10 dark:bg-zinc-900">
                         <span className="flex gap-1.5">
                           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
                           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                         </span>
-                        <span className="mx-auto flex h-6 w-full max-w-[320px] items-center justify-center rounded-md bg-white text-xs leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+                        <span className="mx-auto flex h-6 w-full max-w-[320px] items-center justify-center rounded-lg bg-white text-xs leading-none text-zinc-500 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-white/10">
                           Output Builder
                         </span>
                         <span className="w-[42px]" />
@@ -869,7 +857,7 @@ export function OutputBuilderCaseStudy({
                         aria-hidden="true"
                         className="block h-auto w-full"
                       />
-                      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                         <Maximize2 className="h-3.5 w-3.5" />
                       </span>
                     </button>
@@ -882,7 +870,7 @@ export function OutputBuilderCaseStudy({
                         {f.helps.map((h) => (
                           <li
                             key={h}
-                            className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs leading-[1.6] text-indigo-700 ring-1 ring-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/20"
+                            className="inline-flex items-center gap-2 rounded-full bg-navy-50 px-3 py-1 text-xs leading-[1.6] text-navy-700 ring-1 ring-navy-100 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/20"
                           >
                             <Check className="h-3 w-3" />
                             {h}
@@ -898,43 +886,43 @@ export function OutputBuilderCaseStudy({
         </div>
 
         {/* ---------- 06 Impact: dark band ---------- */}
-        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800/80 dark:bg-zinc-900/40 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
-            <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-400">
+            <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               A timed side-by-side test between manual PDF creation and the new builder showed that several templates were done in the new builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
             </p>
 
-            <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
+            <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-zinc-950/10 dark:border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
                 { label: "Template Creation", value: <CountUp to={90} prefix="↓" suffix="%" />, desc: "Days of engineer time down to a few hours, even for engineers who knew the old process." },
                 { label: "Manual Mapping", value: "Zero", desc: "Removed along with the errors that came from mapping each field manually." },
                 { label: "Static Storage", value: <CountUp to={100} prefix="↓" suffix="%" />, desc: "Documents generate on demand, with no base files stored or maintained." },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 bg-gradient-to-b from-white to-indigo-300 bg-clip-text font-mono text-[48px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[64px]">
+                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-navy-800 to-navy-500 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-navy-300 lg:text-[64px]">
                     {s.value}
                   </dd>
-                  <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
+                  <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
                 </div>
               ))}
             </dl>
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">What's Next</h3>
-                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-white">
+                <h3 className="text-base font-semibold leading-[1.6] text-navy-600 dark:text-navy-300">What's Next</h3>
+                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "What if we designed the output first and let the system work
                   out what is missing?"
                 </p>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-400">
+                <p className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                   Handing the builder directly to organizations comes next. While the idea of "output first" required some platform changes and didn't fit into the current release, it influenced the team's approach to future form configuration.
                 </p>
               </div>
-              <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">Reflection</h3>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-200">
+              <div className={CARD}>
+                <h3 className="text-base font-semibold leading-[1.6] text-navy-700 dark:text-navy-300">Reflection</h3>
+                <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
                 </p>
               </div>
@@ -944,9 +932,9 @@ export function OutputBuilderCaseStudy({
       </main>
 
       {/* Up next */}
-      <CaseStudyFooter nextId="ambient-scribe" accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
+      <CaseStudyFooter nextId="ambient-scribe" accent="navy" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
-      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
+      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="navy" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );

@@ -26,7 +26,7 @@ import {
   Monitor,
   Moon,
   Smartphone,
-  Sparkles,
+  Bot,
   Sun,
   Tablet,
   TriangleAlert,
@@ -39,19 +39,7 @@ import { CaseStudyFooter } from "../shared/CaseStudyChrome";
 import { LB_DEFS, LB_FLOW_TF, LB_PIECES, LB_SCREEN } from "./logicBuilderData";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import {
-  BrowserFrame,
-  ChapterHead,
-  DEVICE_BEZEL,
-  DEVICE_SCREEN,
-  DEVICE_STAGE,
-  GLASS,
-  IslandNav,
-  MediaLightbox,
-  Prose,
-  useActiveId,
-  type MediaState,
-} from "../shared/primitives";
+import { BrowserFrame, ChapterHead, DEVICE_BEZEL, DEVICE_SCREEN, DEVICE_STAGE, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, CARD_HOVER, ICON_TILE, ACCENT_TILE, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 /*
@@ -208,8 +196,8 @@ function Shot({ src, alt, onOpen, bare }: { src: string; alt: string; onOpen: ()
   return (
     <button type="button" onClick={onOpen} className="group relative block w-full">
       {/* bare: the image already has its own frame */}
-      {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
-      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
+      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-3.5 w-3.5" />
       </span>
     </button>
@@ -270,7 +258,7 @@ function WireCarousel({ onOpen }: { onOpen: (src: string, alt: string) => void }
       </div>
       <div className="mt-2 flex justify-end gap-2">
         {[-1, 1].map((d) => (
-          <button key={d} type="button" aria-label={d < 0 ? "Previous wireframe" : "Next wireframe"} onClick={() => go(d)} className="inline-flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900">
+          <button key={d} type="button" aria-label={d < 0 ? "Previous wireframe" : "Next wireframe"} onClick={() => go(d)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg ring-1 ring-zinc-950/10 text-zinc-700 hover:bg-zinc-950/5 dark:ring-white/10 dark:text-zinc-300 dark:hover:bg-white/10">
             {d < 0 ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
           </button>
         ))}
@@ -315,7 +303,7 @@ const PIPELINE = [
   { icon: AudioLines, title: "Speech Recognition", desc: "Transcribes in realtime" },
   {
     split: [
-      { icon: Sparkles, title: "AI Assistant", desc: "Talks to the provider" },
+      { icon: Bot, title: "AI Assistant", desc: "Talks to the provider" },
       { icon: Brain, title: "NLP Engine", desc: "Extracts context" },
     ],
   },
@@ -332,13 +320,13 @@ function Beam({ delay }: { delay: number }) {
       {!reduce && (
         <>
           <motion.span
-            className="absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-emerald-500 to-transparent lg:hidden"
+            className="absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-indigo-500 to-transparent lg:hidden"
             initial={{ top: "-60%" }}
             animate={{ top: "110%" }}
             transition={pulse}
           />
           <motion.span
-            className="absolute inset-y-0 hidden w-10 bg-gradient-to-r from-transparent via-emerald-500 to-transparent lg:block"
+            className="absolute inset-y-0 hidden w-10 bg-gradient-to-r from-transparent via-indigo-500 to-transparent lg:block"
             initial={{ left: "-40%" }}
             animate={{ left: "110%" }}
             transition={pulse}
@@ -359,7 +347,7 @@ function MobileFork({ merge = false, delay }: { merge?: boolean; delay: number }
         <g key={d}>
           <path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-zinc-300 dark:stroke-zinc-700" strokeWidth={1} />
           {!reduce && (
-            <motion.path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-emerald-500" strokeWidth={1.5} pathLength={1} strokeDasharray="0.25 1" initial={{ strokeDashoffset: 0.25 }} animate={{ strokeDashoffset: -1 }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay, repeatDelay: 0.6 }} />
+            <motion.path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-indigo-500" strokeWidth={1.5} pathLength={1} strokeDasharray="0.25 1" initial={{ strokeDashoffset: 0.25 }} animate={{ strokeDashoffset: -1 }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay, repeatDelay: 0.6 }} />
           )}
         </g>
       ))}
@@ -381,7 +369,7 @@ function Fork({ merge = false, delay }: { merge?: boolean; delay: number }) {
               d={d}
               fill="none"
               vectorEffect="non-scaling-stroke"
-              className="stroke-emerald-500"
+              className="stroke-indigo-500"
               strokeWidth={1.5}
               pathLength={1}
               strokeDasharray="0.25 1"
@@ -412,13 +400,13 @@ function PipeNode({
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-3 rounded-card bg-white p-4 shadow-[0_8px_24px_rgba(15,21,36,0.06)] ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
+        "flex w-full items-center gap-3 rounded-card bg-white p-4 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
         stack && "flex-col items-start gap-2",
         tone === "warn"
           ? "ring-amber-300 dark:ring-amber-500/40"
           : tone === "done"
-            ? "ring-emerald-300 dark:ring-emerald-500/40"
-            : "ring-zinc-200/80 dark:ring-zinc-800",
+            ? "ring-indigo-300 dark:ring-indigo-500/40"
+            : "ring-zinc-950/10 dark:ring-white/10",
       )}
     >
       <span
@@ -427,7 +415,7 @@ function PipeNode({
           tone === "warn"
             ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
             : tone === "done"
-              ? "bg-emerald-600 text-white"
+              ? "bg-indigo-700 text-white"
               : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
         )}
       >
@@ -443,7 +431,7 @@ function PipeNode({
 
 function Pipeline() {
   return (
-    <div className="relative overflow-hidden rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-10 dark:bg-zinc-900/50 dark:ring-zinc-800">
+    <div className={cn(STAGE, "relative overflow-hidden p-6 sm:p-10")}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(113,113,122,0.25)_1px,transparent_1px)] [background-size:20px_20px] dark:opacity-30"
@@ -862,7 +850,7 @@ function TabletIntake({ frame }: { frame: number }) {
               {f.pop && (
                 <motion.div key="pop" className="absolute inset-0 z-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
                   <div className="absolute inset-0 bg-[#302d59]/20" />
-                  <motion.div className="absolute right-12 top-[72px] w-44 overflow-hidden rounded-md bg-white py-1 text-[13px] shadow-xl ring-1 ring-[#ecebf3]" initial={{ y: -6, scale: 0.97 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.25, ease: MOTION.ease }}>
+                  <motion.div className="absolute right-12 top-[72px] w-44 overflow-hidden rounded-lg bg-white py-1 text-[13px] shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#ecebf3]" initial={{ y: -6, scale: 0.97 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.25, ease: MOTION.ease }}>
                     {TB_LANGS.map((l) => (
                       <div key={l} className={cn("flex items-center justify-between px-3.5 py-2 transition-colors duration-300", l === f.pop ? "bg-[#f1f0fe] font-medium text-[#7167f1]" : "text-[#302d59]")}>
                         {l}
@@ -900,7 +888,7 @@ function StepText({ s }: { s: (typeof INTAKE_STEPS)[number] }) {
       <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
         {s.title}
         {"mine" in s && (
-          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
+          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30">
             My Idea
           </span>
         )}
@@ -911,7 +899,7 @@ function StepText({ s }: { s: (typeof INTAKE_STEPS)[number] }) {
           <dd className="text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.ask}</dd>
         </div>
         <div>
-          <dt className="text-sm font-medium leading-[1.6] text-indigo-600 dark:text-indigo-400">How I Designed It</dt>
+          <dt className="text-sm font-medium leading-[1.6] text-indigo-700 dark:text-indigo-400">How I Designed It</dt>
           <dd className="text-pretty text-base leading-[1.6] text-zinc-900 dark:text-zinc-100">{s.did}</dd>
         </div>
       </dl>
@@ -1042,7 +1030,7 @@ function DeviceMorph() {
         </div>
         {/* device switcher, inside the frame */}
         <div className="absolute inset-x-0 bottom-3 flex justify-center">
-          <div className="flex gap-1 rounded-full bg-white/80 p-1 shadow-sm ring-1 ring-zinc-200 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
+          <div className="flex gap-1 rounded-xl bg-white/80 p-1 shadow-sm ring-1 ring-zinc-950/10 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
             {DM.map((x, n) => (
               <button
                 key={x.k}
@@ -1056,7 +1044,7 @@ function DeviceMorph() {
                   setI(n);
                 }}
                 className={cn(
-                  "inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors",
+                  "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
                   n === i ? "bg-[#7167f1] text-white" : "text-zinc-500 hover:bg-[#7167f1]/10 hover:text-[#7167f1] dark:text-zinc-400 dark:hover:bg-[#7167f1]/20 dark:hover:text-[#a9a3ff]",
                 )}
               >
@@ -1358,7 +1346,7 @@ function LogicTree() {
   return (
     <div
       ref={wrapRef}
-      className="relative overflow-hidden rounded-card shadow-xl ring-1 ring-zinc-200/80 dark:ring-zinc-800"
+      className="relative overflow-hidden rounded-card shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10"
       style={{ height: LB.h * s }}
       onPointerDownCapture={takeOver}
     >
@@ -1534,7 +1522,7 @@ function ListMock() {
       <ul className="space-y-1.5">
         {rows.map((r, i) => (
           <li key={i} style={{ paddingLeft: r.d * 18 }} className="truncate text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
-            <span className={cn("block truncate rounded-md px-2 py-1", r.d === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : "bg-zinc-50 dark:bg-zinc-950")}>
+            <span className={cn("block truncate rounded-lg px-2 py-1", r.d === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : "bg-zinc-50 dark:bg-zinc-950")}>
               {r.t}
             </span>
           </li>
@@ -1554,7 +1542,7 @@ function FlowLink({ d, active = true, delay = 0 }: { d: string; active?: boolean
         <motion.path
           d={d}
           fill="none"
-          className="stroke-indigo-600 dark:stroke-indigo-300"
+          className="stroke-indigo-700 dark:stroke-indigo-300"
           strokeWidth={2}
           strokeLinecap="round"
           initial={{ pathLength: 0.15, pathOffset: 0 }}
@@ -1569,7 +1557,7 @@ function FlowLink({ d, active = true, delay = 0 }: { d: string; active?: boolean
 function NodeBox({ x, y, w, label, main = false, h = 40 }: { x: number; y: number; w: number; label: string; main?: boolean; h?: number }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={10} className={main ? "fill-indigo-600" : "fill-white stroke-indigo-200 dark:fill-zinc-900 dark:stroke-indigo-500/40"} strokeWidth={1} />
+      <rect x={x} y={y} width={w} height={h} rx={10} className={main ? "fill-indigo-700" : "fill-white stroke-indigo-200 dark:fill-zinc-900 dark:stroke-indigo-500/40"} strokeWidth={1} />
       <text x={x + 12} y={y + h / 2 + 4} className={cn("text-[12px] font-medium", main ? "fill-white" : "fill-zinc-800 dark:fill-zinc-100")}>
         {label}
       </text>
@@ -1681,7 +1669,7 @@ function LinkedFormDemo() {
             setCombo(x.c);
             setIdx(0);
           }}
-          className={cn("rounded-full px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:bg-zinc-900")}
+          className={cn("rounded-lg px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-950/10 hover:bg-zinc-950/5 dark:text-zinc-400 dark:ring-white/10 dark:hover:bg-white/10")}
         >
           {x.label}
         </button>
@@ -1689,9 +1677,9 @@ function LinkedFormDemo() {
     </div>
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* In the builder */}
-      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
-        <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
-          <Link2 className="h-4 w-4 text-indigo-500" />
+      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
+        <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-50">
+          <Link2 className="h-4 w-4 text-indigo-700 dark:text-indigo-400" />
           In the Builder
         </figcaption>
         <div className={cn("flex flex-1 items-center p-4", CANVAS_BG)}>
@@ -1706,7 +1694,7 @@ function LinkedFormDemo() {
                 transition={{ duration: 0.5, ease: MOTION.ease }}
                 rx={14}
                 fill="none"
-                className={focus === "form" ? "stroke-emerald-500" : "stroke-indigo-500"}
+                className={focus === "form" ? "stroke-indigo-500" : "stroke-zinc-400 dark:stroke-zinc-600"}
                 strokeWidth={2}
               />
             )}
@@ -1720,14 +1708,14 @@ function LinkedFormDemo() {
               rx={12}
               className={cn(
                 "transition-colors duration-500",
-                formLive ? "fill-emerald-600" : "fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700",
+                formLive ? "fill-indigo-700" : "fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700",
               )}
               strokeWidth={1}
             />
             <text x={250} y={104} className={cn("text-[12px] font-semibold", formLive ? "fill-white" : "fill-zinc-800 dark:fill-zinc-100")}>
               Smoking Cessation
             </text>
-            <text x={250} y={124} className={cn("text-[11px]", formLive ? "fill-emerald-50" : "fill-zinc-500 dark:fill-zinc-400")}>
+            <text x={250} y={124} className={cn("text-[11px]", formLive ? "fill-indigo-50" : "fill-zinc-500 dark:fill-zinc-400")}>
               {cur.kind === "end" && !both ? "Not loaded for this patient" : "Linked form · 3 questions"}
             </text>
           </svg>
@@ -1735,10 +1723,10 @@ function LinkedFormDemo() {
       </figure>
 
       {/* What the patient sees, in the intake product's own look */}
-      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
-        <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
+      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
+        <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-50">
           What the Patient Sees
-          <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the answers</span>
+          <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the Answers</span>
         </figcaption>
         {/* The phone from "Fill It In Anywhere", one question per screen */}
         <div className="flex h-[580px] items-center justify-center bg-zinc-100 p-6 dark:bg-zinc-900">
@@ -1866,7 +1854,7 @@ function TeamStages() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: si * 0.1 }}
-          className="flex flex-col rounded-card p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800"
+          className={cn(CARD, CARD_HOVER, "flex flex-col")}
         >
           <div className="flex h-10 items-center">
             {s.people > 0 ? (
@@ -1880,13 +1868,13 @@ function TeamStages() {
                     transition={{ ...MOTION.spring, delay: si * 0.1 + i * 0.06 }}
                     className={cn(
                       "h-8 w-8 rounded-full ring-2 ring-white dark:ring-zinc-950",
-                      i === 0 ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-600",
+                      i === 0 ? "bg-indigo-500" : "bg-zinc-300 dark:bg-zinc-600",
                     )}
                   />
                 ))}
               </div>
             ) : (
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
+              <span className={cn(ICON_TILE, ACCENT_TILE.indigo)}>
                 <BookOpen className="h-5 w-5" />
               </span>
             )}
@@ -1931,6 +1919,7 @@ export function ClinicalDocumentationCaseStudy({
   } as const;
 
   const section = "scroll-mt-16 pt-14 sm:pt-20 lg:pt-28";
+  const sectionNext = `${section} mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80`;
   const openImage = (src: string, alt: string) => setMedia({ type: "image", src, alt });
 
   return (
@@ -1938,26 +1927,26 @@ export function ClinicalDocumentationCaseStudy({
       {/* Top bar */}
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
+          <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Portfolio
             </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-white" />
+            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
+              <BrandMark className="h-4 text-zinc-950 dark:text-white" />
               AmbientOne · 2018 - 2021
             </span>
           </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -1965,7 +1954,7 @@ export function ClinicalDocumentationCaseStudy({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1976,14 +1965,10 @@ export function ClinicalDocumentationCaseStudy({
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(16,185,129,0.22),transparent_70%),radial-gradient(40%_40%_at_85%_20%,rgba(99,102,241,0.25),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -1993,12 +1978,12 @@ export function ClinicalDocumentationCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.1] sm:text-[56px] lg:text-[64px]">
                 Patient{" "}
-                <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-indigo-300 bg-clip-text pr-[0.06em] text-transparent">
+                <span className="text-indigo-700 dark:text-indigo-300">
                   Intake
                 </span>
-                <span className="block text-zinc-400">and the Builder Behind It</span>
+                <span className="block text-zinc-600 dark:text-zinc-400">and the Builder Behind It</span>
               </h1>
-              <p className="mt-6 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-6 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 {/* NEW COPY */}
                 In 2018, before AI was everywhere, we created an AI native clinical documentation platform at Auxo Labs. I was the founding designer of the platform and designed every module in the process. This case study covers the intake module, where patients fill their intake form before they visit the clinic, and the form builder used to create it.
               </p>
@@ -2008,12 +1993,12 @@ export function ClinicalDocumentationCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-12 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-3"
+              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-12 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8 sm:grid-cols-3"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">{m.label}</dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">{m.value}</dd>
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.label}</dt>
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">{m.value}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -2023,7 +2008,7 @@ export function ClinicalDocumentationCaseStudy({
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
                 onClick={() => setMedia({ type: "video", src: "/assets/clinical-documentation/intake.mp4", title: "Patient Intake", caption: "One question or one group at a time, in the patient's language." })}
-                className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-white/10"
+                className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-zinc-950/10 dark:ring-white/10"
               >
                 <video src="/assets/clinical-documentation/intake.mp4" poster="/assets/clinical-documentation/intake-poster.webp" width={1920} height={1080} autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
               </motion.button>
@@ -2039,7 +2024,7 @@ export function ClinicalDocumentationCaseStudy({
                 key={item.label}
                 className={cn("px-4 py-8 sm:py-12 sm:px-8", idx > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}
               >
-                <h3 className={cn("text-base font-semibold leading-[1.6]", idx === 2 ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-950 dark:text-zinc-50")}>
+                <h3 className={cn("text-base font-semibold leading-[1.6]", idx === 2 ? "text-indigo-700 dark:text-indigo-400" : "text-zinc-950 dark:text-zinc-50")}>
                   {item.label}
                 </h3>
                 <p className={cn("mt-2 text-pretty text-base leading-[1.6]", idx === 2 ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-600 dark:text-zinc-400")}>
@@ -2075,27 +2060,36 @@ export function ClinicalDocumentationCaseStudy({
           </section>
 
           {/* ---------- Intake: the deep dive ---------- */}
-          <section id="cs-intake" aria-labelledby="cs-intake-title" className={section}>
+          <section id="cs-intake" aria-labelledby="cs-intake-title" className={sectionNext}>
             <ChapterHead id="cs-intake" title="Patient Intake: Fix the Data at the Source" />
-            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
-              <Prose lead>
-                <p>
-                  Intake forms are complicated, with many fields full of medical terms that patients can neither read nor understand. So they need a nurse to fill in the form for them, or they end up entering incorrect data.
-                </p>
-              </Prose>
-              <Prose>
-                <p>
-                  {/* NEW COPY */}
+            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
+              <p className="text-pretty text-xl leading-[1.5] text-zinc-900 lg:col-span-7 dark:text-zinc-100">
+                Intake forms are complicated, with many fields full of medical terms that patients can neither read nor understand. So they need a nurse to fill in the form for them, or they end up entering incorrect data.
+              </p>
+              <div className="rounded-card bg-indigo-50 p-6 ring-1 ring-indigo-200 lg:col-span-5 dark:bg-indigo-400/10 dark:ring-indigo-400/20">
+                <h3 className="text-sm font-semibold leading-[1.6] text-indigo-800 dark:text-indigo-300">My Role</h3>
+                <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   I was responsible for this module. The CEO gave me the requirements, and we debated what was really needed. I made the design decisions and kept improving it as the problems were found.
                 </p>
-              </Prose>
+                <ul className="mt-6 space-y-3 border-t border-indigo-200 pt-6 dark:border-indigo-400/20">
+                  {[
+                    { name: "Raj Sundar", role: "CEO" },
+                    { name: "John Pradeep", role: "Product Manager" },
+                    { name: "Joseph Andrews", role: "EHR Specialist" },
+                  ].map((m) => (
+                    <li key={m.name} className="flex items-center gap-3">
+                      <span aria-hidden="true" className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-700 text-xs font-semibold text-white dark:bg-indigo-400 dark:text-zinc-950">
+                        {m.name.split(" ").map((w) => w[0]).join("")}
+                      </span>
+                      <span className="text-sm leading-[1.5]">
+                        <span className="font-semibold text-zinc-950 dark:text-zinc-50">{m.name}</span>
+                        <span className="text-zinc-600 dark:text-zinc-400"> · {m.role}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-
-
-            <p className="mt-6 text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">
-              {/* NEW COPY */}
-              Worked with Raj Sundar, CEO · John Pradeep, Product Manager · Joseph Andrews, EHR Specialist
-            </p>
 
             <div className="mt-12 sm:mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
@@ -2130,7 +2124,7 @@ export function ClinicalDocumentationCaseStudy({
                 alt="The first intake screen, annotated: no contrast, an unclear progress ring, no way back or to save progress"
                 label="Before"
                 text="Low contrast, a progress ring nobody could read, and no way to go back or save."
-                tone="text-rose-600 dark:text-rose-400"
+                tone="text-rose-700 dark:text-rose-400"
                 onOpen={() => openImage(A + "intake-before.webp", "The first intake screen")}
               />
               <Figure
@@ -2138,14 +2132,14 @@ export function ClinicalDocumentationCaseStudy({
                 alt="The redesigned intake screen, annotated: clear step progress, change language anytime, save progress, restart"
                 label="After"
                 text="Clear steps, change the language anytime, save and come back later."
-                tone="text-emerald-600 dark:text-emerald-400"
+                tone="text-indigo-700 dark:text-indigo-400"
                 onOpen={() => openImage(A + "intake-after.webp", "The redesigned intake screen")}
               />
             </motion.div>
           </section>
 
           {/* ---------- Builder ---------- */}
-          <section id="cs-builder" aria-labelledby="cs-builder-title" className={section}>
+          <section id="cs-builder" aria-labelledby="cs-builder-title" className={sectionNext}>
             <ChapterHead id="cs-builder" title="The Builder Behind It" />
             <Prose lead className="mt-6">
               <p>
@@ -2167,7 +2161,7 @@ export function ClinicalDocumentationCaseStudy({
             </div>
             <motion.div {...reveal} className="mt-8 rounded-card bg-zinc-100 p-4 sm:p-6 dark:bg-zinc-900">
               {/* NEW COPY */}
-              <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
+              <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-950/10 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-white/10">Wireframes</span>
               <WireCarousel onOpen={openImage} />
             </motion.div>
 
@@ -2199,7 +2193,7 @@ export function ClinicalDocumentationCaseStudy({
           </section>
 
           {/* ---------- Logic ---------- */}
-          <section id="cs-logic" aria-labelledby="cs-logic-title" className={section}>
+          <section id="cs-logic" aria-labelledby="cs-logic-title" className={sectionNext}>
             {/* NEW COPY */}
             <ChapterHead id="cs-logic" title="The Logic Tab" />
             <div className="mt-8">
@@ -2233,7 +2227,7 @@ export function ClinicalDocumentationCaseStudy({
           </section>
 
           {/* ---------- Team ---------- */}
-          <section id="cs-team" aria-labelledby="cs-team-title" className={cn(section, "pb-14 sm:pb-20 lg:pb-28")}>
+          <section id="cs-team" aria-labelledby="cs-team-title" className={cn(sectionNext, "pb-14 sm:pb-20 lg:pb-28")}>
             {/* NEW COPY */}
             <ChapterHead id="cs-team" title="From Solo Designer to Leading the Design Team" />
             <Prose lead className="mt-6">
@@ -2249,16 +2243,16 @@ export function ClinicalDocumentationCaseStudy({
         </div>
 
         {/* ---------- Outcome: dark band ---------- */}
-        <section id="cs-outcome" aria-labelledby="cs-outcome-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="cs-outcome" aria-labelledby="cs-outcome-title" className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800/80 dark:bg-zinc-900/40 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             {/* NEW COPY */}
             <ChapterHead id="cs-outcome" title="Reflection and Takeaways" inverse />
             <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
-              <p className="text-pretty text-lg leading-[1.5] text-zinc-100">
+              <p className="text-pretty text-lg leading-[1.5] text-zinc-900 dark:text-zinc-100">
                 {/* NEW COPY */}
                 The design of the clinical platform was one of the major factors in winning our clients' projects.
               </p>
-              <p className="text-pretty text-base leading-[1.6] text-zinc-400">
+              <p className="text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {/* NEW COPY */}
                 Our investors were happy enough with it to bring in their own vision, which they wanted us to develop. Creating this design gave me a unique opportunity to see how AI works in a clinical product.
               </p>
@@ -2266,22 +2260,22 @@ export function ClinicalDocumentationCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {TAKEAWAYS.map((t) => (
-                <motion.div key={t.title} {...reveal} className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
+                <motion.div key={t.title} {...reveal} className={cn(CARD, CARD_HOVER, "group")}>
+                  <span className={cn(ICON_TILE, ACCENT_TILE.indigo)}>
                     <t.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-white">{t.title}</h3>
-                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-300">{t.body}</p>
+                  <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-white">{t.title}</h3>
+                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{t.body}</p>
                 </motion.div>
               ))}
             </div>
 
             <figure className="mx-auto mt-14 sm:mt-24 max-w-[880px] text-center lg:mt-32">
-              <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-white sm:text-[40px]">
+              <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-zinc-950 dark:text-white sm:text-[40px]">
                 "AI can be on every screen, but the human should be the{" "}
-                <span className="bg-gradient-to-r from-emerald-300 to-indigo-300 bg-clip-text pr-[0.12em] text-transparent">decision maker</span>."
+                <span className="text-indigo-700 dark:text-indigo-300">decision maker</span>."
               </blockquote>
-              <figcaption className="mx-auto mt-6 max-w-[600px] text-pretty text-base leading-[1.6] text-zinc-400">
+              <figcaption className="mx-auto mt-6 max-w-[600px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 This is one belief that formed the base of all my designs.
               </figcaption>
             </figure>
@@ -2289,9 +2283,9 @@ export function ClinicalDocumentationCaseStudy({
         </section>
       </main>
 
-      <CaseStudyFooter nextId={nextStudy.id} accent="emerald" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
+      <CaseStudyFooter nextId={nextStudy.id} accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
-      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
+      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="indigo" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );

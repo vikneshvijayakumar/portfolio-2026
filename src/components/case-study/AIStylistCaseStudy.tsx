@@ -12,23 +12,14 @@ import {
   ArrowRight,
   Check,
   ScanFace,
+  Camera,
   Shirt,
-  Sparkles,
   UserPlus,
 } from "lucide-react";
 import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { BrowserFrame,
-  ChapterHead,
-  CompareSlider,
-  IslandNav,
-  MediaLightbox,
-  Prose,
-  useActiveId,
-  useReached,
-  type MediaState,
-} from "../shared/primitives";
+import { BrowserFrame, ChapterHead, CompareSlider, IslandNav, MediaLightbox, Prose, useActiveId, useReached, type MediaState, CARD, CARD_HOVER } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface AIStylistCaseStudyProps {
@@ -94,13 +85,13 @@ const HOW_IT_WORKED = [
   { icon: UserPlus, title: "Create an Account", body: "Create an account using email and password or signup with a social media account." },
   { icon: ScanFace, title: "Style Assessment", body: "Complete style assessment by providing body type and preference information." },
   { icon: Shirt, title: "Get Recommendations", body: "Receive wardrobe recommendations curated and personalized based on physical attributes." },
-  { icon: Sparkles, title: "Virtual Try-on", body: "Create AI generated image of yourself with the selected wardrobe and shop directly with in the app." },
+  { icon: Camera, title: "Virtual Try-on", body: "Create AI generated image of yourself with the selected wardrobe and shop directly with in the app." },
 ];
 
 const FINDINGS = [
-  { title: "Delayed time to value", body: "It took too long to get to the good stuff, the app asked for a lot of personal info before it showed you what you'd be getting." },
-  { title: "Hard to discover features", body: "It was hard to figure out what features were available, the app didn't make it clear that you could choose between traditional Indian and Western-style clothes." },
-  { title: "Low transparency", body: "People didn't know how the app made its recommendations or how their input affected the suggested outfits." },
+  { title: "Delayed Time to Value", body: "It took too long to get to the good stuff, the app asked for a lot of personal info before it showed you what you'd be getting." },
+  { title: "Hard to Discover Features", body: "It was hard to figure out what features were available, the app didn't make it clear that you could choose between traditional Indian and Western-style clothes." },
+  { title: "Low Transparency", body: "People didn't know how the app made its recommendations or how their input affected the suggested outfits." },
 ];
 
 const ACTIVATION_OLD = [
@@ -117,12 +108,12 @@ const ASSESSMENT: { label: string; old: Side; new: Side }[] = [
     new: { img: "as_new_01_landing", alt: "New skin tone landing, leading with the selfie and demoting manual entry to a link", note: "One route leads. Entering details by hand is still there, one line down, for anyone who wants it." },
   },
   {
-    label: "Photo rules",
+    label: "Photo Rules",
     old: { img: "as_02_selfie_rules", swap: "as_02_body_rules", alt: "Eight rules before the selfie, then five more before the full body photo", note: "Eight rules before the selfie and five more before the full body shot, written like a passport photo checklist." },
     new: { img: "as_new_02_selfie", swap: "as_new_02_body", alt: "New selfie and body setup, each a short plainly worded list on a sheet over the camera", note: "Still two screens. The wording turned into help rather than requirements, and it sits on the camera where the photo is taken." },
   },
   {
-    label: "Skin tone",
+    label: "Skin Tone",
     old: { img: "as_03_skintone", overlay: "as_03_popup", alt: "Skin tone question, with each definition hidden behind its own info icon", note: "Each definition sat behind its own info icon, one popup at a time, so choosing became a memory test." },
     new: { img: "as_new_03_skintone", alt: "New skin tone selection with every description visible beside its swatch", note: "Every description visible at once, beside its swatch, so the choice becomes a comparison." },
   },
@@ -150,44 +141,52 @@ const WEB_SCREENS = [
 const SYSTEM_SHEETS = [
   { key: "sys_2_headings", label: "Headings" },
   { key: "sys_3_body", label: "Body" },
-  { key: "sys_4_icons_spacing", label: "Icons & spacing" },
-  { key: "sys_5_textfields", label: "Text fields" },
+  { key: "sys_4_icons_spacing", label: "Icons & Spacing" },
+  { key: "sys_5_textfields", label: "Text Fields" },
   { key: "sys_6_buttons", label: "Buttons" },
-  { key: "sys_7_button_variants", label: "Button variants" },
+  { key: "sys_7_button_variants", label: "Button Variants" },
 ];
 
 const OUTCOMES = [
-  { title: "Improved time to value", body: "By reducing friction during setup, users receive meaningful recommendations faster and with less effort. Read on median time to first recommendation." },
-  { title: "Better feature discoverability", body: "Important functionality is accessible when the users need it, without needing to search. Read on the share of activated users reaching wardrobe, saved looks and the attire switch." },
-  { title: "Improved monetization flow", body: "Subscription plans are introduced earlier, right after users experience personalized value. Tested as paywall view to trial start, against the old placement." },
-  { title: "Stronger personalization", body: "The connection between assessment answers and how they affect recommendations is visible throughout the app. Read on repeat sessions at day seven and day thirty." },
+  { title: "Improved Time to Value", body: "By reducing friction during setup, users receive meaningful recommendations faster and with less effort. Read on median time to first recommendation." },
+  { title: "Better Feature Discoverability", body: "Important functionality is accessible when the users need it, without needing to search. Read on the share of activated users reaching wardrobe, saved looks and the attire switch." },
+  { title: "Improved Monetization Flow", body: "Subscription plans are introduced earlier, right after users experience personalized value. Tested as paywall view to trial start, against the old placement." },
+  { title: "Stronger Personalization", body: "The connection between assessment answers and how they affect recommendations is visible throughout the app. Read on repeat sessions at day seven and day thirty." },
 ];
 
 /* ---------- Small pieces ---------- */
 
 type Tone = "old" | "new";
 
-/** Old screens go grey with a flat outline; new ones keep their colour. The tag does the rest. */
+/** Old screens go grey with a flat outline; new ones keep their color and a violet edge. */
 function frame(tone?: Tone) {
   return cn(
     "relative aspect-[750/1624] overflow-hidden rounded-card bg-zinc-100 dark:bg-zinc-900",
     tone === "old"
-      ? "ring-1 ring-zinc-300 dark:ring-zinc-700"
-      : "shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10",
+      ? "ring-1 ring-zinc-950/10 dark:ring-white/10"
+      : "shadow-xl shadow-zinc-950/10 shadow-violet-950/10 ring-1 ring-violet-500/30 dark:shadow-black/40 dark:ring-violet-400/30",
   );
 }
 const OLD_IMG = "grayscale opacity-80";
 
+/** Screen readers still hear Before or After; sighted readers get it from grey versus color. */
 function Pill({ tone }: { tone: Tone }) {
+  return <span className="sr-only">{tone === "old" ? "Before" : "After"}</span>;
+}
+
+/** One quiet key per section in place of a tag on every screen. */
+function CompareKey({ className }: { className?: string }) {
   return (
-    <span
-      className={cn(
-        "pointer-events-none absolute left-2 top-2 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-[1.6] text-white shadow-lg sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-sm",
-        tone === "old" ? "bg-rose-600" : "bg-violet-600",
-      )}
-    >
-      {tone === "old" ? "Before" : "After"}
-    </span>
+    <p aria-hidden="true" className={cn("flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400", className)}>
+      <span className="inline-flex items-center gap-2">
+        <span className="h-3 w-3 rounded-full bg-zinc-300 ring-1 ring-zinc-400/60 dark:bg-zinc-700 dark:ring-zinc-500/60" />
+        Grey Is the Old App
+      </span>
+      <span className="inline-flex items-center gap-2 text-violet-700 dark:text-violet-300">
+        <span className="h-3 w-3 rounded-full bg-violet-500 ring-1 ring-violet-600/40" />
+        Color Is My Redesign
+      </span>
+    </p>
   );
 }
 
@@ -244,15 +243,15 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
   const reduce = useReducedMotion();
   const on = reached || reduce;
   return (
-    <span ref={ref} className="inline-flex items-baseline gap-3 font-mono text-[44px] font-semibold leading-none lg:text-[56px]" aria-label={`${old} down to ${now}`}>
-      <span className="relative text-zinc-400 dark:text-zinc-500">
+    <span ref={ref} className="inline-flex items-baseline gap-3 font-mono font-semibold leading-none tabular-nums [font-feature-settings:'zero'_0]" aria-label={`${old} down to ${now}`}>
+      <span className="relative text-2xl font-medium text-zinc-400 lg:text-[28px] dark:text-zinc-500">
         {old}
         <motion.span
           aria-hidden="true"
           initial={{ scaleX: reduce ? 1 : 0 }}
           animate={on ? { scaleX: 1 } : undefined}
           transition={{ duration: 0.45, ease: MOTION.ease, delay: 0.15 }}
-          className="absolute -inset-x-1 top-1/2 h-[3px] origin-left -translate-y-1/2 rounded-full bg-rose-500"
+          className="absolute -inset-x-0.5 top-1/2 h-0.5 origin-left -translate-y-1/2 rounded-full bg-rose-500/70"
         />
       </span>
       <motion.span
@@ -260,7 +259,7 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
         initial={reduce ? false : { opacity: 0, y: 10, filter: "blur(8px)" }}
         animate={on ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
         transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.55 }}
-        className="bg-gradient-to-b from-violet-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-violet-300 dark:to-fuchsia-300"
+        className="text-[44px] text-violet-600 lg:text-[56px] dark:text-violet-300"
       >
         {now}
       </motion.span>
@@ -310,7 +309,7 @@ function ScreenRun({
               animate={{ opacity: 1, scale: 1 }}
               transition={MOTION.spring}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium leading-[1.6]",
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium leading-[1.6]",
                 after
                   ? "bg-violet-600 text-white"
                   : "bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300",
@@ -336,7 +335,7 @@ function ScreenRun({
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className={cn("block aspect-[750/1624] w-full rounded-xl bg-zinc-100 object-contain dark:bg-zinc-900", after ? "ring-1 ring-zinc-950/10 dark:ring-white/10" : cn("ring-1 ring-zinc-300 dark:ring-zinc-700", OLD_IMG))}
+                className={cn("block aspect-[750/1624] w-full rounded-xl bg-zinc-100 object-contain dark:bg-zinc-900", after ? "ring-1 ring-zinc-950/10 dark:ring-white/10" : cn("ring-1 ring-zinc-950/10 dark:ring-white/10", OLD_IMG))}
               />
             </motion.div>
           ))}
@@ -434,11 +433,11 @@ function ProblemChange({ problem, changed }: { problem: ReactNode; changed: Reac
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
       <div>
-        <Tag>The problem</Tag>
+        <Tag>The Problem</Tag>
         <Prose className="mt-2">{problem}</Prose>
       </div>
       <div>
-        <Tag after>What I changed and why</Tag>
+        <Tag after>What I Changed and Why</Tag>
         <Prose className="mt-2 text-zinc-800 dark:text-zinc-200">{changed}</Prose>
       </div>
     </div>
@@ -482,9 +481,8 @@ export function AIStylistCaseStudy({
 
       <main>
         {/* ---------- Hero: dark stage, three phones fanning out ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(150,98,235,0.4),transparent_70%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
+          <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
               initial={{ opacity: 0, y: MOTION.travel }}
@@ -493,9 +491,9 @@ export function AIStylistCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.25] sm:text-[56px] lg:text-[64px]">
                 Getting an AI Stylist App Out of{" "}
-                <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Its Own Way</span>
+                <span className="text-violet-600 dark:text-violet-300">Its Own Way</span>
               </h1>
-              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 Recently, I worked on an AI-powered fashion styling app which decreases decision fatigue and builds a personalized wardrobe based on the user's physical attributes. Recommendation engine was their core value proposition. However, users needed to go through several actions before getting to know what they would get from this app.
               </p>
             </motion.div>
@@ -504,12 +502,12 @@ export function AIStylistCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">{m.label}</dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">{m.value}</dd>
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.label}</dt>
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">{m.value}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -523,10 +521,10 @@ export function AIStylistCaseStudy({
                     onClick={() => open(p.src, p.alt)}
                     initial={reduce ? false : { x: "0%", rotate: 0, y: 40, opacity: 0 }}
                     animate={{ x: p.x, rotate: p.rotate, y: i === 1 ? 0 : 28, opacity: 1 }}
-                    whileHover={reduce ? undefined : { y: i === 1 ? -10 : 18 }}
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
-                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-violet-950/60 ring-1 ring-white/15"
+                    whileHover={reduce ? undefined : { y: i === 1 ? -10 : 18 }}
+                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/15"
                   >
                     <img src={p.src} srcSet={srcSetFor(p.src)} sizes={SIZES} alt={p.alt} className="block w-full" />
                   </motion.button>
@@ -579,7 +577,7 @@ export function AIStylistCaseStudy({
                 initial={{ scaleX: 0 }}
                 animate={stepsReached || reduce ? { scaleX: 1 } : undefined}
                 transition={{ duration: 1.1, ease: MOTION.ease }}
-                className="absolute left-6 right-6 top-6 hidden h-px origin-left bg-gradient-to-r from-violet-400 via-fuchsia-400 to-violet-400 lg:block"
+                className="absolute left-6 right-6 top-6 hidden h-px origin-left bg-violet-400 lg:block"
               />
               {HOW_IT_WORKED.map((s, i) => (
                 <motion.div
@@ -589,7 +587,7 @@ export function AIStylistCaseStudy({
                   transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.15 + i * 0.12 }}
                   className="group relative"
                 >
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-lg shadow-violet-600/30 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-violet-600 text-white transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110">
                     <s.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{s.title}</h3>
@@ -600,7 +598,7 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Audit ---------- */}
-          <section id="as-audit" aria-labelledby="as-audit-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-audit" aria-labelledby="as-audit-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-audit" title="What I Found Before I Changed Anything" />
             <Prose className="mt-4">
               <p>
@@ -611,9 +609,9 @@ export function AIStylistCaseStudy({
               {FINDINGS.map((f) => (
                 <div
                   key={f.title}
-                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:shadow-violet-950/5 hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
+                  className={cn(CARD, CARD_HOVER, "group sm:p-6")}
                 >
-                  <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 transition-transform duration-300 group-hover:scale-[2.5]" />
+                  <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 ring-0 ring-rose-500/20 transition-[box-shadow] duration-300 group-hover:ring-4" />
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{f.title}</h3>
                   <p className="mt-1 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.body}</p>
                 </div>
@@ -628,7 +626,7 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Activation ---------- */}
-          <section id="as-activation" aria-labelledby="as-activation-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-activation" aria-labelledby="as-activation-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-activation" title="Onboarding and Sign In" />
             <ProblemChange
               problem={<p>A new user needed to register, verify and then describe themselves before knowing what this app does or what it is going to do for them.</p>}
@@ -653,14 +651,15 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Assessment ---------- */}
-          <section id="as-assessment" aria-labelledby="as-assessment-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-assessment" aria-labelledby="as-assessment-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-assessment" title="Four Decisions Inside the Assessment" />
             <Prose className="mt-4">
               <p>
                 The assessment requires you to state your skin color, face and body type as those attributes define styling recommendations. However, if the user states those attributes incorrectly, the app will provide bad recommendations and he/she will not know the reasons. Therefore, I worked on four major aspects of this section.
               </p>
             </Prose>
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:gap-y-16 lg:grid-cols-2">
+            <CompareKey className="mt-8 sm:mt-12" />
+            <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-10 sm:gap-y-16 lg:grid-cols-2">
               {ASSESSMENT.map((d) => (
                 <div key={d.label}>
                   <h3 className="text-xl font-semibold leading-[1.5]">{d.label}</h3>
@@ -674,13 +673,14 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Conversion ---------- */}
-          <section id="as-conversion" aria-labelledby="as-conversion-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-conversion" aria-labelledby="as-conversion-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-conversion" title="Payment Flow" />
             <ProblemChange
               problem={<p>The subscription was introduced as an additional feature after completing the assessment, which wasn't a very good sales pitch.</p>}
               changed={<p>Completion of the assessment is a major milestone in itself, and this is the moment when the user is more likely to pay. It was a huge bet, so I recommended testing this assumption.</p>}
             />
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-3 md:gap-6">
+            <CompareKey className="mt-8 sm:mt-12" />
+            <div className="mt-6 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-3 md:gap-6">
               <figure>
                 <Phone src={`${S}pay_old_sheet.webp`} alt="The old subscription sheet over the chosen outfit" onOpen={() => open(`${S}pay_old_sheet.webp`, "The old subscription sheet over the chosen outfit")} className="mx-auto max-w-[300px] md:max-w-none" tone="old" />
                 <figcaption className="mx-auto mt-4 max-w-[300px] md:max-w-none">
@@ -699,7 +699,7 @@ export function AIStylistCaseStudy({
                       aria-hidden="true"
                       animate={reduce ? undefined : { x: [0, 6, 0] }}
                       transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -left-4 top-1/2 inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg shadow-violet-600/40 sm:-left-6 sm:h-10 sm:w-10"
+                      className="absolute -left-4 top-1/2 inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-violet-600 text-white shadow-md shadow-black/20 sm:-left-6 sm:h-10 sm:w-10"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </motion.span>
@@ -715,7 +715,7 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Engagement ---------- */}
-          <section id="as-engagement" aria-labelledby="as-engagement-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-engagement" aria-labelledby="as-engagement-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-engagement" title="Landing Page and Plan Outfit" />
             <ProblemChange
               problem={
@@ -729,7 +729,8 @@ export function AIStylistCaseStudy({
                 </p>
               }
             />
-            <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <CompareKey className="mt-8 sm:mt-12" />
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
               {[
                 { img: "pl_old_1_wardrobe", after: false, note: "The old landing page is an empty wardrobe with a search field, so planning an outfit starts by working out where it starts." },
                 { img: "pl_old_3_filters", after: false, note: "Six filter dimensions to work through before a single garment is chosen." },
@@ -751,7 +752,7 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Sia ---------- */}
-          <section id="as-sia" aria-labelledby="as-sia-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-sia" aria-labelledby="as-sia-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
               <div>
                 <ChapterHead id="as-sia" title="Sia, the Assistant Who Waits" />
@@ -767,13 +768,13 @@ export function AIStylistCaseStudy({
               </div>
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 <figure>
-                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
+                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
                     <img src={`${S}ret_dashboard.webp`} srcSet={srcSetFor(`${S}ret_dashboard.webp`)} sizes={SIZES} alt="The landing page, with Sia's badge glowing in the tab bar" loading="lazy" className="block w-full" />
                     <motion.span
                       aria-hidden="true"
                       animate={reduce ? undefined : { scale: [1.4, 2.4, 1.4], opacity: [0.35, 0.7, 0.35] }}
                       transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute left-[50.7%] top-[90%] aspect-square w-[13.5%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-500/50 blur-md"
+                      className="absolute left-[50.7%] top-[90%] aspect-square w-[13.5%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/50 blur-md"
                     />
                   </div>
                   <figcaption className="mt-4 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -781,7 +782,7 @@ export function AIStylistCaseStudy({
                   </figcaption>
                 </figure>
                 <figure>
-                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
+                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
                     <img src={`${S}pay_new_premium.webp`} srcSet={srcSetFor(`${S}pay_new_premium.webp`)} sizes={SIZES} alt="The plan screen, with Sia opening by herself over it" loading="lazy" className="block w-full" />
                     {/* She waits a beat on the plan screen, then rises. */}
                     <motion.img
@@ -803,7 +804,7 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Lookbook ---------- */}
-          <section id="as-lookbook" aria-labelledby="as-lookbook-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-lookbook" aria-labelledby="as-lookbook-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-lookbook" title="Lookbook" />
             <Prose className="mt-4">
               <p>
@@ -818,7 +819,7 @@ export function AIStylistCaseStudy({
           </section>
 
           {/* ---------- Platform ---------- */}
-          <section id="as-platform" aria-labelledby="as-platform-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="as-platform" aria-labelledby="as-platform-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-platform" title="Web Experience and Dark Mode" />
             <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose>
@@ -835,9 +836,9 @@ export function AIStylistCaseStudy({
             <button
               type="button"
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
-              className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+              className="group mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10"
             >
-              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.02]" />
+              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]" />
             </button>
           </section>
         </div>
@@ -867,19 +868,19 @@ export function AIStylistCaseStudy({
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* ---------- Handoff ---------- */}
-          <section id="as-handoff" aria-labelledby="as-handoff-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28">
+          <section id="as-handoff" aria-labelledby="as-handoff-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="as-handoff" title="Rules Written as Ratios, Colors That Work Both Ways" />
             <Prose className="mt-4">
               <p>
-                For handoff to the developers, I created a style guide with six sections: colour, typography, iconography, spacing, text fields and buttons. I wrote the guidelines in terms of proportions so that if a developer needs to rescale a component, he/she doesn't need to ask.
+                For handoff to the developers, I created a style guide with six sections: color, typography, iconography, spacing, text fields and buttons. I wrote the guidelines in terms of proportions so that if a developer needs to rescale a component, he/she doesn't need to ask.
               </p>
             </Prose>
             <div className="mt-8 sm:mt-12">
               <CompareSlider
                 beforeLabel="Light"
                 afterLabel="Dark"
-                before={<img src={`${S}sys_1_colors_light.webp`} srcSet={srcSetFor(`${S}sys_1_colors_light.webp`)} sizes={SIZES} alt="Colour tokens, light theme" className="block w-full" />}
-                after={<img src={`${S}sys_1_colors_dark.webp`} srcSet={srcSetFor(`${S}sys_1_colors_dark.webp`)} sizes={SIZES} alt="Colour tokens, dark theme" className="block h-full w-full object-cover" />}
+                before={<img src={`${S}sys_1_colors_light.webp`} srcSet={srcSetFor(`${S}sys_1_colors_light.webp`)} sizes={SIZES} alt="Color tokens, light theme" className="block w-full" />}
+                after={<img src={`${S}sys_1_colors_dark.webp`} srcSet={srcSetFor(`${S}sys_1_colors_dark.webp`)} sizes={SIZES} alt="Color tokens, dark theme" className="block h-full w-full object-cover" />}
               />
               <p className="mt-4 max-w-[640px] text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 A purple primary and secondary, four semantic states tuned to sit beside them, a six step grey ramp and two gradients. Light and dark use the same palette, so there is only one set of colors to set up.
@@ -894,7 +895,7 @@ export function AIStylistCaseStudy({
                       key={s.key}
                       type="button"
                       onClick={() => open(src, s.label)}
-                      className="relative mb-6 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+                      className="relative mb-6 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10"
                     >
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.img
@@ -917,36 +918,35 @@ export function AIStylistCaseStudy({
         </div>
 
         {/* ---------- Next steps + reflection: dark band ---------- */}
-        <section id="as-next" aria-labelledby="as-next-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="as-next" aria-labelledby="as-next-title" className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800/80 dark:bg-zinc-900/40 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="as-next" title="What I Recommended They Do Next" inverse />
-            <p className="mt-4 max-w-[680px] text-base leading-[1.6] text-zinc-400">
+            <p className="mt-4 max-w-[680px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               Analytics belongs to the client, so I set what metrics to measure and handed them along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do user testing of the new on-boarding process with users who don't know each other.
             </p>
 
-            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {OUTCOMES.map((o) => (
-                <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(150,98,235,0.18),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <h3 className="relative text-base font-semibold leading-[1.6] text-violet-300">{o.title}</h3>
-                  <p className="relative mt-1 text-base leading-[1.6] text-zinc-400">{o.body}</p>
+                <div key={o.title} className={cn(CARD, CARD_HOVER)}>
+                  <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{o.title}</h3>
+                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{o.body}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-semibold leading-[1.6] text-violet-300">Reflection</h3>
-                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-white">
+                <h3 className="text-base font-semibold leading-[1.6] text-violet-600 dark:text-violet-300">Reflection</h3>
+                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "This redesign was about bringing out the platform's best features while simplifying the process."
                 </p>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-400">
+                <p className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                   It was about making them easier to discover, understand and use. This particular project was the closest to my dream of working on a consumer UX project. I worked within the scope I had and separated in my report what is evidence from what is design judgment.
                 </p>
               </div>
-              <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-violet-300">What I Would Change</h3>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-200">
+              <div className={CARD}>
+                <h3 className="text-base font-semibold leading-[1.6] text-violet-700 dark:text-violet-300">What I Would Change</h3>
+                <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.
                 </p>
               </div>
@@ -958,7 +958,7 @@ export function AIStylistCaseStudy({
       {/* Up next */}
       <CaseStudyFooter nextId="form-taking" accent="violet" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
-      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
+      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="violet" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );
