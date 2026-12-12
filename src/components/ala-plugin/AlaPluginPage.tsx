@@ -1193,13 +1193,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       </span>
                       <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">USD, one time</span>
                     </div>
-                    {OFFER && (
-                      <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                        Launch price until {OFFER_ENDS}, then {FULL_PRICE}.
-                      </p>
-                    )}
+                    <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
+                      {OFFER ? `Launch price until ${OFFER_ENDS}, then ${FULL_PRICE}.` : "One payment, yours to keep."}
+                    </p>
 
-                    <ul className="mt-7 grid grid-cols-1 gap-x-6 gap-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 sm:grid-cols-2 dark:border-zinc-800 dark:text-zinc-300">
+                    <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                       {[
                         "Unlimited frames, no daily cap",
                         "Every feature in the free plan",
@@ -1237,12 +1235,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     </span>
                     <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">Forever</span>
                   </div>
+                  <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">No account and no card needed.</p>
 
                   <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                     {[
                       `${FREE_PER_DAY} frames a day, reset at midnight your time`,
                       "Every feature and every switch",
-                      "No account, no card",
                     ].map((f) => (
                       <li key={f} className="flex items-start gap-3">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
@@ -1251,7 +1249,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-8">{pricingFreeBtn}</div>
+                  <div className="mt-auto pt-8">
+                    {pricingFreeBtn}
+                    <p className="mt-3 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
+                      Installs from the Figma Community.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
