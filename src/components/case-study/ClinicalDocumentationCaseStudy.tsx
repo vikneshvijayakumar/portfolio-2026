@@ -39,19 +39,7 @@ import { CaseStudyFooter } from "../shared/CaseStudyChrome";
 import { LB_DEFS, LB_FLOW_TF, LB_PIECES, LB_SCREEN } from "./logicBuilderData";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import {
-  BrowserFrame,
-  ChapterHead,
-  DEVICE_BEZEL,
-  DEVICE_SCREEN,
-  DEVICE_STAGE,
-  GLASS,
-  IslandNav,
-  MediaLightbox,
-  Prose,
-  useActiveId,
-  type MediaState,
-} from "../shared/primitives";
+import { BrowserFrame, ChapterHead, DEVICE_BEZEL, DEVICE_SCREEN, DEVICE_STAGE, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, CARD_HOVER, ICON_TILE, ACCENT_TILE, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 /*
@@ -208,7 +196,7 @@ function Shot({ src, alt, onOpen, bare }: { src: string; alt: string; onOpen: ()
   return (
     <button type="button" onClick={onOpen} className="group relative block w-full">
       {/* bare: the image already has its own frame */}
-      {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
+      {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
       <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-3.5 w-3.5" />
       </span>
@@ -443,7 +431,7 @@ function PipeNode({
 
 function Pipeline() {
   return (
-    <div className="relative overflow-hidden rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-10 dark:bg-zinc-900/50 dark:ring-zinc-800">
+    <div className={cn(STAGE, "relative overflow-hidden p-6 sm:p-10")}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(rgba(113,113,122,0.25)_1px,transparent_1px)] [background-size:20px_20px] dark:opacity-30"
@@ -900,7 +888,7 @@ function StepText({ s }: { s: (typeof INTAKE_STEPS)[number] }) {
       <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
         {s.title}
         {"mine" in s && (
-          <span className="rounded-md bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30">
+          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30">
             My Idea
           </span>
         )}
@@ -1358,7 +1346,7 @@ function LogicTree() {
   return (
     <div
       ref={wrapRef}
-      className="relative overflow-hidden rounded-card shadow-xl ring-1 ring-zinc-200/80 dark:ring-zinc-800"
+      className="relative overflow-hidden rounded-card shadow-xl ring-1 ring-zinc-950/10 dark:ring-white/10"
       style={{ height: LB.h * s }}
       onPointerDownCapture={takeOver}
     >
@@ -1689,7 +1677,7 @@ function LinkedFormDemo() {
     </div>
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* In the builder */}
-      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
         <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           <Link2 className="h-4 w-4 text-indigo-700 dark:text-indigo-400" />
           In the Builder
@@ -1735,7 +1723,7 @@ function LinkedFormDemo() {
       </figure>
 
       {/* What the patient sees, in the intake product's own look */}
-      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+      <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
         <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           What the Patient Sees
           <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the Answers</span>
@@ -1866,7 +1854,7 @@ function TeamStages() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: si * 0.1 }}
-          className="flex flex-col rounded-card p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800"
+          className={cn(CARD, CARD_HOVER, "flex flex-col")}
         >
           <div className="flex h-10 items-center">
             {s.people > 0 ? (
@@ -1886,7 +1874,7 @@ function TeamStages() {
                 ))}
               </div>
             ) : (
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30">
+              <span className={cn(ICON_TILE, ACCENT_TILE.indigo)}>
                 <BookOpen className="h-5 w-5" />
               </span>
             )}
@@ -2173,7 +2161,7 @@ export function ClinicalDocumentationCaseStudy({
             </div>
             <motion.div {...reveal} className="mt-8 rounded-card bg-zinc-100 p-4 sm:p-6 dark:bg-zinc-900">
               {/* NEW COPY */}
-              <span className="mb-4 inline-flex rounded-md bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
+              <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
               <WireCarousel onOpen={openImage} />
             </motion.div>
 
@@ -2272,12 +2260,12 @@ export function ClinicalDocumentationCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {TAKEAWAYS.map((t) => (
-                <motion.div key={t.title} {...reveal} className="rounded-card bg-white dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-400/10 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-400/20">
+                <motion.div key={t.title} {...reveal} className={cn(CARD, CARD_HOVER, "group")}>
+                  <span className={cn(ICON_TILE, ACCENT_TILE.indigo)}>
                     <t.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-white">{t.title}</h3>
-                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">{t.body}</p>
+                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{t.body}</p>
                 </motion.div>
               ))}
             </div>

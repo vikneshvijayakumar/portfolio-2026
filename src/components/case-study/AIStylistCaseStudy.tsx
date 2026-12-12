@@ -19,16 +19,7 @@ import {
 import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { BrowserFrame,
-  ChapterHead,
-  CompareSlider,
-  IslandNav,
-  MediaLightbox,
-  Prose,
-  useActiveId,
-  useReached,
-  type MediaState,
-} from "../shared/primitives";
+import { BrowserFrame, ChapterHead, CompareSlider, IslandNav, MediaLightbox, Prose, useActiveId, useReached, type MediaState, CARD, CARD_HOVER } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface AIStylistCaseStudyProps {
@@ -244,15 +235,15 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
   const reduce = useReducedMotion();
   const on = reached || reduce;
   return (
-    <span ref={ref} className="inline-flex items-baseline gap-3 font-mono text-[44px] font-semibold leading-none lg:text-[56px]" aria-label={`${old} down to ${now}`}>
-      <span className="relative text-zinc-500 dark:text-zinc-400">
+    <span ref={ref} className="inline-flex items-baseline gap-3 font-mono font-semibold leading-none tabular-nums [font-feature-settings:'zero'_0]" aria-label={`${old} down to ${now}`}>
+      <span className="relative text-2xl font-medium text-zinc-400 lg:text-[28px] dark:text-zinc-500">
         {old}
         <motion.span
           aria-hidden="true"
           initial={{ scaleX: reduce ? 1 : 0 }}
           animate={on ? { scaleX: 1 } : undefined}
           transition={{ duration: 0.45, ease: MOTION.ease, delay: 0.15 }}
-          className="absolute -inset-x-1 top-1/2 h-[3px] origin-left -translate-y-1/2 rounded-full bg-rose-500"
+          className="absolute -inset-x-0.5 top-1/2 h-0.5 origin-left -translate-y-1/2 rounded-full bg-rose-500/70"
         />
       </span>
       <motion.span
@@ -260,7 +251,7 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
         initial={reduce ? false : { opacity: 0, y: 10, filter: "blur(8px)" }}
         animate={on ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
         transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.55 }}
-        className="text-violet-600 dark:text-violet-300"
+        className="text-[44px] text-violet-600 lg:text-[56px] dark:text-violet-300"
       >
         {now}
       </motion.span>
@@ -610,7 +601,7 @@ export function AIStylistCaseStudy({
               {FINDINGS.map((f) => (
                 <div
                   key={f.title}
-                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-[transform,background-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:bg-white hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
+                  className={cn(CARD, CARD_HOVER, "group sm:p-6")}
                 >
                   <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 ring-0 ring-rose-500/20 transition-[box-shadow] duration-300 group-hover:ring-4" />
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{f.title}</h3>
@@ -834,7 +825,7 @@ export function AIStylistCaseStudy({
             <button
               type="button"
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
-              className="group mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+              className="group mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10"
             >
               <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.02]" />
             </button>
@@ -893,7 +884,7 @@ export function AIStylistCaseStudy({
                       key={s.key}
                       type="button"
                       onClick={() => open(src, s.label)}
-                      className="relative mb-6 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+                      className="relative mb-6 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10"
                     >
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.img
@@ -923,12 +914,11 @@ export function AIStylistCaseStudy({
               Analytics belongs to the client, so I set what metrics to measure and handed them along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do user testing of the new on-boarding process with users who don't know each other.
             </p>
 
-            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-zinc-950/5 dark:bg-white/10 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:grid-cols-2">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {OUTCOMES.map((o) => (
-                <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-violet-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <h3 className="relative text-base font-semibold leading-[1.6] text-violet-600 dark:text-violet-300">{o.title}</h3>
-                  <p className="relative mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{o.body}</p>
+                <div key={o.title} className={cn(CARD, CARD_HOVER)}>
+                  <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{o.title}</h3>
+                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{o.body}</p>
                 </div>
               ))}
             </div>
@@ -943,9 +933,9 @@ export function AIStylistCaseStudy({
                   It was about making them easier to discover, understand and use. This particular project was the closest to my dream of working on a consumer UX project. I worked within the scope I had and separated in my report what is evidence from what is design judgment.
                 </p>
               </div>
-              <div className="rounded-card bg-white dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-violet-600 dark:text-violet-300">What I Would Change</h3>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
+              <div className={CARD}>
+                <h3 className="text-base font-semibold leading-[1.6] text-violet-700 dark:text-violet-300">What I Would Change</h3>
+                <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.
                 </p>
               </div>

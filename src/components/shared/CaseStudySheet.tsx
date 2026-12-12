@@ -59,7 +59,7 @@ export function CaseStudySheet({
                 <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                   Quick Overview
                 </span>
-                <span className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                   {study.category}
                 </span>
               </div>
@@ -104,7 +104,7 @@ export function CaseStudySheet({
                 {study.chips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                   >
                     {chip}
                   </span>

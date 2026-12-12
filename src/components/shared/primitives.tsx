@@ -389,10 +389,10 @@ export function CompareSlider({
         {after}
       </div>
 
-      <span className="pointer-events-none absolute left-4 top-4 rounded-md bg-rose-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-md bg-indigo-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
         {afterLabel}
       </span>
 
@@ -557,8 +557,34 @@ export function MediaLightbox({
 export const GLASS =
   "bg-white/70 text-zinc-950 ring-1 ring-zinc-950/10 backdrop-blur-xl dark:bg-zinc-950/70 dark:text-white dark:ring-white/10";
 
+/**
+ * One card for every case study and plugin page. Text cards, takeaways, feature cards and
+ * reflection notes all use it, so the same element looks the same on every page.
+ */
+export const CARD =
+  "rounded-card bg-white p-6 ring-1 ring-zinc-950/10 shadow-sm shadow-zinc-950/5 sm:p-8 dark:bg-white/5 dark:ring-white/10 dark:shadow-none";
+/** Hover for a card that reacts: it lifts a few pixels and its shadow deepens. */
+export const CARD_HOVER =
+  "transition-[transform,box-shadow,background-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-950/10 dark:hover:bg-white/[0.07] motion-reduce:transition-none";
+/** Frame for a screenshot or video, the same hairline as a card. */
+export const MEDIA = "overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10";
+/** Quiet tinted surface that holds a live demo or mock. */
+export const STAGE = "rounded-card bg-zinc-100 ring-1 ring-zinc-950/5 dark:bg-zinc-900 dark:ring-white/10";
+/** Icon tile in the page accent, the same size and motion on every page. Pass ACCENT_TILE[accent] with it. */
+export const ICON_TILE =
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ring-1 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110";
+export const ACCENT_TILE: Record<PageAccent, string> = {
+  indigo: "bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30",
+  navy: "bg-navy-50 text-navy-700 ring-navy-200 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/30",
+  violet: "bg-violet-50 text-violet-700 ring-violet-200 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/30",
+  pink: "bg-pink-50 text-pink-700 ring-pink-200 dark:bg-pink-500/10 dark:text-pink-300 dark:ring-pink-500/30",
+  emerald: "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30",
+  sky: "bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/30",
+  lime: "bg-lime-100 text-lime-800 ring-lime-300 dark:bg-lime-400/10 dark:text-lime-300 dark:ring-lime-400/30",
+};
+
 /** One look for every device mock on the site: a quiet stage and a bezel that follow light and dark mode. */
-export const DEVICE_STAGE = "rounded-2xl bg-zinc-100 ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+export const DEVICE_STAGE = STAGE;
 export const DEVICE_BEZEL =
   "bg-white ring-1 ring-zinc-200 shadow-[0_24px_60px_rgba(15,21,36,0.14)] dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
 export const DEVICE_SCREEN = "ring-1 ring-zinc-200 dark:ring-0";

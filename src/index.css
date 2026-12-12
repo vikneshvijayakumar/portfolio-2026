@@ -223,3 +223,71 @@ body {
     text-wrap: pretty;
   }
 }
+
+/*
+ * Micro interactions for the whole site. Unlayered on purpose, so they sit on top of the
+ * Tailwind utilities without each component having to opt in. Nothing here loops: every
+ * movement answers a hover or a press, and all of it switches off for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Buttons and button links keep their color fade and also ease their press and nudges. */
+  :is(button, a)[class*="transition-colors"] {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow, scale, translate;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A small press on anything with a shape you can tap. */
+  :is(button, a)[class*="rounded"]:not(:disabled):active {
+    scale: 0.97;
+  }
+  :is(button, a)[class*="rounded-card"]:not(:disabled):active {
+    scale: 0.99;
+  }
+
+  /* Arrows lean the way they point. */
+  :is(a, button) svg:is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-external-link, .lucide-download, .lucide-mail) {
+    transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(a, button):is(:hover, :focus-visible) svg:is(.lucide-arrow-right, .lucide-chevron-right) {
+    translate: 3px 0;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg:is(.lucide-arrow-left, .lucide-chevron-left) {
+    translate: -3px 0;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg:is(.lucide-arrow-up-right, .lucide-external-link) {
+    translate: 2px -2px;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg.lucide-download {
+    translate: 0 2px;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg.lucide-mail {
+    translate: 0 -2px;
+  }
+
+  /* The theme switch turns its sun or moon a little. */
+  button[aria-label^="Switch to"] svg {
+    transition: rotate 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  button[aria-label^="Switch to"]:hover svg {
+    rotate: 20deg;
+  }
+
+  /* Screenshots that open larger lean in a touch on hover. */
+  :is(button, a)[class*="cursor-zoom-in"][class*="overflow-hidden"] img {
+    transition: scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(button, a)[class*="cursor-zoom-in"][class*="overflow-hidden"]:hover img {
+    scale: 1.02;
+  }
+
+  /* Text links lift their underline away on hover. */
+  a[class*="underline"]:not([class*="rounded"]) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms ease, text-underline-offset 200ms ease;
+  }
+  a[class*="underline"]:not([class*="rounded"]):hover {
+    text-underline-offset: 6px;
+  }
+}

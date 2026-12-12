@@ -14,7 +14,7 @@ import { BrandMark } from "../shared/BrandMark";
 import { CaseStudyFooter } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState } from "../shared/primitives";
+import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface FormTakingCaseStudyProps {
@@ -26,7 +26,7 @@ interface FormTakingCaseStudyProps {
 
 const A = "/assets/form-taking/";
 // Shared frame for images that sit side by side: same shape on both sides, image contained, nothing cropped.
-const FRAME = "grid w-full place-items-center overflow-hidden rounded-card bg-zinc-100 p-3 sm:p-6 dark:bg-zinc-900";
+const FRAME = cn(STAGE, "grid w-full place-items-center overflow-hidden p-3 sm:p-6");
 const ROW_ASPECT = "5 / 4";
 
 const NAV_SECTIONS = [
@@ -785,7 +785,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 </div>
               ))}
             </dl>
-            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+            <div className={cn(CARD, "mt-10 max-w-[720px] sm:mt-16")}>
               <h3 className="text-base font-semibold leading-[1.6] text-pink-700 dark:text-pink-300">Reflection</h3>
               <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                 Suggesting the React .NET bridge and collaborating early with the team enabled the engineers to build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.

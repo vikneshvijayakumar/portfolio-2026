@@ -72,7 +72,7 @@ export function MoreAboutSection() {
                         Kesroli Fort, Alwar
                       </div>
                     </div>
-                    <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-white/90 backdrop-blur-xs">
+                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-white/90 backdrop-blur-xs">
                       27.5° N
                     </span>
                   </div>
@@ -218,7 +218,7 @@ export function MoreAboutSection() {
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3 pt-6">
-                        <span className="hidden rounded-md bg-zinc-100 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-zinc-600 sm:inline dark:bg-zinc-900 dark:text-zinc-400">
+                        <span className="hidden rounded-full bg-zinc-100 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-zinc-600 sm:inline dark:bg-zinc-900 dark:text-zinc-400">
                           {item.durationYears}
                         </span>
                         <span
@@ -244,7 +244,7 @@ export function MoreAboutSection() {
                               {item.tags.map((t) => (
                                 <li
                                   key={t}
-                                  className="rounded-md bg-indigo-50 px-3 py-1 text-xs font-medium leading-[1.6] text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"
+                                  className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium leading-[1.6] text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"
                                 >
                                   {t}
                                 </li>

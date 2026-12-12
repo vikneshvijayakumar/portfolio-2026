@@ -28,7 +28,17 @@ import {
   X,
 } from "lucide-react";
 import { FigmaLogo } from "../shared/BrandLogos";
-import { ChapterHead, Collapse, GLASS, IslandNav, useActiveId } from "../shared/primitives";
+import {
+  ChapterHead,
+  Collapse,
+  GLASS,
+  IslandNav,
+  useActiveId,
+  CARD,
+  CARD_HOVER,
+  ICON_TILE,
+  ACCENT_TILE,
+} from "../shared/primitives";
 import { cn } from "../../lib/utils";
 import { MOTION, SWAP } from "../../lib/motion";
 import {
@@ -598,17 +608,19 @@ function FeatureCard({
   return (
     <article
       className={cn(
-        "group flex flex-col gap-5 rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-colors hover:bg-white hover:shadow-xl hover:shadow-zinc-950/5 sm:p-7 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900/80",
+        CARD,
+        CARD_HOVER,
+        "group flex flex-col gap-6",
         className,
       )}
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/15 text-lime-800 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 dark:bg-lime-300/10 dark:text-lime-300">
-        <Icon className="h-4.5 w-4.5" />
+      <span className={cn(ICON_TILE, ACCENT_TILE.lime)}>
+        <Icon className="h-5 w-5" />
       </span>
       {visual && <div>{visual}</div>}
       <div className="mt-auto">
-        <h3 className="text-lg font-semibold leading-[1.4] text-zinc-950 dark:text-zinc-50">{title}</h3>
-        <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{body}</p>
+        <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{title}</h3>
+        <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{body}</p>
       </div>
     </article>
   );
@@ -1130,7 +1142,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/6 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-zinc-800">
                 <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
-                  <span className="inline-flex items-center gap-2 rounded-md bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
                     <Lock className="h-3 w-3" />
                     License Check Only
                   </span>

@@ -113,13 +113,13 @@ function WorkCard({
         style={{ scale }}
         className="group/card relative grid origin-top grid-cols-1 gap-8 overflow-hidden rounded-card bg-white p-6 shadow-2xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 sm:p-8 lg:min-h-[560px] lg:grid-cols-12 lg:gap-12 lg:p-12 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
       >
-        <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-1", tone.line)} />
+        <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-0.5", tone.line)} />
         <div className="flex flex-col lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400">
             <span className={tone.text}>{study.company}</span>
             <span>·</span>
             <span className="tabular-nums">{study.year}</span>
-            <span className="inline-flex items-center gap-2 rounded-md px-2 py-0.5 text-xs text-zinc-600 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700">
+            <span className="inline-flex items-center gap-2 rounded-full px-2 py-0.5 text-xs text-zinc-600 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700">
               <span aria-hidden="true" className={cn("h-2 w-2 rounded-[2px]", tone.line)} />
               {study.category}
             </span>
@@ -144,7 +144,7 @@ function WorkCard({
             {study.chips.map((c) => (
               <li
                 key={c}
-                className="rounded-md px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700"
+                className="rounded-full px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700"
               >
                 {c}
               </li>
@@ -323,7 +323,7 @@ export function WorkbenchOption({
                   initial={{ opacity: 0, y: MOTION.travel }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: MOTION.slow, ease: MOTION.ease }}
-                  className="inline-flex items-center gap-2 rounded-md bg-white dark:bg-white/5 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none"
+                  className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-white/5 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none"
                 >
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   {PROFILE.role} · Available immediately
@@ -656,7 +656,7 @@ export function WorkbenchOption({
                   initial={{ opacity: 0, y: MOTION.travel }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="ml-4 inline-block rounded-md bg-emerald-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-700 dark:text-emerald-300"
+                  className="ml-4 inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-700 dark:text-emerald-300"
                 >
                   Copied
                 </motion.span>

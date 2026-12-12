@@ -21,15 +21,7 @@ import { EnrollmentFormFill } from "./EnrollmentFormFill";
 import { CaseStudyFooter, CaseStudyHeader, LazyVideo } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION, REVEAL_ROOT_MARGIN } from "../../lib/motion";
-import { BrowserFrame,
-  ChapterHead,
-  CountUp,
-  IslandNav,
-  MediaLightbox,
-  Prose,
-  useActiveId,
-  type MediaState,
-} from "../shared/primitives";
+import { BrowserFrame, ChapterHead, CountUp, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface OutputBuilderCaseStudyProps {
@@ -341,7 +333,7 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-4 rounded-lg p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none",
+        "relative flex flex-col gap-4 rounded-card p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none",
         n.paper,
       )}
     >
@@ -352,7 +344,7 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
           n.tape,
         )}
       />
-      <span className={cn("self-start rounded px-2.5 py-1 text-xs font-semibold leading-[1.6] ring-1", n.badge)}>
+      <span className={cn("self-start rounded-full px-3 py-1 text-xs font-semibold leading-[1.6] ring-1", n.badge)}>
         {concern.team}
       </span>
       <p className={cn("font-serif text-xl font-semibold leading-[1.5]", n.text)}>"{concern.worry}"</p>
@@ -375,7 +367,7 @@ function MappingMath() {
   const row = "grid grid-cols-[88px_minmax(0,1fr)] items-center gap-4";
   return (
     <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-card bg-zinc-50 p-6 text-zinc-950 ring-1 ring-zinc-200/80 sm:p-8 dark:bg-zinc-950 dark:text-white dark:ring-zinc-900">
+      <div className={cn(CARD, "text-zinc-950 dark:text-white")}>
         <dl className="space-y-6">
           {MAPPING_STATS.map((s) => (
             <div key={s.label} className={row}>
@@ -394,7 +386,7 @@ function MappingMath() {
           </div>
         </dl>
       </div>
-      <div className="rounded-card p-6 ring-1 ring-zinc-200/80 sm:p-8 dark:ring-zinc-800">
+      <div className={CARD}>
         <p className="font-mono text-[32px] font-semibold leading-none text-zinc-950 dark:text-zinc-50">2 to 3 Days</p>
         <p className="mt-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">Engineer Time per Template</p>
         <p className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -421,7 +413,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
   return (
     <div>
       <div className="flex items-end justify-between gap-4">
-        <span className="inline-flex items-center gap-2 rounded-md bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
+        <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
           <History className="h-3.5 w-3.5" />
           The Old Workflow · 4 Steps
         </span>
@@ -661,7 +653,7 @@ export function OutputBuilderCaseStudy({
             </Prose>
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
               <figure className="relative z-10">
-                <div className="rounded-card bg-zinc-100 p-2 ring-1 ring-zinc-200/80 sm:p-4 dark:bg-zinc-900 dark:ring-zinc-800">
+                <div className={cn(STAGE, "p-2 sm:p-4")}>
                   <div className="rounded-lg shadow-[0_8px_24px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200/80">
                     <EnrollmentFormFill />
                   </div>
@@ -686,7 +678,7 @@ export function OutputBuilderCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 rounded-card border border-dashed border-zinc-300 p-6 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 dark:border-zinc-700">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-md bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
+                <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
                   <X className="h-3.5 w-3.5" />
                   Ruled Out
                 </span>
@@ -727,7 +719,7 @@ export function OutputBuilderCaseStudy({
             <div className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-8">
               {(["before", "after"] as const).map((k) => (
                 <div key={k} className="flex flex-col">
-                  <div className="flex-1 overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+                  <div className="flex-1 overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
                     <DocMock variant={k} />
                   </div>
                   <h3
@@ -844,7 +836,7 @@ export function OutputBuilderCaseStudy({
                       onClick={() => setMedia({ type: "video", src: f.videoPath, title: f.title, caption: f.caption })}
                       aria-label={`Expand ${f.title} video`}
                       className={cn(
-                        "group relative block w-full overflow-hidden rounded-card bg-white ring-1 ring-zinc-200/80 dark:ring-zinc-800",
+                        "group relative block w-full overflow-hidden rounded-card bg-white ring-1 ring-zinc-950/10 dark:ring-white/10",
                         flip && "lg:order-2",
                       )}
                     >
@@ -877,7 +869,7 @@ export function OutputBuilderCaseStudy({
                         {f.helps.map((h) => (
                           <li
                             key={h}
-                            className="inline-flex items-center gap-2 rounded-md bg-navy-50 px-3 py-1 text-xs leading-[1.6] text-navy-700 ring-1 ring-navy-100 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/20"
+                            className="inline-flex items-center gap-2 rounded-full bg-navy-50 px-3 py-1 text-xs leading-[1.6] text-navy-700 ring-1 ring-navy-100 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/20"
                           >
                             <Check className="h-3 w-3" />
                             {h}
@@ -927,9 +919,9 @@ export function OutputBuilderCaseStudy({
                   Handing the builder directly to organizations comes next. While the idea of "output first" required some platform changes and didn't fit into the current release, it influenced the team's approach to future form configuration.
                 </p>
               </div>
-              <div className="rounded-card bg-white dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-navy-600 dark:text-navy-300">Reflection</h3>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
+              <div className={CARD}>
+                <h3 className="text-base font-semibold leading-[1.6] text-navy-700 dark:text-navy-300">Reflection</h3>
+                <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
                 </p>
               </div>

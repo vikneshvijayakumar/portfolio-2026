@@ -44,6 +44,10 @@ import {
   MediaLightbox,
   useActiveId,
   type MediaState,
+  CARD,
+  CARD_HOVER,
+  ICON_TILE,
+  ACCENT_TILE,
 } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
@@ -221,16 +225,18 @@ function FeatureCard({
   return (
     <article
       className={cn(
-        "group flex flex-col gap-6 rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-colors hover:bg-white hover:shadow-xl hover:shadow-zinc-950/5 sm:p-8 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900/80",
+        CARD,
+        CARD_HOVER,
+        "group flex flex-col gap-6",
         className,
       )}
     >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 text-sky-700 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 dark:text-sky-400">
+      <span className={cn(ICON_TILE, ACCENT_TILE.sky)}>
         <Icon className="h-5 w-5" />
       </span>
       {visual && <div>{visual}</div>}
       <div className="mt-auto">
-        <h3 className="text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{title}</h3>
+        <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{title}</h3>
         <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{body}</p>
       </div>
     </article>
@@ -547,9 +553,11 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 { icon: MousePointerClick, t: "Choose How Far It Goes", d: "Four switches match the import to your file: Auto Layout, Components, Tokens & Variables and Prototype Links." },
                 { icon: ScanSearch, t: "Review What Needs a Look", d: "A report groups detached copies, missing images and skipped interactions. Click one to zoom to that layer, or copy the list as a checklist." },
               ].map((s) => (
-                <div key={s.t} className="rounded-card p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800">
-                  <s.icon className="h-5 w-5 text-sky-700 dark:text-sky-400" />
-                  <h3 className="mt-4 text-xl font-semibold leading-[1.5]">{s.t}</h3>
+                <div key={s.t} className={cn(CARD, CARD_HOVER, "group")}>
+                  <span className={cn(ICON_TILE, ACCENT_TILE.sky)}>
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{s.t}</h3>
                   <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
                 </div>
               ))}
@@ -714,7 +722,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   { k: "9,615", t: "Fills and strokes linked to color variables." },
                   { k: "17", t: "Repeat grids rebuilt as lists or grids." },
                 ].map((f) => (
-                  <div key={f.k} className="rounded-card bg-white dark:bg-white/5 p-4 ring-1 ring-zinc-950/10 dark:ring-white/10">
+                  <div key={f.k} className={cn(CARD, "p-4 sm:p-4")}>
                     <div className="text-xl font-semibold leading-[1.5] text-sky-700 dark:text-sky-300">{f.k}</div>
                     <p className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.t}</p>
                   </div>
@@ -749,7 +757,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/6 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-zinc-800">
                 <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
-                  <span className="inline-flex items-center gap-2 rounded-md bg-emerald-500/12 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-800 ring-1 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/20">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-800 ring-1 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/20">
                     <Lock className="h-3 w-3" />
                     Offline by Design
                   </span>
@@ -777,7 +785,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
             </p>
 
             {/* Feature table: scrolls sideways on small screens, first column stays put */}
-            <div className="relative mt-8 sm:mt-12 overflow-x-auto rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
+            <div className="relative mt-8 sm:mt-12 overflow-x-auto rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
               <table className="w-full min-w-[1020px] border-collapse text-left lg:min-w-[1120px]">
                 <caption className="sr-only">Feature Comparison of Adobe XD to Figma Converters</caption>
                 <thead>
@@ -898,7 +906,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
             </p>
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
-            <div className="mx-auto mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white dark:bg-white/5 p-6 text-left ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+            <div className={cn(CARD, "mx-auto mt-10 max-w-[720px] text-left sm:mt-16")}>
               <h3 className="text-xl font-semibold leading-[1.5]">Moving a Big Design System?</h3>
               <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 I help teams to migrate large libraries from XD into Figma and optimize Figma design systems, and I develop custom plugins for Figma.
