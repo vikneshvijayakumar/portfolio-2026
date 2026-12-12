@@ -135,6 +135,31 @@ body {
   --grid-minor: rgba(255, 255, 255, 0.025);
 }
 
+/* Hero grid glow: the same grid in indigo, shown only in a soft circle around the mouse. */
+.grid-glow {
+  --mx: -999px;
+  --my: -999px;
+  --glow-major: rgba(79, 70, 229, 0.45);
+  --glow-minor: rgba(79, 70, 229, 0.18);
+  background-image:
+    linear-gradient(to right, var(--glow-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glow-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--glow-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glow-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), black, transparent 70%);
+  mask-image: radial-gradient(220px circle at var(--mx) var(--my), black, transparent 70%);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+.grid-glow[data-on="true"] {
+  opacity: 1;
+}
+.dark .grid-glow {
+  --glow-major: rgba(129, 140, 248, 0.5);
+  --glow-minor: rgba(129, 140, 248, 0.2);
+}
+
 /* Ruler underline: a 1px baseline with a tick every 8px and a taller tick every 40px. */
 .ruler-line {
   background-image:

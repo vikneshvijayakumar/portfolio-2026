@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   m as motion,
@@ -33,7 +33,6 @@ import {
 import { BrandMark } from "../shared/BrandMark";
 import { AskAIWidget } from "../shared/AskAIWidget";
 // three.js + gsap only load after the hero text is on screen.
-const HeroDotGrid = lazy(() => import("./HeroDotGrid").then((m) => ({ default: m.HeroDotGrid })));
 import { PluginPanel, WorkPeek } from "./HeroCanvas";
 import { MoreAboutSection } from "./MoreAboutSection";
 import { cn } from "../../lib/utils";
@@ -209,17 +208,19 @@ export function WorkbenchOption({
 }: WorkbenchOptionProps) {
   const reduce = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  // The 3D dot grid (three + gsap, ~500 KB) waits until the page has loaded and gone idle,
-  // so it never competes with the first paint or the first tap.
-  const [showGrid, setShowGrid] = useState(false);
-  useEffect(() => {
-    // It's a mouse-follow effect, so touch devices skip it (and its download) entirely.
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const start = () => ("requestIdleCallback" in window ? requestIdleCallback(() => setShowGrid(true), { timeout: 3000 }) : setTimeout(() => setShowGrid(true), 1500));
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
-  }, []);
+  // Grid lines light up around the mouse. Styles are set directly, so moving never re-renders.
+  const glowRef = useRef<HTMLDivElement>(null);
+  const moveGlow = (e: React.PointerEvent<HTMLElement>) => {
+    const el = glowRef.current;
+    if (!el || reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    el.dataset.on = "true";
+  };
+  const hideGlow = () => {
+    if (glowRef.current) glowRef.current.dataset.on = "false";
+  };
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [quotePaused, setQuotePaused] = useState(false);
 
@@ -306,14 +307,16 @@ export function WorkbenchOption({
 
       <main id="top">
         {/* ---------- Hero: follows the theme ---------- */}
-        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white">
-          <Suspense fallback={null}>
-            {showGrid && <HeroDotGrid theme={theme} />}
-          </Suspense>
+        <section
+          onPointerMove={moveGlow}
+          onPointerLeave={hideGlow}
+          className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white"
+        >
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_30%_0%,black,transparent_75%)]"
           />
+          <div ref={glowRef} aria-hidden="true" data-on="false" className="grid-glow pointer-events-none absolute inset-0" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-zinc-50 dark:to-zinc-950"
