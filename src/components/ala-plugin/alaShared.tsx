@@ -154,7 +154,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           </p>
           <p className="mt-2">
             Questions or problems:{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 dark:text-lime-300 underline-offset-4 hover:underline">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 dark:text-lime-300 underline-offset-4 hover:underline">
               {SUPPORT_EMAIL}
             </a>
           </p>

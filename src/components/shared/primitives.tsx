@@ -227,16 +227,31 @@ export function CountUp({
   );
 }
 
+export type PageAccent = "indigo" | "violet" | "pink" | "emerald" | "sky" | "lime";
+
+/** Each page's own accent, so the chapter bar matches the page it sits on. */
+const NAV_ACCENT: Record<PageAccent, { pill: string; on: string; bar: string; ring: string }> = {
+  indigo: { pill: "bg-indigo-600 dark:bg-indigo-400", on: "text-white dark:text-zinc-950", bar: "bg-indigo-500 dark:bg-indigo-400", ring: "focus-visible:ring-indigo-500" },
+  violet: { pill: "bg-violet-600 dark:bg-violet-400", on: "text-white dark:text-zinc-950", bar: "bg-violet-500 dark:bg-violet-400", ring: "focus-visible:ring-violet-500" },
+  pink: { pill: "bg-pink-600 dark:bg-pink-400", on: "text-white dark:text-zinc-950", bar: "bg-pink-500 dark:bg-pink-400", ring: "focus-visible:ring-pink-500" },
+  emerald: { pill: "bg-emerald-700 dark:bg-emerald-400", on: "text-white dark:text-zinc-950", bar: "bg-emerald-500 dark:bg-emerald-400", ring: "focus-visible:ring-emerald-500" },
+  sky: { pill: "bg-sky-700 dark:bg-sky-400", on: "text-white dark:text-zinc-950", bar: "bg-sky-500 dark:bg-sky-400", ring: "focus-visible:ring-sky-500" },
+  lime: { pill: "bg-lime-300", on: "text-zinc-950", bar: "bg-lime-500 dark:bg-lime-300", ring: "focus-visible:ring-lime-500" },
+};
+
 /** Floating island: current chapter + progress; expands to the full chapter list. */
 export function IslandNav({
   sections,
   activeId,
   progress,
+  accent = "indigo",
 }: {
   sections: readonly { id: string; label: string }[];
   activeId: string;
   progress: MotionValue<number>;
+  accent?: PageAccent;
 }) {
+  const a = NAV_ACCENT[accent];
   const [open, setOpenState] = useState(false);
   // Width of the closed bar, so the open list on desktop is never narrower than it.
   // Otherwise the list shrinks out from under the cursor and hover flickers open/closed.
@@ -288,15 +303,16 @@ export function IslandNav({
                       onClick={() => setOpen(false)}
                       aria-current={active ? "location" : undefined}
                       className={cn(
-                        "relative flex items-center gap-2 rounded-lg px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400",
-                        active ? "text-white dark:text-zinc-950" : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white",
+                        "relative flex items-center gap-2 rounded-lg px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2",
+                        a.ring,
+                        active ? a.on : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white",
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId={dotId}
                           transition={reduce ? { duration: 0 } : MOTION.spring}
-                          className="absolute inset-0 rounded-lg bg-zinc-950 dark:bg-white"
+                          className={cn("absolute inset-0 rounded-lg", a.pill)}
                         />
                       )}
                       <span className="relative font-medium">{s.label}</span>
@@ -332,7 +348,7 @@ export function IslandNav({
               <span className="relative h-1 w-16 overflow-hidden rounded-full bg-zinc-950/5 dark:bg-white/10">
                 <motion.span
                   style={{ scaleX: progress }}
-                  className="absolute inset-0 origin-left rounded-full bg-indigo-400"
+                  className={cn("absolute inset-0 origin-left rounded-full", a.bar)}
                 />
               </span>
               <span className="inline-flex h-8 items-center rounded-lg bg-zinc-950/5 dark:bg-white/10 px-3 font-medium">

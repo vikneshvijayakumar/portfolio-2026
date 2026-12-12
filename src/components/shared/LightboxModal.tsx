@@ -49,7 +49,7 @@ export function LightboxModal({
           aria-label={item.label}
         >
           <div className="absolute right-4 top-4 flex items-center gap-2 sm:right-6 sm:top-6">
-            <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 font-mono text-xs text-zinc-300">
+            <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs text-zinc-300">
               {activeIndex + 1} / {items.length}
             </span>
             <button
@@ -89,7 +89,7 @@ export function LightboxModal({
               className="max-h-[72vh] w-auto rounded-xl border border-white/10 object-contain shadow-xl"
             />
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-white/15 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-100">
-              <span className="font-mono text-xs text-zinc-400">
+              <span className="text-xs text-zinc-400">
                 {item.category}
               </span>
               <span className="text-zinc-600">·</span>

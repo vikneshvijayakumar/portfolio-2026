@@ -3,6 +3,8 @@ import { AnimatePresence, m as motion } from "motion/react";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import type { CaseStudy } from "../../data/portfolio";
 import { SIZES, srcSetFor } from "../../lib/srcset";
+import { cn } from "../../lib/utils";
+import { studyAccent } from "./studyAccent";
 
 interface CaseStudySheetProps {
   study: CaseStudy | null;
@@ -27,6 +29,7 @@ export function CaseStudySheet({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [study, onClose]);
+  const tone = studyAccent(study?.id ?? "");
 
   return (
     <AnimatePresence>
@@ -84,7 +87,7 @@ export function CaseStudySheet({
                 <span>·</span>
                 <span>{study.year}</span>
                 <span>·</span>
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className={cn("font-semibold", tone.text)}>
                   {study.metric}
                 </span>
               </div>
@@ -109,7 +112,7 @@ export function CaseStudySheet({
               </div>
 
               <div className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-                <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                <div className="text-xs text-zinc-500 dark:text-zinc-400">
                   Key outcomes
                 </div>
                 <ul className="mt-3 space-y-2.5">
@@ -118,7 +121,7 @@ export function CaseStudySheet({
                       key={item}
                       className="flex items-start gap-2.5 text-sm text-zinc-700 dark:text-zinc-300"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                      <CheckCircle2 className={cn("mt-0.5 h-4 w-4 shrink-0", tone.text)} />
                       <span>{item}</span>
                     </li>
                   ))}

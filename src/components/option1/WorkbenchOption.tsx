@@ -36,6 +36,7 @@ import { AskAIWidget } from "../shared/AskAIWidget";
 import { PluginPanel, WorkPeek } from "./HeroCanvas";
 import { MoreAboutSection } from "./MoreAboutSection";
 import { cn } from "../../lib/utils";
+import { studyAccent } from "../shared/studyAccent";
 import { MOTION } from "../../lib/motion";
 import {
   ChapterHead,
@@ -95,6 +96,7 @@ function WorkCard({
   onQuick: () => void;
 }) {
   const reduce = useReducedMotion();
+  const tone = studyAccent(study.id);
   // Each card shrinks a little as later cards slide over it.
   const scale = useTransform(
     progress,
@@ -111,24 +113,24 @@ function WorkCard({
         style={{ scale }}
         className="group/card relative grid origin-top grid-cols-1 gap-8 overflow-hidden rounded-card bg-white p-6 shadow-2xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 sm:p-8 lg:min-h-[560px] lg:grid-cols-12 lg:gap-12 lg:p-12 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
       >
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-indigo-600 dark:bg-indigo-400" />
+        <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-1", tone.line)} />
         <div className="flex flex-col lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400">
-            <span className="text-indigo-600 dark:text-indigo-400">{study.company}</span>
+            <span className={tone.text}>{study.company}</span>
             <span>·</span>
-            <span className="font-mono tabular-nums">{study.year}</span>
-            <span className="inline-flex items-center gap-2 rounded-md px-2 py-0.5 font-mono text-[11px] text-zinc-600 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700">
-              <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-indigo-600 dark:bg-indigo-400" />
+            <span className="tabular-nums">{study.year}</span>
+            <span className="inline-flex items-center gap-2 rounded-md px-2 py-0.5 text-xs text-zinc-600 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700">
+              <span aria-hidden="true" className={cn("h-2 w-2 rounded-[2px]", tone.line)} />
               {study.category}
             </span>
           </div>
           <h3 className="mt-4 text-2xl font-semibold leading-[1.5] text-zinc-950 sm:text-[28px] dark:text-zinc-50">
-            <button type="button" onClick={onOpen} className="text-left hover:text-indigo-600 dark:hover:text-indigo-400">
+            <button type="button" onClick={onOpen} className={cn("text-left transition-colors", tone.hover)}>
               {study.title}
             </button>
           </h3>
           <div className="mt-6 flex items-baseline gap-3">
-            <span className="font-mono text-[40px] font-semibold leading-none tabular-nums text-indigo-600 dark:text-indigo-400">
+            <span className={cn("text-[40px] font-semibold leading-none tabular-nums", tone.text)}>
               {study.statValue}
             </span>
             <span className="text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -152,7 +154,7 @@ function WorkCard({
             <button
               type="button"
               onClick={onOpen}
-              className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-indigo-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-indigo-400"
+              className={cn("inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 dark:bg-white dark:text-zinc-950", tone.cta)}
             >
               Read case study
               <ArrowRight className="h-4 w-4 transition-transform group-hover/card:translate-x-1" />
@@ -321,7 +323,7 @@ export function WorkbenchOption({
                   initial={{ opacity: 0, y: MOTION.travel }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: MOTION.slow, ease: MOTION.ease }}
-                  className="inline-flex items-center gap-2 rounded-md bg-zinc-950/[0.03] dark:bg-white/5 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm"
+                  className="inline-flex items-center gap-2 rounded-md bg-white dark:bg-white/5 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none"
                 >
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   {PROFILE.role} · Available immediately
@@ -369,7 +371,7 @@ export function WorkbenchOption({
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950/[0.03] dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
+                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                   >
                     {copiedEmail ? (
                       <>
@@ -378,7 +380,7 @@ export function WorkbenchOption({
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4 text-zinc-500" />
+                        <Copy className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
                         {PROFILE.email}
                       </>
                     )}
@@ -402,10 +404,10 @@ export function WorkbenchOption({
                 return (
                   <div key={m.label} className="flex flex-col">
                     <dt className="order-2 mt-2 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200">{m.label}</dt>
-                    <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[40px]">
+                    <dd className="order-1 bg-linear-to-b from-zinc-950 to-indigo-600 bg-clip-text pb-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-transparent dark:from-white dark:to-indigo-300 lg:text-[40px]">
                       {parts ? <CountUp immediate to={parts.n} prefix={parts.prefix} suffix={parts.suffix} /> : m.value}
                     </dd>
-                    <dd className="order-3 text-xs leading-[1.6] text-zinc-500">{m.detail}</dd>
+                    <dd className="order-3 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">{m.detail}</dd>
                   </div>
                 );
               })}
@@ -423,7 +425,7 @@ export function WorkbenchOption({
               {[...row.items, ...row.items].map((t, i) => (
                 <span key={i} className={cn("flex items-center gap-8 pr-8 whitespace-nowrap", row.tone)}>
                   {t}
-                  <span aria-hidden="true" className="font-mono font-normal text-zinc-300 dark:text-zinc-700">/</span>
+                  <span aria-hidden="true" className="font-normal text-zinc-300 dark:text-zinc-700">/</span>
                 </span>
               ))}
             </div>
@@ -459,12 +461,12 @@ export function WorkbenchOption({
         <section
           id="testimonials"
           aria-labelledby="testimonials-title"
-          className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80"
+          className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80 dark:bg-zinc-900/40"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="testimonials" title="In Their Words" />
             <div
-              className="relative mt-10 sm:mt-16 overflow-hidden rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 sm:p-12 lg:p-16 dark:bg-zinc-900 dark:ring-zinc-800"
+              className="relative mt-10 sm:mt-16 overflow-hidden rounded-card bg-white p-6 shadow-sm shadow-zinc-950/5 ring-1 ring-zinc-200/80 sm:p-12 lg:p-16 dark:bg-zinc-900 dark:ring-zinc-800"
               onMouseEnter={() => setQuotePaused(true)}
               onMouseLeave={() => setQuotePaused(false)}
             >
@@ -522,7 +524,7 @@ export function WorkbenchOption({
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">{name}</span>
-                        <span className="block truncate text-xs leading-[1.6] text-zinc-500">{t.project}</span>
+                        <span className="block truncate text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">{t.project}</span>
                       </span>
                       {active && !reduce && (
                         <motion.span
@@ -589,7 +591,7 @@ export function WorkbenchOption({
                     className="aspect-4/3 w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.05]"
                   />
                   {/* Specimen label: a mono caption slides into view instead of the card lifting. */}
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-zinc-950/75 px-4 py-2 font-mono text-[11px] leading-[1.6] tabular-nums text-zinc-200 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-zinc-950/75 px-4 py-2 text-[11px] leading-[1.6] tabular-nums text-zinc-200 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                     <span>Fig. {String(idx + 1).padStart(2, "0")} / {String(GALLERY_ITEMS.length).padStart(2, "0")}</span>
                     <span className="inline-flex items-center gap-1.5">
                       View full size
@@ -620,8 +622,12 @@ export function WorkbenchOption({
           </div>
         </section>
 
-        {/* ---------- 06 Contact: dark band ---------- */}
-        <footer id="contact" className="relative scroll-mt-16 overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white">
+        {/* ---------- 06 Contact ---------- */}
+        <footer id="contact" className="relative scroll-mt-16 overflow-hidden border-t border-zinc-200 bg-zinc-50 text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(99,102,241,0.16),transparent_70%)] dark:bg-[radial-gradient(60%_60%_at_50%_100%,rgba(99,102,241,0.3),transparent_70%)]"
+          />
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
@@ -629,7 +635,7 @@ export function WorkbenchOption({
           <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-16 sm:pt-24 sm:px-6 lg:pt-32">
             <h2 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
               Let's Build Something{" "}
-              <span className="font-serif font-medium text-zinc-500">Complex</span>
+              <span className="font-serif font-medium text-indigo-600 dark:text-indigo-300">Complex</span>
             </h2>
 
             <button
@@ -640,7 +646,7 @@ export function WorkbenchOption({
               <span className="break-all underline decoration-zinc-950/20 dark:decoration-white/20 decoration-2 underline-offset-8 transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-300 group-hover:decoration-indigo-400 sm:break-normal">
                 {PROFILE.email}
               </span>
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-950/5 dark:bg-white/10 transition-colors group-hover:bg-indigo-500 group-hover:text-white">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-950/5 dark:bg-white/10 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
                 {copiedEmail ? <Check className="h-5 w-5 text-emerald-700 dark:text-emerald-300" /> : <Copy className="h-5 w-5" />}
               </span>
             </button>
@@ -686,10 +692,10 @@ export function WorkbenchOption({
               </nav>
             </div>
 
-            <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 text-xs leading-[1.6] text-zinc-500">
+            <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
               <span>© 2026 {PROFILE.name}</span>
               <nav aria-label="Figma Plugins" className="flex flex-wrap items-center gap-4 text-zinc-600 dark:text-zinc-400">
-                <span className="text-zinc-500">Plugins</span>
+                <span className="text-zinc-500 dark:text-zinc-400">Plugins</span>
                 <a
                   href="/unmess"
                   onClick={(e) => {

@@ -36,7 +36,7 @@ export function MoreAboutSection() {
       <section
         id="about"
         aria-labelledby="about-title"
-        className="scroll-mt-16 py-16 sm:py-24 lg:py-32"
+        className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80 dark:bg-zinc-900/40"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ChapterHead
@@ -72,7 +72,7 @@ export function MoreAboutSection() {
                         Kesroli Fort, Alwar
                       </div>
                     </div>
-                    <span className="rounded-md bg-white/15 px-2 py-0.5 font-mono text-xs leading-[1.6] tabular-nums text-white/90 backdrop-blur-xs">
+                    <span className="rounded-md bg-white/15 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-white/90 backdrop-blur-xs">
                       27.5° N
                     </span>
                   </div>
@@ -144,15 +144,15 @@ export function MoreAboutSection() {
                     aria-label={b.aria}
                     className="group flex flex-col items-center outline-none"
                   >
-                    {/* Pinned flat like a specimen; hover draws its frame and a mono caption. */}
-                    <span className="rounded-lg p-2 ring-1 ring-transparent transition-shadow duration-200 group-hover:ring-zinc-300 group-focus-visible:ring-indigo-500 dark:group-hover:ring-zinc-700">
+                    {/* No frame: the badge lifts on hover, and keyboard focus still gets a ring. */}
+                    <span className="rounded-lg p-2 group-focus-visible:ring-2 group-focus-visible:ring-indigo-500">
                       <img src={b.src} alt={b.alt} className="h-28 w-auto transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-3" />
                     </span>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium leading-[1.6] text-zinc-500 transition-colors group-hover:text-indigo-600 dark:text-zinc-400 dark:group-hover:text-indigo-400">
                       {b.label}
                       <ArrowUpRight className="h-3 w-3 opacity-60" />
                     </span>
-                    <span className="font-mono text-[11px] leading-[1.6] text-zinc-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-zinc-400">
+                    <span className="text-xs leading-[1.6] text-zinc-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-zinc-400">
                       {b.caption}
                     </span>
                   </a>
@@ -193,7 +193,7 @@ export function MoreAboutSection() {
                       className="group flex w-full items-start justify-between gap-4 py-6 text-left"
                     >
                       <span className="min-w-0">
-                        <span className="block font-mono text-xs leading-[1.6] tabular-nums text-zinc-500 dark:text-zinc-400">
+                        <span className="block text-xs leading-[1.6] tabular-nums text-zinc-500 dark:text-zinc-400">
                           {item.period}
                         </span>
                         <span
@@ -218,7 +218,7 @@ export function MoreAboutSection() {
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3 pt-6">
-                        <span className="hidden rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-xs leading-[1.6] tabular-nums text-zinc-600 sm:inline dark:bg-zinc-900 dark:text-zinc-400">
+                        <span className="hidden rounded-md bg-zinc-100 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-zinc-600 sm:inline dark:bg-zinc-900 dark:text-zinc-400">
                           {item.durationYears}
                         </span>
                         <span

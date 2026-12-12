@@ -147,9 +147,9 @@ const COMPARE: { label: string; cells: [Cell, Cell, Cell, Cell, Cell, Cell] }[] 
 function MarkCell({ cell, us }: { cell: Cell; us?: boolean }) {
   const icon =
     cell.m === "yes" ? (
-      <Check className={cn("h-4 w-4 shrink-0", us ? "text-indigo-500" : "text-emerald-600 dark:text-emerald-400")} />
+      <Check className={cn("h-4 w-4 shrink-0", us ? "text-sky-700 dark:text-sky-400" : "text-emerald-700 dark:text-emerald-400")} />
     ) : cell.m === "no" ? (
-      <X className="h-4 w-4 shrink-0 text-rose-500" />
+      <X className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
     ) : cell.m === "partial" ? (
       <span
         className="h-4 w-4 shrink-0 rounded-full ring-2 ring-inset ring-amber-500"
@@ -225,7 +225,7 @@ function FeatureCard({
         className,
       )}
     >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 dark:text-indigo-400">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 text-sky-700 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 dark:text-sky-400">
         <Icon className="h-5 w-5" />
       </span>
       {visual && <div>{visual}</div>}
@@ -276,19 +276,19 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span className="font-mono">1:00</span>
+            <span className="tabular-nums">1:00</span>
           </button>
           <button
             type="button"
             onClick={onExpand}
             aria-label="Watch full screen"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-indigo-500"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-sky-700"
           >
             <Maximize2 className="h-4 w-4" />
           </button>
         </div>
       </div>
-      <p className="relative mt-4 text-center text-xs leading-[1.6] text-zinc-500">
+      <p className="relative mt-4 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
         A real import of the{" "}
         <a href={UI_KIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-zinc-50">
           MusicBox UI kit
@@ -300,7 +300,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
 }
 
 const chip =
-  "rounded-lg px-3 py-1 font-mono text-xs leading-[1.6] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
+  "rounded-lg px-3 py-1 text-xs leading-[1.6] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
 
 /* ---------- Page ---------- */
 
@@ -335,7 +335,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
       <span
         className={cn(
           "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-semibold text-white ring-1 ring-white/20",
-          size === "lg" ? "h-12 px-6 text-base leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20" : "h-8 px-3 text-xs leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20",
+          size === "lg" ? "h-12 px-6 text-base leading-[1.6] bg-zinc-950 text-white ring-zinc-950 dark:bg-white/10 dark:text-white dark:ring-white/20" : "h-8 px-3 text-xs leading-[1.6] bg-zinc-950 text-white ring-zinc-950 dark:bg-white/10 dark:text-white dark:ring-white/20",
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
@@ -425,13 +425,13 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   animate={{ x: [0, 4, 0] }}
                   transition={{ duration: 1.6, repeat: 2, ease: "easeInOut", delay: 0.6 }}
                 >
-                  <ArrowRight className="h-5 w-5 text-zinc-500" />
+                  <ArrowRight className="h-5 w-5 text-zinc-500 dark:text-zinc-400" />
                 </motion.span>
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white shadow-lg ring-1 ring-zinc-950/10 dark:ring-white/10"><FigmaLogo className="h-7 w-auto" /></span>
               </div>
               <h1 className="mt-8 text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 Adobe XD to Figma,{" "}
-                <span className="text-indigo-600 dark:text-indigo-300">
+                <span className="text-sky-700 dark:text-sky-300">
                   Rebuilt the Way You'd Build It
                 </span>
               </h1>
@@ -443,7 +443,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 <button
                   type="button"
                   onClick={openVideo}
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950/[0.03] dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                 >
                   <Play className="h-4 w-4" />
                   See a Real Import
@@ -452,7 +452,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {TRUST.map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <Check className="h-3.5 w-3.5 text-sky-700 dark:text-sky-400" />
                     {t}
                   </li>
                 ))}
@@ -495,7 +495,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   <ArrowRight className="h-5 w-5" />
                 </span>
               </div>
-              <p className="relative mt-4 pb-10 text-center text-xs leading-[1.6] text-zinc-500 sm:pb-24">
+              <p className="relative mt-4 pb-10 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400 sm:pb-24">
                 The MusicBox{" "}
                 <a href={UI_KIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-zinc-700 dark:hover:text-zinc-300">
                   free UI kit
@@ -548,7 +548,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 { icon: ScanSearch, t: "Review What Needs a Look", d: "A report groups detached copies, missing images and skipped interactions. Click one to zoom to that layer, or copy the list as a checklist." },
               ].map((s) => (
                 <div key={s.t} className="rounded-card p-6 ring-1 ring-zinc-200/80 dark:ring-zinc-800">
-                  <s.icon className="h-5 w-5 text-indigo-500" />
+                  <s.icon className="h-5 w-5 text-sky-700 dark:text-sky-400" />
                   <h3 className="mt-4 text-xl font-semibold leading-[1.5]">{s.t}</h3>
                   <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
                 </div>
@@ -575,7 +575,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                         className={cn("rounded-lg bg-white p-2 ring-1 ring-zinc-200 transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-0.5 dark:bg-zinc-950 dark:ring-zinc-800", i === 4 && "col-span-2")}
                       >
                         <div className="h-1 w-1/2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                        <div className="mt-2 h-4 rounded bg-indigo-500/15 ring-1 ring-indigo-500/30" />
+                        <div className="mt-2 h-4 rounded bg-sky-500/15 ring-1 ring-sky-500/30" />
                       </div>
                     ))}
                   </div>
@@ -604,7 +604,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                     {["Recently played", "Quick Play", "Deep Focus"].map((n) => (
                       <span key={n} className={chip}>{n}</span>
                     ))}
-                    <span className="rounded-lg bg-indigo-500 px-3 py-1 font-mono text-xs font-semibold leading-[1.6] text-white">+ Stack</span>
+                    <span className="rounded-lg bg-sky-700 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">+ Stack</span>
                   </div>
                 }
               />
@@ -619,7 +619,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                       <span key={s} className={chip}>{s}</span>
                     ))}
                     <ArrowRight className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                    <span className="rounded-lg bg-indigo-500 px-3 py-1 font-mono text-xs font-semibold leading-[1.6] text-white">Button · 4 Variants</span>
+                    <span className="rounded-lg bg-sky-700 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">Button · 4 Variants</span>
                   </div>
                 }
               />
@@ -689,7 +689,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               ].map((s) => (
                 <div key={s.l} className="flex flex-col">
                   <dt className="order-2 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.l}</dt>
-                  <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[48px]">
+                  <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-sky-700 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-sky-300 lg:text-[48px]">
                     {s.v}
                   </dd>
                 </div>
@@ -714,8 +714,8 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   { k: "9,615", t: "Fills and strokes linked to color variables." },
                   { k: "17", t: "Repeat grids rebuilt as lists or grids." },
                 ].map((f) => (
-                  <div key={f.k} className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-4 ring-1 ring-zinc-950/10 dark:ring-white/10">
-                    <div className="font-mono text-xl font-semibold leading-[1.5] text-indigo-600 dark:text-indigo-300">{f.k}</div>
+                  <div key={f.k} className="rounded-card bg-white dark:bg-white/5 p-4 ring-1 ring-zinc-950/10 dark:ring-white/10">
+                    <div className="text-xl font-semibold leading-[1.5] text-sky-700 dark:text-sky-300">{f.k}</div>
                     <p className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.t}</p>
                   </div>
                 ))}
@@ -739,7 +739,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   "Stores Only the Font Replacements You Pick",
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">
-                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                     {p}
                   </li>
                 ))}
@@ -782,7 +782,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 <caption className="sr-only">Feature Comparison of Adobe XD to Figma Converters</caption>
                 <thead>
                   <tr>
-                    <th scope="col" className="sticky left-0 z-10 w-[136px] bg-zinc-50 p-4 sm:w-[240px] text-xs font-medium leading-[1.6] text-zinc-500 dark:bg-zinc-900">
+                    <th scope="col" className="sticky left-0 z-10 w-[136px] bg-zinc-50 p-4 sm:w-[240px] text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400 dark:bg-zinc-900">
                       Feature
                     </th>
                     {RIVALS.map((r) => (
@@ -791,7 +791,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                         scope="col"
                         className={cn(
                           "p-4 text-base font-semibold leading-[1.6]",
-                          "us" in r && r.us ? "bg-indigo-500 text-white" : "bg-zinc-50 text-zinc-950 dark:bg-zinc-900 dark:text-zinc-50",
+                          "us" in r && r.us ? "bg-sky-700 text-white" : "bg-zinc-50 text-zinc-950 dark:bg-zinc-900 dark:text-zinc-50",
                         )}
                       >
                         <span className="flex items-center gap-2">
@@ -809,7 +809,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                         {row.label}
                       </th>
                       {row.cells.map((c, i) => (
-                        <td key={i} className={cn("p-4 align-middle", i === 0 && "bg-indigo-500/5")}>
+                        <td key={i} className={cn("p-4 align-middle", i === 0 && "bg-sky-500/5")}>
                           <MarkCell cell={c} us={i === 0} />
                         </td>
                       ))}
@@ -819,9 +819,9 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               </table>
             </div>
 
-            <div className="mt-4 flex flex-col justify-between gap-4 text-xs leading-[1.6] text-zinc-500 lg:flex-row">
+            <div className="mt-4 flex flex-col justify-between gap-4 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400 lg:flex-row">
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <li className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Yes</li>
+                <li className="inline-flex items-center gap-2"><Check className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" /> Yes</li>
                 <li className="inline-flex items-center gap-2">
                   <span className="h-3.5 w-3.5 rounded-full ring-2 ring-inset ring-amber-500" style={{ background: "linear-gradient(90deg, var(--color-amber-500) 50%, transparent 50%)" }} />
                   Partial
@@ -852,7 +852,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               <ChapterHead id="faq" title="Questions, Answered" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-indigo-600 underline-offset-4 hover:underline dark:text-indigo-400">
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-sky-700 underline-offset-4 hover:underline dark:text-sky-400">
                   {SUPPORT_EMAIL}
                 </a>
                 .
@@ -898,7 +898,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
             </p>
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
-            <div className="mx-auto mt-10 sm:mt-16 max-w-[720px] rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 text-left ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+            <div className="mx-auto mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white dark:bg-white/5 p-6 text-left ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
               <h3 className="text-xl font-semibold leading-[1.5]">Moving a Big Design System?</h3>
               <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 I help teams to migrate large libraries from XD into Figma and optimize Figma design systems, and I develop custom plugins for Figma.
@@ -906,14 +906,14 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               <button
                 type="button"
                 onClick={copyEmail}
-                className="mt-4 inline-flex items-center gap-2 text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-200"
+                className="mt-4 inline-flex items-center gap-2 text-base font-semibold leading-[1.6] text-sky-700 dark:text-sky-300 hover:text-sky-800 dark:hover:text-sky-200"
               >
                 {copied ? <Check className="h-4 w-4 text-emerald-700 dark:text-emerald-300" /> : <ArrowRight className="h-4 w-4" />}
                 {copied ? `Copied ${SUPPORT_EMAIL}` : SUPPORT_EMAIL}
               </button>
             </div>
 
-            <div className="mt-10 sm:mt-16 flex flex-wrap items-center justify-center gap-4 text-xs leading-[1.6] text-zinc-500">
+            <div className="mt-10 sm:mt-16 flex flex-wrap items-center justify-center gap-4 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
               <span>Made by {PROFILE.name}</span>
               <a
                 href="/unmess"
@@ -936,7 +936,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         </section>
       </main>
 
-      <IslandNav sections={SECTIONS} activeId={active} progress={progress} />
+      <IslandNav sections={SECTIONS} activeId={active} progress={progress} accent="sky" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );

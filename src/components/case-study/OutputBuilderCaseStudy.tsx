@@ -652,7 +652,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 02 Bottleneck ---------- */}
-          <section id="cs-bottleneck" aria-labelledby="cs-bottleneck-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="cs-bottleneck" aria-labelledby="cs-bottleneck-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-bottleneck" title="Where the Time Went" />
             <Prose lead className="mt-6">
               <p>
@@ -709,7 +709,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 03 Architecture: drag to compare ---------- */}
-          <section id="cs-architecture" aria-labelledby="cs-architecture-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="cs-architecture" aria-labelledby="cs-architecture-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-architecture" title="Borrowing From Clinical Healthcare Work" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -756,7 +756,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 04 Scoping: gallery + flip cards ---------- */}
-          <section id="cs-scoping" aria-labelledby="cs-scoping-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28">
+          <section id="cs-scoping" aria-labelledby="cs-scoping-title" className="scroll-mt-16 pt-14 sm:pt-20 lg:pt-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-scoping" title="Going Wide on v1, Then Cutting to What Mattered" />
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
@@ -816,7 +816,7 @@ export function OutputBuilderCaseStudy({
           </section>
 
           {/* ---------- 05 Solution: expanding bento ---------- */}
-          <section id="cs-solution" aria-labelledby="cs-solution-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28">
+          <section id="cs-solution" aria-labelledby="cs-solution-title" className="scroll-mt-16 py-14 sm:py-20 lg:py-28 mt-14 border-t border-zinc-200/80 sm:mt-20 lg:mt-28 dark:border-zinc-800/80">
             <ChapterHead id="cs-solution" title="From Manual Workflows to a Visual System" />
             <Prose lead className="mt-6">
               <p>Each feature removes a step from the old workflow.</p>
@@ -893,7 +893,7 @@ export function OutputBuilderCaseStudy({
         </div>
 
         {/* ---------- 06 Impact: dark band ---------- */}
-        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 bg-zinc-50 dark:bg-zinc-950 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
+        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 dark:border-zinc-800/80 dark:bg-zinc-900/40 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
             <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -908,7 +908,7 @@ export function OutputBuilderCaseStudy({
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-indigo-600 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-indigo-300 lg:text-[64px]">
                     {s.value}
                   </dd>
                   <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
@@ -927,7 +927,7 @@ export function OutputBuilderCaseStudy({
                   Handing the builder directly to organizations comes next. While the idea of "output first" required some platform changes and didn't fit into the current release, it influenced the team's approach to future form configuration.
                 </p>
               </div>
-              <div className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+              <div className="rounded-card bg-white dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
                 <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
@@ -941,7 +941,7 @@ export function OutputBuilderCaseStudy({
       {/* Up next */}
       <CaseStudyFooter nextId="ambient-scribe" accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
-      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
+      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="indigo" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );

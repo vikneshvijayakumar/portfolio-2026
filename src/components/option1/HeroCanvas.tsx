@@ -37,7 +37,7 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
             Plugins
           </span>
         </div>
-        <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">
           By Viknesh
         </span>
       </div>

@@ -73,7 +73,7 @@ const TRUST = [
 ];
 
 const chip =
-  "rounded-lg px-2.5 py-1 font-mono text-xs leading-[1.5] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
+  "rounded-lg px-2.5 py-1 text-xs leading-[1.5] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
 
 /* ---------- Hero: a profile card, rebuilt live ---------- */
 
@@ -99,7 +99,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     before: { x: 87, y: 55, w: 140, h: 16 },
     after: { x: 84, y: 52, w: 140, h: 16 },
     body: "Product Designer",
-    className: "text-xs leading-4 text-zinc-500",
+    className: "text-xs leading-4 text-zinc-500 dark:text-zinc-400",
   },
   {
     id: "stat1",
@@ -108,7 +108,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     body: (
       <>
         <b className="block text-base font-semibold leading-5 text-zinc-950">128</b>
-        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500">Projects</span>
+        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500 dark:text-zinc-400">Projects</span>
       </>
     ),
     className: "flex flex-col justify-center rounded-xl bg-zinc-100 px-3.5 ring-1 ring-zinc-200/70",
@@ -120,7 +120,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     body: (
       <>
         <b className="block text-base font-semibold leading-5 text-zinc-950">4.9</b>
-        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500">Rating</span>
+        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500 dark:text-zinc-400">Rating</span>
       </>
     ),
     className: "flex flex-col justify-center rounded-xl bg-zinc-100 px-3.5 ring-1 ring-zinc-200/70",
@@ -631,9 +631,9 @@ function RenameTicker() {
   }, [reduce]);
   const [from, to] = RENAMES[i];
   return (
-    <div className="flex items-center gap-2.5 font-mono text-xs leading-[1.6]">
+    <div className="flex items-center gap-2.5 text-xs leading-[1.6]">
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span key={from} {...SWAP} className="rounded-lg bg-zinc-200/70 px-2.5 py-1 text-zinc-500 line-through dark:bg-zinc-800">
+        <motion.span key={from} {...SWAP} className="rounded-lg bg-zinc-200/70 px-2.5 py-1 text-zinc-500 dark:text-zinc-400 line-through dark:bg-zinc-800">
           {from}
         </motion.span>
       </AnimatePresence>
@@ -726,21 +726,21 @@ function OfferBanner() {
     <a
       href={live ? CHECKOUT_URL : "#pricing"}
       {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-2xl bg-lime-300/[0.08] p-4 text-left ring-1 ring-lime-300/25 transition-colors hover:bg-lime-300/[0.12] sm:flex-row sm:p-5"
+      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-2xl bg-white p-4 text-left shadow-sm shadow-zinc-950/5 ring-1 ring-lime-600/40 transition-colors hover:bg-lime-50 sm:flex-row sm:p-5 dark:bg-lime-300/[0.08] dark:shadow-none dark:ring-lime-300/25 dark:hover:bg-lime-300/[0.12]"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-zinc-950">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-lime-300 dark:bg-lime-300 dark:text-zinc-950">
         <Gift className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 text-center sm:text-left">
         <span className="block text-[15px] font-semibold leading-[1.4] text-zinc-950 dark:text-white">
-          Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500">{FULL_PRICE}</s>
+          Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500 dark:text-zinc-400">{FULL_PRICE}</s>
         </span>
         <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-600 dark:text-zinc-400">
           Christmas and New Year price until {OFFER_ENDS}. Code{" "}
-          <span className="font-mono text-lime-700 dark:text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
+          <span className="rounded bg-lime-300 px-1.5 font-mono font-semibold text-zinc-950 dark:bg-transparent dark:px-0 dark:font-normal dark:text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
         </span>
       </span>
-      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors group-hover:bg-zinc-800 dark:bg-lime-300 dark:text-zinc-950 dark:group-hover:bg-lime-200">
         {live ? "Claim Offer" : "See pricing"}
         {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
       </span>
@@ -775,7 +775,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       <span
         className={cn(
           "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-semibold text-white ring-1 ring-white/15",
-          size === "lg" ? "h-12 px-6 text-base leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20" : "h-8 px-3 text-xs leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20",
+          size === "lg" ? "h-12 px-6 text-base leading-[1.6] bg-zinc-950 text-white ring-zinc-950 dark:bg-white/10 dark:text-white dark:ring-white/20" : "h-8 px-3 text-xs leading-[1.6] bg-zinc-950 text-white ring-zinc-950 dark:bg-white/10 dark:text-white dark:ring-white/20",
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
@@ -836,7 +836,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-                <span className="text-lime-700 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
+                <span className="rounded-lg bg-lime-300 px-2 text-zinc-950 [box-decoration-break:clone] dark:bg-transparent dark:px-0 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-lg lg:leading-[1.6]">
                 Select loose layers or flat frames and turn them into clean, responsive Auto Layout. Unmess detects rows, grids, and repeated patterns while keeping every element where you placed it.
@@ -845,7 +845,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {installBtn("lg")}
                 <a
                   href="#pricing"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950/[0.03] dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                 >
                   See pricing
                 </a>
@@ -853,7 +853,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {TRUST.map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-lime-700 dark:text-lime-300" />
+                    <Check className="h-3.5 w-3.5 text-lime-800 dark:text-lime-300" />
                     {t}
                   </li>
                 ))}
@@ -868,7 +868,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               className="relative mx-auto mt-12 max-w-[1040px] sm:mt-20"
             >
               <HeroDemo />
-              <p className="relative mt-4 pb-12 text-center text-xs leading-[1.6] text-zinc-500 sm:pb-24">
+              <p className="relative mt-4 pb-12 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400 sm:pb-24">
                 A profile card before and after one Unmess run. The layer tree rebuilds; the layout stays put.
               </p>
             </motion.div>
@@ -890,7 +890,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 <figure key={p.label} className="flex flex-col">
                   <figcaption className="mb-3 flex items-baseline justify-between gap-2">
                     <span className="text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{p.label}</span>
-                    <span className="text-xs font-medium text-zinc-500">{p.sub}</span>
+                    <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{p.sub}</span>
                   </figcaption>
                   <div className="flex-1 overflow-hidden rounded-[12px] bg-white shadow-lg shadow-zinc-950/6 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:shadow-black/25 dark:ring-[#383838]">
                     <div className="flex items-center justify-between border-b border-[#e5e5e5] px-3 py-2 text-[11px] font-medium dark:border-[#383838]">
@@ -904,15 +904,15 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 </figure>
               ))}
             </div>
-            <ul className="mx-auto mt-6 flex max-w-[920px] flex-wrap gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-500">
+            <ul className="mx-auto mt-6 flex max-w-[920px] flex-wrap gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
               <li className="inline-flex items-center gap-2">
-                <Rows3 className="h-3.5 w-3.5 text-lime-700 dark:text-lime-400" /> Vertical Auto Layout
+                <Rows3 className="h-3.5 w-3.5 text-lime-800 dark:text-lime-400" /> Vertical Auto Layout
               </li>
               <li className="inline-flex items-center gap-2">
-                <Columns3 className="h-3.5 w-3.5 text-lime-700 dark:text-lime-400" /> Horizontal Auto Layout
+                <Columns3 className="h-3.5 w-3.5 text-lime-800 dark:text-lime-400" /> Horizontal Auto Layout
               </li>
               <li className="inline-flex items-center gap-2">
-                <Grid2x2 className="h-3.5 w-3.5 text-lime-700 dark:text-lime-400" /> Native Grid
+                <Grid2x2 className="h-3.5 w-3.5 text-lime-800 dark:text-lime-400" /> Native Grid
               </li>
               <li className="inline-flex items-center gap-2">
                 <SquareDashed className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" /> Group
@@ -980,7 +980,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     <div className="w-full max-w-[300px]">{s.ui}</div>
                   </div>
                   <div>
-                    <span className="font-mono text-xs font-medium text-lime-700 dark:text-lime-300">{s.n}</span>
+                    <span className="text-xs font-medium text-lime-800 dark:text-lime-300">{s.n}</span>
                     <h3 className="mt-1 text-lg font-semibold leading-[1.4]">{s.t}</h3>
                     <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
                   </div>
@@ -1033,7 +1033,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       <span key={i} className={chip}>{s}</span>
                     ))}
                     <ArrowRight className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                    <span className="rounded-lg bg-lime-300 px-3 py-1 font-mono text-xs font-semibold leading-[1.5] text-zinc-950">
+                    <span className="rounded-lg bg-lime-300 px-3 py-1 text-xs font-semibold leading-[1.5] text-zinc-950">
                       List · 3 Matched Rows
                     </span>
                   </div>
@@ -1061,7 +1061,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <div className="grid h-24 grid-cols-[64px_1fr] grid-rows-[20px_1fr_16px] gap-1.5 font-mono text-[10px] leading-none text-lime-900 dark:text-lime-300">
                     <span className="col-span-2 flex items-center rounded bg-lime-400/20 px-2 dark:bg-lime-300/15">Header</span>
                     <span className="flex items-center rounded bg-lime-400/15 px-2 dark:bg-lime-300/10">Sidebar</span>
-                    <span className="flex items-center rounded bg-zinc-200/70 px-2 text-zinc-500 dark:bg-zinc-800">Main</span>
+                    <span className="flex items-center rounded bg-zinc-200/70 px-2 text-zinc-500 dark:text-zinc-400 dark:bg-zinc-800">Main</span>
                     <span className="col-span-2 flex items-center rounded bg-lime-400/20 px-2 dark:bg-lime-300/15">Footer</span>
                   </div>
                 }
@@ -1088,7 +1088,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 },
               ].map((item) => (
                 <div key={item.title} className="flex flex-col gap-2">
-                  <item.icon className="h-4.5 w-4.5 text-lime-700 dark:text-lime-300" />
+                  <item.icon className="h-4.5 w-4.5 text-lime-800 dark:text-lime-300" />
                   <h3 className="mt-1 text-base font-semibold leading-[1.4] text-zinc-950 dark:text-zinc-50">{item.title}</h3>
                   <p className="text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{item.body}</p>
                 </div>
@@ -1112,7 +1112,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   "Stores Only Today's Free Count and Your License Key",
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-[15px] leading-[1.6] text-zinc-700 dark:text-zinc-300">
-                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-lime-700 dark:text-lime-300" />
+                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-lime-800 dark:text-lime-300" />
                     {p}
                   </li>
                 ))}
@@ -1120,7 +1120,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <AppLink
                 href={`${BASE}/privacy`}
                 onNavigatePath={onNavigatePath}
-                className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-700 underline-offset-4 hover:underline dark:text-lime-300"
+                className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-800 underline-offset-4 hover:underline dark:text-lime-300"
               >
                 Read the Privacy Policy
                 <ArrowRight className="h-4 w-4" />
@@ -1200,7 +1200,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         "Key on screen after checkout and by email",
                       ].map((f) => (
                         <li key={f} className="flex items-start gap-3">
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-lime-700 dark:text-lime-300" />
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-lime-800 dark:text-lime-300" />
                           <span>{f}</span>
                         </li>
                       ))}
@@ -1274,14 +1274,14 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               ].map((s) => (
                 <div key={s.t}>
                   <h3 className="flex items-center gap-2 text-sm font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-100">
-                    <s.icon className="h-4 w-4 shrink-0 text-lime-700 dark:text-lime-300" />
+                    <s.icon className="h-4 w-4 shrink-0 text-lime-800 dark:text-lime-300" />
                     {s.t}
                   </h3>
                   <p className="mt-1.5 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-xs leading-[1.6] text-zinc-500">
+            <p className="mt-6 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
               By buying you agree to the{" "}
               <AppLink href={`${BASE}/terms`} onNavigatePath={onNavigatePath} className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-white">
                 Terms of Service
@@ -1302,7 +1302,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <ChapterHead id="faq" title="Questions, Answered" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">
                   {SUPPORT_EMAIL}
                 </a>
                 .
@@ -1357,7 +1357,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               </p>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold leading-[1.6] text-lime-700 dark:text-lime-300 hover:text-lime-800 dark:hover:text-lime-200"
+                className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold leading-[1.6] text-lime-800 dark:text-lime-300 hover:text-lime-800 dark:hover:text-lime-200"
               >
                 <ArrowRight className="h-4 w-4" />
                 {SUPPORT_EMAIL}
@@ -1368,7 +1368,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       </main>
 
       <AlaFooter onNavigatePath={onNavigatePath} onBackHome={onBackHome} />
-      <IslandNav sections={SECTIONS} activeId={active} progress={progress} />
+      <IslandNav sections={SECTIONS} activeId={active} progress={progress} accent="lime" />
     </div>
   );
 }

@@ -28,12 +28,12 @@ import {
 /* Policy pages Creem checks before approving the store: terms, privacy, refunds, contact. */
 
 const mail = (
-  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
+  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">
     {SUPPORT_EMAIL}
   </a>
 );
 const ext = (href: string, label: string) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
+  <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">
     {label}
   </a>
 );
@@ -102,7 +102,7 @@ const TERMS: Doc = {
       body: (
         <p>
           Pro license sales are final because every feature is available to test on the free plan ({FREE_PER_DAY} frames a day). Exceptions for duplicate charges or billing errors are covered in the{" "}
-          <a href={`${BASE}/refunds`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">Refund and Cancellation Policy</a>.
+          <a href={`${BASE}/refunds`} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">Refund and Cancellation Policy</a>.
         </p>
       ),
     },
@@ -358,7 +358,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
       />
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 pb-24 pt-28 sm:px-6 sm:pt-36 lg:grid-cols-12">
         <aside className="lg:col-span-3">
-          <AppLink href={BASE} onNavigatePath={onNavigatePath} className="inline-flex items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-500 hover:text-zinc-950 dark:hover:text-white">
+          <AppLink href={BASE} onNavigatePath={onNavigatePath} className="inline-flex items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5" />
             {ALA_NAME}
           </AppLink>
@@ -388,7 +388,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
         </aside>
         <article className="max-w-[720px] lg:col-span-9">
           <h1 className="text-[32px] font-semibold leading-[1.5] sm:text-[48px]">{doc.title}</h1>
-          <p className="mt-2 text-xs leading-[1.6] text-zinc-500">
+          <p className="mt-2 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
             {ALA_NAME} · Last updated {LEGAL_UPDATED}
           </p>
           <div className="mt-8 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300 [&_p+p]:mt-4">{doc.intro}</div>

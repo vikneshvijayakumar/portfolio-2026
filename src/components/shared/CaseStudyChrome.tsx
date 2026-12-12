@@ -9,10 +9,10 @@ import { cn } from "../../lib/utils";
 /* The top bar and footer every case study shares. Only the label and the accent change. */
 
 const ACCENT = {
-  indigo: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
-  violet: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
-  emerald: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
-  pink: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
+  indigo: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-100", icon: "group-hover:text-indigo-700" },
+  violet: { card: "hover:bg-violet-600 dark:hover:bg-violet-600", sub: "group-hover:text-violet-100", icon: "group-hover:text-violet-700" },
+  emerald: { card: "hover:bg-emerald-700 dark:hover:bg-emerald-700", sub: "group-hover:text-emerald-100", icon: "group-hover:text-emerald-700" },
+  pink: { card: "hover:bg-pink-600 dark:hover:bg-pink-600", sub: "group-hover:text-pink-100", icon: "group-hover:text-pink-700" },
 } as const;
 export type Accent = keyof typeof ACCENT;
 
