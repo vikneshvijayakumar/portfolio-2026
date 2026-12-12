@@ -20,6 +20,18 @@
 }
 
 @theme {
+  /* Output Builder's own navy, built around its #006cb4 and #004884. */
+  --color-navy-50: oklch(0.97 0.014 249);
+  --color-navy-100: oklch(0.94 0.03 249);
+  --color-navy-200: oklch(0.885 0.06 249);
+  --color-navy-300: oklch(0.81 0.095 249);
+  --color-navy-400: oklch(0.71 0.13 249);
+  --color-navy-500: oklch(0.61 0.145 249);
+  --color-navy-600: oklch(0.519 0.14 249);
+  --color-navy-700: oklch(0.455 0.13 249);
+  --color-navy-800: oklch(0.399 0.118 249);
+  --color-navy-900: oklch(0.33 0.095 249);
+  --color-navy-950: oklch(0.25 0.07 249);
   --radius-card: 12px;
   --font-sans: "IBM Plex Sans Var", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "IBM Plex Serif Var", Georgia, "Times New Roman", serif;
@@ -96,11 +108,11 @@ body {
 }
 
 .animate-marquee-left {
-  animation: marquee-left 42s linear infinite;
+  animation: marquee-left 72s linear infinite;
 }
 
 .animate-marquee-right {
-  animation: marquee-right 46s linear infinite;
+  animation: marquee-right 80s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee-left,
@@ -108,9 +120,73 @@ body {
   animation-play-state: paused;
 }
 
+/* Status dot: one ring on load, then it holds still. */
+@keyframes ping-once {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-ping-once {
+  animation: ping-once 1.4s cubic-bezier(0, 0, 0.2, 1) 0.6s 2 both;
+}
+
+/* Graphite measuring grid for the dark hero and footer: fine lines every 24px,
+   a stronger line every 120px, faded out with a mask so it reads as a surface, not a pattern. */
+.bg-measure-grid {
+  --grid-major: rgba(9, 9, 11, 0.07);
+  --grid-minor: rgba(9, 9, 11, 0.03);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+.dark .bg-measure-grid {
+  --grid-major: rgba(255, 255, 255, 0.06);
+  --grid-minor: rgba(255, 255, 255, 0.025);
+}
+
+/* Hero grid glow: the same grid in indigo, shown only in a soft circle around the mouse. */
+.grid-glow {
+  --mx: -999px;
+  --my: -999px;
+  --glow-major: rgba(79, 70, 229, 0.18);
+  --glow-minor: rgba(79, 70, 229, 0.06);
+  background-image:
+    linear-gradient(to right, var(--glow-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glow-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--glow-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glow-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  -webkit-mask-image: radial-gradient(160px circle at var(--mx) var(--my), black, transparent 70%);
+  mask-image: radial-gradient(160px circle at var(--mx) var(--my), black, transparent 70%);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+.grid-glow[data-on="true"] {
+  opacity: 1;
+}
+.dark .grid-glow {
+  --glow-major: rgba(129, 140, 248, 0.22);
+  --glow-minor: rgba(129, 140, 248, 0.06);
+}
+
+/* Ruler underline: a 1px baseline with a tick every 8px and a taller tick every 40px. */
+.ruler-line {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 8px);
+  background-size: 100% 1px, 100% 7px, 100% 4px;
+  background-position: left bottom, left bottom, left bottom;
+  background-repeat: no-repeat, repeat-x, repeat-x;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-ping-once {
     animation: none !important;
   }
   html {
@@ -145,5 +221,73 @@ body {
   }
   p, li, dd, dt, figcaption {
     text-wrap: pretty;
+  }
+}
+
+/*
+ * Micro interactions for the whole site. Unlayered on purpose, so they sit on top of the
+ * Tailwind utilities without each component having to opt in. Nothing here loops: every
+ * movement answers a hover or a press, and all of it switches off for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Buttons and button links keep their color fade and also ease their press and nudges. */
+  :is(button, a)[class*="transition-colors"] {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow, scale, translate;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A small press on anything with a shape you can tap. */
+  :is(button, a)[class*="rounded"]:not(:disabled):active {
+    scale: 0.97;
+  }
+  :is(button, a)[class*="rounded-card"]:not(:disabled):active {
+    scale: 0.99;
+  }
+
+  /* Arrows lean the way they point. */
+  :is(a, button) svg:is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-external-link, .lucide-download, .lucide-mail) {
+    transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :is(a, button):is(:hover, :focus-visible) svg:is(.lucide-arrow-right, .lucide-chevron-right) {
+    translate: 3px 0;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg:is(.lucide-arrow-left, .lucide-chevron-left) {
+    translate: -3px 0;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg:is(.lucide-arrow-up-right, .lucide-external-link) {
+    translate: 2px -2px;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg.lucide-download {
+    translate: 0 2px;
+  }
+  :is(a, button):is(:hover, :focus-visible) svg.lucide-mail {
+    translate: 0 -2px;
+  }
+
+  /* The theme switch turns its sun or moon a little. */
+  button[aria-label^="Switch to"] svg {
+    transition: rotate 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  button[aria-label^="Switch to"]:hover svg {
+    rotate: 20deg;
+  }
+
+  /* Screenshots that open larger lean in a touch on hover. */
+  :is(button, a)[class*="cursor-zoom-in"][class*="overflow-hidden"] img {
+    transition: scale 700ms ease-out;
+  }
+  :is(button, a)[class*="cursor-zoom-in"][class*="overflow-hidden"]:hover img {
+    scale: 1.03;
+  }
+
+  /* Text links lift their underline away on hover. */
+  a[class*="underline"]:not([class*="rounded"]) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms ease, text-underline-offset 200ms ease;
+  }
+  a[class*="underline"]:not([class*="rounded"]):hover {
+    text-underline-offset: 6px;
   }
 }

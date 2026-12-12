@@ -44,7 +44,7 @@ function Box({ i, code }: { i: number; code: string }) {
     <span
       className={cn(
         "flex h-5 min-w-0 flex-1 items-center justify-center overflow-hidden border px-1 transition-colors",
-        bad ? "border-rose-500 bg-rose-50" : i === filled && !revealed ? "border-indigo-500 bg-indigo-100" : "border-indigo-300 bg-indigo-50",
+        bad ? "border-rose-500 bg-rose-50" : i === filled && !revealed ? "border-navy-500 bg-navy-100" : "border-navy-300 bg-navy-50",
       )}
     >
       <Chip i={i} code={code} />
@@ -59,7 +59,7 @@ function Check({ i, label }: { i: number; label: string }) {
       <span
         className={cn(
           "flex h-5 w-10 shrink-0 items-center justify-center overflow-hidden border transition-colors",
-          i === filled ? "border-indigo-500 bg-indigo-100" : "border-zinc-400 bg-white",
+          i === filled ? "border-navy-500 bg-navy-100" : "border-zinc-400 bg-white",
         )}
       >
         <Chip i={i} code="Q_10" small />
@@ -100,12 +100,12 @@ type Spot = "ssn" | "race" | "devices";
 
 const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
   ssn: {
-    label: "What the SSN field prints",
-    title: "Email's code went into SSN",
+    label: "What the SSN Field Prints",
+    title: "Email's Code Went into SSN",
     body: (
       <>
-        <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/10">
-          <p className="text-zinc-500 dark:text-zinc-400">Printed on the signed contract</p>
+        <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:ring-white/10">
+          <p className="text-zinc-500 dark:text-zinc-400">Printed on the Signed Contract</p>
           <div className="mt-2 grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-2 border-b border-zinc-300 pb-1 dark:border-zinc-700">
             <span className="font-semibold text-zinc-950 dark:text-zinc-50">SSN</span>
             <span className="truncate font-mono text-rose-600 dark:text-rose-400">maria.lopez@gmail.com</span>
@@ -116,13 +116,13 @@ const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
     ),
   },
   race: {
-    label: "Mappings behind one question",
-    title: "One question, 6 mappings",
+    label: "Mappings Behind One Question",
+    title: "One Question, 6 Mappings",
     body: <p>Every option gets its own response code, pasted into its own box by hand. Race alone means six pastes, six chances to get one wrong.</p>,
   },
   devices: {
-    label: "Why mistakes slip through",
-    title: "Six boxes, all reading Q_10",
+    label: "Why Mistakes Slip Through",
+    title: "Six Boxes, All Reading Q_10",
     body: <p>The PDF tool cuts every code down to its first few characters. You can click a box to see its full code, but a wrong one doesn't stand out at a glance, so mistakes usually show up only after the template is uploaded and tested.</p>,
   },
 };
@@ -130,9 +130,9 @@ const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
 type TipProps = { id: Spot; open: Spot | null; onToggle: (id: Spot | null) => void };
 
 const CARD =
-  "rounded-2xl bg-white p-4 text-left text-zinc-950 shadow-[0_16px_40px_rgba(15,21,36,0.16),0_2px_8px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-50 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] dark:ring-white/10";
+  "rounded-2xl bg-white p-4 text-left text-zinc-950 shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:text-zinc-50 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] dark:ring-white/10";
 // 8px square turned 45°; the two bordered sides form the outward point and continue the card's ring.
-const ARROW = "absolute h-2 w-2 rotate-45 border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-900";
+const ARROW = "absolute h-2 w-2 rotate-45 border-zinc-950/10 bg-white dark:border-white/10 dark:bg-zinc-900";
 
 function TipBody({ id, onToggle }: { id: Spot; onToggle: TipProps["onToggle"] }) {
   const t = TIPS[id];
@@ -147,7 +147,7 @@ function TipBody({ id, onToggle }: { id: Spot; onToggle: TipProps["onToggle"] })
           type="button"
           aria-label="Close"
           onClick={() => onToggle(null)}
-          className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+          className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
@@ -172,10 +172,10 @@ function Hotspot({ id, open, onToggle, className }: TipProps & { className?: str
         aria-label={TIPS[id].label}
         aria-expanded={isOpen}
         onClick={() => onToggle(isOpen ? null : id)}
-        className="relative flex h-6 w-6 items-center justify-center rounded-full outline-none [scale:var(--inv,1)] focus-visible:ring-2 focus-visible:ring-indigo-500"
+        className="relative flex h-6 w-6 items-center justify-center rounded-full outline-none [scale:var(--inv,1)] focus-visible:ring-2 focus-visible:ring-navy-500"
       >
         {!isOpen && (
-          <span aria-hidden="true" className="absolute inset-1 rounded-full bg-rose-500/50 motion-safe:animate-ping" />
+          <span aria-hidden="true" className="absolute inset-1 rounded-full bg-rose-500/50 animate-ping-once" />
         )}
         <span className={cn("relative h-3 w-3 rounded-full bg-rose-500 ring-2 ring-white", isOpen && "outline-4 outline-rose-500/30")} />
       </button>
@@ -368,11 +368,11 @@ export function EnrollmentFormFill() {
       <SheetTip open={open} onToggle={toggle} />
       <div className="flex items-center justify-between gap-4 px-1 pt-3 font-mono text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
         {revealed && !reduce ? (
-          <button type="button" onClick={replay} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-zinc-50">
+          <button type="button" onClick={replay} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-white">
             <RotateCcw className="h-3 w-3" /> Replay
           </button>
         ) : (
-          <span className="hidden sm:inline">Pasted by hand, field by field</span>
+          <span className="hidden sm:inline">Pasted by Hand, Field by Field</span>
         )}
         <span className="ml-auto whitespace-nowrap">
           <span className="text-zinc-950 dark:text-zinc-50">{filled}</span> of {TOTAL} on this form

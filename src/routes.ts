@@ -4,6 +4,8 @@
  * Used by App (client routing + document.title) and scripts/prerender.mjs
  * (static HTML, meta tags, sitemap).
  */
+import { ALA_LIVE } from "./components/ala-plugin/alaShared";
+
 export const SITE_URL = "https://viknesh.me";
 
 export type Route =
@@ -26,7 +28,7 @@ export interface PageMeta {
   /** schema.org type for the JSON-LD block */
   schema: "Person" | "CreativeWork" | "SoftwareApplication" | "WebPage";
   /** SoftwareApplication pages: the app's name and price in USD for JSON-LD. */
-  app?: { name: string; price: string; priceValidUntil?: string };
+  app?: { name: string; price?: string; priceValidUntil?: string };
 }
 
 export const PAGES: PageMeta[] = [
@@ -89,11 +91,13 @@ export const PAGES: PageMeta[] = [
     path: "/unmess",
     route: { page: "auto-layout-anything" },
     title: "Unmess | Smart Auto Layout for Figma",
-    description:
-      "Unmess is a local, deterministic reconstruction engine for Figma. It turns loose layers into responsive Auto Layout, recognizes repeated patterns, and protects visual fidelity. 3 free frames a day, or $19 once for unlimited (launch price until Jan 31, then $29).",
+    // Pricing text and the price in the structured data show only once ALA_LIVE is on.
+    description: ALA_LIVE
+      ? "Unmess is a local, deterministic reconstruction engine for Figma. It turns loose layers into responsive Auto Layout, recognizes repeated patterns, and protects visual fidelity. 3 free frames a day, or $19 once for unlimited (launch price until Jan 31, then $29)."
+      : "Unmess is a local, deterministic reconstruction engine for Figma. It turns loose layers into responsive Auto Layout, recognizes repeated patterns, and protects visual fidelity. Coming soon to the Figma Community.",
     ogImage: "/og/auto-layout-anything.jpg",
     schema: "SoftwareApplication",
-    app: { name: "Unmess", price: "19", priceValidUntil: "2027-01-31" },
+    app: ALA_LIVE ? { name: "Unmess", price: "19", priceValidUntil: "2027-01-31" } : { name: "Unmess" },
   },
   {
     path: "/unmess/terms",

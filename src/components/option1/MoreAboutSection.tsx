@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   m as motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -16,14 +15,11 @@ export function MoreAboutSection() {
   const [openId, setOpenId] = useState<string>(EXPERIENCE[0].id);
   const reduce = useReducedMotion();
 
-  // Portrait tilt + cursor sheen
+  // Portrait tilt
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const glowX = useMotionValue(50);
-  const glowY = useMotionValue(50);
   const rotateX = useSpring(rawX, { stiffness: 220, damping: 24 });
   const rotateY = useSpring(rawY, { stiffness: 220, damping: 24 });
-  const sheen = useMotionTemplate`radial-gradient(280px circle at ${glowX}% ${glowY}%, rgba(255,255,255,0.22), transparent 72%)`;
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduce) return;
@@ -32,8 +28,6 @@ export function MoreAboutSection() {
     const py = (e.clientY - r.top) / Math.max(r.height, 1);
     rawY.set((px - 0.5) * 10);
     rawX.set((0.5 - py) * 10);
-    glowX.set(px * 100);
-    glowY.set(py * 100);
   };
 
   return (
@@ -42,12 +36,12 @@ export function MoreAboutSection() {
       <section
         id="about"
         aria-labelledby="about-title"
-        className="scroll-mt-16 py-16 sm:py-24 lg:py-32"
+        className="scroll-mt-16 border-t border-zinc-200/80 bg-zinc-50 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80 dark:bg-zinc-900/40"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <ChapterHead
             id="about"
-            title="I Came for the Renders, Stayed for the Grid, and Now Design with AI."
+            title="I Came for the Renders, Stayed for the Grid, and Now Design with AI"
           />
 
           <div className="mt-10 sm:mt-16 grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-12">
@@ -60,18 +54,14 @@ export function MoreAboutSection() {
                     rawY.set(0);
                   }}
                   style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  className="group relative overflow-hidden rounded-card bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+                  className="group relative overflow-hidden rounded-card bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/10"
                 >
                   <img
                     src="/assets/profile.webp" srcSet={srcSetFor("/assets/profile.webp")} sizes={SIZES}
                     alt="Viknesh Vijayakumar"
                     loading="lazy"
-                    className="aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <motion.div
-                    aria-hidden="true"
-                    style={{ background: sheen }}
-                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    // Grayscale at rest on mouse devices, full color on hover. Touch screens always see color.
+                    className="aspect-4/5 w-full object-cover transition-[filter] duration-500 ease-out [@media(hover:hover)]:grayscale group-hover:grayscale-0"
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-linear-to-t from-zinc-950/80 via-zinc-950/30 to-transparent px-6 pb-6 pt-10 sm:pt-16 text-white">
                     <div>
@@ -82,7 +72,7 @@ export function MoreAboutSection() {
                         Kesroli Fort, Alwar
                       </div>
                     </div>
-                    <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-xs leading-[1.6] text-white/90 backdrop-blur-xs">
+                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-white/90 backdrop-blur-xs">
                       27.5° N
                     </span>
                   </div>
@@ -135,7 +125,7 @@ export function MoreAboutSection() {
                     alt: "Google UX Design Certificate",
                     label: "Google UX",
                     aria: "Verify Google UX Design Certificate",
-                    rot: "-rotate-6",
+                    caption: "Verify Certificate",
                   },
                   {
                     href: PROFILE.upworkUrl,
@@ -143,7 +133,7 @@ export function MoreAboutSection() {
                     alt: "Upwork 100% Job Success Score",
                     label: "4.9★ on Upwork",
                     aria: "View Upwork 100% Job Success Profile",
-                    rot: "rotate-6",
+                    caption: "View Profile",
                   },
                 ].map((b) => (
                   <a
@@ -154,17 +144,16 @@ export function MoreAboutSection() {
                     aria-label={b.aria}
                     className="group flex flex-col items-center outline-none"
                   >
-                    <img
-                      src={b.src}
-                      alt={b.alt}
-                      className={cn(
-                        "h-28 w-auto drop-shadow-[0_12px_20px_rgba(15,21,36,0.2)] transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:rotate-0 group-hover:scale-110",
-                        b.rot,
-                      )}
-                    />
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium leading-[1.6] text-zinc-500 transition-colors group-hover:text-indigo-600 dark:text-zinc-400 dark:group-hover:text-indigo-400">
+                    {/* No frame: the badge lifts on hover, and keyboard focus still gets a ring. */}
+                    <span className="rounded-lg p-2 group-focus-visible:ring-2 group-focus-visible:ring-indigo-500">
+                      <img src={b.src} alt={b.alt} className="h-28 w-auto transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1" />
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium leading-[1.6] text-zinc-500 transition-colors group-hover:text-indigo-600 dark:text-zinc-400 dark:group-hover:text-indigo-400">
                       {b.label}
                       <ArrowUpRight className="h-3 w-3 opacity-60" />
+                    </span>
+                    <span className="text-xs leading-[1.6] text-zinc-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-zinc-400">
+                      {b.caption}
                     </span>
                   </a>
                 ))}
@@ -204,7 +193,7 @@ export function MoreAboutSection() {
                       className="group flex w-full items-start justify-between gap-4 py-6 text-left"
                     >
                       <span className="min-w-0">
-                        <span className="block font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
+                        <span className="block text-xs leading-[1.6] tabular-nums text-zinc-500 dark:text-zinc-400">
                           {item.period}
                         </span>
                         <span
@@ -222,19 +211,19 @@ export function MoreAboutSection() {
                             "block text-base leading-[1.6]",
                             open
                               ? "text-indigo-600 dark:text-indigo-400"
-                              : "text-zinc-500 dark:text-zinc-500",
+                              : "text-zinc-500 dark:text-zinc-400",
                           )}
                         >
                           {item.company}
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3 pt-6">
-                        <span className="hidden rounded-full bg-zinc-100 px-3 py-1 font-mono text-xs leading-[1.6] text-zinc-600 sm:inline dark:bg-zinc-900 dark:text-zinc-400">
+                        <span className="hidden rounded-full bg-zinc-100 px-2 py-0.5 text-xs leading-[1.6] tabular-nums text-zinc-600 sm:inline dark:bg-zinc-900 dark:text-zinc-400">
                           {item.durationYears}
                         </span>
                         <span
                           className={cn(
-                            "inline-flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 ease-in-out",
+                            "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-[transform,rotate,scale,translate,background-color,color] duration-300 ease-in-out",
                             open
                               ? "rotate-45 bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950"
                               : "bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400",

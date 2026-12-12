@@ -59,7 +59,7 @@ export function ChapterHead({
       id={`${id}-title`}
       className={cn(
         "max-w-[720px] text-balance text-[28px] font-semibold leading-[1.25] sm:text-[32px]",
-        inverse ? "text-white" : "text-zinc-950 dark:text-zinc-50",
+        inverse ? "text-zinc-950 dark:text-white" : "text-zinc-950 dark:text-zinc-50",
       )}
     >
       {title}
@@ -227,16 +227,32 @@ export function CountUp({
   );
 }
 
+export type PageAccent = "indigo" | "navy" | "violet" | "pink" | "emerald" | "sky" | "lime";
+
+/** Each page's own accent, so the chapter bar matches the page it sits on. */
+const NAV_ACCENT: Record<PageAccent, { pill: string; on: string; bar: string; ring: string }> = {
+  indigo: { pill: "bg-indigo-600 dark:bg-indigo-400", on: "text-white dark:text-zinc-950", bar: "bg-indigo-500 dark:bg-indigo-400", ring: "focus-visible:ring-indigo-500" },
+  navy: { pill: "bg-navy-600 dark:bg-navy-400", on: "text-white dark:text-zinc-950", bar: "bg-navy-500 dark:bg-navy-400", ring: "focus-visible:ring-navy-500" },
+  violet: { pill: "bg-violet-600 dark:bg-violet-400", on: "text-white dark:text-zinc-950", bar: "bg-violet-500 dark:bg-violet-400", ring: "focus-visible:ring-violet-500" },
+  pink: { pill: "bg-pink-600 dark:bg-pink-400", on: "text-white dark:text-zinc-950", bar: "bg-pink-500 dark:bg-pink-400", ring: "focus-visible:ring-pink-500" },
+  emerald: { pill: "bg-emerald-700 dark:bg-emerald-400", on: "text-white dark:text-zinc-950", bar: "bg-emerald-500 dark:bg-emerald-400", ring: "focus-visible:ring-emerald-500" },
+  sky: { pill: "bg-sky-700 dark:bg-sky-400", on: "text-white dark:text-zinc-950", bar: "bg-sky-500 dark:bg-sky-400", ring: "focus-visible:ring-sky-500" },
+  lime: { pill: "bg-lime-300", on: "text-zinc-950", bar: "bg-lime-500 dark:bg-lime-300", ring: "focus-visible:ring-lime-500" },
+};
+
 /** Floating island: current chapter + progress; expands to the full chapter list. */
 export function IslandNav({
   sections,
   activeId,
   progress,
+  accent = "indigo",
 }: {
   sections: readonly { id: string; label: string }[];
   activeId: string;
   progress: MotionValue<number>;
+  accent?: PageAccent;
 }) {
+  const a = NAV_ACCENT[accent];
   const [open, setOpenState] = useState(false);
   // Width of the closed bar, so the open list on desktop is never narrower than it.
   // Otherwise the list shrinks out from under the cursor and hover flickers open/closed.
@@ -266,7 +282,7 @@ export function IslandNav({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-card bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
+        className="pointer-events-auto relative overflow-hidden rounded-card bg-white/90 dark:bg-zinc-950/90 text-zinc-950 dark:text-white shadow-lg shadow-zinc-950/10 dark:shadow-black/40 lg:shadow-none ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-xl"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {open ? (
@@ -288,15 +304,16 @@ export function IslandNav({
                       onClick={() => setOpen(false)}
                       aria-current={active ? "location" : undefined}
                       className={cn(
-                        "relative flex items-center gap-2 rounded-full px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400",
-                        active ? "text-zinc-950" : "text-zinc-400 hover:text-white",
+                        "relative flex items-center gap-2 rounded-lg px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2",
+                        a.ring,
+                        active ? a.on : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white",
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId={dotId}
                           transition={reduce ? { duration: 0 } : MOTION.spring}
-                          className="absolute inset-0 rounded-full bg-white"
+                          className={cn("absolute inset-0 rounded-lg", a.pill)}
                         />
                       )}
                       <span className="relative font-medium">{s.label}</span>
@@ -329,13 +346,13 @@ export function IslandNav({
                   {sections[idx]?.label}
                 </motion.span>
               </AnimatePresence>
-              <span className="relative h-1 w-16 overflow-hidden rounded-full bg-white/10">
+              <span className="relative h-1 w-16 overflow-hidden rounded-full bg-zinc-950/5 dark:bg-white/10">
                 <motion.span
                   style={{ scaleX: progress }}
-                  className="absolute inset-0 origin-left rounded-full bg-indigo-400"
+                  className={cn("absolute inset-0 origin-left rounded-full", a.bar)}
                 />
               </span>
-              <span className="inline-flex h-8 items-center rounded-full bg-white/10 px-3 font-medium">
+              <span className="inline-flex h-8 items-center rounded-lg bg-zinc-950/5 dark:bg-white/10 px-3 font-medium">
                 Chapters
               </span>
             </motion.button>
@@ -362,7 +379,7 @@ export function CompareSlider({
 }) {
   const [pos, setPos] = useState(initial);
   return (
-    <div className="relative overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80">
+    <div className="relative overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
       <div className="relative">{before}</div>
       <div
         className="absolute inset-0"
@@ -372,10 +389,10 @@ export function CompareSlider({
         {after}
       </div>
 
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/80 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-950/10 backdrop-blur-sm dark:bg-zinc-950/70 dark:text-zinc-300 dark:ring-white/10">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-white/80 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-950/10 backdrop-blur-sm dark:bg-zinc-950/70 dark:text-zinc-300 dark:ring-white/10">
         {afterLabel}
       </span>
 
@@ -384,7 +401,7 @@ export function CompareSlider({
         className="pointer-events-none absolute inset-y-0 w-px bg-white shadow-[0_0_0_1px_rgba(9,9,11,0.2)]"
         style={{ left: `${pos}%` }}
       >
-        <span className="absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-zinc-950 shadow-xl ring-1 ring-zinc-950/10">
+        <span className="absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-zinc-950 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10">
           <ChevronsLeftRight className="h-5 w-5" />
         </span>
       </div>
@@ -512,7 +529,7 @@ export function MediaLightbox({
                 key={shot.src}
                 src={shot.src}
                 alt={shot.alt}
-                className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl"
+                className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl shadow-zinc-950/10 dark:shadow-black/40"
               />
             ) : media.type === "video" ? (
               <video
@@ -521,7 +538,7 @@ export function MediaLightbox({
                 loop
                 controls
                 playsInline
-                className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl"
+                className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl shadow-zinc-950/10 dark:shadow-black/40"
               />
             ) : null}
             {(shot?.caption ?? media.caption) && (
@@ -536,15 +553,50 @@ export function MediaLightbox({
   );
 }
 
-/** Dark glass surface used by the floating top bars on every page. */
+/** Glass surface, following the theme, used by the floating top bars on every page. */
 export const GLASS =
-  "bg-zinc-950/70 text-white ring-1 ring-white/10 backdrop-blur-xl";
+  "bg-white/70 text-zinc-950 ring-1 ring-zinc-950/10 backdrop-blur-xl dark:bg-zinc-950/70 dark:text-white dark:ring-white/10";
+
+/**
+ * One card for every case study and plugin page. Text cards, takeaways, feature cards and
+ * reflection notes all use it, so the same element looks the same on every page.
+ */
+export const CARD =
+  "rounded-card bg-white p-6 ring-1 ring-zinc-950/10 shadow-sm shadow-zinc-950/5 sm:p-8 dark:bg-white/5 dark:ring-white/10 dark:shadow-none";
+/** Hover for a card that reacts: it lifts a few pixels and its shadow deepens. */
+/**
+ * The one hover for anything that lifts: a 4px rise and a soft neutral shadow.
+ * Borders never change color on hover. Buttons only change color, they never lift.
+ */
+export const LIFT =
+  "transition-[translate,box-shadow,background-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-950/10 dark:hover:shadow-none motion-reduce:transition-none";
+export const CARD_HOVER = `${LIFT} dark:hover:bg-white/[0.07]`;
+/** Pictures inside a hoverable card lean in the same amount everywhere. */
+export const ZOOM = "transition-[scale] duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]";
+/** Large surfaces that float above the page share one shadow. */
+export const ELEVATED = "shadow-2xl shadow-zinc-950/10 dark:shadow-black/40";
+/** Frame for a screenshot or video, the same hairline as a card. */
+export const MEDIA = "overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10";
+/** Quiet tinted surface that holds a live demo or mock. */
+export const STAGE = "rounded-card bg-zinc-100 ring-1 ring-zinc-950/5 dark:bg-zinc-900 dark:ring-white/10";
+/** Icon tile in the page accent, the same size and motion on every page. Pass ACCENT_TILE[accent] with it. */
+export const ICON_TILE =
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ring-1 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110";
+export const ACCENT_TILE: Record<PageAccent, string> = {
+  indigo: "bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30",
+  navy: "bg-navy-50 text-navy-700 ring-navy-200 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/30",
+  violet: "bg-violet-50 text-violet-700 ring-violet-200 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/30",
+  pink: "bg-pink-50 text-pink-700 ring-pink-200 dark:bg-pink-500/10 dark:text-pink-300 dark:ring-pink-500/30",
+  emerald: "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30",
+  sky: "bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/30",
+  lime: "bg-lime-100 text-lime-800 ring-lime-300 dark:bg-lime-400/10 dark:text-lime-300 dark:ring-lime-400/30",
+};
 
 /** One look for every device mock on the site: a quiet stage and a bezel that follow light and dark mode. */
-export const DEVICE_STAGE = "rounded-2xl bg-zinc-100 ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
+export const DEVICE_STAGE = STAGE;
 export const DEVICE_BEZEL =
-  "bg-white ring-1 ring-zinc-200 shadow-[0_24px_60px_rgba(15,21,36,0.14)] dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
-export const DEVICE_SCREEN = "ring-1 ring-zinc-200 dark:ring-0";
+  "bg-white ring-1 ring-zinc-950/10 shadow-2xl shadow-zinc-950/10 dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
+export const DEVICE_SCREEN = "ring-1 ring-zinc-950/10 dark:ring-0";
 
 /** Height of the BrowserFrame bar, for fitting a framed shot inside a fixed-shape stage. */
 export const BROWSER_BAR = 36;
@@ -555,14 +607,14 @@ export const BROWSER_BAR = 36;
  */
 export function BrowserFrame({ label, children, className, style }: { label?: string; children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <span className={cn("block overflow-hidden rounded-xl bg-white text-left ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800", className)} style={style}>
-      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-3 dark:border-zinc-800 dark:bg-zinc-800/70" style={{ height: BROWSER_BAR }}>
+    <span className={cn("block overflow-hidden rounded-xl bg-white text-left ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:ring-white/10", className)} style={style}>
+      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-3 dark:border-white/10 dark:bg-zinc-800/70" style={{ height: BROWSER_BAR }}>
         <span className="flex shrink-0 gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </span>
-        <span className="mx-auto flex h-5 w-full min-w-0 max-w-[320px] items-center justify-center truncate rounded-md bg-white px-2 text-[11px] leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+        <span className="mx-auto flex h-5 w-full min-w-0 max-w-[320px] items-center justify-center truncate rounded-lg bg-white px-2 text-[11px] leading-none text-zinc-500 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-white/10">
           {label}
         </span>
         <span className="w-[42px] shrink-0" />
