@@ -866,7 +866,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-                <span className="dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
+                <span className="text-lime-700 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-lg lg:leading-[1.6]">
                 Select loose layers or flat frames and turn them into clean, responsive Auto Layout. Unmess detects rows, grids, and repeated patterns while keeping every element where you placed it.
