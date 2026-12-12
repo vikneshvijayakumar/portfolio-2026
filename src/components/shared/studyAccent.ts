@@ -1,6 +1,6 @@
 /** Each case study's card wears the same accent as its own page. */
 export const STUDY_ACCENT: Record<string, { line: string; text: string; hover: string; cta: string }> = {
-  "output-builder": { line: "bg-indigo-600 dark:bg-indigo-400", text: "text-indigo-600 dark:text-indigo-400", hover: "hover:text-indigo-600 dark:hover:text-indigo-400", cta: "hover:bg-indigo-600 dark:hover:bg-indigo-400" },
+  "output-builder": { line: "bg-navy-600 dark:bg-navy-400", text: "text-navy-600 dark:text-navy-300", hover: "hover:text-navy-600 dark:hover:text-navy-300", cta: "hover:bg-navy-600 dark:hover:bg-navy-400" },
   "ambient-scribe": { line: "bg-indigo-600 dark:bg-indigo-400", text: "text-indigo-600 dark:text-indigo-400", hover: "hover:text-indigo-600 dark:hover:text-indigo-400", cta: "hover:bg-indigo-600 dark:hover:bg-indigo-400" },
   aistylist: { line: "bg-violet-600 dark:bg-violet-400", text: "text-violet-600 dark:text-violet-400", hover: "hover:text-violet-600 dark:hover:text-violet-400", cta: "hover:bg-violet-600 dark:hover:bg-violet-400" },
   "form-taking": { line: "bg-pink-600 dark:bg-pink-400", text: "text-pink-700 dark:text-pink-400", hover: "hover:text-pink-700 dark:hover:text-pink-400", cta: "hover:bg-pink-600 dark:hover:bg-pink-400" },

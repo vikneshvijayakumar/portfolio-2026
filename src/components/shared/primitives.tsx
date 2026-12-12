@@ -227,11 +227,12 @@ export function CountUp({
   );
 }
 
-export type PageAccent = "indigo" | "violet" | "pink" | "emerald" | "sky" | "lime";
+export type PageAccent = "indigo" | "navy" | "violet" | "pink" | "emerald" | "sky" | "lime";
 
 /** Each page's own accent, so the chapter bar matches the page it sits on. */
 const NAV_ACCENT: Record<PageAccent, { pill: string; on: string; bar: string; ring: string }> = {
   indigo: { pill: "bg-indigo-600 dark:bg-indigo-400", on: "text-white dark:text-zinc-950", bar: "bg-indigo-500 dark:bg-indigo-400", ring: "focus-visible:ring-indigo-500" },
+  navy: { pill: "bg-navy-600 dark:bg-navy-400", on: "text-white dark:text-zinc-950", bar: "bg-navy-500 dark:bg-navy-400", ring: "focus-visible:ring-navy-500" },
   violet: { pill: "bg-violet-600 dark:bg-violet-400", on: "text-white dark:text-zinc-950", bar: "bg-violet-500 dark:bg-violet-400", ring: "focus-visible:ring-violet-500" },
   pink: { pill: "bg-pink-600 dark:bg-pink-400", on: "text-white dark:text-zinc-950", bar: "bg-pink-500 dark:bg-pink-400", ring: "focus-visible:ring-pink-500" },
   emerald: { pill: "bg-emerald-700 dark:bg-emerald-400", on: "text-white dark:text-zinc-950", bar: "bg-emerald-500 dark:bg-emerald-400", ring: "focus-visible:ring-emerald-500" },

@@ -44,7 +44,7 @@ function Box({ i, code }: { i: number; code: string }) {
     <span
       className={cn(
         "flex h-5 min-w-0 flex-1 items-center justify-center overflow-hidden border px-1 transition-colors",
-        bad ? "border-rose-500 bg-rose-50" : i === filled && !revealed ? "border-indigo-500 bg-indigo-100" : "border-indigo-300 bg-indigo-50",
+        bad ? "border-rose-500 bg-rose-50" : i === filled && !revealed ? "border-navy-500 bg-navy-100" : "border-navy-300 bg-navy-50",
       )}
     >
       <Chip i={i} code={code} />
@@ -59,7 +59,7 @@ function Check({ i, label }: { i: number; label: string }) {
       <span
         className={cn(
           "flex h-5 w-10 shrink-0 items-center justify-center overflow-hidden border transition-colors",
-          i === filled ? "border-indigo-500 bg-indigo-100" : "border-zinc-400 bg-white",
+          i === filled ? "border-navy-500 bg-navy-100" : "border-zinc-400 bg-white",
         )}
       >
         <Chip i={i} code="Q_10" small />
@@ -172,7 +172,7 @@ function Hotspot({ id, open, onToggle, className }: TipProps & { className?: str
         aria-label={TIPS[id].label}
         aria-expanded={isOpen}
         onClick={() => onToggle(isOpen ? null : id)}
-        className="relative flex h-6 w-6 items-center justify-center rounded-full outline-none [scale:var(--inv,1)] focus-visible:ring-2 focus-visible:ring-indigo-500"
+        className="relative flex h-6 w-6 items-center justify-center rounded-full outline-none [scale:var(--inv,1)] focus-visible:ring-2 focus-visible:ring-navy-500"
       >
         {!isOpen && (
           <span aria-hidden="true" className="absolute inset-1 rounded-full bg-rose-500/50 animate-ping-once" />

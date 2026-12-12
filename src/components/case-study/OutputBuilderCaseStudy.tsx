@@ -253,13 +253,13 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
     <div
       className={cn(
         "flex h-full flex-col gap-4 p-6 sm:p-8",
-        before ? "bg-rose-50 dark:bg-zinc-900" : "bg-indigo-50 dark:bg-indigo-950",
+        before ? "bg-rose-50 dark:bg-zinc-900" : "bg-navy-50 dark:bg-navy-950",
       )}
     >
       <span
         className={cn(
           "text-xs font-semibold leading-[1.6]",
-          before ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+          before ? "text-rose-700 dark:text-rose-400" : "text-navy-600 dark:text-navy-400",
         )}
       >
         {before ? "Before · One Stored PDF" : "After · Layout + JSON, Joined at Runtime"}
@@ -273,7 +273,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
           <span
             className={cn(
               "shrink-0 font-mono text-xs leading-[1.6]",
-              before ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+              before ? "text-rose-700 dark:text-rose-400" : "text-navy-600 dark:text-navy-400",
             )}
           >
             {before ? "Fused Asset" : "No Codes Inside"}
@@ -288,7 +288,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
                   "truncate rounded-lg px-3 py-2 font-mono text-xs leading-[1.6] ring-1",
                   before
                     ? "bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-500/30"
-                    : "bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30",
+                    : "bg-navy-50 text-navy-700 ring-navy-200 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/30",
                 )}
               >
                 {before ? b.code : `{ ${b.json} }`}
@@ -305,14 +305,14 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
 
       {!before && (
         <>
-          <div aria-hidden="true" className="flex justify-center text-indigo-500">
+          <div aria-hidden="true" className="flex justify-center text-navy-500">
             <Plus className="h-5 w-5" />
           </div>
-          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-indigo-100 shadow-xl ring-1 ring-white/10 dark:bg-black">
-            <div className="text-indigo-400">bindings.json · stored</div>
+          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-navy-100 shadow-xl ring-1 ring-white/10 dark:bg-black">
+            <div className="text-navy-400">bindings.json · stored</div>
             {BINDINGS.map((b) => (
               <div key={b.key}>
-                <span className="text-indigo-300">"{b.key}"</span>
+                <span className="text-navy-300">"{b.key}"</span>
                 {" → "}
                 <span className="text-emerald-300">"{b.json}"</span>
               </div>
@@ -325,7 +325,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
         {before ? (
           <Database className="h-4 w-4 shrink-0 text-rose-500" />
         ) : (
-          <Zap className="h-4 w-4 shrink-0 text-indigo-500" />
+          <Zap className="h-4 w-4 shrink-0 text-navy-500" />
         )}
         {before
           ? "Uploaded and stored as a static binary for every version"
@@ -366,7 +366,7 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
 
 /** 23 questions → 47 codes × 10 forms = 470, with the engineer time it costs. */
 const MAPPING_STATS = [
-  { value: "23", label: "Questions on One Form", desc: "What the admin actually builds and sees.", tone: "text-indigo-600 dark:text-indigo-300" },
+  { value: "23", label: "Questions on One Form", desc: "What the admin actually builds and sees.", tone: "text-navy-600 dark:text-navy-300" },
   { value: "47", label: "Codes to Map", desc: "Every possible answer gets its own code, so one question with six choices needs six. Plus four for signatures and dates.", tone: "text-rose-700 dark:text-rose-400" },
   { value: "×10", label: "Forms in a Typical Organization", desc: "Enrollment, intake, distance learning contracts and more.", tone: "text-zinc-950 dark:text-zinc-100" },
 ] as const;
@@ -541,7 +541,7 @@ export function OutputBuilderCaseStudy({
             >
               <h1 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 The Legacy Workaround We Almost Rebuilt in{" "}
-                <span className="text-indigo-600 dark:text-indigo-300">
+                <span className="text-navy-600 dark:text-navy-300">
                   React
                 </span>
               </h1>
@@ -603,7 +603,7 @@ export function OutputBuilderCaseStudy({
                 <h3
                   className={cn(
                     "text-base font-semibold leading-[1.6]",
-                    idx === 2 ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-950 dark:text-zinc-50",
+                    idx === 2 ? "text-navy-600 dark:text-navy-400" : "text-zinc-950 dark:text-zinc-50",
                   )}
                 >
                   {item.label}
@@ -676,7 +676,7 @@ export function OutputBuilderCaseStudy({
             <figure className="mx-auto mt-12 sm:mt-20 max-w-[880px] text-center lg:mt-24">
               <blockquote className="font-serif text-2xl italic leading-[1.5] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
                 "The PDF was never the problem.{" "}
-                <span className="text-indigo-600 dark:text-indigo-400">The response codes were.</span>"
+                <span className="text-navy-600 dark:text-navy-400">The response codes were.</span>"
               </blockquote>
               <figcaption className="mx-auto mt-6 max-w-[520px] text-base leading-[1.6] text-zinc-500 dark:text-zinc-400">
                 The brief asked for an in-app PDF editor, so I looked for a way to
@@ -733,7 +733,7 @@ export function OutputBuilderCaseStudy({
                   <h3
                     className={cn(
                       "mt-8 text-base font-semibold leading-[1.6]",
-                      k === "before" ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+                      k === "before" ? "text-rose-700 dark:text-rose-400" : "text-navy-600 dark:text-navy-400",
                     )}
                   >
                     {k === "before" ? "Why This Slowed Teams Down" : "What Decoupling Changed"}
@@ -744,7 +744,7 @@ export function OutputBuilderCaseStudy({
                         {k === "before" ? (
                           <X className="mt-1 h-4 w-4 shrink-0 text-rose-500" />
                         ) : (
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                          <Check className="mt-1 h-4 w-4 shrink-0 text-navy-600 dark:text-navy-400" />
                         )}
                         {p}
                       </li>
@@ -877,7 +877,7 @@ export function OutputBuilderCaseStudy({
                         {f.helps.map((h) => (
                           <li
                             key={h}
-                            className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-3 py-1 text-xs leading-[1.6] text-indigo-700 ring-1 ring-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/20"
+                            className="inline-flex items-center gap-2 rounded-md bg-navy-50 px-3 py-1 text-xs leading-[1.6] text-navy-700 ring-1 ring-navy-100 dark:bg-navy-500/10 dark:text-navy-300 dark:ring-navy-500/20"
                           >
                             <Check className="h-3 w-3" />
                             {h}
@@ -908,7 +908,7 @@ export function OutputBuilderCaseStudy({
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-indigo-600 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-indigo-300 lg:text-[64px]">
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-navy-600 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-navy-300 lg:text-[64px]">
                     {s.value}
                   </dd>
                   <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
@@ -918,7 +918,7 @@ export function OutputBuilderCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">What's Next</h3>
+                <h3 className="text-base font-semibold leading-[1.6] text-navy-600 dark:text-navy-300">What's Next</h3>
                 <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "What if we designed the output first and let the system work
                   out what is missing?"
@@ -928,7 +928,7 @@ export function OutputBuilderCaseStudy({
                 </p>
               </div>
               <div className="rounded-card bg-white dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
+                <h3 className="text-base font-semibold leading-[1.6] text-navy-600 dark:text-navy-300">Reflection</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
                 </p>
@@ -939,9 +939,9 @@ export function OutputBuilderCaseStudy({
       </main>
 
       {/* Up next */}
-      <CaseStudyFooter nextId="ambient-scribe" accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
+      <CaseStudyFooter nextId="ambient-scribe" accent="navy" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
-      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="indigo" />
+      <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} accent="navy" />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />
     </div>
   );
