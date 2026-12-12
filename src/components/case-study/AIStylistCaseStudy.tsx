@@ -182,7 +182,7 @@ function Pill({ tone }: { tone: Tone }) {
   return (
     <span
       className={cn(
-        "pointer-events-none absolute left-2 top-2 z-10 rounded-md px-2.5 py-0.5 text-xs font-medium leading-[1.6] text-white shadow-lg sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-sm",
+        "pointer-events-none absolute left-2 top-2 z-10 rounded-md px-2.5 py-0.5 text-xs font-semibold leading-[1.6] text-white shadow-lg sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-sm",
         tone === "old" ? "bg-rose-600" : "bg-indigo-600",
       )}
     >
@@ -244,7 +244,7 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
   const reduce = useReducedMotion();
   const on = reached || reduce;
   return (
-    <span ref={ref} className="inline-flex items-baseline gap-3 font-mono text-[44px] font-medium leading-none lg:text-[56px]" aria-label={`${old} down to ${now}`}>
+    <span ref={ref} className="inline-flex items-baseline gap-3 font-mono text-[44px] font-semibold leading-none lg:text-[56px]" aria-label={`${old} down to ${now}`}>
       <span className="relative text-zinc-500 dark:text-zinc-400">
         {old}
         <motion.span
@@ -490,7 +490,7 @@ export function AIStylistCaseStudy({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease }}
             >
-              <h1 className="max-w-[880px] text-balance text-[40px] font-medium leading-[1.25] sm:text-[56px] lg:text-[64px]">
+              <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.25] sm:text-[56px] lg:text-[64px]">
                 Getting an AI Stylist App Out of{" "}
                 <span className="text-indigo-600 dark:text-indigo-300">Its Own Way</span>
               </h1>
@@ -551,7 +551,7 @@ export function AIStylistCaseStudy({
                 )}
               >
                 <StrikeMetric old={m.old} now={m.now} />
-                <h3 className="mt-6 text-base font-medium leading-[1.6] text-zinc-950 dark:text-zinc-50">{m.what}</h3>
+                <h3 className="mt-6 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">{m.what}</h3>
                 <p className="mt-1 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.body}</p>
               </div>
             ))}
@@ -591,7 +591,7 @@ export function AIStylistCaseStudy({
                   <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-600 text-white transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-6">
                     <s.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 text-base font-medium leading-[1.6]">{s.title}</h3>
+                  <h3 className="mt-4 text-base font-semibold leading-[1.6]">{s.title}</h3>
                   <p className="mt-1 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.body}</p>
                 </motion.div>
               ))}
@@ -613,13 +613,13 @@ export function AIStylistCaseStudy({
                   className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-[transform,background-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:bg-white hover:ring-indigo-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-indigo-500/50"
                 >
                   <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 ring-0 ring-rose-500/20 transition-[box-shadow] duration-300 group-hover:ring-4" />
-                  <h3 className="mt-4 text-base font-medium leading-[1.6]">{f.title}</h3>
+                  <h3 className="mt-4 text-base font-semibold leading-[1.6]">{f.title}</h3>
                   <p className="mt-1 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.body}</p>
                 </div>
               ))}
             </div>
             <div className="mt-4 rounded-card bg-indigo-600 p-6 text-white sm:p-8">
-              <h3 className="text-base font-medium leading-[1.6] text-indigo-200">Goal</h3>
+              <h3 className="text-base font-semibold leading-[1.6] text-indigo-200">Goal</h3>
               <p className="mt-1 max-w-[760px] text-xl leading-[1.5] sm:text-2xl">
                 Redesign the app to reduce cognitive load, improve feature discoverability, and make personalization more transparent throughout the app.
               </p>
@@ -662,7 +662,7 @@ export function AIStylistCaseStudy({
             <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:gap-y-16 lg:grid-cols-2">
               {ASSESSMENT.map((d) => (
                 <div key={d.label}>
-                  <h3 className="text-xl font-medium leading-[1.5]">{d.label}</h3>
+                  <h3 className="text-xl font-semibold leading-[1.5]">{d.label}</h3>
                   <div className="mt-4 grid grid-cols-2 gap-4 sm:gap-6">
                     <AssessmentSide side={d.old} after={false} />
                     <AssessmentSide side={d.new} after />
@@ -927,7 +927,7 @@ export function AIStylistCaseStudy({
               {OUTCOMES.map((o) => (
                 <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-indigo-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <h3 className="relative text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">{o.title}</h3>
+                  <h3 className="relative text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">{o.title}</h3>
                   <p className="relative mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{o.body}</p>
                 </div>
               ))}
@@ -935,7 +935,7 @@ export function AIStylistCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
+                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
                 <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "This redesign was about bringing out the platform's best features while simplifying the process."
                 </p>
@@ -944,7 +944,7 @@ export function AIStylistCaseStudy({
                 </p>
               </div>
               <div className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                <h3 className="text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">What I Would Change</h3>
+                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">What I Would Change</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.
                 </p>

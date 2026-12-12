@@ -98,13 +98,6 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
         })}
       </ul>
 
-      <div className="flex items-center gap-2 border-t border-zinc-200 px-4 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping-once rounded-full bg-emerald-400" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-        </span>
-        Free, 100% local, no limits
-      </div>
     </motion.aside>
   );
 }

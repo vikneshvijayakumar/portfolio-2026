@@ -108,7 +108,7 @@ export function AlaTopBar({
               href={BASE}
               onNavigatePath={onNavigatePath}
               aria-current="page"
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-medium leading-[1.6] text-zinc-950 dark:text-white"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white"
             >
               <AlaMark className="h-3.5 w-3.5" />
               {ALA_NAME}
@@ -145,7 +145,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
     <footer className="border-t border-zinc-950/10 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pb-32 pt-12 text-xs leading-[1.6] sm:px-6 lg:grid-cols-12 lg:pb-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-950 dark:text-white">
+          <div className="flex items-center gap-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">
             <AlaMark className="h-6 w-6" />
             {ALA_NAME}
           </div>

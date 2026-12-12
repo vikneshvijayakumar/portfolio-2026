@@ -85,14 +85,14 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     before: { x: 21, y: 26, w: 48, h: 48 },
     after: { x: 24, y: 24, w: 48, h: 48 },
     body: "MC",
-    className: "flex items-center justify-center rounded-full bg-zinc-900 text-xs font-medium tracking-wide text-zinc-100",
+    className: "flex items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold tracking-wide text-zinc-100",
   },
   {
     id: "name",
     before: { x: 85, y: 29, w: 140, h: 20 },
     after: { x: 84, y: 28, w: 140, h: 20 },
     body: "Maya Chen",
-    className: "text-[15px] font-medium leading-5 text-zinc-950",
+    className: "text-[15px] font-semibold leading-5 text-zinc-950",
   },
   {
     id: "role",
@@ -107,7 +107,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     after: { x: 24, y: 88, w: 130, h: 56 },
     body: (
       <>
-        <b className="block text-base font-medium leading-5 text-zinc-950">128</b>
+        <b className="block text-base font-semibold leading-5 text-zinc-950">128</b>
         <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500">Projects</span>
       </>
     ),
@@ -119,7 +119,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     after: { x: 166, y: 88, w: 130, h: 56 },
     body: (
       <>
-        <b className="block text-base font-medium leading-5 text-zinc-950">4.9</b>
+        <b className="block text-base font-semibold leading-5 text-zinc-950">4.9</b>
         <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500">Rating</span>
       </>
     ),
@@ -292,7 +292,7 @@ function HeroDemo() {
         {/* Left: Figma UI3 Layers Panel */}
         <div className="order-2 flex flex-col border-t border-[#383838] bg-[#2c2c2c] lg:order-1 lg:col-span-4 lg:border-r lg:border-t-0">
           <div className="flex items-center justify-between border-b border-[#383838] px-3 py-2.5">
-            <div className="flex items-center gap-2 text-[11.5px] font-medium text-white">
+            <div className="flex items-center gap-2 text-[11.5px] font-semibold text-white">
               <FigmaLogo className="h-3.5 w-auto" />
               <span>Profile Card</span>
             </div>
@@ -555,14 +555,14 @@ function ProgressWindow() {
         <>
           <div className={cn(runBtn, "border border-[#c8c8c8] bg-transparent text-[#1e1e1e] dark:border-white/25 dark:text-white")}>Cancel</div>
           <div className={footNote}>
-            {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-medium">Upgrade to Pro</span>
+            {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
           </div>
         </>
       }
     >
       <div className="mb-[10px] rounded-[8px] border border-[#e5e5e5] bg-[#f5f5f5] px-[11px] py-[9px] dark:border-white/10 dark:bg-[#383838]">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[11.5px] font-medium">Creating Auto Layout</span>
+          <span className="text-[11.5px] font-semibold">Creating Auto Layout</span>
           <span className="text-[11px] tabular-nums text-[#6b6b6b] dark:text-zinc-400">2 of 3</span>
         </div>
         <div className="mb-[5px] mt-[7px] h-[5px] overflow-hidden rounded-full bg-[#e4e4e7] dark:bg-white/14">
@@ -607,7 +607,7 @@ function FeatureCard({
       </span>
       {visual && <div>{visual}</div>}
       <div className="mt-auto">
-        <h3 className="text-lg font-medium leading-[1.4] text-zinc-950 dark:text-zinc-50">{title}</h3>
+        <h3 className="text-lg font-semibold leading-[1.4] text-zinc-950 dark:text-zinc-50">{title}</h3>
         <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{body}</p>
       </div>
     </article>
@@ -645,7 +645,7 @@ function RenameTicker() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.92 }}
           transition={MOTION.spring}
-          className="rounded-lg bg-lime-300 px-2.5 py-1 font-medium text-zinc-950"
+          className="rounded-lg bg-lime-300 px-2.5 py-1 font-semibold text-zinc-950"
         >
           {to}
         </motion.span>
@@ -732,7 +732,7 @@ function OfferBanner() {
         <Gift className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 text-center sm:text-left">
-        <span className="block text-[15px] font-medium leading-[1.4] text-zinc-950 dark:text-white">
+        <span className="block text-[15px] font-semibold leading-[1.4] text-zinc-950 dark:text-white">
           Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500">{FULL_PRICE}</s>
         </span>
         <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-600 dark:text-zinc-400">
@@ -740,7 +740,7 @@ function OfferBanner() {
           <span className="font-mono text-lime-700 dark:text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
         </span>
       </span>
-      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-lime-300 px-4 text-sm font-medium text-zinc-950 transition-colors group-hover:bg-lime-200">
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
         {live ? "Claim Offer" : "See pricing"}
         {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
       </span>
@@ -774,7 +774,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
     ) : (
       <span
         className={cn(
-          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-medium text-white ring-1 ring-white/15",
+          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-semibold text-white ring-1 ring-white/15",
           size === "lg" ? "h-12 px-6 text-base leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20" : "h-8 px-3 text-xs leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20",
         )}
       >
@@ -788,7 +788,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       href={ALA_COMMUNITY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-[15px] font-medium leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
+      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-[15px] font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
     >
       <FigmaLogo className="h-4 w-auto" />
       Try it free
@@ -801,7 +801,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   );
 
   const pricingProBtn = !ALA_LIVE ? (
-    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-lg bg-zinc-100 px-6 text-[15px] font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
+    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-lg bg-zinc-100 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
       Pro opens at launch
     </span>
   ) : (
@@ -809,7 +809,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       href={CHECKOUT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-lime-300 px-6 text-[15px] font-medium leading-[1.6] text-zinc-950 ring-1 ring-lime-500/30 transition-colors hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:ring-lime-300/30"
+      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-lime-300 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-950 ring-1 ring-lime-500/30 transition-colors hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:ring-lime-300/30"
     >
       Buy Pro for {PRICE}
       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -835,7 +835,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               className="mx-auto max-w-[820px] text-center"
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
-              <h1 className="mt-7 text-[40px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
+              <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
                 <span className="text-lime-700 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-lg lg:leading-[1.6]">
@@ -889,7 +889,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               ].map((p) => (
                 <figure key={p.label} className="flex flex-col">
                   <figcaption className="mb-3 flex items-baseline justify-between gap-2">
-                    <span className="text-base font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">{p.label}</span>
+                    <span className="text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{p.label}</span>
                     <span className="text-xs font-medium text-zinc-500">{p.sub}</span>
                   </figcaption>
                   <div className="flex-1 overflow-hidden rounded-[12px] bg-white shadow-lg shadow-zinc-950/6 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:shadow-black/25 dark:ring-[#383838]">
@@ -940,7 +940,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         <>
                           <div className={cn(runBtn, "bg-[#5a9600] text-white dark:bg-[#c8ff2e] dark:text-[#121705]")}>Convert 3 Frames</div>
                           <div className={footNote}>
-                            {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-medium">Upgrade to Pro</span>
+                            {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
                           </div>
                         </>
                       }
@@ -965,7 +965,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         <>
                           <div className={cn(runBtn, "bg-[#3f6a00] text-white dark:bg-[#9be000] dark:text-[#121705]")}>✓ Done</div>
                           <div className={footNote}>
-                            {FREE_PER_DAY - 1} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-medium">Upgrade to Pro</span>
+                            {FREE_PER_DAY - 1} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
                           </div>
                         </>
                       }
@@ -981,7 +981,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </div>
                   <div>
                     <span className="font-mono text-xs font-medium text-lime-700 dark:text-lime-300">{s.n}</span>
-                    <h3 className="mt-1 text-lg font-medium leading-[1.4]">{s.t}</h3>
+                    <h3 className="mt-1 text-lg font-semibold leading-[1.4]">{s.t}</h3>
                     <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
                   </div>
                 </div>
@@ -1033,7 +1033,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       <span key={i} className={chip}>{s}</span>
                     ))}
                     <ArrowRight className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
-                    <span className="rounded-lg bg-lime-300 px-3 py-1 font-mono text-xs font-medium leading-[1.5] text-zinc-950">
+                    <span className="rounded-lg bg-lime-300 px-3 py-1 font-mono text-xs font-semibold leading-[1.5] text-zinc-950">
                       List · 3 Matched Rows
                     </span>
                   </div>
@@ -1089,7 +1089,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               ].map((item) => (
                 <div key={item.title} className="flex flex-col gap-2">
                   <item.icon className="h-4.5 w-4.5 text-lime-700 dark:text-lime-300" />
-                  <h3 className="mt-1 text-base font-medium leading-[1.4] text-zinc-950 dark:text-zinc-50">{item.title}</h3>
+                  <h3 className="mt-1 text-base font-semibold leading-[1.4] text-zinc-950 dark:text-zinc-50">{item.title}</h3>
                   <p className="text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{item.body}</p>
                 </div>
               ))}
@@ -1166,7 +1166,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <div className="flex flex-1 flex-col p-7 sm:p-9">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <div>
-                        <h3 className="text-lg font-medium leading-[1.4] text-zinc-950 dark:text-white">Pro</h3>
+                        <h3 className="text-lg font-semibold leading-[1.4] text-zinc-950 dark:text-white">Pro</h3>
                         <p className="mt-1 text-sm leading-[1.55] text-zinc-600 dark:text-zinc-400">
                           For full screens, large libraries, and client work.
                         </p>
@@ -1183,7 +1183,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                           {FULL_PRICE}
                         </s>
                       )}
-                      <span className="text-5xl font-medium leading-none tracking-[-0.03em] text-zinc-950 tabular-nums dark:text-white">
+                      <span className="text-5xl font-semibold leading-none tracking-[-0.03em] text-zinc-950 tabular-nums dark:text-white">
                         {PRICE}
                       </span>
                       <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">USD, one time</span>
@@ -1218,14 +1218,14 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {/* Free tier: quiet recessed side of the same surface */}
                 <div className="flex flex-col p-7 sm:p-9 lg:order-1 lg:col-span-5">
                   <div>
-                    <h3 className="text-lg font-medium leading-[1.4] text-zinc-950 dark:text-white">Free</h3>
+                    <h3 className="text-lg font-semibold leading-[1.4] text-zinc-950 dark:text-white">Free</h3>
                     <p className="mt-1 text-sm leading-[1.55] text-zinc-600 dark:text-zinc-400">
                       For daily fixes and testing on real files.
                     </p>
                   </div>
 
                   <div className="mt-7 flex items-baseline gap-2.5">
-                    <span className="text-5xl font-medium leading-none tracking-[-0.03em] text-zinc-950 tabular-nums dark:text-white">
+                    <span className="text-5xl font-semibold leading-none tracking-[-0.03em] text-zinc-950 tabular-nums dark:text-white">
                       $0
                     </span>
                     <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">Forever</span>
@@ -1273,7 +1273,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 },
               ].map((s) => (
                 <div key={s.t}>
-                  <h3 className="flex items-center gap-2 text-sm font-medium leading-[1.5] text-zinc-950 dark:text-zinc-100">
+                  <h3 className="flex items-center gap-2 text-sm font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-100">
                     <s.icon className="h-4 w-4 shrink-0 text-lime-700 dark:text-lime-300" />
                     {s.t}
                   </h3>
@@ -1317,7 +1317,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       type="button"
                       onClick={() => setOpenFaq(open ? null : i)}
                       aria-expanded={open}
-                      className="flex w-full items-center justify-between gap-4 py-6 text-left text-xl font-medium leading-[1.5]"
+                      className="flex w-full items-center justify-between gap-4 py-6 text-left text-xl font-semibold leading-[1.5]"
                     >
                       {f.q}
                       <ChevronDown className={cn("h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 ease-in-out", open && "rotate-180")} />
@@ -1340,7 +1340,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:pt-28">
             <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
-            <h2 className="mx-auto mt-7 max-w-[700px] text-[36px] font-medium leading-[1.1] tracking-[-0.025em] sm:text-[52px]">
+            <h2 className="mx-auto mt-7 max-w-[700px] text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[52px]">
               Stop Rebuilding Frames by Hand.
             </h2>
             <p className="mx-auto mt-5 max-w-[540px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -1351,13 +1351,13 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             {ALA_LISTED && <div className="mt-8 flex justify-center">{installBtn("lg")}</div>}
 
             <div className={cn("mx-auto mt-12 max-w-[700px] rounded-card p-6 text-left sm:mt-16 sm:p-8", GLASS)}>
-              <h3 className="text-lg font-medium leading-[1.4]">Got a Whole Library to Clean Up?</h3>
+              <h3 className="text-lg font-semibold leading-[1.4]">Got a Whole Library to Clean Up?</h3>
               <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 I help teams tidy up large Figma files and design systems, and I build custom Figma plugins. Tell me what you are working with.
               </p>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-700 dark:text-lime-300 hover:text-lime-800 dark:hover:text-lime-200"
+                className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold leading-[1.6] text-lime-700 dark:text-lime-300 hover:text-lime-800 dark:hover:text-lime-200"
               >
                 <ArrowRight className="h-4 w-4" />
                 {SUPPORT_EMAIL}

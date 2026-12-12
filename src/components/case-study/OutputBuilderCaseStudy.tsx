@@ -258,7 +258,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
     >
       <span
         className={cn(
-          "text-xs font-medium leading-[1.6]",
+          "text-xs font-semibold leading-[1.6]",
           before ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
         )}
       >
@@ -267,7 +267,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
 
       <div className="rounded-card bg-white p-6 shadow-xl ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-100 pb-4 dark:border-zinc-800">
-          <span className="min-w-0 truncate font-mono text-xs font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">
+          <span className="min-w-0 truncate font-mono text-xs font-semibold leading-[1.6] text-zinc-900 dark:text-zinc-100">
             {before ? "AEL-Enrollment-template-final-v5.pdf" : "Layout · Owned by the App"}
           </span>
           <span
@@ -352,12 +352,12 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
           n.tape,
         )}
       />
-      <span className={cn("self-start rounded px-2.5 py-1 text-xs font-medium leading-[1.6] ring-1", n.badge)}>
+      <span className={cn("self-start rounded px-2.5 py-1 text-xs font-semibold leading-[1.6] ring-1", n.badge)}>
         {concern.team}
       </span>
-      <p className={cn("font-serif text-xl font-medium leading-[1.5]", n.text)}>"{concern.worry}"</p>
+      <p className={cn("font-serif text-xl font-semibold leading-[1.5]", n.text)}>"{concern.worry}"</p>
       <div className={cn("mt-auto flex flex-col gap-1.5 border-t border-dashed pt-4", n.soft)}>
-        <span className="text-xs font-medium leading-[1.6]">{concern.outcomeLabel}</span>
+        <span className="text-xs font-semibold leading-[1.6]">{concern.outcomeLabel}</span>
         <p className={cn("text-base leading-[1.6]", n.text)}>{concern.outcome}</p>
       </div>
     </article>
@@ -379,27 +379,27 @@ function MappingMath() {
         <dl className="space-y-6">
           {MAPPING_STATS.map((s) => (
             <div key={s.label} className={row}>
-              <dd className={cn("font-mono text-[40px] font-medium leading-none", s.tone)}>{s.value}</dd>
+              <dd className={cn("font-mono text-[40px] font-semibold leading-none", s.tone)}>{s.value}</dd>
               <dt>
-                <span className="block text-base font-medium leading-[1.6] text-zinc-950 dark:text-white">{s.label}</span>
+                <span className="block text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</span>
                 <span className="mt-1 block text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</span>
               </dt>
             </div>
           ))}
           <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
-            <dd className="font-mono text-[40px] font-medium leading-none tabular-nums text-rose-700 dark:text-rose-400">
+            <dd className="font-mono text-[40px] font-semibold leading-none tabular-nums text-rose-700 dark:text-rose-400">
               470
             </dd>
-            <dt className="text-base font-medium leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
+            <dt className="text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
           </div>
         </dl>
       </div>
       <div className="rounded-card p-6 ring-1 ring-zinc-200/80 sm:p-8 dark:ring-zinc-800">
-        <p className="font-mono text-[32px] font-medium leading-none text-zinc-950 dark:text-zinc-50">2 to 3 Days</p>
-        <p className="mt-2 text-base font-medium leading-[1.6] text-zinc-950 dark:text-zinc-50">Engineer Time per Template</p>
+        <p className="font-mono text-[32px] font-semibold leading-none text-zinc-950 dark:text-zinc-50">2 to 3 Days</p>
+        <p className="mt-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">Engineer Time per Template</p>
         <p className="mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
           Each code is pasted by hand into its PDF field, then uploaded and tested. One typo means starting the loop again.{" "}
-          <strong className="font-medium text-zinc-950 dark:text-zinc-50">
+          <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
             That excludes rebuilding the form in PDF and the validation cycles that follow.
           </strong>
         </p>
@@ -421,7 +421,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
   return (
     <div>
       <div className="flex items-end justify-between gap-4">
-        <span className="inline-flex items-center gap-2 rounded-md bg-rose-50 px-3 py-1 text-xs font-medium leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
+        <span className="inline-flex items-center gap-2 rounded-md bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
           <History className="h-3.5 w-3.5" />
           The Old Workflow · 4 Steps
         </span>
@@ -467,7 +467,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
             </button>
             <figcaption className="mt-4">
               <span className="flex items-baseline gap-3">
-                <span className="text-xl font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">{s.title}</span>
+                <span className="text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{s.title}</span>
               </span>
               <span className="mt-1 block max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</span>
             </figcaption>
@@ -539,7 +539,7 @@ export function OutputBuilderCaseStudy({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease }}
             >
-              <h1 className="max-w-[880px] text-[40px] font-medium leading-[1.5] sm:text-[56px] lg:text-[64px]">
+              <h1 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 The Legacy Workaround We Almost Rebuilt in{" "}
                 <span className="text-indigo-600 dark:text-indigo-300">
                   React
@@ -602,7 +602,7 @@ export function OutputBuilderCaseStudy({
               >
                 <h3
                   className={cn(
-                    "text-base font-medium leading-[1.6]",
+                    "text-base font-semibold leading-[1.6]",
                     idx === 2 ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-950 dark:text-zinc-50",
                   )}
                 >
@@ -686,11 +686,11 @@ export function OutputBuilderCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 rounded-card border border-dashed border-zinc-300 p-6 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 dark:border-zinc-700">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-md bg-rose-50 px-3 py-1 text-xs font-medium leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
+                <span className="inline-flex items-center gap-2 rounded-md bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
                   <X className="h-3.5 w-3.5" />
                   Ruled Out
                 </span>
-                <h3 className="mt-4 text-xl font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">
+                <h3 className="mt-4 text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">
                   The Idea We Ruled Out
                 </h3>
                 <p className="mt-2 font-mono text-xs leading-[1.6] text-zinc-500 line-through dark:text-zinc-400">
@@ -732,7 +732,7 @@ export function OutputBuilderCaseStudy({
                   </div>
                   <h3
                     className={cn(
-                      "mt-8 text-base font-medium leading-[1.6]",
+                      "mt-8 text-base font-semibold leading-[1.6]",
                       k === "before" ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
                     )}
                   >
@@ -804,7 +804,7 @@ export function OutputBuilderCaseStudy({
             </div>
 
             <div className="mt-10 sm:mt-16">
-              <h3 className="text-xl font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">
+              <h3 className="text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">
                 What Each Team Worried About, and What I Did
               </h3>
               <div className="mt-10 grid grid-cols-1 gap-8 px-2 md:grid-cols-2">
@@ -869,7 +869,7 @@ export function OutputBuilderCaseStudy({
                       </span>
                     </button>
                     <div className={cn(flip && "lg:order-1")}>
-                      <h3 className="text-2xl font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">
+                      <h3 className="text-2xl font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">
                         {f.title}
                       </h3>
                       <p className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.body}</p>
@@ -907,8 +907,8 @@ export function OutputBuilderCaseStudy({
                 { label: "Static Storage", value: <CountUp to={100} prefix="↓" suffix="%" />, desc: "Documents generate on demand, with no base files stored or maintained." },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-4 text-base font-medium leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-medium leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">
+                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">
                     {s.value}
                   </dd>
                   <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
@@ -918,7 +918,7 @@ export function OutputBuilderCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">What's Next</h3>
+                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">What's Next</h3>
                 <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "What if we designed the output first and let the system work
                   out what is missing?"
@@ -928,7 +928,7 @@ export function OutputBuilderCaseStudy({
                 </p>
               </div>
               <div className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                <h3 className="text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
+                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
                 </p>

@@ -66,7 +66,7 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+            className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
           >
             Resume
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -90,13 +90,13 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
   return (
     <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
       <div className="mb-4 flex flex-col justify-between gap-6 rounded-card bg-white p-6 ring-1 ring-zinc-200/80 sm:flex-row sm:items-center sm:p-12 dark:bg-zinc-950 dark:ring-zinc-800">
-        <p className="text-balance text-xl font-medium leading-[1.5] text-zinc-950 sm:text-2xl dark:text-zinc-50">
+        <p className="text-balance text-xl font-semibold leading-[1.5] text-zinc-950 sm:text-2xl dark:text-zinc-50">
           If your team needs this kind of work, I'd like to hear about it.
         </p>
         <div className="flex shrink-0 flex-wrap gap-3">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-medium leading-[1.6] text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             <Mail className="h-4 w-4" />
             {PROFILE.email}
@@ -105,7 +105,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-medium leading-[1.6] text-zinc-950 ring-1 ring-zinc-300 transition-colors hover:bg-zinc-100 dark:text-zinc-50 dark:ring-zinc-700 dark:hover:bg-zinc-900"
+            className="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold leading-[1.6] text-zinc-950 ring-1 ring-zinc-300 transition-colors hover:bg-zinc-100 dark:text-zinc-50 dark:ring-zinc-700 dark:hover:bg-zinc-900"
           >
             Resume
             <ArrowUpRight className="h-4 w-4" />
@@ -121,7 +121,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
           )}
         >
           <div>
-            <div className="text-2xl font-medium leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">
+            <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">
               {next.title}
             </div>
             <div className={cn("mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400", a.sub)}>Next case study</div>
