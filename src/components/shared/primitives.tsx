@@ -288,7 +288,7 @@ export function IslandNav({
                       onClick={() => setOpen(false)}
                       aria-current={active ? "location" : undefined}
                       className={cn(
-                        "relative flex items-center gap-2 rounded-full px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400",
+                        "relative flex items-center gap-2 rounded-lg px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400",
                         active ? "text-zinc-950" : "text-zinc-400 hover:text-white",
                       )}
                     >
@@ -296,7 +296,7 @@ export function IslandNav({
                         <motion.span
                           layoutId={dotId}
                           transition={reduce ? { duration: 0 } : MOTION.spring}
-                          className="absolute inset-0 rounded-full bg-white"
+                          className="absolute inset-0 rounded-lg bg-white"
                         />
                       )}
                       <span className="relative font-medium">{s.label}</span>
@@ -335,7 +335,7 @@ export function IslandNav({
                   className="absolute inset-0 origin-left rounded-full bg-indigo-400"
                 />
               </span>
-              <span className="inline-flex h-8 items-center rounded-full bg-white/10 px-3 font-medium">
+              <span className="inline-flex h-8 items-center rounded-lg bg-white/10 px-3 font-medium">
                 Chapters
               </span>
             </motion.button>

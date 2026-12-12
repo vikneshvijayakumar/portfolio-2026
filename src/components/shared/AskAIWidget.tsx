@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { m as motion } from "motion/react";
-import { Check, Copy, Sparkles } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 const EVAL_PROMPT = `I'm hiring a Senior or Lead Product Designer. Read Viknesh Vijayakumar's live portfolio at https://www.viknesh.me and assess him on:
@@ -73,8 +73,8 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
       )}
     >
       <div className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-        <Sparkles className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-        <span>Short on Time? Ask an AI If We Fit</span>
+        <span aria-hidden="true" className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">&gt;_</span>
+        <span>Short on time? Ask an AI if we fit</span>
       </div>
 
       <div className="flex items-center gap-1.5">
@@ -85,7 +85,6 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask ${provider.label} to evaluate this portfolio`}
-            whileHover={{ y: -2, scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => {
               navigator.clipboard?.writeText(EVAL_PROMPT).catch(() => {});
@@ -102,7 +101,7 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
             >
               <path d={provider.path} />
             </svg>
-            <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-zinc-800 opacity-0 shadow-sm transition-all group-hover:-translate-y-0.5 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+            <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-zinc-800 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
               {provider.label} ↗
             </span>
           </motion.a>
@@ -120,8 +119,8 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
-          <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-zinc-800 opacity-0 shadow-sm transition-all group-hover:-translate-y-0.5 group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-            {copied ? "Copied Prompt" : "Copy Prompt"}
+          <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-zinc-800 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
+            {copied ? "Copied prompt" : "Copy prompt"}
           </span>
         </button>
       </div>

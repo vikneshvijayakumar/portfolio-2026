@@ -96,11 +96,11 @@ body {
 }
 
 .animate-marquee-left {
-  animation: marquee-left 42s linear infinite;
+  animation: marquee-left 72s linear infinite;
 }
 
 .animate-marquee-right {
-  animation: marquee-right 46s linear infinite;
+  animation: marquee-right 80s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee-left,
@@ -108,9 +108,42 @@ body {
   animation-play-state: paused;
 }
 
+/* Status dot: one ring on load, then it holds still. */
+@keyframes ping-once {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-ping-once {
+  animation: ping-once 1.4s cubic-bezier(0, 0, 0.2, 1) 0.6s 2 both;
+}
+
+/* Graphite measuring grid for the dark hero and footer: fine lines every 24px,
+   a stronger line every 120px, faded out with a mask so it reads as a surface, not a pattern. */
+.bg-measure-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* Ruler underline: a 1px baseline with a tick every 8px and a taller tick every 40px. */
+.ruler-line {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 8px);
+  background-size: 100% 1px, 100% 7px, 100% 4px;
+  background-position: left bottom, left bottom, left bottom;
+  background-repeat: no-repeat, repeat-x, repeat-x;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-ping-once {
     animation: none !important;
   }
   html {

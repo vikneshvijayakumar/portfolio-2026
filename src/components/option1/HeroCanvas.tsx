@@ -9,8 +9,8 @@ import { SIZES, srcSetFor } from "../../lib/srcset";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const PLUGIN_ICONS: Record<string, ReactNode> = {
-  "autolayout-anything": <Wand2 className="h-4 w-4 text-amber-500 dark:text-amber-400" />,
-  "figma-autolayout-skill": <Cpu className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />,
+  "autolayout-anything": <Wand2 className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />,
+  "figma-autolayout-skill": <Cpu className="h-4 w-4 text-zinc-600 dark:text-zinc-300" />,
 };
 
 /* Figma-style "Plugins" panel built from the shared plugin data. */
@@ -55,7 +55,7 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
                 onFocus={() => setOpenId(p.id)}
                 aria-expanded={open}
                 className={cn(
-                  "w-full rounded-xl px-3 py-3 text-left transition-colors",
+                  "w-full rounded-lg px-3 py-3 text-left transition-colors",
                   open ? "bg-zinc-100 dark:bg-zinc-800/80" : "hover:bg-zinc-50 dark:hover:bg-zinc-800/40",
                 )}
               >
@@ -80,7 +80,7 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
                         </span>
                       ) : (
                         <span className="shrink-0 whitespace-nowrap rounded-full bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                          Coming Soon
+                          Coming soon
                         </span>
                       )}
                     </span>
@@ -100,10 +100,10 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
 
       <div className="flex items-center gap-2 border-t border-zinc-200 px-4 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+          <span className="absolute inline-flex h-full w-full animate-ping-once rounded-full bg-emerald-400" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
         </span>
-        Free, 100% Local, No Limits
+        Free, 100% local, no limits
       </div>
     </motion.aside>
   );
@@ -159,9 +159,9 @@ export function WorkPeek({
       <motion.span
         aria-hidden="true"
         initial={false}
-        animate={{ opacity: open ? 0.9 : 0.35 }}
+        animate={{ opacity: open ? 0.9 : 0.4 }}
         transition={{ duration: 0.4, ease: EASE }}
-        className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-linear-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400"
+        className="ruler-line absolute -bottom-2 left-0 h-2 w-full text-indigo-600 dark:text-indigo-400"
       />
     </span>
   );
