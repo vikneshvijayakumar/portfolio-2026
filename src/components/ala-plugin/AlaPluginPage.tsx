@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Gift,
   ChevronDown,
   Circle,
   Columns3,
@@ -47,7 +48,7 @@ import {
   FULL_PRICE,
   FREE_PER_DAY,
   OFFER_ENDS,
-  OFFER_SAVING,
+  OFFER_PRICE,
   PRICE,
   SUPPORT_EMAIL,
   type AlaPageProps,
@@ -717,6 +718,36 @@ const FAQ = [
   },
 ];
 
+/* Launch offer banner under the hero copy. Opens checkout once the plugin is live, otherwise jumps to pricing. */
+function OfferBanner() {
+  if (!OFFER) return null;
+  const live = ALA_LIVE;
+  return (
+    <a
+      href={live ? CHECKOUT_URL : "#pricing"}
+      {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-2xl bg-lime-300/[0.08] p-4 text-left ring-1 ring-lime-300/25 transition-colors hover:bg-lime-300/[0.12] sm:flex-row sm:p-5"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-zinc-950">
+        <Gift className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1 text-center sm:text-left">
+        <span className="block text-[15px] font-semibold leading-[1.4] text-white">
+          Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500">{FULL_PRICE}</s>
+        </span>
+        <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-400">
+          Christmas and New Year price until {OFFER_ENDS}. Code{" "}
+          <span className="font-mono text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
+        </span>
+      </span>
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
+        {live ? "Claim Offer" : "See Pricing"}
+        {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+      </span>
+    </a>
+  );
+}
+
 /* ---------- Page ---------- */
 
 export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath }: AlaPageProps) {
@@ -831,6 +862,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </li>
                 ))}
               </ul>
+              <OfferBanner />
             </motion.div>
 
             <motion.div
@@ -1136,16 +1168,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <div className="grid grid-cols-1 divide-y divide-zinc-200/80 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-zinc-800/80">
                 {/* Pro leads on phones and takes the wider share on desktop */}
                 <div className="flex flex-col bg-white lg:order-2 lg:col-span-7 dark:bg-zinc-900/90">
-                  {OFFER && (
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-lime-500/20 bg-lime-400/15 px-7 py-3 text-xs leading-[1.5] sm:px-9 dark:border-lime-300/15 dark:bg-lime-300/10">
-                      <span className="font-medium text-lime-950 dark:text-lime-200">
-                        Christmas and New Year Launch Price · Save {OFFER_SAVING} Until {OFFER_ENDS}
-                      </span>
-                      <span className="font-mono text-[11px] font-medium text-lime-900/80 dark:text-lime-300/90">
-                        Code {DISCOUNT_CODE} Applied
-                      </span>
-                    </div>
-                  )}
                   <div className="flex flex-1 flex-col p-7 sm:p-9">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <div>
@@ -1170,12 +1192,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         {PRICE}
                       </span>
                       <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">USD, one time</span>
-                      {OFFER && (
-                        <span className="rounded-full bg-lime-300 px-2.5 py-0.5 text-xs font-semibold leading-[1.5] text-zinc-950">
-                          Save {OFFER_SAVING}
-                        </span>
-                      )}
                     </div>
+                    {OFFER && (
+                      <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
+                        Launch price until {OFFER_ENDS}, then {FULL_PRICE}.
+                      </p>
+                    )}
 
                     <ul className="mt-7 grid grid-cols-1 gap-x-6 gap-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 sm:grid-cols-2 dark:border-zinc-800 dark:text-zinc-300">
                       {[
