@@ -26,7 +26,7 @@ export const CHECKOUT_URL =
 /** The one host the plugin's manifest allows, used only for license checks. */
 export const LICENSE_HOST = "api.creem.io";
 /** On: the Buy Pro buttons and the offer banner open Creem checkout. Set to false to show "Pro Opens at Launch" again. */
-export const ALA_LIVE = true;
+export const ALA_LIVE = false;
 /** On: install buttons open the Figma Community listing. Off: they show "Coming Soon to Figma". Turn on once Figma approves the plugin. */
 export const ALA_LISTED = false;
 /** Plugin id from plugins/auto-layout-anything/manifest.json in the figma-plugins repo. */
