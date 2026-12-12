@@ -19,15 +19,16 @@ export const DISCOUNT_CODE = "UNMESS2027";
 export const FREE_PER_DAY = 3;
 export const DEVICES = 2;
 export const SUPPORT_EMAIL = "support@viknesh.me";
-/** The product's Creem checkout link, the same one the plugin opens. Fill in before flipping ALA_LIVE. */
+/** The product's Creem checkout link, the same one the plugin opens. */
 // Creem payment links take ?discount_code= and apply it server-side (docs.creem.io/features/checkout/checkout-link).
 export const CHECKOUT_URL =
   "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq" + (OFFER ? `?discount_code=${DISCOUNT_CODE}` : "");
 /** The one host the plugin's manifest allows, used only for license checks. */
 export const LICENSE_HOST = "api.creem.io";
-/** Flip to true and fill in the Community URL once Figma approves the plugin. Until then the Buy Pro buttons are hidden. */
-export const ALA_LIVE = false;
-export const ALA_COMMUNITY_URL = "";
+/** On: install buttons open the Figma Community listing and the Buy Pro buttons open Creem checkout. Set to false to show "Coming Soon" again. */
+export const ALA_LIVE = true;
+/** Plugin id from plugins/auto-layout-anything/manifest.json in the figma-plugins repo. */
+export const ALA_COMMUNITY_URL = "https://www.figma.com/community/plugin/1710279482600626521";
 export const LEGAL_UPDATED = "December 10, 2026";
 export const SELLER = PROFILE.name;
 export const SELLER_LOCATION = "Chennai, Tamil Nadu, India";
