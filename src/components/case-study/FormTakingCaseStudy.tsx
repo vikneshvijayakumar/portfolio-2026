@@ -223,7 +223,7 @@ function Shot({ src, alt, onOpen, aspect, tag }: { src: string; alt: string; onO
       {tag}
     </span>
   );
-  const frameCls = "shadow-[0_12px_32px_rgba(15,21,36,0.10)] transition-transform duration-500 group-hover:scale-[1.01]";
+  const frameCls = "shadow-[0_12px_32px_rgba(15,21,36,0.10)]";
   if (aspect)
     return (
       <button type="button" onClick={() => onOpen(src, alt)} style={{ aspectRatio: aspect }} className={cn(FRAME, "group [container-type:size]")}>
@@ -526,11 +526,11 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
+          <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Portfolio
@@ -540,12 +540,12 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               Empyra · 2025
             </span>
           </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -553,7 +553,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -565,16 +565,12 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
       <main>
         {/* Hero */}
         <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(219,39,119,0.32),transparent_70%)]" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
-          />
+          <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div initial={{ opacity: 0, y: MOTION.travel }} animate={{ opacity: 1, y: 0 }} transition={{ duration: MOTION.slow, ease: MOTION.ease }}>
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.2] sm:text-[56px] lg:text-[64px]">
                 A Form People Could{" "}
-                <span className="bg-gradient-to-r from-pink-300 to-fuchsia-300 bg-clip-text text-transparent">Finish</span>
+                <span className="text-pink-300">Finish</span>
               </h1>
               <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 I found the dead ends in a legacy enrollment form and redesigned it in React, without rewriting the .NET backend.
@@ -784,7 +780,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 bg-gradient-to-b from-white to-pink-300 bg-clip-text font-mono text-[48px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[64px]">{s.value}</dd>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-white lg:text-[64px]">{s.value}</dd>
                   <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
                 </div>
               ))}

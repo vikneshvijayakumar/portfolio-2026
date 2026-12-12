@@ -26,7 +26,7 @@ import {
   Monitor,
   Moon,
   Smartphone,
-  Sparkles,
+  Bot,
   Sun,
   Tablet,
   TriangleAlert,
@@ -209,7 +209,7 @@ function Shot({ src, alt, onOpen, bare }: { src: string; alt: string; onOpen: ()
     <button type="button" onClick={onOpen} className="group relative block w-full">
       {/* bare: the image already has its own frame */}
       {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
-      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-3.5 w-3.5" />
       </span>
     </button>
@@ -270,7 +270,7 @@ function WireCarousel({ onOpen }: { onOpen: (src: string, alt: string) => void }
       </div>
       <div className="mt-2 flex justify-end gap-2">
         {[-1, 1].map((d) => (
-          <button key={d} type="button" aria-label={d < 0 ? "Previous wireframe" : "Next wireframe"} onClick={() => go(d)} className="inline-flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900">
+          <button key={d} type="button" aria-label={d < 0 ? "Previous wireframe" : "Next wireframe"} onClick={() => go(d)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg ring-1 ring-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900">
             {d < 0 ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
           </button>
         ))}
@@ -315,7 +315,7 @@ const PIPELINE = [
   { icon: AudioLines, title: "Speech Recognition", desc: "Transcribes in realtime" },
   {
     split: [
-      { icon: Sparkles, title: "AI Assistant", desc: "Talks to the provider" },
+      { icon: Bot, title: "AI Assistant", desc: "Talks to the provider" },
       { icon: Brain, title: "NLP Engine", desc: "Extracts context" },
     ],
   },
@@ -1042,7 +1042,7 @@ function DeviceMorph() {
         </div>
         {/* device switcher, inside the frame */}
         <div className="absolute inset-x-0 bottom-3 flex justify-center">
-          <div className="flex gap-1 rounded-full bg-white/80 p-1 shadow-sm ring-1 ring-zinc-200 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
+          <div className="flex gap-1 rounded-xl bg-white/80 p-1 shadow-sm ring-1 ring-zinc-200 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
             {DM.map((x, n) => (
               <button
                 key={x.k}
@@ -1056,7 +1056,7 @@ function DeviceMorph() {
                   setI(n);
                 }}
                 className={cn(
-                  "inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors",
+                  "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors",
                   n === i ? "bg-[#7167f1] text-white" : "text-zinc-500 hover:bg-[#7167f1]/10 hover:text-[#7167f1] dark:text-zinc-400 dark:hover:bg-[#7167f1]/20 dark:hover:text-[#a9a3ff]",
                 )}
               >
@@ -1681,7 +1681,7 @@ function LinkedFormDemo() {
             setCombo(x.c);
             setIdx(0);
           }}
-          className={cn("rounded-full px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:bg-zinc-900")}
+          className={cn("rounded-lg px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:bg-zinc-900")}
         >
           {x.label}
         </button>
@@ -1938,11 +1938,11 @@ export function ClinicalDocumentationCaseStudy({
       {/* Top bar */}
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
+          <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Portfolio
@@ -1952,12 +1952,12 @@ export function ClinicalDocumentationCaseStudy({
               AmbientOne · 2018 - 2021
             </span>
           </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -1965,7 +1965,7 @@ export function ClinicalDocumentationCaseStudy({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1979,11 +1979,7 @@ export function ClinicalDocumentationCaseStudy({
         <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(16,185,129,0.22),transparent_70%),radial-gradient(40%_40%_at_85%_20%,rgba(99,102,241,0.25),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -1993,7 +1989,7 @@ export function ClinicalDocumentationCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.1] sm:text-[56px] lg:text-[64px]">
                 Patient{" "}
-                <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-indigo-300 bg-clip-text pr-[0.06em] text-transparent">
+                <span className="text-emerald-300">
                   Intake
                 </span>
                 <span className="block text-zinc-400">and the Builder Behind It</span>
@@ -2279,7 +2275,7 @@ export function ClinicalDocumentationCaseStudy({
             <figure className="mx-auto mt-14 sm:mt-24 max-w-[880px] text-center lg:mt-32">
               <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-white sm:text-[40px]">
                 "AI can be on every screen, but the human should be the{" "}
-                <span className="bg-gradient-to-r from-emerald-300 to-indigo-300 bg-clip-text pr-[0.12em] text-transparent">decision maker</span>."
+                <span className="text-emerald-300">decision maker</span>."
               </blockquote>
               <figcaption className="mx-auto mt-6 max-w-[600px] text-pretty text-base leading-[1.6] text-zinc-400">
                 This is one belief that formed the base of all my designs.

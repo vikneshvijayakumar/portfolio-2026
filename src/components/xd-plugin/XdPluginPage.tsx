@@ -225,7 +225,7 @@ function FeatureCard({
         className,
       )}
     >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 transition-transform group-hover:-rotate-6 group-hover:scale-110 dark:text-sky-400">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
         <Icon className="h-5 w-5" />
       </span>
       {visual && <div>{visual}</div>}
@@ -274,7 +274,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             type="button"
             onClick={toggle}
             aria-label={playing ? "Pause video" : "Play video"}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             <span className="font-mono">1:00</span>
@@ -283,7 +283,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             type="button"
             onClick={onExpand}
             aria-label="Watch full screen"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-sky-500"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-sky-500"
           >
             <Maximize2 className="h-4 w-4" />
           </button>
@@ -335,12 +335,12 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
     !PROFILE.pluginLive ? (
       <span
         className={cn(
-          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-full bg-white/10 font-semibold text-white ring-1 ring-white/20",
+          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-semibold text-white ring-1 ring-white/20",
           size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Coming Soon to Figma
+        Coming soon to Figma
       </span>
     ) : (
     <a
@@ -348,12 +348,12 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white font-semibold text-zinc-950 shadow-lg shadow-sky-500/20 transition-transform hover:-translate-y-0.5",
+        "group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-white font-semibold text-zinc-950 transition-colors hover:bg-zinc-200",
         size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
       )}
     >
       <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-      Install Free
+      Install free
       <ArrowUpRight className={cn("transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5", size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5")} />
     </a>
   );
@@ -363,17 +363,17 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
       {/* ---------- Floating top bar ---------- */}
       <header className="fixed inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-full p-1 sm:pr-4", GLASS)}>
+          <div className={cn("flex items-center gap-2 rounded-xl p-1 sm:pr-4", GLASS)}>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <BrandMark className="h-4 text-white" />
             </button>
             <nav aria-label="Plugins" className="hidden items-center gap-1 sm:flex">
-              <span className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-white">
+              <span className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-white">
                 <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="h-3.5 w-3.5 rounded-[3px]" />
                 XD to Figma
               </span>
@@ -384,19 +384,19 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   e.preventDefault();
                   onNavigatePath("/unmess");
                 }}
-                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium leading-[1.6] text-zinc-400 transition-colors hover:bg-white/8 hover:text-white"
+                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-xs font-medium leading-[1.6] text-zinc-400 transition-colors hover:bg-white/8 hover:text-white"
               >
                 <img src="/assets/unmess/icon.png" alt="" className="h-3.5 w-3.5 rounded-[22%]" />
                 Unmess
               </a>
             </nav>
           </div>
-          <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -410,11 +410,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         <section className="dark relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_50%_0%,rgba(14,165,233,0.35),transparent_70%),radial-gradient(40%_40%_at_90%_30%,rgba(168,85,247,0.25),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -428,7 +424,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 <motion.span
                   aria-hidden="true"
                   animate={{ x: [0, 4, 0] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{ duration: 1.6, repeat: 2, ease: "easeInOut", delay: 0.6 }}
                 >
                   <ArrowRight className="h-5 w-5 text-zinc-500" />
                 </motion.span>
@@ -436,8 +432,8 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               </div>
               <h1 className="mt-8 text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 Adobe XD to Figma,{" "}
-                <span className="bg-linear-to-r from-sky-300 via-indigo-300 to-fuchsia-300 bg-clip-text text-transparent">
-                  Rebuilt the Way You'd Build It.
+                <span className="text-sky-300">
+                  Rebuilt the Way You'd Build It
                 </span>
               </h1>
               <p className="mx-auto mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
@@ -448,7 +444,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 <button
                   type="button"
                   onClick={openVideo}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
                 >
                   <Play className="h-4 w-4" />
                   See a Real Import
@@ -483,7 +479,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                     onClick={() => zoom(img.src, img.alt, img.label)}
                     className="group relative overflow-hidden rounded-card ring-1 ring-white/10"
                   >
-                    <img src={img.src} srcSet={srcSetFor(img.src)} sizes={SIZES} alt={img.alt} className="block w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={img.src} srcSet={srcSetFor(img.src)} sizes={SIZES} alt={img.alt} className="block w-full" />
                     <span className={cn("absolute left-4 top-4 inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-semibold leading-[1.6] text-white ring-1 ring-white/10 backdrop-blur-sm", img.tone)}>
                       {img.logo === "xd" ? (
                         <span className="inline-flex h-6 w-6 overflow-hidden rounded-full"><XdLogo className="h-full w-full" /></span>
@@ -492,7 +488,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                       )}
                       {img.label}
                     </span>
-                    <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                    <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
                       <Maximize2 className="h-3.5 w-3.5" />
                     </span>
                   </button>
@@ -515,7 +511,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         {/* ---------- Layers ---------- */}
         <section id="layers" aria-labelledby="layers-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="layers" title="Folders of Groups In. Real Auto Layout Out." />
+            <ChapterHead id="layers" title="Folders of Groups In. Real Auto Layout Out" />
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               A converter that copies your screens will just give you a set of layers placed absolutely in position. Ours interprets the architecture and recreates it, like a designer would do.
             </p>
@@ -566,7 +562,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         {/* ---------- Features bento ---------- */}
         <section id="features" aria-labelledby="features-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="features" title="The Details a Designer Would Fix by Hand, Done for You." />
+            <ChapterHead id="features" title="The Details a Designer Would Fix by Hand, Done for You" />
             <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
               <FeatureCard
                 className="lg:col-span-4"
@@ -578,7 +574,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                     {Array.from({ length: 8 }).map((_, i) => (
                       <div
                         key={i}
-                        className={cn("rounded-lg transition-transform group-hover:-translate-y-0.5 bg-white p-2 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-zinc-800", i === 4 && "col-span-2")}
+                        className={cn("rounded-lg bg-white p-2 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-zinc-800", i === 4 && "col-span-2")}
                       >
                         <div className="h-1 w-1/2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                         <div className="mt-2 h-4 rounded bg-sky-500/15 ring-1 ring-sky-500/30" />
@@ -681,7 +677,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         {/* ---------- Big files: dark band ---------- */}
         <section id="scale" aria-labelledby="scale-title" className="dark scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="scale" title="429 Artboards. One Run. No Artboard Limit." inverse />
+            <ChapterHead id="scale" title="429 Artboards. One Run. No Artboard Limit" inverse />
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-400">
               Import of a whole product library in Figma. Plugin unpacks and imports the XD file in its own window, sending only the layer tree to Figma.
             </p>
@@ -695,7 +691,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               ].map((s) => (
                 <div key={s.l} className="flex flex-col">
                   <dt className="order-2 mt-2 text-base leading-[1.6] text-zinc-400">{s.l}</dt>
-                  <dd className="order-1 bg-linear-to-b from-white to-sky-300 bg-clip-text font-mono text-[32px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[48px]">
+                  <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-white lg:text-[48px]">
                     {s.v}
                   </dd>
                 </div>
@@ -708,8 +704,8 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 onClick={() => zoom(`${A}/big-import.webp`, "Figma canvas with 429 imported artboards and the import report", "429 artboards imported in one run.")}
                 className="group relative overflow-hidden rounded-card ring-1 ring-white/10 lg:col-span-8"
               >
-                <img src={`${A}/big-import.webp`} srcSet={srcSetFor(`${A}/big-import.webp`)} sizes={SIZES} alt="Figma canvas showing 429 imported artboards linked by prototype flows, with the import report open" loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
-                <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                <img src={`${A}/big-import.webp`} srcSet={srcSetFor(`${A}/big-import.webp`)} sizes={SIZES} alt="Figma canvas showing 429 imported artboards linked by prototype flows, with the import report open" loading="lazy" className="w-full" />
+                <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" />
                 </span>
               </button>
@@ -734,7 +730,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         <section id="privacy" aria-labelledby="privacy-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-32">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-2">
             <div>
-              <ChapterHead id="privacy" title="Your File Never Leaves Your Computer." />
+              <ChapterHead id="privacy" title="Your File Never Leaves Your Computer" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 It has absolutely no access to the Internet, and Figma enforces it. It doesn't upload anything and doesn't track anything, making it possible to use it for any client work under NDA.
               </p>
@@ -856,7 +852,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 sm:gap-12 px-4 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <ChapterHead id="faq" title="Questions, Answered." />
+              <ChapterHead id="faq" title="Questions, Answered" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
                 <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-sky-600 underline-offset-4 hover:underline dark:text-sky-400">
@@ -893,7 +889,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         <section className="dark relative overflow-hidden bg-zinc-950 text-white">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(14,165,233,0.3),transparent_70%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-32 pt-16 sm:pt-24 text-center sm:px-6 lg:pt-32">
             <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-2xl ring-1 ring-white/10" />
@@ -936,7 +932,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               </a>
               <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-white">
                 <ArrowLeft className="h-3 w-3" />
-                Back to Portfolio
+                Back to portfolio
               </button>
             </div>
           </div>

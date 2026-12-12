@@ -40,10 +40,10 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
   return (
     <header className="fixed inset-x-0 top-0 z-30">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className={cn("flex items-center gap-2 rounded-full p-1 pr-4", GLASS)}>
+        <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
           <a
             {...linkProps("/", onBackHome)}
-            className="inline-flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Portfolio
@@ -53,12 +53,12 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
             {label}
           </span>
         </div>
-        <div className={cn("flex items-center gap-1 rounded-full p-1", GLASS)}>
+        <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
           >
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
@@ -66,7 +66,7 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+            className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
           >
             Resume
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -96,7 +96,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
         <div className="flex shrink-0 flex-wrap gap-3">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-zinc-950 px-5 text-sm font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             <Mail className="h-4 w-4" />
             {PROFILE.email}
@@ -105,7 +105,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold leading-[1.6] text-zinc-950 ring-1 ring-zinc-300 transition-colors hover:bg-zinc-100 dark:text-zinc-50 dark:ring-zinc-700 dark:hover:bg-zinc-900"
+            className="inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold leading-[1.6] text-zinc-950 ring-1 ring-zinc-300 transition-colors hover:bg-zinc-100 dark:text-zinc-50 dark:ring-zinc-700 dark:hover:bg-zinc-900"
           >
             Resume
             <ArrowUpRight className="h-4 w-4" />
@@ -124,11 +124,11 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
             <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">
               {next.title}
             </div>
-            <div className={cn("mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400", a.sub)}>Next Case Study</div>
+            <div className={cn("mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400", a.sub)}>Next case study</div>
           </div>
           <span
             className={cn(
-              "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white dark:bg-white dark:text-zinc-950",
+              "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-zinc-950 text-white transition-transform group-hover:translate-x-1 group-hover:bg-white dark:bg-white dark:text-zinc-950",
               a.icon,
             )}
           >
@@ -141,7 +141,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
         className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to All Work
+        Back to all work
       </a>
     </footer>
   );

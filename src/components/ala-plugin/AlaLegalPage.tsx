@@ -290,7 +290,7 @@ const SUPPORT: Doc = {
       body: (
         <>
           <p className="!mt-0">
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex items-center gap-2 rounded-full bg-lime-700 px-6 py-3 text-base font-semibold leading-[1.6] text-white no-underline transition-colors hover:bg-lime-600">
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex items-center gap-2 rounded-lg bg-lime-700 px-6 py-3 text-base font-semibold leading-[1.6] text-white no-underline transition-colors hover:bg-lime-600">
               <Mail className="h-4 w-4" />
               {SUPPORT_EMAIL}
             </a>
@@ -351,7 +351,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
       <AlaTopBar
         {...props}
         right={
-          ALA_LIVE && <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center whitespace-nowrap rounded-full bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950">
+          ALA_LIVE && <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center whitespace-nowrap rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950">
             Buy Pro · {PRICE}
           </a>
         }
@@ -372,7 +372,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
                       href={l.href}
                       onNavigatePath={onNavigatePath}
                       className={cn(
-                        "block rounded-full px-3 py-1 text-xs leading-[1.6] transition-colors lg:rounded-lg lg:text-sm",
+                        "block rounded-md px-3 py-1 text-xs leading-[1.6] transition-colors lg:rounded-lg lg:text-sm",
                         current
                           ? "bg-zinc-950 font-medium text-white dark:bg-white dark:text-zinc-950"
                           : "text-zinc-600 ring-1 ring-zinc-200 hover:text-zinc-950 lg:ring-0 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:text-white",

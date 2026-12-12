@@ -341,9 +341,8 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-4 rounded-lg p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-[rotate,scale,box-shadow] duration-300 hover:z-10 hover:rotate-0 hover:scale-[1.03] hover:shadow-xl motion-reduce:transition-none",
+        "relative flex flex-col gap-4 rounded-lg p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-shadow duration-300 hover:shadow-xl motion-reduce:transition-none",
         n.paper,
-        n.tilt,
       )}
     >
       <span
@@ -388,7 +387,7 @@ function MappingMath() {
             </div>
           ))}
           <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
-            <dd className="font-mono text-[40px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-rose-600 dark:bg-gradient-to-b dark:from-white dark:to-rose-300 dark:bg-clip-text dark:text-transparent">
+            <dd className="font-mono text-[40px] font-semibold leading-none tabular-nums text-rose-600 dark:text-rose-400">
               470
             </dd>
             <dt className="text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
@@ -418,7 +417,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
     el?.scrollBy({ left: dir * ((card?.offsetWidth ?? 600) + 16), behavior: "smooth" });
   };
   const btn =
-    "inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
+    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
   return (
     <div>
       <div className="flex items-end justify-between gap-4">
@@ -462,7 +461,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
                   src={s.image} srcSet={srcSetFor(s.image)} sizes={SIZES}
                   alt={s.alt}
                   loading="lazy"
-                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 transition-transform duration-500 group-hover:scale-[1.01] sm:ring-0 dark:ring-zinc-800"
+                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 sm:ring-0 dark:ring-zinc-800"
                 />
               </span>
             </button>
@@ -520,7 +519,7 @@ export function OutputBuilderCaseStudy({
   };
 
   const roundBtn =
-    "inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
+    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
@@ -532,11 +531,7 @@ export function OutputBuilderCaseStudy({
         <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(99,102,241,0.35),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -546,7 +541,7 @@ export function OutputBuilderCaseStudy({
             >
               <h1 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 The Legacy Workaround We Almost Rebuilt in{" "}
-                <span className="bg-gradient-to-r from-indigo-300 to-sky-300 bg-clip-text text-transparent">
+                <span className="text-indigo-300">
                   React
                 </span>
               </h1>
@@ -869,7 +864,7 @@ export function OutputBuilderCaseStudy({
                         aria-hidden="true"
                         className="block h-auto w-full"
                       />
-                      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                         <Maximize2 className="h-3.5 w-3.5" />
                       </span>
                     </button>
@@ -882,7 +877,7 @@ export function OutputBuilderCaseStudy({
                         {f.helps.map((h) => (
                           <li
                             key={h}
-                            className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs leading-[1.6] text-indigo-700 ring-1 ring-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/20"
+                            className="inline-flex items-center gap-2 rounded-md bg-indigo-50 px-3 py-1 text-xs leading-[1.6] text-indigo-700 ring-1 ring-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/20"
                           >
                             <Check className="h-3 w-3" />
                             {h}
@@ -913,7 +908,7 @@ export function OutputBuilderCaseStudy({
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 bg-gradient-to-b from-white to-indigo-300 bg-clip-text font-mono text-[48px] font-semibold -mb-[0.15em] pb-[0.15em] leading-none text-transparent lg:text-[64px]">
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-white lg:text-[64px]">
                     {s.value}
                   </dd>
                   <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-400">{s.desc}</p>

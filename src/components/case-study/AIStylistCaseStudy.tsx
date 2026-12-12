@@ -12,8 +12,8 @@ import {
   ArrowRight,
   Check,
   ScanFace,
+  Camera,
   Shirt,
-  Sparkles,
   UserPlus,
 } from "lucide-react";
 import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
@@ -94,7 +94,7 @@ const HOW_IT_WORKED = [
   { icon: UserPlus, title: "Create an Account", body: "Create an account using email and password or signup with a social media account." },
   { icon: ScanFace, title: "Style Assessment", body: "Complete style assessment by providing body type and preference information." },
   { icon: Shirt, title: "Get Recommendations", body: "Receive wardrobe recommendations curated and personalized based on physical attributes." },
-  { icon: Sparkles, title: "Virtual Try-on", body: "Create AI generated image of yourself with the selected wardrobe and shop directly with in the app." },
+  { icon: Camera, title: "Virtual Try-on", body: "Create AI generated image of yourself with the selected wardrobe and shop directly with in the app." },
 ];
 
 const FINDINGS = [
@@ -260,7 +260,7 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
         initial={reduce ? false : { opacity: 0, y: 10, filter: "blur(8px)" }}
         animate={on ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
         transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.55 }}
-        className="bg-gradient-to-b from-violet-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-violet-300 dark:to-fuchsia-300"
+        className="text-violet-600 dark:text-violet-300"
       >
         {now}
       </motion.span>
@@ -483,8 +483,7 @@ export function AIStylistCaseStudy({
       <main>
         {/* ---------- Hero: dark stage, three phones fanning out ---------- */}
         <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(150,98,235,0.4),transparent_70%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+          <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
               initial={{ opacity: 0, y: MOTION.travel }}
@@ -493,7 +492,7 @@ export function AIStylistCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.25] sm:text-[56px] lg:text-[64px]">
                 Getting an AI Stylist App Out of{" "}
-                <span className="bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Its Own Way</span>
+                <span className="text-violet-300">Its Own Way</span>
               </h1>
               <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 Recently, I worked on an AI-powered fashion styling app which decreases decision fatigue and builds a personalized wardrobe based on the user's physical attributes. Recommendation engine was their core value proposition. However, users needed to go through several actions before getting to know what they would get from this app.
@@ -523,7 +522,6 @@ export function AIStylistCaseStudy({
                     onClick={() => open(p.src, p.alt)}
                     initial={reduce ? false : { x: "0%", rotate: 0, y: 40, opacity: 0 }}
                     animate={{ x: p.x, rotate: p.rotate, y: i === 1 ? 0 : 28, opacity: 1 }}
-                    whileHover={reduce ? undefined : { y: i === 1 ? -10 : 18 }}
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
                     className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-violet-950/60 ring-1 ring-white/15"
@@ -589,7 +587,7 @@ export function AIStylistCaseStudy({
                   transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.15 + i * 0.12 }}
                   className="group relative"
                 >
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-lg shadow-violet-600/30 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-violet-600 text-white">
                     <s.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{s.title}</h3>
@@ -611,7 +609,7 @@ export function AIStylistCaseStudy({
               {FINDINGS.map((f) => (
                 <div
                   key={f.title}
-                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:shadow-violet-950/5 hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
+                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
                 >
                   <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 transition-transform duration-300 group-hover:scale-[2.5]" />
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{f.title}</h3>
@@ -837,7 +835,7 @@ export function AIStylistCaseStudy({
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
               className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
             >
-              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.02]" />
+              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full" />
             </button>
           </section>
         </div>
@@ -927,7 +925,7 @@ export function AIStylistCaseStudy({
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
               {OUTCOMES.map((o) => (
                 <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(150,98,235,0.18),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-violet-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <h3 className="relative text-base font-semibold leading-[1.6] text-violet-300">{o.title}</h3>
                   <p className="relative mt-1 text-base leading-[1.6] text-zinc-400">{o.body}</p>
                 </div>

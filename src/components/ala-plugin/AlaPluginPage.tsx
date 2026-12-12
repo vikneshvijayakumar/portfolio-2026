@@ -603,7 +603,7 @@ function FeatureCard({
         className,
       )}
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/15 text-lime-800 transition-transform group-hover:-rotate-6 group-hover:scale-105 dark:bg-lime-300/10 dark:text-lime-300">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/15 text-lime-800 dark:bg-lime-300/10 dark:text-lime-300">
         <Icon className="h-4.5 w-4.5" />
       </span>
       {visual && <div>{visual}</div>}
@@ -741,8 +741,8 @@ function OfferBanner() {
           <span className="font-mono text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
         </span>
       </span>
-      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
-        {live ? "Claim Offer" : "See Pricing"}
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
+        {live ? "Claim Offer" : "See pricing"}
         {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
       </span>
     </a>
@@ -764,23 +764,23 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-lime-300 font-semibold text-zinc-950 shadow-lg shadow-lime-300/15 transition-all hover:-translate-y-0.5 hover:bg-lime-200",
+          "group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-lime-300 font-semibold text-zinc-950 transition-colors hover:bg-lime-200",
           size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Try It Free
+        Try it free
         <ArrowUpRight className={size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5"} />
       </a>
     ) : (
       <span
         className={cn(
-          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-full bg-white/10 font-semibold text-white ring-1 ring-white/15",
+          "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-semibold text-white ring-1 ring-white/15",
           size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Coming Soon to Figma
+        Coming soon to Figma
       </span>
     );
 
@@ -789,10 +789,10 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       href={ALA_COMMUNITY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 text-[15px] font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
+      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-[15px] font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
     >
       <FigmaLogo className="h-4 w-auto" />
-      Try It Free
+      Try it free
       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   ) : (
@@ -802,15 +802,15 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   );
 
   const pricingProBtn = !ALA_LIVE ? (
-    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-full bg-zinc-100 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
-      Pro Opens at Launch
+    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-lg bg-zinc-100 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
+      Pro opens at launch
     </span>
   ) : (
     <a
       href={CHECKOUT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-lime-300 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-950 ring-1 ring-lime-500/30 transition-colors hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:ring-lime-300/30"
+      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-lime-300 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-950 ring-1 ring-lime-500/30 transition-colors hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:ring-lime-300/30"
     >
       Buy Pro for {PRICE}
       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -826,11 +826,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         <section className="dark relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-36">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_42%_at_50%_0%,rgba(216,250,102,0.20),transparent_70%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-35 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -841,7 +837,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-                <span className="text-lime-300">Smart Auto Layout</span> for Messy Figma Files.
+                <span className="text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-400 lg:text-lg lg:leading-[1.6]">
                 Select loose layers or flat frames and turn them into clean, responsive Auto Layout. Unmess detects rows, grids, and repeated patterns while keeping every element where you placed it.
@@ -850,9 +846,9 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {installBtn("lg")}
                 <a
                   href="#pricing"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
                 >
-                  See Pricing
+                  See pricing
                 </a>
               </div>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-400">
@@ -1138,7 +1134,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
                     <Lock className="h-3 w-3" />
-                    License Check Only
+                    License check only
                   </span>
                 </div>
                 <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-800 sm:text-sm sm:leading-[1.6] dark:text-zinc-300">
@@ -1160,7 +1156,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         {/* ---------- Pricing ---------- */}
         <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <ChapterHead id="pricing" title="Free Every Day. Unlimited for One Payment." />
+            <ChapterHead id="pricing" title="Free Every Day. Unlimited for One Payment" />
             <p className="mt-4 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               Both plans run the full Auto Layout engine. Free has a daily frame limit; Pro removes it with one payment.
             </p>
@@ -1178,7 +1174,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         </p>
                       </div>
                       <span className="text-xs font-medium text-lime-800 dark:text-lime-300">
-                        Pay Once, No Subscription
+                        Pay once, no subscription
                       </span>
                     </div>
 
@@ -1342,7 +1338,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         <section className="dark relative overflow-hidden bg-zinc-950 text-white">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(216,250,102,0.18),transparent_70%)]"
+            className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:pt-28">
             <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />

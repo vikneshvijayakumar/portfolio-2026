@@ -54,7 +54,7 @@ export function CaseStudySheet({
             <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                  Quick Overview
+                  Quick overview
                 </span>
                 <span className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                   {study.category}
@@ -101,7 +101,7 @@ export function CaseStudySheet({
                 {study.chips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                   >
                     {chip}
                   </span>
@@ -144,7 +144,7 @@ export function CaseStudySheet({
                 }}
                 className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
-                Read Full Case Study
+                Read full case study
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>

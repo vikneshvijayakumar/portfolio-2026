@@ -69,7 +69,7 @@ export function LightboxModal({
               onChangeIndex((activeIndex - 1 + items.length) % items.length);
             }}
             aria-label="Previous image"
-            className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 sm:inline-flex"
+            className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 sm:inline-flex"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -88,7 +88,7 @@ export function LightboxModal({
               alt={item.alt}
               className="max-h-[72vh] w-auto rounded-xl border border-white/10 object-contain shadow-2xl"
             />
-            <div className="flex flex-wrap items-center justify-center gap-3 rounded-full border border-white/15 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-100">
+            <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-white/15 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-100">
               <span className="font-mono text-xs text-zinc-400">
                 {item.category}
               </span>
@@ -99,9 +99,9 @@ export function LightboxModal({
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                  className="inline-flex items-center gap-1 rounded-md bg-white px-3 py-1 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
                 >
-                  Open Source
+                  Open source
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -115,7 +115,7 @@ export function LightboxModal({
               onChangeIndex((activeIndex + 1) % items.length);
             }}
             aria-label="Next image"
-            className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 sm:inline-flex"
+            className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 sm:inline-flex"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

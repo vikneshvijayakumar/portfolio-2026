@@ -175,7 +175,7 @@ function Hotspot({ id, open, onToggle, className }: TipProps & { className?: str
         className="relative flex h-6 w-6 items-center justify-center rounded-full outline-none [scale:var(--inv,1)] focus-visible:ring-2 focus-visible:ring-indigo-500"
       >
         {!isOpen && (
-          <span aria-hidden="true" className="absolute inset-1 rounded-full bg-rose-500/50 motion-safe:animate-ping" />
+          <span aria-hidden="true" className="absolute inset-1 rounded-full bg-rose-500/50 animate-ping-once" />
         )}
         <span className={cn("relative h-3 w-3 rounded-full bg-rose-500 ring-2 ring-white", isOpen && "outline-4 outline-rose-500/30")} />
       </button>
