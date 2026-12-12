@@ -2021,16 +2021,19 @@ export function ClinicalDocumentationCaseStudy({
           {/* ---------- Intake: the deep dive ---------- */}
           <section id="cs-intake" aria-labelledby="cs-intake-title" className={sectionNext}>
             <ChapterHead id="cs-intake" title="Patient Intake: Fix the Data at the Source" />
-            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
-              <p className="text-pretty text-xl leading-[1.5] text-zinc-900 lg:col-span-7 dark:text-zinc-100">
-                Intake forms are complicated, with many fields full of medical terms that patients can neither read nor understand. So they need a nurse to fill in the form for them, or they end up entering incorrect data.
-              </p>
-              <div className="rounded-card bg-indigo-50 p-6 ring-1 ring-indigo-200 lg:col-span-5 dark:bg-indigo-400/10 dark:ring-indigo-400/20">
+            <p className="mt-8 max-w-[760px] text-pretty text-xl leading-[1.5] text-zinc-900 dark:text-zinc-100">
+              Intake forms are complicated, with many fields full of medical terms that patients can neither read nor understand. So they need a nurse to fill in the form for them, or they end up entering incorrect data.
+            </p>
+            <div className="mt-10 grid grid-cols-1 gap-6 rounded-card bg-indigo-50 p-6 ring-1 ring-indigo-200 sm:p-8 lg:grid-cols-12 lg:gap-16 dark:bg-indigo-400/10 dark:ring-indigo-400/20">
+              <div className="lg:col-span-7">
                 <h3 className="text-sm font-semibold leading-[1.6] text-indigo-800 dark:text-indigo-300">My Role</h3>
                 <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   I was responsible for this module. The CEO gave me the requirements, and we debated what was really needed. I made the design decisions and kept improving it as the problems were found.
                 </p>
-                <ul className="mt-6 space-y-3 border-t border-indigo-200 pt-6 dark:border-indigo-400/20">
+              </div>
+              <div className="border-t border-indigo-200 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 dark:border-indigo-400/20">
+                <h3 className="text-sm font-semibold leading-[1.6] text-indigo-800 dark:text-indigo-300">Worked With</h3>
+                <ul className="mt-3 space-y-3">
                   {[
                     { name: "Raj Sundar", role: "CEO" },
                     { name: "John Pradeep", role: "Product Manager" },
