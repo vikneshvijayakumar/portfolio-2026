@@ -796,10 +796,9 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   ) : (
-    <span className="flex h-12 w-full cursor-default items-center justify-center gap-2 rounded-full bg-zinc-200/80 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-300/80 dark:bg-white/[0.06] dark:text-zinc-300 dark:ring-white/10">
-      <FigmaLogo className="h-4 w-auto" />
-      Coming Soon to Figma
-    </span>
+    <p className="flex h-12 w-full items-center justify-center text-[15px] font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400">
+      Free plan opens with the Figma listing.
+    </p>
   );
 
   const pricingProBtn = !ALA_LIVE ? (
@@ -820,7 +819,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
-      <AlaTopBar theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onNavigatePath={onNavigatePath} right={installBtn("md")} />
+      <AlaTopBar theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onNavigatePath={onNavigatePath} right={ALA_LISTED ? installBtn("md") : undefined} />
 
       <main>
         {/* ---------- Hero ---------- */}
@@ -1254,7 +1253,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <div className="mt-auto pt-8">
                     {pricingFreeBtn}
                     <p className="mt-3 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
-                      {ALA_LISTED ? "Installs from the Figma Community." : "Coming to the Figma Community soon."}
+                      {ALA_LISTED ? "Installs from the Figma Community." : "Waiting on Figma\u2019s review."}
                     </p>
                   </div>
                 </div>
@@ -1355,7 +1354,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 ? `Install Unmess from the Figma Community and convert your first ${FREE_PER_DAY} frames today, free.`
                 : `Waiting on Figma's review. It will be in the Figma Community soon, with ${FREE_PER_DAY} free frames every day.`}
             </p>
-            <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
+            {ALA_LISTED && <div className="mt-8 flex justify-center">{installBtn("lg")}</div>}
 
             <div className={cn("mx-auto mt-12 max-w-[700px] rounded-card p-6 text-left sm:mt-16 sm:p-8", GLASS)}>
               <h3 className="text-lg font-semibold leading-[1.4]">Got a Whole Library to Clean Up?</h3>
