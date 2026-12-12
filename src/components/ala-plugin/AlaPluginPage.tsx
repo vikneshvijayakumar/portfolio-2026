@@ -738,9 +738,9 @@ function OfferBanner() {
     <a
       href={live ? CHECKOUT_URL : "#pricing"}
       {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-2xl bg-white p-4 text-left shadow-sm shadow-zinc-950/5 ring-1 ring-lime-600/40 transition-colors hover:bg-lime-50 sm:flex-row sm:p-5 dark:bg-lime-300/[0.08] dark:shadow-none dark:ring-lime-300/25 dark:hover:bg-lime-300/[0.12]"
+      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-card bg-white p-4 text-left shadow-sm shadow-zinc-950/5 ring-1 ring-zinc-950/10 transition-[background-color,box-shadow] hover:shadow-md sm:flex-row sm:p-5 dark:bg-white/5 dark:shadow-none dark:ring-white/10 dark:hover:bg-white/[0.07]"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-lime-300 dark:bg-lime-300 dark:text-zinc-950">
+      <span className={cn(ICON_TILE, ACCENT_TILE.lime)}>
         <Gift className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 text-center sm:text-left">
@@ -749,11 +749,11 @@ function OfferBanner() {
         </span>
         <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-600 dark:text-zinc-400">
           Christmas and New Year price until {OFFER_ENDS}. Code{" "}
-          <span className="rounded bg-lime-300 px-1.5 font-mono font-semibold text-zinc-950 dark:bg-transparent dark:px-0 dark:font-normal dark:text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
+          <span className="rounded bg-zinc-100 px-1.5 font-mono font-medium text-zinc-900 ring-1 ring-zinc-950/10 dark:bg-white/10 dark:text-zinc-100 dark:ring-white/10">{DISCOUNT_CODE}</span> is applied at checkout.
         </span>
       </span>
-      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors group-hover:bg-zinc-800 dark:bg-lime-300 dark:text-zinc-950 dark:group-hover:bg-lime-200">
-        {live ? "Claim Offer" : "See pricing"}
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-semibold text-zinc-950 dark:text-white">
+        {live ? "Claim Offer" : "See Pricing"}
         {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
       </span>
     </a>
@@ -848,7 +848,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-                <span className="rounded-lg bg-lime-300 px-2 text-zinc-950 [box-decoration-break:clone] dark:bg-transparent dark:px-0 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
+                <span className="dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-lg lg:leading-[1.6]">
                 Select loose layers or flat frames and turn them into clean, responsive Auto Layout. Unmess detects rows, grids, and repeated patterns while keeping every element where you placed it.
@@ -865,7 +865,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {TRUST.map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-lime-800 dark:text-lime-300" />
+                    <Check className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
                     {t}
                   </li>
                 ))}
