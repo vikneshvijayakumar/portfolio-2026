@@ -840,7 +840,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               className="mx-auto max-w-[820px] text-center"
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />
-              <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
+              <h1 className="mt-7 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[46px] lg:text-[52px]">
                 <span className="text-lime-300">Smart Auto Layout</span> for Messy Figma Files.
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-400 lg:text-lg lg:leading-[1.6]">
