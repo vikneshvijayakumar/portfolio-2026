@@ -819,7 +819,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
-      <AlaTopBar theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onNavigatePath={onNavigatePath} right={ALA_LISTED ? installBtn("md") : undefined} />
+      <AlaTopBar theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onNavigatePath={onNavigatePath} right={installBtn("md")} />
 
       <main>
         {/* ---------- Hero ---------- */}
