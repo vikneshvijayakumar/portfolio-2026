@@ -150,7 +150,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
             {ALA_NAME}
           </div>
           <p className="mt-4 max-w-[420px]">
-            Made and sold by {SELLER}, an independent product designer in {SELLER_LOCATION}. Payments are processed by Creem, the merchant of record.
+            Made and sold by {SELLER}, an independent product designer from India. Payments are processed by Creem, the merchant of record.
           </p>
           <p className="mt-2">
             Questions or problems:{" "}
