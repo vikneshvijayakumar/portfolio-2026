@@ -139,16 +139,16 @@ body {
 .grid-glow {
   --mx: -999px;
   --my: -999px;
-  --glow-major: rgba(79, 70, 229, 0.45);
-  --glow-minor: rgba(79, 70, 229, 0.18);
+  --glow-major: rgba(79, 70, 229, 0.18);
+  --glow-minor: rgba(79, 70, 229, 0.06);
   background-image:
     linear-gradient(to right, var(--glow-major) 1px, transparent 1px),
     linear-gradient(to bottom, var(--glow-major) 1px, transparent 1px),
     linear-gradient(to right, var(--glow-minor) 1px, transparent 1px),
     linear-gradient(to bottom, var(--glow-minor) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), black, transparent 70%);
-  mask-image: radial-gradient(220px circle at var(--mx) var(--my), black, transparent 70%);
+  -webkit-mask-image: radial-gradient(160px circle at var(--mx) var(--my), black, transparent 70%);
+  mask-image: radial-gradient(160px circle at var(--mx) var(--my), black, transparent 70%);
   opacity: 0;
   transition: opacity 400ms ease-out;
 }
@@ -156,8 +156,8 @@ body {
   opacity: 1;
 }
 .dark .grid-glow {
-  --glow-major: rgba(129, 140, 248, 0.5);
-  --glow-minor: rgba(129, 140, 248, 0.2);
+  --glow-major: rgba(129, 140, 248, 0.22);
+  --glow-minor: rgba(129, 140, 248, 0.06);
 }
 
 /* Ruler underline: a 1px baseline with a tick every 8px and a taller tick every 40px. */

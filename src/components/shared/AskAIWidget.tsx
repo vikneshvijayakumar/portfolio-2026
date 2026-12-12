@@ -85,6 +85,7 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask ${provider.label} to evaluate this portfolio`}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => {
               navigator.clipboard?.writeText(EVAL_PROMPT).catch(() => {});
@@ -115,7 +116,7 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
           className="group relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-zinc-300 text-zinc-500 transition-colors hover:border-zinc-400 hover:bg-white hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:bg-zinc-950 dark:hover:text-zinc-100"
         >
           {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-500" />
+            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}

@@ -183,7 +183,7 @@ function Pill({ tone }: { tone: Tone }) {
     <span
       className={cn(
         "pointer-events-none absolute left-2 top-2 z-10 rounded-md px-2.5 py-0.5 text-xs font-medium leading-[1.6] text-white shadow-lg sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-sm",
-        tone === "old" ? "bg-rose-600" : "bg-violet-600",
+        tone === "old" ? "bg-rose-600" : "bg-indigo-600",
       )}
     >
       {tone === "old" ? "Before" : "After"}
@@ -228,10 +228,10 @@ function Tag({ after = false, children }: { after?: boolean; children?: ReactNod
     <span
       className={cn(
         "inline-flex items-center gap-2 text-xs font-medium leading-[1.6]",
-        after ? "text-violet-700 dark:text-violet-300" : "text-zinc-500 dark:text-zinc-400",
+        after ? "text-indigo-700 dark:text-indigo-300" : "text-zinc-500 dark:text-zinc-400",
       )}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full", after ? "bg-violet-500" : "bg-rose-500")} />
+      <span className={cn("h-1.5 w-1.5 rounded-full", after ? "bg-indigo-500" : "bg-rose-500")} />
       {children ?? (after ? "After" : "Before")}
     </span>
   );
@@ -245,7 +245,7 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
   const on = reached || reduce;
   return (
     <span ref={ref} className="inline-flex items-baseline gap-3 font-mono text-[44px] font-medium leading-none lg:text-[56px]" aria-label={`${old} down to ${now}`}>
-      <span className="relative text-zinc-400 dark:text-zinc-500">
+      <span className="relative text-zinc-500 dark:text-zinc-400">
         {old}
         <motion.span
           aria-hidden="true"
@@ -260,7 +260,7 @@ function StrikeMetric({ old, now }: { old: string; now: string }) {
         initial={reduce ? false : { opacity: 0, y: 10, filter: "blur(8px)" }}
         animate={on ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
         transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.55 }}
-        className="text-violet-600 dark:text-violet-300"
+        className="text-indigo-600 dark:text-indigo-300"
       >
         {now}
       </motion.span>
@@ -312,7 +312,7 @@ function ScreenRun({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium leading-[1.6]",
                 after
-                  ? "bg-violet-600 text-white"
+                  ? "bg-indigo-600 text-white"
                   : "bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300",
               )}
             >
@@ -344,7 +344,7 @@ function ScreenRun({
       </div>
       <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-900">
         <motion.div
-          className={cn("h-full rounded-full", after ? "bg-violet-500" : "bg-zinc-400 dark:bg-zinc-600")}
+          className={cn("h-full rounded-full", after ? "bg-indigo-500" : "bg-zinc-400 dark:bg-zinc-600")}
           animate={{ width: `${(lit / ACTIVATION_OLD.length) * 100}%` }}
           transition={{ duration: 0.42, ease: "linear" }}
         />
@@ -492,7 +492,7 @@ export function AIStylistCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-medium leading-[1.25] sm:text-[56px] lg:text-[64px]">
                 Getting an AI Stylist App Out of{" "}
-                <span className="text-violet-600 dark:text-violet-300">Its Own Way</span>
+                <span className="text-indigo-600 dark:text-indigo-300">Its Own Way</span>
               </h1>
               <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 Recently, I worked on an AI-powered fashion styling app which decreases decision fatigue and builds a personalized wardrobe based on the user's physical attributes. Recommendation engine was their core value proposition. However, users needed to go through several actions before getting to know what they would get from this app.
@@ -524,6 +524,7 @@ export function AIStylistCaseStudy({
                     animate={{ x: p.x, rotate: p.rotate, y: i === 1 ? 0 : 28, opacity: 1 }}
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
+                    whileHover={reduce ? undefined : { y: i === 1 ? -10 : 18 }}
                     className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-black/50 ring-1 ring-zinc-950/10 dark:ring-white/15"
                   >
                     <img src={p.src} srcSet={srcSetFor(p.src)} sizes={SIZES} alt={p.alt} className="block w-full" />
@@ -577,7 +578,7 @@ export function AIStylistCaseStudy({
                 initial={{ scaleX: 0 }}
                 animate={stepsReached || reduce ? { scaleX: 1 } : undefined}
                 transition={{ duration: 1.1, ease: MOTION.ease }}
-                className="absolute left-6 right-6 top-6 hidden h-px origin-left bg-violet-400 lg:block"
+                className="absolute left-6 right-6 top-6 hidden h-px origin-left bg-indigo-400 lg:block"
               />
               {HOW_IT_WORKED.map((s, i) => (
                 <motion.div
@@ -587,7 +588,7 @@ export function AIStylistCaseStudy({
                   transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.15 + i * 0.12 }}
                   className="group relative"
                 >
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-violet-600 text-white">
+                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-600 text-white transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-6">
                     <s.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 text-base font-medium leading-[1.6]">{s.title}</h3>
@@ -609,7 +610,7 @@ export function AIStylistCaseStudy({
               {FINDINGS.map((f) => (
                 <div
                   key={f.title}
-                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
+                  className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-[transform,background-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:bg-white hover:ring-indigo-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-indigo-500/50"
                 >
                   <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 ring-0 ring-rose-500/20 transition-[box-shadow] duration-300 group-hover:ring-4" />
                   <h3 className="mt-4 text-base font-medium leading-[1.6]">{f.title}</h3>
@@ -617,8 +618,8 @@ export function AIStylistCaseStudy({
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-card bg-violet-600 p-6 text-white sm:p-8">
-              <h3 className="text-base font-medium leading-[1.6] text-violet-200">Goal</h3>
+            <div className="mt-4 rounded-card bg-indigo-600 p-6 text-white sm:p-8">
+              <h3 className="text-base font-medium leading-[1.6] text-indigo-200">Goal</h3>
               <p className="mt-1 max-w-[760px] text-xl leading-[1.5] sm:text-2xl">
                 Redesign the app to reduce cognitive load, improve feature discoverability, and make personalization more transparent throughout the app.
               </p>
@@ -697,7 +698,7 @@ export function AIStylistCaseStudy({
                       aria-hidden="true"
                       animate={reduce ? undefined : { x: [0, 6, 0] }}
                       transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -left-4 top-1/2 inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-violet-600 text-white shadow-md shadow-black/20 sm:-left-6 sm:h-10 sm:w-10"
+                      className="absolute -left-4 top-1/2 inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-indigo-600 text-white shadow-md shadow-black/20 sm:-left-6 sm:h-10 sm:w-10"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </motion.span>
@@ -771,7 +772,7 @@ export function AIStylistCaseStudy({
                       aria-hidden="true"
                       animate={reduce ? undefined : { scale: [1.4, 2.4, 1.4], opacity: [0.35, 0.7, 0.35] }}
                       transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute left-[50.7%] top-[90%] aspect-square w-[13.5%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-fuchsia-500/50 blur-md"
+                      className="absolute left-[50.7%] top-[90%] aspect-square w-[13.5%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500/50 blur-md"
                     />
                   </div>
                   <figcaption className="mt-4 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -833,9 +834,9 @@ export function AIStylistCaseStudy({
             <button
               type="button"
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
-              className="mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
+              className="group mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80"
             >
-              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full" />
+              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.02]" />
             </button>
           </section>
         </div>
@@ -925,8 +926,8 @@ export function AIStylistCaseStudy({
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-zinc-950/5 dark:bg-white/10 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:grid-cols-2">
               {OUTCOMES.map((o) => (
                 <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-violet-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <h3 className="relative text-base font-medium leading-[1.6] text-violet-600 dark:text-violet-300">{o.title}</h3>
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-indigo-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <h3 className="relative text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">{o.title}</h3>
                   <p className="relative mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{o.body}</p>
                 </div>
               ))}
@@ -934,7 +935,7 @@ export function AIStylistCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-medium leading-[1.6] text-violet-600 dark:text-violet-300">Reflection</h3>
+                <h3 className="text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
                 <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "This redesign was about bringing out the platform's best features while simplifying the process."
                 </p>
@@ -943,7 +944,7 @@ export function AIStylistCaseStudy({
                 </p>
               </div>
               <div className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                <h3 className="text-base font-medium leading-[1.6] text-violet-600 dark:text-violet-300">What I Would Change</h3>
+                <h3 className="text-base font-medium leading-[1.6] text-indigo-600 dark:text-indigo-300">What I Would Change</h3>
                 <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.
                 </p>
@@ -954,7 +955,7 @@ export function AIStylistCaseStudy({
       </main>
 
       {/* Up next */}
-      <CaseStudyFooter nextId="form-taking" accent="violet" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
+      <CaseStudyFooter nextId="form-taking" accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
       <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />

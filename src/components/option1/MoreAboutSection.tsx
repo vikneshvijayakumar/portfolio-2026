@@ -146,13 +146,13 @@ export function MoreAboutSection() {
                   >
                     {/* Pinned flat like a specimen; hover draws its frame and a mono caption. */}
                     <span className="rounded-lg p-2 ring-1 ring-transparent transition-shadow duration-200 group-hover:ring-zinc-300 group-focus-visible:ring-indigo-500 dark:group-hover:ring-zinc-700">
-                      <img src={b.src} alt={b.alt} className="h-28 w-auto" />
+                      <img src={b.src} alt={b.alt} className="h-28 w-auto transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-3" />
                     </span>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium leading-[1.6] text-zinc-500 transition-colors group-hover:text-indigo-600 dark:text-zinc-400 dark:group-hover:text-indigo-400">
                       {b.label}
                       <ArrowUpRight className="h-3 w-3 opacity-60" />
                     </span>
-                    <span className="font-mono text-[11px] leading-[1.6] text-zinc-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-zinc-500">
+                    <span className="font-mono text-[11px] leading-[1.6] text-zinc-500 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 dark:text-zinc-400">
                       {b.caption}
                     </span>
                   </a>
@@ -211,7 +211,7 @@ export function MoreAboutSection() {
                             "block text-base leading-[1.6]",
                             open
                               ? "text-indigo-600 dark:text-indigo-400"
-                              : "text-zinc-500 dark:text-zinc-500",
+                              : "text-zinc-500 dark:text-zinc-400",
                           )}
                         >
                           {item.company}

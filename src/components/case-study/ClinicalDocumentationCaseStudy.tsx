@@ -332,13 +332,13 @@ function Beam({ delay }: { delay: number }) {
       {!reduce && (
         <>
           <motion.span
-            className="absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-emerald-500 to-transparent lg:hidden"
+            className="absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-indigo-500 to-transparent lg:hidden"
             initial={{ top: "-60%" }}
             animate={{ top: "110%" }}
             transition={pulse}
           />
           <motion.span
-            className="absolute inset-y-0 hidden w-10 bg-gradient-to-r from-transparent via-emerald-500 to-transparent lg:block"
+            className="absolute inset-y-0 hidden w-10 bg-gradient-to-r from-transparent via-indigo-500 to-transparent lg:block"
             initial={{ left: "-40%" }}
             animate={{ left: "110%" }}
             transition={pulse}
@@ -359,7 +359,7 @@ function MobileFork({ merge = false, delay }: { merge?: boolean; delay: number }
         <g key={d}>
           <path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-zinc-300 dark:stroke-zinc-700" strokeWidth={1} />
           {!reduce && (
-            <motion.path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-emerald-500" strokeWidth={1.5} pathLength={1} strokeDasharray="0.25 1" initial={{ strokeDashoffset: 0.25 }} animate={{ strokeDashoffset: -1 }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay, repeatDelay: 0.6 }} />
+            <motion.path d={d} fill="none" vectorEffect="non-scaling-stroke" className="stroke-indigo-500" strokeWidth={1.5} pathLength={1} strokeDasharray="0.25 1" initial={{ strokeDashoffset: 0.25 }} animate={{ strokeDashoffset: -1 }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay, repeatDelay: 0.6 }} />
           )}
         </g>
       ))}
@@ -381,7 +381,7 @@ function Fork({ merge = false, delay }: { merge?: boolean; delay: number }) {
               d={d}
               fill="none"
               vectorEffect="non-scaling-stroke"
-              className="stroke-emerald-500"
+              className="stroke-indigo-500"
               strokeWidth={1.5}
               pathLength={1}
               strokeDasharray="0.25 1"
@@ -417,7 +417,7 @@ function PipeNode({
         tone === "warn"
           ? "ring-amber-300 dark:ring-amber-500/40"
           : tone === "done"
-            ? "ring-emerald-300 dark:ring-emerald-500/40"
+            ? "ring-indigo-300 dark:ring-indigo-500/40"
             : "ring-zinc-200/80 dark:ring-zinc-800",
       )}
     >
@@ -427,7 +427,7 @@ function PipeNode({
           tone === "warn"
             ? "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
             : tone === "done"
-              ? "bg-emerald-600 text-white"
+              ? "bg-indigo-600 text-white"
               : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
         )}
       >
@@ -900,7 +900,7 @@ function StepText({ s }: { s: (typeof INTAKE_STEPS)[number] }) {
       <h3 className="flex flex-wrap items-center gap-2 text-xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
         {s.title}
         {"mine" in s && (
-          <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
+          <span className="rounded-md bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30">
             My Idea
           </span>
         )}
@@ -1706,7 +1706,7 @@ function LinkedFormDemo() {
                 transition={{ duration: 0.5, ease: MOTION.ease }}
                 rx={14}
                 fill="none"
-                className={focus === "form" ? "stroke-emerald-500" : "stroke-indigo-500"}
+                className={focus === "form" ? "stroke-indigo-500" : "stroke-zinc-400 dark:stroke-zinc-600"}
                 strokeWidth={2}
               />
             )}
@@ -1720,14 +1720,14 @@ function LinkedFormDemo() {
               rx={12}
               className={cn(
                 "transition-colors duration-500",
-                formLive ? "fill-emerald-600" : "fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700",
+                formLive ? "fill-indigo-600" : "fill-white stroke-zinc-300 dark:fill-zinc-900 dark:stroke-zinc-700",
               )}
               strokeWidth={1}
             />
             <text x={250} y={104} className={cn("text-[12px] font-semibold", formLive ? "fill-white" : "fill-zinc-800 dark:fill-zinc-100")}>
               Smoking Cessation
             </text>
-            <text x={250} y={124} className={cn("text-[11px]", formLive ? "fill-emerald-50" : "fill-zinc-500 dark:fill-zinc-400")}>
+            <text x={250} y={124} className={cn("text-[11px]", formLive ? "fill-indigo-50" : "fill-zinc-500 dark:fill-zinc-400")}>
               {cur.kind === "end" && !both ? "Not loaded for this patient" : "Linked form · 3 questions"}
             </text>
           </svg>
@@ -1880,13 +1880,13 @@ function TeamStages() {
                     transition={{ ...MOTION.spring, delay: si * 0.1 + i * 0.06 }}
                     className={cn(
                       "h-8 w-8 rounded-full ring-2 ring-white dark:ring-zinc-950",
-                      i === 0 ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-600",
+                      i === 0 ? "bg-indigo-500" : "bg-zinc-300 dark:bg-zinc-600",
                     )}
                   />
                 ))}
               </div>
             ) : (
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-300 dark:ring-indigo-500/30">
                 <BookOpen className="h-5 w-5" />
               </span>
             )}
@@ -1989,7 +1989,7 @@ export function ClinicalDocumentationCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-medium leading-[1.1] sm:text-[56px] lg:text-[64px]">
                 Patient{" "}
-                <span className="text-emerald-700 dark:text-emerald-300">
+                <span className="text-indigo-700 dark:text-indigo-300">
                   Intake
                 </span>
                 <span className="block text-zinc-600 dark:text-zinc-400">and the Builder Behind It</span>
@@ -2035,7 +2035,7 @@ export function ClinicalDocumentationCaseStudy({
                 key={item.label}
                 className={cn("px-4 py-8 sm:py-12 sm:px-8", idx > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}
               >
-                <h3 className={cn("text-base font-medium leading-[1.6]", idx === 2 ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-950 dark:text-zinc-50")}>
+                <h3 className={cn("text-base font-medium leading-[1.6]", idx === 2 ? "text-indigo-600 dark:text-indigo-400" : "text-zinc-950 dark:text-zinc-50")}>
                   {item.label}
                 </h3>
                 <p className={cn("mt-2 text-pretty text-base leading-[1.6]", idx === 2 ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-600 dark:text-zinc-400")}>
@@ -2126,7 +2126,7 @@ export function ClinicalDocumentationCaseStudy({
                 alt="The first intake screen, annotated: no contrast, an unclear progress ring, no way back or to save progress"
                 label="Before"
                 text="Low contrast, a progress ring nobody could read, and no way to go back or save."
-                tone="text-rose-600 dark:text-rose-400"
+                tone="text-rose-700 dark:text-rose-400"
                 onOpen={() => openImage(A + "intake-before.webp", "The first intake screen")}
               />
               <Figure
@@ -2134,7 +2134,7 @@ export function ClinicalDocumentationCaseStudy({
                 alt="The redesigned intake screen, annotated: clear step progress, change language anytime, save progress, restart"
                 label="After"
                 text="Clear steps, change the language anytime, save and come back later."
-                tone="text-emerald-600 dark:text-emerald-400"
+                tone="text-indigo-600 dark:text-indigo-400"
                 onOpen={() => openImage(A + "intake-after.webp", "The redesigned intake screen")}
               />
             </motion.div>
@@ -2263,7 +2263,7 @@ export function ClinicalDocumentationCaseStudy({
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {TAKEAWAYS.map((t) => (
                 <motion.div key={t.title} {...reveal} className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-400/20">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-400/10 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-400/20">
                     <t.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 text-xl font-medium leading-[1.25] text-zinc-950 dark:text-white">{t.title}</h3>
@@ -2275,7 +2275,7 @@ export function ClinicalDocumentationCaseStudy({
             <figure className="mx-auto mt-14 sm:mt-24 max-w-[880px] text-center lg:mt-32">
               <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-zinc-950 dark:text-white sm:text-[40px]">
                 "AI can be on every screen, but the human should be the{" "}
-                <span className="text-emerald-700 dark:text-emerald-300">decision maker</span>."
+                <span className="text-indigo-700 dark:text-indigo-300">decision maker</span>."
               </blockquote>
               <figcaption className="mx-auto mt-6 max-w-[600px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 This is one belief that formed the base of all my designs.
@@ -2285,7 +2285,7 @@ export function ClinicalDocumentationCaseStudy({
         </section>
       </main>
 
-      <CaseStudyFooter nextId={nextStudy.id} accent="emerald" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
+      <CaseStudyFooter nextId={nextStudy.id} accent="indigo" onOpenCaseStudy={onOpenCaseStudy} onBackHome={onBackHome} />
 
       <IslandNav sections={NAV_SECTIONS} activeId={activeChapter} progress={progress} />
       <MediaLightbox media={media} onClose={() => setMedia(null)} />

@@ -50,7 +50,7 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
                 sizes="(min-width: 640px) 500px, 100vw"
                 alt={s.alt}
                 loading="lazy"
-                className="block h-auto w-full rounded-card ring-1 ring-transparent transition-shadow group-hover:ring-zinc-300 dark:group-hover:ring-zinc-700"
+                className="block h-auto w-full rounded-card ring-1 ring-transparent transition-[transform,box-shadow] duration-300 ease-out motion-safe:group-hover:-translate-y-1 group-hover:ring-zinc-300 dark:group-hover:ring-zinc-700"
               />
               <span className="mt-3 block text-lg font-medium leading-[1.4]">{s.title}</span>
               <span className="block text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">{s.company}</span>

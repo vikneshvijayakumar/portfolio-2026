@@ -273,7 +273,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
           <span
             className={cn(
               "shrink-0 font-mono text-xs leading-[1.6]",
-              before ? "text-rose-600 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+              before ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
             )}
           >
             {before ? "Fused Asset" : "No Codes Inside"}
@@ -341,7 +341,7 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-4 rounded-lg p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-shadow duration-300 hover:shadow-xl motion-reduce:transition-none",
+        "relative flex flex-col gap-4 rounded-lg p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none",
         n.paper,
       )}
     >
@@ -367,7 +367,7 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
 /** 23 questions → 47 codes × 10 forms = 470, with the engineer time it costs. */
 const MAPPING_STATS = [
   { value: "23", label: "Questions on One Form", desc: "What the admin actually builds and sees.", tone: "text-indigo-600 dark:text-indigo-300" },
-  { value: "47", label: "Codes to Map", desc: "Every possible answer gets its own code, so one question with six choices needs six. Plus four for signatures and dates.", tone: "text-rose-600 dark:text-rose-400" },
+  { value: "47", label: "Codes to Map", desc: "Every possible answer gets its own code, so one question with six choices needs six. Plus four for signatures and dates.", tone: "text-rose-700 dark:text-rose-400" },
   { value: "×10", label: "Forms in a Typical Organization", desc: "Enrollment, intake, distance learning contracts and more.", tone: "text-zinc-950 dark:text-zinc-100" },
 ] as const;
 
@@ -387,7 +387,7 @@ function MappingMath() {
             </div>
           ))}
           <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
-            <dd className="font-mono text-[40px] font-medium leading-none tabular-nums text-rose-600 dark:text-rose-400">
+            <dd className="font-mono text-[40px] font-medium leading-none tabular-nums text-rose-700 dark:text-rose-400">
               470
             </dd>
             <dt className="text-base font-medium leading-[1.6] text-zinc-950 dark:text-white">Manual Mappings per Organization</dt>
@@ -461,7 +461,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
                   src={s.image} srcSet={srcSetFor(s.image)} sizes={SIZES}
                   alt={s.alt}
                   loading="lazy"
-                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 sm:ring-0 dark:ring-zinc-800"
+                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.02] sm:ring-0 dark:ring-zinc-800"
                 />
               </span>
             </button>
@@ -693,7 +693,7 @@ export function OutputBuilderCaseStudy({
                 <h3 className="mt-4 text-xl font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">
                   The Idea We Ruled Out
                 </h3>
-                <p className="mt-2 font-mono text-xs leading-[1.6] text-zinc-400 line-through">
+                <p className="mt-2 font-mono text-xs leading-[1.6] text-zinc-500 line-through dark:text-zinc-400">
                   WYSIWYG Builder · Drop the Response Codes
                 </p>
               </div>
@@ -733,7 +733,7 @@ export function OutputBuilderCaseStudy({
                   <h3
                     className={cn(
                       "mt-8 text-base font-medium leading-[1.6]",
-                      k === "before" ? "text-rose-600 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
+                      k === "before" ? "text-rose-700 dark:text-rose-400" : "text-indigo-600 dark:text-indigo-400",
                     )}
                   >
                     {k === "before" ? "Why This Slowed Teams Down" : "What Decoupling Changed"}

@@ -77,12 +77,6 @@ function splitMetric(value: string) {
   return m ? { prefix: m[1], n: Number(m[2]), suffix: m[3] } : null;
 }
 
-/** "rgba(59, 130, 246, 0.12)" → "rgb(59, 130, 246)" */
-function solidColor(rgba: string) {
-  const m = rgba.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-  return m ? `rgb(${m[1]}, ${m[2]}, ${m[3]})` : rgba;
-}
-
 /* ---------- Stacked work card ---------- */
 
 function WorkCard({
@@ -107,8 +101,6 @@ function WorkCard({
     [index / total, 1],
     [1, reduce ? 1 : 1 - (total - index - 1) * 0.04],
   );
-  // The study's tint, at full strength, marks the card with a hairline and a swatch.
-  const accent = solidColor(study.tintDark);
 
   return (
     <div
@@ -119,14 +111,14 @@ function WorkCard({
         style={{ scale }}
         className="group/card relative grid origin-top grid-cols-1 gap-8 overflow-hidden rounded-card bg-white p-6 shadow-2xl shadow-zinc-950/5 ring-1 ring-zinc-200/80 sm:p-8 lg:min-h-[560px] lg:grid-cols-12 lg:gap-12 lg:p-12 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
       >
-        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5" style={{ backgroundColor: accent }} />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-indigo-600 dark:bg-indigo-400" />
         <div className="flex flex-col lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400">
             <span className="text-indigo-600 dark:text-indigo-400">{study.company}</span>
             <span>·</span>
             <span className="font-mono tabular-nums">{study.year}</span>
             <span className="inline-flex items-center gap-2 rounded-md px-2 py-0.5 font-mono text-[11px] text-zinc-600 ring-1 ring-zinc-200 dark:text-zinc-300 dark:ring-zinc-700">
-              <span aria-hidden="true" className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: accent }} />
+              <span aria-hidden="true" className="h-2 w-2 rounded-[2px] bg-indigo-600 dark:bg-indigo-400" />
               {study.category}
             </span>
           </div>
@@ -160,7 +152,7 @@ function WorkCard({
             <button
               type="button"
               onClick={onOpen}
-              className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white transition-colors hover:bg-indigo-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-indigo-400"
+              className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-indigo-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-indigo-400"
             >
               Read case study
               <ArrowRight className="h-4 w-4 transition-transform group-hover/card:translate-x-1" />
@@ -188,7 +180,7 @@ function WorkCard({
             sizes="(min-width: 1024px) 640px, 100vw"
             alt={study.alt}
             loading="lazy"
-            className="h-full min-h-[240px] w-full object-cover object-top"
+            className="h-full min-h-[240px] w-full object-cover object-top transition-transform duration-700 ease-out motion-reduce:transition-none group-hover/card:scale-[1.03]"
           />
         </button>
       </motion.article>
@@ -296,7 +288,7 @@ export function WorkbenchOption({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -368,7 +360,7 @@ export function WorkbenchOption({
                     href={PROFILE.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-zinc-800 dark:hover:bg-zinc-200"
                   >
                     <FileText className="h-4 w-4" />
                     Download resume
@@ -587,14 +579,14 @@ export function WorkbenchOption({
                 key={item.id}
                 // The whole card opens the lightbox on click; keyboard and screen readers use the image button.
                 onClick={() => onOpenLightbox(idx)}
-                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white ring-1 ring-zinc-200/80 transition-shadow hover:ring-zinc-400 focus-within:ring-2 focus-within:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:ring-zinc-600"
+                className="group w-[80vw] max-w-[320px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-card bg-white ring-1 ring-zinc-200/80 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:ring-zinc-400 focus-within:ring-2 focus-within:ring-indigo-500 sm:w-[360px] sm:max-w-none dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:ring-zinc-600"
               >
                 <button type="button" aria-label={`View ${item.label} full size`} className="relative block w-full overflow-hidden bg-zinc-100 outline-none dark:bg-zinc-950">
                   <img
                     src={item.src} srcSet={srcSetFor(item.src)} sizes={SIZES}
                     alt={item.alt}
                     loading="lazy"
-                    className="aspect-4/3 w-full object-cover"
+                    className="aspect-4/3 w-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.05]"
                   />
                   {/* Specimen label: a mono caption slides into view instead of the card lifting. */}
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-zinc-950/75 px-4 py-2 font-mono text-[11px] leading-[1.6] tabular-nums text-zinc-200 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
@@ -674,7 +666,7 @@ export function WorkbenchOption({
                 href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+                className="inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-zinc-800 dark:hover:bg-zinc-200"
               >
                 Download resume
                 <ArrowUpRight className="h-4 w-4" />

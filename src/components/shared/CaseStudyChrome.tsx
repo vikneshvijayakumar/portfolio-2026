@@ -10,9 +10,9 @@ import { cn } from "../../lib/utils";
 
 const ACCENT = {
   indigo: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
-  violet: { card: "hover:bg-violet-600 dark:hover:bg-violet-600", sub: "group-hover:text-violet-200", icon: "group-hover:text-violet-600" },
-  emerald: { card: "hover:bg-emerald-600 dark:hover:bg-emerald-600", sub: "group-hover:text-emerald-200", icon: "group-hover:text-emerald-600" },
-  pink: { card: "hover:bg-pink-600 dark:hover:bg-pink-600", sub: "group-hover:text-pink-200", icon: "group-hover:text-pink-600" },
+  violet: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
+  emerald: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
+  pink: { card: "hover:bg-indigo-600 dark:hover:bg-indigo-600", sub: "group-hover:text-indigo-200", icon: "group-hover:text-indigo-600" },
 } as const;
 export type Accent = keyof typeof ACCENT;
 
@@ -89,7 +89,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
   const a = ACCENT[accent];
   return (
     <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
-      <div className="mb-6 flex flex-col justify-between gap-6 border-y border-zinc-200 py-8 sm:flex-row sm:items-center sm:py-10 dark:border-zinc-800">
+      <div className="mb-4 flex flex-col justify-between gap-6 rounded-card bg-white p-6 ring-1 ring-zinc-200/80 sm:flex-row sm:items-center sm:p-12 dark:bg-zinc-950 dark:ring-zinc-800">
         <p className="text-balance text-xl font-medium leading-[1.5] text-zinc-950 sm:text-2xl dark:text-zinc-50">
           If your team needs this kind of work, I'd like to hear about it.
         </p>

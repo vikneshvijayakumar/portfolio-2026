@@ -288,7 +288,6 @@ function HeroDemo() {
 
   return (
     <div className="relative">
-      <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-[#0d99ff]/12 blur-3xl" />
       <div className="relative grid grid-cols-1 overflow-hidden rounded-[14px] bg-[#1e1e1e] shadow-2xl shadow-black/50 ring-1 ring-[#383838] lg:grid-cols-12">
         {/* Left: Figma UI3 Layers Panel */}
         <div className="order-2 flex flex-col border-t border-[#383838] bg-[#2c2c2c] lg:order-1 lg:col-span-4 lg:border-r lg:border-t-0">
@@ -603,7 +602,7 @@ function FeatureCard({
         className,
       )}
     >
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/15 text-lime-800 dark:bg-lime-300/10 dark:text-lime-300">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-lime-400/15 text-lime-800 transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 dark:bg-lime-300/10 dark:text-lime-300">
         <Icon className="h-4.5 w-4.5" />
       </span>
       {visual && <div>{visual}</div>}
@@ -638,7 +637,7 @@ function RenameTicker() {
           {from}
         </motion.span>
       </AnimatePresence>
-      <ArrowRight className="h-3.5 w-3.5 text-zinc-400" />
+      <ArrowRight className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={to}
@@ -764,7 +763,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-lime-300 font-medium text-zinc-950 transition-colors hover:bg-lime-200",
+          "group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-lime-300 font-medium text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-lime-200",
           size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
         )}
       >
@@ -907,19 +906,19 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             </div>
             <ul className="mx-auto mt-6 flex max-w-[920px] flex-wrap gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-500">
               <li className="inline-flex items-center gap-2">
-                <Rows3 className="h-3.5 w-3.5 text-lime-600 dark:text-lime-400" /> Vertical Auto Layout
+                <Rows3 className="h-3.5 w-3.5 text-lime-700 dark:text-lime-400" /> Vertical Auto Layout
               </li>
               <li className="inline-flex items-center gap-2">
-                <Columns3 className="h-3.5 w-3.5 text-lime-600 dark:text-lime-400" /> Horizontal Auto Layout
+                <Columns3 className="h-3.5 w-3.5 text-lime-700 dark:text-lime-400" /> Horizontal Auto Layout
               </li>
               <li className="inline-flex items-center gap-2">
-                <Grid2x2 className="h-3.5 w-3.5 text-lime-600 dark:text-lime-400" /> Native Grid
+                <Grid2x2 className="h-3.5 w-3.5 text-lime-700 dark:text-lime-400" /> Native Grid
               </li>
               <li className="inline-flex items-center gap-2">
-                <SquareDashed className="h-3.5 w-3.5 text-zinc-400" /> Group
+                <SquareDashed className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" /> Group
               </li>
               <li className="inline-flex items-center gap-2">
-                <Hash className="h-3.5 w-3.5 text-zinc-400" /> Plain Frame
+                <Hash className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" /> Plain Frame
               </li>
             </ul>
           </div>
@@ -1033,7 +1032,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     {["List Item", "List Item", "List Item"].map((s, i) => (
                       <span key={i} className={chip}>{s}</span>
                     ))}
-                    <ArrowRight className="h-4 w-4 text-zinc-400" />
+                    <ArrowRight className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
                     <span className="rounded-lg bg-lime-300 px-3 py-1 font-mono text-xs font-medium leading-[1.5] text-zinc-950">
                       List · 3 Matched Rows
                     </span>
@@ -1048,7 +1047,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 visual={
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={chip}>Left + Right</span>
-                    <ArrowRight className="h-4 w-4 text-zinc-400" />
+                    <ArrowRight className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
                     <span className={chip}>Fill Container</span>
                   </div>
                 }
@@ -1128,7 +1127,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               </AppLink>
             </div>
             <div className="relative">
-              <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-lime-300/12 blur-3xl" />
               <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/6 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-zinc-800">
                 <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
@@ -1180,7 +1178,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
 
                     <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-2">
                       {OFFER && (
-                        <s className="text-2xl font-medium leading-none text-zinc-400 tabular-nums dark:text-zinc-500">
+                        <s className="text-2xl font-medium leading-none text-zinc-500 tabular-nums dark:text-zinc-400">
                           <span className="sr-only">Was </span>
                           {FULL_PRICE}
                         </s>
@@ -1240,7 +1238,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       "Every feature and every switch",
                     ].map((f) => (
                       <li key={f} className="flex items-start gap-3">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -1322,7 +1320,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       className="flex w-full items-center justify-between gap-4 py-6 text-left text-xl font-medium leading-[1.5]"
                     >
                       {f.q}
-                      <ChevronDown className={cn("h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-300 ease-in-out", open && "rotate-180")} />
+                      <ChevronDown className={cn("h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 ease-in-out", open && "rotate-180")} />
                     </button>
                     <Collapse open={open} className="pb-6">
                       <p className="text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.a}</p>
