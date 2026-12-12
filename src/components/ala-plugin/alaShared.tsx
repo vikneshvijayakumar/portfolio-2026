@@ -4,6 +4,7 @@ import { PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
 import { GLASS } from "../shared/primitives";
 import { cn } from "../../lib/utils";
+import { CopyEmail } from "../shared/CopyEmail";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
 export const ALA_NAME = "Unmess";
@@ -154,9 +155,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           </p>
           <p className="mt-2">
             Questions or problems:{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 dark:text-lime-300 underline-offset-4 hover:underline">
-              {SUPPORT_EMAIL}
-            </a>
+            <CopyEmail email={SUPPORT_EMAIL} className="font-medium text-lime-800 dark:text-lime-300 underline-offset-4 hover:underline" />
           </p>
         </div>
         <nav aria-label="Plugin policies" className="lg:col-span-7">

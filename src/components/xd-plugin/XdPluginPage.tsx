@@ -34,6 +34,7 @@ import { PLUGIN_NAME, PROFILE } from "../../data/portfolio";
 import { BrandMark } from "../shared/BrandMark";
 import { FigmaLogo, XdLogo } from "../shared/BrandLogos";
 import { cn } from "../../lib/utils";
+import { CopyEmail } from "../shared/CopyEmail";
 import { MOTION } from "../../lib/motion";
 import {
   ChapterHead,
@@ -860,9 +861,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               <ChapterHead id="faq" title="Questions, Answered" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-sky-700 underline-offset-4 hover:underline dark:text-sky-400">
-                  {SUPPORT_EMAIL}
-                </a>
+                <CopyEmail email={SUPPORT_EMAIL} className="font-medium text-sky-700 underline-offset-4 hover:underline dark:text-sky-400" />
                 .
               </p>
             </div>

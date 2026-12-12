@@ -40,6 +40,7 @@ import {
   ACCENT_TILE,
 } from "../shared/primitives";
 import { cn } from "../../lib/utils";
+import { CopyEmail } from "../shared/CopyEmail";
 import { MOTION, SWAP } from "../../lib/motion";
 import {
   ALA_COMMUNITY_URL,
@@ -1332,9 +1333,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <ChapterHead id="faq" title="Questions, Answered" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">
-                  {SUPPORT_EMAIL}
-                </a>
+                <CopyEmail email={SUPPORT_EMAIL} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300" />
                 .
               </p>
             </div>
@@ -1385,13 +1384,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 I help teams tidy up large Figma files and design systems, and I build custom Figma plugins. Tell me what you are working with.
               </p>
-              <a
-                href={`mailto:${SUPPORT_EMAIL}`}
+              <CopyEmail
+                email={SUPPORT_EMAIL}
+                icon={<ArrowRight className="h-4 w-4" />}
                 className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-800 transition-colors dark:text-lime-300 hover:text-lime-900 dark:hover:text-lime-200"
-              >
-                <ArrowRight className="h-4 w-4" />
-                {SUPPORT_EMAIL}
-              </a>
+              />
             </div>
           </div>
         </section>

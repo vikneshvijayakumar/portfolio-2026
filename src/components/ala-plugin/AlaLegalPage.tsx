@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowLeft, Mail } from "lucide-react";
 import { cn } from "../../lib/utils";
+import { CopyEmail } from "../shared/CopyEmail";
 import {
   ALA_LIVE,
   ALA_NAME,
@@ -27,11 +28,7 @@ import {
 
 /* Policy pages Creem checks before approving the store: terms, privacy, refunds, contact. */
 
-const mail = (
-  <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">
-    {SUPPORT_EMAIL}
-  </a>
-);
+const mail = <CopyEmail email={SUPPORT_EMAIL} className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300" />;
 const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-lime-800 underline-offset-4 hover:underline dark:text-lime-300">
     {label}
@@ -290,10 +287,11 @@ const SUPPORT: Doc = {
       body: (
         <>
           <p className="!mt-0">
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex h-12 items-center gap-2 rounded-lg bg-lime-300 px-6 text-base font-medium leading-[1.6] text-zinc-950 no-underline transition-colors hover:bg-lime-200">
-              <Mail className="h-4 w-4" />
-              {SUPPORT_EMAIL}
-            </a>
+            <CopyEmail
+              email={SUPPORT_EMAIL}
+              icon={<Mail className="h-4 w-4" />}
+              className="inline-flex h-12 items-center gap-2 rounded-lg bg-lime-300 px-6 text-base font-medium leading-[1.6] text-zinc-950 no-underline transition-colors hover:bg-lime-200"
+            />
           </p>
           <p>
             Include the email you paid with or your order ID if it's about Pro. For an error, use the plugin's Copy Error button and paste what it copies.

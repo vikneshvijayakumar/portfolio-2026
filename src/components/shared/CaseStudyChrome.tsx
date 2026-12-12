@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, Moon, Su
 import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
 import { pathFor } from "../../routes";
 import { BrandMark } from "./BrandMark";
+import { CopyEmail } from "./CopyEmail";
 import { CARD, CARD_HOVER, ELEVATED, GLASS } from "./primitives";
 import { cn } from "../../lib/utils";
 
@@ -181,16 +182,15 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
             If your team needs this kind of work, I'd like to hear about it.
           </p>
           <div className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-4">
-            <a
-              href={`mailto:${PROFILE.email}`}
+            <CopyEmail
+              email={PROFILE.email}
+              icon={<Mail className="h-5 w-5" />}
+              iconClassName="h-5 w-5"
               className={cn(
                 "inline-flex items-center gap-2 text-lg font-semibold leading-[1.6] text-zinc-950 underline decoration-2 underline-offset-8 transition-colors dark:text-zinc-50",
                 a.deco,
               )}
-            >
-              <Mail className="h-5 w-5" />
-              {PROFILE.email}
-            </a>
+            />
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
