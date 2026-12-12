@@ -477,7 +477,7 @@ export function AIStylistCaseStudy({
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
       {/* Top bar */}
-      <CaseStudyHeader label="Freelance · 2025" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} />
+      <CaseStudyHeader label="Freelance · 2025" currentId="aistylist" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onOpenCaseStudy={onOpenCaseStudy} />
 
       <main>
         {/* ---------- Hero: dark stage, three phones fanning out ---------- */}

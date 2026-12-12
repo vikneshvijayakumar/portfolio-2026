@@ -1,3 +1,4 @@
+
 /*
  * Form Taking case study.
  * NEW COPY: every heading and paragraph on this page was drafted in Vicky's voice.
@@ -8,13 +9,12 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, m as motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock, Moon, RotateCw, Sun } from "lucide-react";
-import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
-import { BrandMark } from "../shared/BrandMark";
-import { CaseStudyFooter } from "../shared/CaseStudyChrome";
+import { ArrowRight, Check, Lock, RotateCw } from "lucide-react";
+import { CASE_STUDIES } from "../../data/portfolio";
+import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE } from "../shared/primitives";
+import { BROWSER_BAR, BrowserFrame, ChapterHead, CountUp, DEVICE_BEZEL, DEVICE_SCREEN, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface FormTakingCaseStudyProps {
@@ -524,43 +524,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Portfolio
-            </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-zinc-950 dark:text-white" />
-              Empyra · 2025
-            </span>
-          </div>
-          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
-            >
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
-            >
-              Resume
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      </header>
+      <CaseStudyHeader label="Empyra · 2025" currentId="form-taking" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onOpenCaseStudy={onOpenCaseStudy} />
 
       <main>
         {/* Hero */}

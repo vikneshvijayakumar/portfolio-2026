@@ -12,7 +12,6 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   AudioLines,
   BookOpen,
   Brain,
@@ -24,22 +23,19 @@ import {
   Mic,
   MicOff,
   Monitor,
-  Moon,
   Smartphone,
   Bot,
-  Sun,
   Tablet,
   TriangleAlert,
   UserCheck,
   Users,
 } from "lucide-react";
-import { CASE_STUDIES, PROFILE } from "../../data/portfolio";
-import { BrandMark } from "../shared/BrandMark";
-import { CaseStudyFooter } from "../shared/CaseStudyChrome";
+import { CASE_STUDIES } from "../../data/portfolio";
+import { CaseStudyFooter, CaseStudyHeader } from "../shared/CaseStudyChrome";
 import { LB_DEFS, LB_FLOW_TF, LB_PIECES, LB_SCREEN } from "./logicBuilderData";
 import { cn } from "../../lib/utils";
 import { MOTION } from "../../lib/motion";
-import { BrowserFrame, ChapterHead, DEVICE_BEZEL, DEVICE_SCREEN, DEVICE_STAGE, GLASS, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, CARD_HOVER, ICON_TILE, ACCENT_TILE, STAGE } from "../shared/primitives";
+import { BrowserFrame, ChapterHead, DEVICE_BEZEL, DEVICE_SCREEN, DEVICE_STAGE, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, CARD_HOVER, ICON_TILE, ACCENT_TILE, STAGE } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 /*
@@ -1924,44 +1920,7 @@ export function ClinicalDocumentationCaseStudy({
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
-      {/* Top bar */}
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
-            <button
-              type="button"
-              onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Portfolio
-            </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-zinc-950 dark:text-white" />
-              AmbientOne · 2018 - 2021
-            </span>
-          </div>
-          <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
-            >
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
-            >
-              Resume
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      </header>
+      <CaseStudyHeader label="AmbientOne · 2018 - 2021" currentId="ambient-scribe" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onOpenCaseStudy={onOpenCaseStudy} />
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}

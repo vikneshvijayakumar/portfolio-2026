@@ -517,7 +517,7 @@ export function OutputBuilderCaseStudy({
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
       {/* Top bar */}
-      <CaseStudyHeader label="Empyra · 2024" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} />
+      <CaseStudyHeader label="Empyra · 2024" currentId="output-builder" theme={theme} onToggleTheme={onToggleTheme} onBackHome={onBackHome} onOpenCaseStudy={onOpenCaseStudy} />
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
