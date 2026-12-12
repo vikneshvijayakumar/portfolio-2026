@@ -290,7 +290,7 @@ const SUPPORT: Doc = {
       body: (
         <>
           <p className="!mt-0">
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex items-center gap-2 rounded-lg bg-lime-700 px-6 py-3 text-base font-semibold leading-[1.6] text-white no-underline transition-colors hover:bg-lime-600">
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(ALA_NAME)}`} className="inline-flex items-center gap-2 rounded-lg bg-lime-700 px-6 py-3 text-base font-medium leading-[1.6] text-white no-underline transition-colors hover:bg-lime-600">
               <Mail className="h-4 w-4" />
               {SUPPORT_EMAIL}
             </a>
@@ -305,10 +305,10 @@ const SUPPORT: Doc = {
       h: "Common Fixes",
       body: (
         <ul>
-          <li><b>The key won't activate.</b> Copy the whole key from your receipt email, with no spaces. It works on {DEVICES} devices, so if you've used both, email me to free one.</li>
-          <li><b>Free frames say they're paused.</b> Your computer's clock moved back. They come back once the clock passes the latest time the plugin saw.</li>
-          <li><b>Pro went back to free after a trip.</b> The plugin checks your key with Creem from time to time. Open the plugin while online and it checks again on its own.</li>
-          <li><b>The result isn't what I expected.</b> Undo reverts the layout. Send me a screenshot of the frame before and after, and I'll look into it.</li>
+          <li><b className="font-medium">The key won't activate.</b> Copy the whole key from your receipt email, with no spaces. It works on {DEVICES} devices, so if you've used both, email me to free one.</li>
+          <li><b className="font-medium">Free frames say they're paused.</b> Your computer's clock moved back. They come back once the clock passes the latest time the plugin saw.</li>
+          <li><b className="font-medium">Pro went back to free after a trip.</b> The plugin checks your key with Creem from time to time. Open the plugin while online and it checks again on its own.</li>
+          <li><b className="font-medium">The result isn't what I expected.</b> Undo reverts the layout. Send me a screenshot of the frame before and after, and I'll look into it.</li>
         </ul>
       ),
     },
@@ -351,7 +351,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
       <AlaTopBar
         {...props}
         right={
-          ALA_LIVE && <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center whitespace-nowrap rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950">
+          ALA_LIVE && <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center whitespace-nowrap rounded-lg bg-white px-3 text-xs font-medium leading-[1.6] text-zinc-950">
             Buy Pro · {PRICE}
           </a>
         }
@@ -387,15 +387,15 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
           </nav>
         </aside>
         <article className="max-w-[720px] lg:col-span-9">
-          <h1 className="text-[32px] font-semibold leading-[1.5] sm:text-[48px]">{doc.title}</h1>
+          <h1 className="text-[32px] font-medium leading-[1.5] sm:text-[48px]">{doc.title}</h1>
           <p className="mt-2 text-xs leading-[1.6] text-zinc-500">
             {ALA_NAME} · Last updated {LEGAL_UPDATED}
           </p>
           <div className="mt-8 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300 [&_p+p]:mt-4">{doc.intro}</div>
           {doc.sections.map((s) => (
             <section key={s.h} className="mt-10 border-t border-zinc-200/80 pt-8 dark:border-zinc-800/80">
-              <h2 className="text-xl font-semibold leading-[1.5]">{s.h}</h2>
-              <div className="mt-4 space-y-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 [&_b]:font-semibold [&_b]:text-zinc-900 dark:[&_b]:text-zinc-100 [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+              <h2 className="text-xl font-medium leading-[1.5]">{s.h}</h2>
+              <div className="mt-4 space-y-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 [&_b]:font-medium [&_b]:text-zinc-900 dark:[&_b]:text-zinc-100 [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
                 {s.body}
               </div>
             </section>

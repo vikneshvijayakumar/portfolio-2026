@@ -65,7 +65,7 @@ export function MoreAboutSection() {
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-linear-to-t from-zinc-950/80 via-zinc-950/30 to-transparent px-6 pb-6 pt-10 sm:pt-16 text-white">
                     <div>
-                      <div className="text-base font-semibold leading-[1.6]">
+                      <div className="text-base font-medium leading-[1.6]">
                         {PROFILE.name}
                       </div>
                       <div className="text-xs leading-[1.6] text-white/70">
@@ -198,7 +198,7 @@ export function MoreAboutSection() {
                         </span>
                         <span
                           className={cn(
-                            "mt-1 block text-xl font-semibold leading-[1.5] transition-colors",
+                            "mt-1 block text-xl font-medium leading-[1.5] transition-colors",
                             open
                               ? "text-zinc-950 dark:text-zinc-50"
                               : "text-zinc-500 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-zinc-50",

@@ -73,7 +73,7 @@ export function AskAIWidget({ unboxed = false, className }: AskAIWidgetProps) {
       )}
     >
       <div className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-        <span aria-hidden="true" className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">&gt;_</span>
+        <span aria-hidden="true" className="font-mono font-medium text-indigo-600 dark:text-indigo-400">&gt;_</span>
         <span>Short on time? Ask an AI if we fit</span>
       </div>
 

@@ -58,7 +58,7 @@ export function ChapterHead({
     <h2
       id={`${id}-title`}
       className={cn(
-        "max-w-[720px] text-balance text-[28px] font-semibold leading-[1.25] sm:text-[32px]",
+        "max-w-[720px] text-balance text-[28px] font-medium leading-[1.25] sm:text-[32px]",
         inverse ? "text-zinc-950 dark:text-white" : "text-zinc-950 dark:text-zinc-50",
       )}
     >
@@ -372,10 +372,10 @@ export function CompareSlider({
         {after}
       </div>
 
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute left-4 top-4 rounded-md bg-rose-600 px-3 py-1 text-xs font-medium leading-[1.6] text-white">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute right-4 top-4 rounded-md bg-indigo-600 px-3 py-1 text-xs font-medium leading-[1.6] text-white">
         {afterLabel}
       </span>
 

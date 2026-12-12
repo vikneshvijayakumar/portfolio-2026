@@ -222,7 +222,7 @@ function Figure({ src, alt, label, text, tone, onOpen }: { src: string; alt: str
     <figure className="flex flex-col">
       <Shot src={src} alt={alt} onOpen={onOpen} bare />
       <figcaption className="mt-4">
-        <span className={cn("text-base font-semibold leading-[1.6]", tone)}>{label}</span>
+        <span className={cn("text-base font-medium leading-[1.6]", tone)}>{label}</span>
         <span className="mt-1 block text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{text}</span>
       </figcaption>
     </figure>
@@ -289,7 +289,7 @@ function PcsGrid({ m }: { m: { problem: string; challenge: string; solution: str
     <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
       {cols.map((c, i) => (
         <div key={c.label}>
-          <h4 className="flex items-center gap-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">
+          <h4 className="flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-950 dark:text-zinc-50">
             <span className={cn("h-2 w-2 rounded-full", c.dot)} />
             {c.label}
           </h4>
@@ -434,7 +434,7 @@ function PipeNode({
         <Icon className="h-4 w-4" />
       </span>
       <span>
-        <span className="block text-sm font-semibold leading-[1.4] text-zinc-950 dark:text-zinc-50">{title}</span>
+        <span className="block text-sm font-medium leading-[1.4] text-zinc-950 dark:text-zinc-50">{title}</span>
         <span className="block text-sm leading-[1.4] text-zinc-600 dark:text-zinc-400">{desc}</span>
       </span>
     </div>
@@ -477,7 +477,7 @@ function Pipeline() {
           <MicOff className="h-4 w-4" />
         </span>
         <p className="text-pretty text-sm leading-[1.6] text-zinc-700 dark:text-zinc-300">
-          <span className="font-semibold text-zinc-950 dark:text-zinc-50">If the patient says no to AI,</span>{" "}
+          <span className="font-medium text-zinc-950 dark:text-zinc-50">If the patient says no to AI,</span>{" "}
           the visit is still recorded the old way and sent for a transcript. Nothing listens in realtime, so there are no live insights or reports for that visit.
         </p>
       </div>
@@ -897,10 +897,10 @@ function TabletIntake({ frame }: { frame: number }) {
 function StepText({ s }: { s: (typeof INTAKE_STEPS)[number] }) {
   return (
     <>
-      <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+      <h3 className="flex flex-wrap items-center gap-2 text-xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
         {s.title}
         {"mine" in s && (
-          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
+          <span className="rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">
             My Idea
           </span>
         )}
@@ -1534,7 +1534,7 @@ function ListMock() {
       <ul className="space-y-1.5">
         {rows.map((r, i) => (
           <li key={i} style={{ paddingLeft: r.d * 18 }} className="truncate text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
-            <span className={cn("block truncate rounded-md px-2 py-1", r.d === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : "bg-zinc-50 dark:bg-zinc-950")}>
+            <span className={cn("block truncate rounded-md px-2 py-1", r.d === 0 ? "font-medium text-zinc-900 dark:text-zinc-100" : "bg-zinc-50 dark:bg-zinc-950")}>
               {r.t}
             </span>
           </li>
@@ -1690,7 +1690,7 @@ function LinkedFormDemo() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* In the builder */}
       <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
-        <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
+        <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-medium text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           <Link2 className="h-4 w-4 text-indigo-500" />
           In the Builder
         </figcaption>
@@ -1736,7 +1736,7 @@ function LinkedFormDemo() {
 
       {/* What the patient sees, in the intake product's own look */}
       <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
-        <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
+        <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-medium text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           What the Patient Sees
           <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the answers</span>
         </figcaption>
@@ -1891,7 +1891,7 @@ function TeamStages() {
               </span>
             )}
           </div>
-          <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{s.title}</h3>
+          <h3 className="mt-4 text-xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">{s.title}</h3>
           <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.body}</p>
         </motion.li>
       ))}
@@ -1965,7 +1965,7 @@ export function ClinicalDocumentationCaseStudy({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1987,7 +1987,7 @@ export function ClinicalDocumentationCaseStudy({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease }}
             >
-              <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.1] sm:text-[56px] lg:text-[64px]">
+              <h1 className="max-w-[880px] text-balance text-[40px] font-medium leading-[1.1] sm:text-[56px] lg:text-[64px]">
                 Patient{" "}
                 <span className="text-emerald-700 dark:text-emerald-300">
                   Intake
@@ -2035,7 +2035,7 @@ export function ClinicalDocumentationCaseStudy({
                 key={item.label}
                 className={cn("px-4 py-8 sm:py-12 sm:px-8", idx > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}
               >
-                <h3 className={cn("text-base font-semibold leading-[1.6]", idx === 2 ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-950 dark:text-zinc-50")}>
+                <h3 className={cn("text-base font-medium leading-[1.6]", idx === 2 ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-950 dark:text-zinc-50")}>
                   {item.label}
                 </h3>
                 <p className={cn("mt-2 text-pretty text-base leading-[1.6]", idx === 2 ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-600 dark:text-zinc-400")}>
@@ -2094,7 +2094,7 @@ export function ClinicalDocumentationCaseStudy({
             </p>
 
             <div className="mt-12 sm:mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
-              <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+              <h3 className="text-2xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
                 {/* NEW COPY */}
                 Fill It In From Anywhere
               </h3>
@@ -2107,7 +2107,7 @@ export function ClinicalDocumentationCaseStudy({
               <DeviceMorph />
             </motion.div>
 
-            <h3 className="mt-12 sm:mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-12 sm:mt-20 text-2xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
               {/* NEW COPY */}
               How the Form Grew
             </h3>
@@ -2115,7 +2115,7 @@ export function ClinicalDocumentationCaseStudy({
               <IntakeSteps />
             </div>
 
-            <h3 className="mt-12 sm:mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-12 sm:mt-20 text-2xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
               {/* NEW COPY */}
               First Version, Then the Fix
             </h3>
@@ -2150,7 +2150,7 @@ export function ClinicalDocumentationCaseStudy({
               </p>
             </Prose>
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
-              <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+              <h3 className="text-2xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
                 {/* NEW COPY */}
                 It Started as an EHR Mapping Tool
               </h3>
@@ -2163,11 +2163,11 @@ export function ClinicalDocumentationCaseStudy({
             </div>
             <motion.div {...reveal} className="mt-8 rounded-card bg-zinc-100 p-4 sm:p-6 dark:bg-zinc-900">
               {/* NEW COPY */}
-              <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
+              <span className="mb-4 inline-flex rounded-md bg-white px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
               <WireCarousel onOpen={openImage} />
             </motion.div>
 
-            <h3 className="mt-12 sm:mt-20 text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+            <h3 className="mt-12 sm:mt-20 text-2xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
               {/* NEW COPY */}
               What It Became
             </h3>
@@ -2186,7 +2186,7 @@ export function ClinicalDocumentationCaseStudy({
                     <Shot src={A + f.src} alt={`Form builder: ${f.label}`} onOpen={() => openImage(A + f.src, `Form builder: ${f.label}`)} />
                   </div>
                   <div className={cn("lg:col-span-4", i % 2 === 1 && "lg:order-1")}>
-                    <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{f.label}</h3>
+                    <h3 className="text-xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">{f.label}</h3>
                     <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.text}</p>
                   </div>
                 </motion.div>
@@ -2212,7 +2212,7 @@ export function ClinicalDocumentationCaseStudy({
 
 
             <div className="mt-12 sm:mt-20 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
-              <h3 className="text-2xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">
+              <h3 className="text-2xl font-medium leading-[1.25] text-zinc-950 dark:text-zinc-50">
                 {/* NEW COPY */}
                 Small Forms, Linked Together
               </h3>
@@ -2266,7 +2266,7 @@ export function ClinicalDocumentationCaseStudy({
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-400/20">
                     <t.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-white">{t.title}</h3>
+                  <h3 className="mt-4 text-xl font-medium leading-[1.25] text-zinc-950 dark:text-white">{t.title}</h3>
                   <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">{t.body}</p>
                 </motion.div>
               ))}

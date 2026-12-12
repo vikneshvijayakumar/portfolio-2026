@@ -53,7 +53,7 @@ export function CaseStudySheet({
           >
             <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
-                <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <span className="text-xs font-medium text-zinc-900 dark:text-zinc-100">
                   Quick overview
                 </span>
                 <span className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
@@ -84,12 +84,12 @@ export function CaseStudySheet({
                 <span>·</span>
                 <span>{study.year}</span>
                 <span>·</span>
-                <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="font-medium text-indigo-600 dark:text-indigo-400">
                   {study.metric}
                 </span>
               </div>
 
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              <h3 className="mt-2 text-2xl font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
                 {study.title}
               </h3>
 

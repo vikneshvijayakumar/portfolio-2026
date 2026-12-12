@@ -94,7 +94,7 @@ function Chip({ tone, children }: { tone: "bad" | "good"; children: ReactNode })
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold leading-[1.6] shadow-sm backdrop-blur",
+        "inline-flex items-center gap-2 rounded-md px-3 py-1 text-xs font-medium leading-[1.6] shadow-sm backdrop-blur",
         tone === "bad"
           ? "bg-rose-50/95 text-rose-700 ring-1 ring-rose-200 dark:bg-rose-950/90 dark:text-rose-300 dark:ring-rose-500/30"
           : "bg-pink-50/95 text-pink-700 ring-1 ring-pink-200 dark:bg-pink-950/90 dark:text-pink-300 dark:ring-pink-500/30",
@@ -108,7 +108,7 @@ function Chip({ tone, children }: { tone: "bad" | "good"; children: ReactNode })
 function Caption({ title, children }: { title: string; children: ReactNode }) {
   return (
     <figcaption className="mt-3">
-      <span className="block text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{title}</span>
+      <span className="block text-base font-medium leading-[1.5] text-zinc-950 dark:text-zinc-50">{title}</span>
       <span className="mt-0.5 block text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{children}</span>
     </figcaption>
   );
@@ -162,7 +162,7 @@ function ArchOverlay({ onOpen }: { onOpen: (src: string, alt: string) => void })
               )}
             </motion.span>
             <motion.span
-              className={cn("absolute whitespace-nowrap font-semibold leading-none transition-opacity duration-300 [font-size:2.3cqw]", text, dim && "opacity-30")}
+              className={cn("absolute whitespace-nowrap font-medium leading-none transition-opacity duration-300 [font-size:2.3cqw]", text, dim && "opacity-30")}
               style={{ left: pctX(c.tag[0]), top: pctY(c.tag[1]) }}
               initial={reduce ? false : { opacity: 0, x: -8 }}
               whileInView={{ opacity: dim ? 0.3 : 1, x: 0 }}
@@ -187,12 +187,12 @@ function Fix({ id, title, before, now, last = false, children }: { id: string; t
         <dl className="space-y-3 text-base leading-[1.6]">
           {before && (
             <div className="flex gap-3">
-              <dt className="w-14 shrink-0 font-semibold text-zinc-500 dark:text-zinc-400">Before</dt>
+              <dt className="w-14 shrink-0 font-medium text-zinc-500 dark:text-zinc-400">Before</dt>
               <dd className="text-pretty text-zinc-600 dark:text-zinc-400">{before}</dd>
             </div>
           )}
           <div className="flex gap-3">
-            <dt className="w-14 shrink-0 font-semibold text-pink-600 dark:text-pink-400">Now</dt>
+            <dt className="w-14 shrink-0 font-medium text-pink-600 dark:text-pink-400">Now</dt>
             <dd className="text-pretty text-zinc-950 dark:text-zinc-50">{now}</dd>
           </div>
         </dl>
@@ -335,7 +335,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
         </div>
         </div>
         <figcaption className="mt-3 text-base leading-[1.6]">
-          <span className="font-semibold text-pink-600 dark:text-pink-400">{m.label}</span>{" "}
+          <span className="font-medium text-pink-600 dark:text-pink-400">{m.label}</span>{" "}
           <span className="text-zinc-600 dark:text-zinc-400">{m.desc}. Tap an option in the dialog to switch.</span>
         </figcaption>
       </figure>
@@ -436,13 +436,13 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                     <div className="flex items-center gap-3">
                       <span
                         className={cn(
-                          "inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold transition-colors duration-300",
+                          "inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors duration-300",
                           done || on ? "bg-pink-600 text-white" : "bg-zinc-200 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400",
                         )}
                       >
                         {done ? <Check className="h-4 w-4" /> : s + 1}
                       </span>
-                      <span className={cn("text-xl font-semibold leading-[1.4]", on || done ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-500")}>
+                      <span className={cn("text-xl font-medium leading-[1.4]", on || done ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-400 dark:text-zinc-500")}>
                         {stage}
                       </span>
                     </div>
@@ -474,7 +474,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
 
             {/* Small screens: just the current stage and screen */}
             <p className="mt-4 text-center text-base leading-[1.6] lg:hidden">
-              <span className="font-semibold text-zinc-950 dark:text-zinc-50">{STEPS[cur.step]}</span>
+              <span className="font-medium text-zinc-950 dark:text-zinc-50">{STEPS[cur.step]}</span>
               <span className="text-zinc-600 dark:text-zinc-400"> · {cur.label}</span>
             </p>
           </div>
@@ -553,7 +553,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -568,7 +568,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
           <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div initial={{ opacity: 0, y: MOTION.travel }} animate={{ opacity: 1, y: 0 }} transition={{ duration: MOTION.slow, ease: MOTION.ease }}>
-              <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.2] sm:text-[56px] lg:text-[64px]">
+              <h1 className="max-w-[880px] text-balance text-[40px] font-medium leading-[1.2] sm:text-[56px] lg:text-[64px]">
                 A Form People Could{" "}
                 <span className="text-pink-600 dark:text-pink-300">Finish</span>
               </h1>
@@ -611,7 +611,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
           <div className="mx-auto grid max-w-6xl grid-cols-1 sm:grid-cols-3">
             {TLDR.map((t, i) => (
               <div key={t.label} className={cn("px-4 py-8 sm:py-12 sm:px-8", i > 0 && "border-t border-zinc-200/80 sm:border-l sm:border-t-0 dark:border-zinc-800/80")}>
-                <h3 className={cn("text-base font-semibold leading-[1.6]", i === 2 ? "text-pink-600 dark:text-pink-400" : "text-zinc-950 dark:text-zinc-50")}>{t.label}</h3>
+                <h3 className={cn("text-base font-medium leading-[1.6]", i === 2 ? "text-pink-600 dark:text-pink-400" : "text-zinc-950 dark:text-zinc-50")}>{t.label}</h3>
                 <p className={cn("mt-1 text-pretty text-base leading-[1.6]", i === 2 ? "text-zinc-950 dark:text-zinc-50" : "text-zinc-600 dark:text-zinc-400")}>{t.text}</p>
               </div>
             ))}
@@ -779,14 +779,14 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                 { label: "Form Model", value: <CountUp to={1} />, desc: "Desktop and mobile share the same flow." },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">{s.value}</dd>
+                  <dt className="order-2 mt-4 text-base font-medium leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
+                  <dd className="order-1 font-mono text-[48px] font-medium leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">{s.value}</dd>
                   <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
                 </div>
               ))}
             </dl>
             <div className="mt-10 sm:mt-16 max-w-[720px] rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
-              <h3 className="text-base font-semibold leading-[1.6] text-pink-600 dark:text-pink-300">Reflection</h3>
+              <h3 className="text-base font-medium leading-[1.6] text-pink-600 dark:text-pink-300">Reflection</h3>
               <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                 Suggesting the React .NET bridge and collaborating early with the team enabled the engineers to build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.
               </p>
