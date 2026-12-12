@@ -25,8 +25,10 @@ export const CHECKOUT_URL =
   "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq" + (OFFER ? `?discount_code=${DISCOUNT_CODE}` : "");
 /** The one host the plugin's manifest allows, used only for license checks. */
 export const LICENSE_HOST = "api.creem.io";
-/** On: install buttons open the Figma Community listing and the Buy Pro buttons open Creem checkout. Set to false to show "Coming Soon" again. */
+/** On: the Buy Pro buttons and the offer banner open Creem checkout. Set to false to show "Pro Opens at Launch" again. */
 export const ALA_LIVE = true;
+/** On: install buttons open the Figma Community listing. Off: they show "Coming Soon to Figma". Turn on once Figma approves the plugin. */
+export const ALA_LISTED = false;
 /** Plugin id from plugins/auto-layout-anything/manifest.json in the figma-plugins repo. */
 export const ALA_COMMUNITY_URL = "https://www.figma.com/community/plugin/1710279482600626521";
 export const LEGAL_UPDATED = "December 10, 2026";
