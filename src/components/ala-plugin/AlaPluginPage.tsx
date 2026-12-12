@@ -28,7 +28,7 @@ import {
   X,
 } from "lucide-react";
 import { FigmaLogo } from "../shared/BrandLogos";
-import { ChapterHead, GLASS, IslandNav, useActiveId } from "../shared/primitives";
+import { ChapterHead, Collapse, GLASS, IslandNav, useActiveId } from "../shared/primitives";
 import { cn } from "../../lib/utils";
 import { MOTION, SWAP } from "../../lib/motion";
 import {
@@ -689,7 +689,7 @@ function GridSettle() {
   );
 }
 
-/* ---------- FAQ (always open: nothing hidden behind a click) ---------- */
+/* ---------- FAQ (accordion, same pattern as the XD to Figma page) ---------- */
 
 const FAQ = [
   {
@@ -753,6 +753,7 @@ function OfferBanner() {
 export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath }: AlaPageProps) {
   const active = useActiveId(SECTION_IDS, { lastAtEnd: true });
   const { scrollYProgress } = useScroll();
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   const installBtn = (size: "md" | "lg" = "md") =>
@@ -1301,11 +1302,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         </section>
 
         {/* ---------- FAQ ---------- */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-28">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <ChapterHead id="faq" title="Questions, Answered" />
-              <p className="mt-4 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">
+              <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
                 <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
                   {SUPPORT_EMAIL}
@@ -1313,14 +1314,27 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 .
               </p>
             </div>
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:col-span-8">
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <dt className="text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{f.q}</dt>
-                  <dd className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="divide-y divide-zinc-200/80 lg:col-span-8 dark:divide-zinc-800">
+              {FAQ.map((f, i) => {
+                const open = openFaq === i;
+                return (
+                  <div key={f.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(open ? null : i)}
+                      aria-expanded={open}
+                      className="flex w-full items-center justify-between gap-4 py-6 text-left text-xl font-semibold leading-[1.5]"
+                    >
+                      {f.q}
+                      <ChevronDown className={cn("h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-300 ease-in-out", open && "rotate-180")} />
+                    </button>
+                    <Collapse open={open} className="pb-6">
+                      <p className="text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.a}</p>
+                    </Collapse>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
