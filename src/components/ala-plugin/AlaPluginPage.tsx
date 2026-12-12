@@ -693,27 +693,27 @@ function GridSettle() {
 
 const FAQ = [
   {
-    q: "What Counts as a Frame?",
+    q: "What counts as a frame?",
     a: `Each top-level frame, group, or component you convert counts as one. A page with 12 screens uses 12. Loose layers selected together get wrapped into one frame, so they count as one. The ${FREE_PER_DAY} free frames reset at midnight your local time.`,
   },
   {
-    q: "Is My Design Uploaded Anywhere?",
+    q: "Is my design uploaded anywhere?",
     a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Creem.",
   },
   {
-    q: "Can I Undo a Conversion?",
+    q: "Can I undo a conversion?",
     a: 'Yes. One Undo reverts the layout changes. Free frames used by that run stay counted, so Undo does not restore them. When you convert an entire page, Unmess saves a version named "Before Unmess" in the file history first.',
   },
   {
-    q: "Will It Touch Frames That Already Use Auto Layout?",
+    q: "Will it touch frames that already use Auto Layout?",
     a: "No. Frames with existing Auto Layout stay untouched, and scrolling frames keep their fixed viewport.",
   },
   {
-    q: "Is Pro a Subscription?",
+    q: "Is Pro a subscription?",
     a: `No. You pay ${PRICE} once and the key never expires. There is nothing to cancel. Try the free plan first (${FREE_PER_DAY} full-featured frames a day), since Pro sales are final.`,
   },
   {
-    q: "Will My Key Work on a New Computer?",
+    q: "Will my key work on a new computer?",
     a: `One key covers ${DEVICES} devices. If you switch machines, email ${SUPPORT_EMAIL} and I will free up a slot.`,
   },
 ];
