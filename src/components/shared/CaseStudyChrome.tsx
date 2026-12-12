@@ -49,6 +49,7 @@ const SWITCHER_STUDIES = CASE_STUDIES.filter((s) => !s.draft && pathFor({ page: 
 function CaseStudySwitcher({ label, currentId, onOpenCaseStudy }: Pick<HeaderProps, "label" | "currentId" | "onOpenCaseStudy">) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const currentIndex = SWITCHER_STUDIES.findIndex((s) => s.id === currentId);
 
   useEffect(() => {
     if (!open) return;
@@ -76,8 +77,7 @@ function CaseStudySwitcher({ label, currentId, onOpenCaseStudy }: Pick<HeaderPro
         className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs leading-[1.6] text-zinc-700 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white"
       >
         <BrandMark className="hidden h-4 text-zinc-950 sm:block dark:text-white" />
-        <span className="hidden sm:inline">{label}</span>
-        <span className="font-medium sm:hidden">Case Studies</span>
+        <span className="font-medium">{currentIndex >= 0 ? `Case Study ${currentIndex + 1}` : label}</span>
         <ChevronDown className={cn("h-3.5 w-3.5 transition-[rotate] duration-200 motion-reduce:transition-none", open && "rotate-180")} />
       </button>
       {open && (
@@ -89,7 +89,7 @@ function CaseStudySwitcher({ label, currentId, onOpenCaseStudy }: Pick<HeaderPro
         >
           <p className="px-3 pb-1 pt-2 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">Case Studies</p>
           <ul>
-            {SWITCHER_STUDIES.map((s) => {
+            {SWITCHER_STUDIES.map((s, i) => {
               const current = s.id === currentId;
               return (
                 <li key={s.id}>
@@ -104,12 +104,9 @@ function CaseStudySwitcher({ label, currentId, onOpenCaseStudy }: Pick<HeaderPro
                       current && "bg-zinc-950/5 dark:bg-white/10",
                     )}
                   >
-                    <span className="mt-0.5 font-mono text-xs leading-[1.6] text-zinc-400 tabular-nums dark:text-zinc-500">{s.num}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium leading-[1.4] text-zinc-950 dark:text-white">{s.title}</span>
-                      <span className="mt-0.5 block text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
-                        {s.company} · {s.year}
-                      </span>
+                      <span className="block text-xs leading-[1.6] text-zinc-500 tabular-nums dark:text-zinc-400">Case Study {i + 1}</span>
+                      <span className="mt-0.5 block text-sm font-medium leading-[1.4] text-zinc-950 dark:text-white">{s.title}</span>
                     </span>
                     {current && <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-zinc-950 dark:text-white" aria-hidden="true" />}
                   </a>
