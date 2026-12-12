@@ -835,7 +835,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               transition={{ duration: MOTION.slow, ease: MOTION.ease }}
               className="mx-auto max-w-[820px] text-center"
             >
-              <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />
+              <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
                 <span className="text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
@@ -1341,7 +1341,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:pt-28">
-            <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-2xl shadow-lime-300/20 ring-1 ring-white/10" />
+            <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-white/10" />
             <h2 className="mx-auto mt-7 max-w-[700px] text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[52px]">
               Stop Rebuilding Frames by Hand.
             </h2>

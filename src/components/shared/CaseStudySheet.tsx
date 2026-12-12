@@ -49,7 +49,7 @@ export function CaseStudySheet({
             role="dialog"
             aria-modal="true"
             aria-label={study.title}
-            className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
+            className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-zinc-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-950"
           >
             <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
@@ -109,8 +109,8 @@ export function CaseStudySheet({
               </div>
 
               <div className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
-                <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                  Key Outcomes
+                <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  Key outcomes
                 </div>
                 <ul className="mt-3 space-y-2.5">
                   {study.highlights.map((item) => (

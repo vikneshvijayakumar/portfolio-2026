@@ -419,7 +419,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
             <div className="flex items-center gap-4">
               <div className="relative h-1.5 flex-1 rounded-full bg-pink-100 dark:bg-pink-500/15">
                 <motion.div
-                  className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-600"
+                  className="absolute inset-y-0 left-0 rounded-full bg-pink-600"
                   animate={{ width: `${cur.pct}%` }}
                   transition={{ duration: 0.6, ease: MOTION.ease }}
                 />

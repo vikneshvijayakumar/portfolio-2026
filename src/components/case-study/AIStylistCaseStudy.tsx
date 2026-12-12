@@ -173,7 +173,7 @@ function frame(tone?: Tone) {
     "relative aspect-[750/1624] overflow-hidden rounded-card bg-zinc-100 dark:bg-zinc-900",
     tone === "old"
       ? "ring-1 ring-zinc-300 dark:ring-zinc-700"
-      : "shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10",
+      : "shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10",
   );
 }
 const OLD_IMG = "grayscale opacity-80";
@@ -524,7 +524,7 @@ export function AIStylistCaseStudy({
                     animate={{ x: p.x, rotate: p.rotate, y: i === 1 ? 0 : 28, opacity: 1 }}
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
-                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-violet-950/60 ring-1 ring-white/15"
+                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-black/50 ring-1 ring-white/15"
                   >
                     <img src={p.src} srcSet={srcSetFor(p.src)} sizes={SIZES} alt={p.alt} className="block w-full" />
                   </motion.button>
@@ -577,7 +577,7 @@ export function AIStylistCaseStudy({
                 initial={{ scaleX: 0 }}
                 animate={stepsReached || reduce ? { scaleX: 1 } : undefined}
                 transition={{ duration: 1.1, ease: MOTION.ease }}
-                className="absolute left-6 right-6 top-6 hidden h-px origin-left bg-gradient-to-r from-violet-400 via-fuchsia-400 to-violet-400 lg:block"
+                className="absolute left-6 right-6 top-6 hidden h-px origin-left bg-violet-400 lg:block"
               />
               {HOW_IT_WORKED.map((s, i) => (
                 <motion.div
@@ -611,7 +611,7 @@ export function AIStylistCaseStudy({
                   key={f.title}
                   className="group rounded-card bg-zinc-50 p-6 ring-1 ring-zinc-200/80 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:ring-violet-300 dark:bg-zinc-900 dark:ring-zinc-800 dark:hover:bg-zinc-900 dark:hover:ring-violet-500/50"
                 >
-                  <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 transition-transform duration-300 group-hover:scale-[2.5]" />
+                  <span className="block h-1.5 w-1.5 rounded-full bg-rose-500 ring-0 ring-rose-500/20 transition-[box-shadow] duration-300 group-hover:ring-4" />
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{f.title}</h3>
                   <p className="mt-1 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.body}</p>
                 </div>
@@ -697,7 +697,7 @@ export function AIStylistCaseStudy({
                       aria-hidden="true"
                       animate={reduce ? undefined : { x: [0, 6, 0] }}
                       transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -left-4 top-1/2 inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg shadow-violet-600/40 sm:-left-6 sm:h-10 sm:w-10"
+                      className="absolute -left-4 top-1/2 inline-flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-violet-600 text-white shadow-md shadow-black/20 sm:-left-6 sm:h-10 sm:w-10"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </motion.span>
@@ -765,7 +765,7 @@ export function AIStylistCaseStudy({
               </div>
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 <figure>
-                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
+                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
                     <img src={`${S}ret_dashboard.webp`} srcSet={srcSetFor(`${S}ret_dashboard.webp`)} sizes={SIZES} alt="The landing page, with Sia's badge glowing in the tab bar" loading="lazy" className="block w-full" />
                     <motion.span
                       aria-hidden="true"
@@ -779,7 +779,7 @@ export function AIStylistCaseStudy({
                   </figcaption>
                 </figure>
                 <figure>
-                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-violet-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
+                  <div className="relative overflow-hidden rounded-card shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10">
                     <img src={`${S}pay_new_premium.webp`} srcSet={srcSetFor(`${S}pay_new_premium.webp`)} sizes={SIZES} alt="The plan screen, with Sia opening by herself over it" loading="lazy" className="block w-full" />
                     {/* She waits a beat on the plan screen, then rises. */}
                     <motion.img

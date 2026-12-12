@@ -266,7 +266,7 @@ export function IslandNav({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-card bg-zinc-950/90 text-white shadow-2xl shadow-zinc-950/30 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
+        className="pointer-events-auto relative overflow-hidden rounded-card bg-zinc-950/90 text-white shadow-lg shadow-zinc-950/20 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {open ? (

@@ -86,7 +86,7 @@ export function LightboxModal({
             <img
               src={item.src}
               alt={item.alt}
-              className="max-h-[72vh] w-auto rounded-xl border border-white/10 object-contain shadow-2xl"
+              className="max-h-[72vh] w-auto rounded-xl border border-white/10 object-contain shadow-xl"
             />
             <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-white/15 bg-zinc-900/90 px-4 py-2 text-sm text-zinc-100">
               <span className="font-mono text-xs text-zinc-400">
