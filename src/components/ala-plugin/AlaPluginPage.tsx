@@ -1274,7 +1274,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {
                   icon: History,
                   t: "Refunds and Cancellation",
-                  d: `Pro sales are final, so test every feature with your ${FREE_PER_DAY} free frames a day first. Duplicate charges get refunded, and Pro never renews.`,
+                  d: `Pro sales are final, so test every feature with your ${FREE_PER_DAY} free frames a day first. Duplicate charges get refunded, and Pro does not require renewal.`,
                 },
               ].map((s) => (
                 <div key={s.t}>
