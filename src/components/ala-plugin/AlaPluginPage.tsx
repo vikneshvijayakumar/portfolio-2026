@@ -768,7 +768,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Try it free
+        Try It Free
         <ArrowUpRight className={size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5"} />
       </a>
     ) : (
@@ -779,7 +779,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Coming soon to Figma
+        Coming Soon to Figma
       </span>
     );
 
@@ -791,7 +791,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-[15px] font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
     >
       <FigmaLogo className="h-4 w-auto" />
-      Try it free
+      Try It Free
       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   ) : (
@@ -802,7 +802,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
 
   const pricingProBtn = !ALA_LIVE ? (
     <span className="flex h-12 w-full cursor-default items-center justify-center rounded-lg bg-zinc-100 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
-      Pro opens at launch
+      Pro Opens at Launch
     </span>
   ) : (
     <a
@@ -847,7 +847,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   href="#pricing"
                   className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                 >
-                  See pricing
+                  See Pricing
                 </a>
               </div>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -1132,7 +1132,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
                   <span className="inline-flex items-center gap-2 rounded-md bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
                     <Lock className="h-3 w-3" />
-                    License check only
+                    License Check Only
                   </span>
                 </div>
                 <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-800 sm:text-sm sm:leading-[1.6] dark:text-zinc-300">
@@ -1172,7 +1172,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         </p>
                       </div>
                       <span className="text-xs font-medium text-lime-800 dark:text-lime-300">
-                        Pay once, no subscription
+                        Pay Once, No Subscription
                       </span>
                     </div>
 
@@ -1186,7 +1186,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       <span className="text-5xl font-semibold leading-none tracking-[-0.03em] text-zinc-950 tabular-nums dark:text-white">
                         {PRICE}
                       </span>
-                      <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">USD, one time</span>
+                      <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">USD, One Time</span>
                     </div>
                     <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
                       {OFFER ? `Launch price until ${OFFER_ENDS}, then ${FULL_PRICE}.` : "One payment, yours to keep."}

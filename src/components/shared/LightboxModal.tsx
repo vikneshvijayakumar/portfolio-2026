@@ -101,7 +101,7 @@ export function LightboxModal({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 rounded-md bg-white px-3 py-1 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
                 >
-                  Open source
+                  Open Source
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               )}

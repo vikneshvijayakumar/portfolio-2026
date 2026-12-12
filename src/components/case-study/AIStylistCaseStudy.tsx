@@ -98,9 +98,9 @@ const HOW_IT_WORKED = [
 ];
 
 const FINDINGS = [
-  { title: "Delayed time to value", body: "It took too long to get to the good stuff, the app asked for a lot of personal info before it showed you what you'd be getting." },
-  { title: "Hard to discover features", body: "It was hard to figure out what features were available, the app didn't make it clear that you could choose between traditional Indian and Western-style clothes." },
-  { title: "Low transparency", body: "People didn't know how the app made its recommendations or how their input affected the suggested outfits." },
+  { title: "Delayed Time to Value", body: "It took too long to get to the good stuff, the app asked for a lot of personal info before it showed you what you'd be getting." },
+  { title: "Hard to Discover Features", body: "It was hard to figure out what features were available, the app didn't make it clear that you could choose between traditional Indian and Western-style clothes." },
+  { title: "Low Transparency", body: "People didn't know how the app made its recommendations or how their input affected the suggested outfits." },
 ];
 
 const ACTIVATION_OLD = [
@@ -117,12 +117,12 @@ const ASSESSMENT: { label: string; old: Side; new: Side }[] = [
     new: { img: "as_new_01_landing", alt: "New skin tone landing, leading with the selfie and demoting manual entry to a link", note: "One route leads. Entering details by hand is still there, one line down, for anyone who wants it." },
   },
   {
-    label: "Photo rules",
+    label: "Photo Rules",
     old: { img: "as_02_selfie_rules", swap: "as_02_body_rules", alt: "Eight rules before the selfie, then five more before the full body photo", note: "Eight rules before the selfie and five more before the full body shot, written like a passport photo checklist." },
     new: { img: "as_new_02_selfie", swap: "as_new_02_body", alt: "New selfie and body setup, each a short plainly worded list on a sheet over the camera", note: "Still two screens. The wording turned into help rather than requirements, and it sits on the camera where the photo is taken." },
   },
   {
-    label: "Skin tone",
+    label: "Skin Tone",
     old: { img: "as_03_skintone", overlay: "as_03_popup", alt: "Skin tone question, with each definition hidden behind its own info icon", note: "Each definition sat behind its own info icon, one popup at a time, so choosing became a memory test." },
     new: { img: "as_new_03_skintone", alt: "New skin tone selection with every description visible beside its swatch", note: "Every description visible at once, beside its swatch, so the choice becomes a comparison." },
   },
@@ -150,17 +150,17 @@ const WEB_SCREENS = [
 const SYSTEM_SHEETS = [
   { key: "sys_2_headings", label: "Headings" },
   { key: "sys_3_body", label: "Body" },
-  { key: "sys_4_icons_spacing", label: "Icons & spacing" },
-  { key: "sys_5_textfields", label: "Text fields" },
+  { key: "sys_4_icons_spacing", label: "Icons & Spacing" },
+  { key: "sys_5_textfields", label: "Text Fields" },
   { key: "sys_6_buttons", label: "Buttons" },
-  { key: "sys_7_button_variants", label: "Button variants" },
+  { key: "sys_7_button_variants", label: "Button Variants" },
 ];
 
 const OUTCOMES = [
-  { title: "Improved time to value", body: "By reducing friction during setup, users receive meaningful recommendations faster and with less effort. Read on median time to first recommendation." },
-  { title: "Better feature discoverability", body: "Important functionality is accessible when the users need it, without needing to search. Read on the share of activated users reaching wardrobe, saved looks and the attire switch." },
-  { title: "Improved monetization flow", body: "Subscription plans are introduced earlier, right after users experience personalized value. Tested as paywall view to trial start, against the old placement." },
-  { title: "Stronger personalization", body: "The connection between assessment answers and how they affect recommendations is visible throughout the app. Read on repeat sessions at day seven and day thirty." },
+  { title: "Improved Time to Value", body: "By reducing friction during setup, users receive meaningful recommendations faster and with less effort. Read on median time to first recommendation." },
+  { title: "Better Feature Discoverability", body: "Important functionality is accessible when the users need it, without needing to search. Read on the share of activated users reaching wardrobe, saved looks and the attire switch." },
+  { title: "Improved Monetization Flow", body: "Subscription plans are introduced earlier, right after users experience personalized value. Tested as paywall view to trial start, against the old placement." },
+  { title: "Stronger Personalization", body: "The connection between assessment answers and how they affect recommendations is visible throughout the app. Read on repeat sessions at day seven and day thirty." },
 ];
 
 /* ---------- Small pieces ---------- */
@@ -434,11 +434,11 @@ function ProblemChange({ problem, changed }: { problem: ReactNode; changed: Reac
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
       <div>
-        <Tag>The problem</Tag>
+        <Tag>The Problem</Tag>
         <Prose className="mt-2">{problem}</Prose>
       </div>
       <div>
-        <Tag after>What I changed and why</Tag>
+        <Tag after>What I Changed and Why</Tag>
         <Prose className="mt-2 text-zinc-800 dark:text-zinc-200">{changed}</Prose>
       </div>
     </div>

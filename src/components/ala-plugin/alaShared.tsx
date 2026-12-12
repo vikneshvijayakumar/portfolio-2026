@@ -177,7 +177,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
             </AppLink>
             <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-white">
               <ArrowLeft className="h-3 w-3" />
-              Back to portfolio
+              Back to Portfolio
             </button>
           </div>
         </nav>

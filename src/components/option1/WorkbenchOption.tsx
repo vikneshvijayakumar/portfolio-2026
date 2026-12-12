@@ -156,7 +156,7 @@ function WorkCard({
               onClick={onOpen}
               className={cn("inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 dark:bg-white dark:text-zinc-950", tone.cta)}
             >
-              Read case study
+              Read Case Study
               <ArrowRight className="h-4 w-4 transition-transform group-hover/card:translate-x-1" />
             </button>
             <button
@@ -164,7 +164,7 @@ function WorkCard({
               onClick={onQuick}
               className="inline-flex h-12 items-center rounded-lg px-4 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
             >
-              Quick overview
+              Quick Overview
             </button>
           </div>
         </div>
@@ -276,7 +276,7 @@ export function WorkbenchOption({
                 <span className="absolute inline-flex h-full w-full animate-ping-once rounded-full bg-emerald-400" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Open for new roles
+              Open for New Roles
             </span>
             <button
               type="button"
@@ -365,7 +365,7 @@ export function WorkbenchOption({
                     className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-zinc-800 dark:hover:bg-zinc-200"
                   >
                     <FileText className="h-4 w-4" />
-                    Download resume
+                    Download Resume
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                   <button
@@ -404,7 +404,7 @@ export function WorkbenchOption({
                 return (
                   <div key={m.label} className="flex flex-col">
                     <dt className="order-2 mt-2 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200">{m.label}</dt>
-                    <dd className="order-1 bg-linear-to-b from-zinc-950 to-indigo-600 bg-clip-text pb-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-transparent dark:from-white dark:to-indigo-300 lg:text-[40px]">
+                    <dd className="order-1 bg-linear-to-b from-indigo-800 to-indigo-500 bg-clip-text pb-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-transparent dark:from-white dark:to-indigo-300 lg:text-[40px]">
                       {parts ? <CountUp immediate to={parts.n} prefix={parts.prefix} suffix={parts.suffix} /> : m.value}
                     </dd>
                     <dd className="order-3 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">{m.detail}</dd>
@@ -594,7 +594,7 @@ export function WorkbenchOption({
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-zinc-950/75 px-4 py-2 text-[11px] leading-[1.6] tabular-nums text-zinc-200 opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                     <span>Fig. {String(idx + 1).padStart(2, "0")} / {String(GALLERY_ITEMS.length).padStart(2, "0")}</span>
                     <span className="inline-flex items-center gap-1.5">
-                      View full size
+                      View Full Size
                       <Maximize2 className="h-3 w-3" />
                     </span>
                   </span>
@@ -674,7 +674,7 @@ export function WorkbenchOption({
                 rel="noopener noreferrer"
                 className="inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-zinc-800 dark:hover:bg-zinc-200"
               >
-                Download resume
+                Download Resume
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -721,7 +721,7 @@ export function WorkbenchOption({
                   XD to Figma
                 </a>
               </nav>
-              <span>Available · Remote worldwide</span>
+              <span>Available · Remote Worldwide</span>
             </div>
           </div>
         </footer>

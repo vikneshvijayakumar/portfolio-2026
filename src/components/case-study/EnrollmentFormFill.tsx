@@ -100,12 +100,12 @@ type Spot = "ssn" | "race" | "devices";
 
 const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
   ssn: {
-    label: "What the SSN field prints",
-    title: "Email's code went into SSN",
+    label: "What the SSN Field Prints",
+    title: "Email's Code Went into SSN",
     body: (
       <>
         <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/10">
-          <p className="text-zinc-500 dark:text-zinc-400">Printed on the signed contract</p>
+          <p className="text-zinc-500 dark:text-zinc-400">Printed on the Signed Contract</p>
           <div className="mt-2 grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-2 border-b border-zinc-300 pb-1 dark:border-zinc-700">
             <span className="font-semibold text-zinc-950 dark:text-zinc-50">SSN</span>
             <span className="truncate font-mono text-rose-600 dark:text-rose-400">maria.lopez@gmail.com</span>
@@ -116,13 +116,13 @@ const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
     ),
   },
   race: {
-    label: "Mappings behind one question",
-    title: "One question, 6 mappings",
+    label: "Mappings Behind One Question",
+    title: "One Question, 6 Mappings",
     body: <p>Every option gets its own response code, pasted into its own box by hand. Race alone means six pastes, six chances to get one wrong.</p>,
   },
   devices: {
-    label: "Why mistakes slip through",
-    title: "Six boxes, all reading Q_10",
+    label: "Why Mistakes Slip Through",
+    title: "Six Boxes, All Reading Q_10",
     body: <p>The PDF tool cuts every code down to its first few characters. You can click a box to see its full code, but a wrong one doesn't stand out at a glance, so mistakes usually show up only after the template is uploaded and tested.</p>,
   },
 };
@@ -372,7 +372,7 @@ export function EnrollmentFormFill() {
             <RotateCcw className="h-3 w-3" /> Replay
           </button>
         ) : (
-          <span className="hidden sm:inline">Pasted by hand, field by field</span>
+          <span className="hidden sm:inline">Pasted by Hand, Field by Field</span>
         )}
         <span className="ml-auto whitespace-nowrap">
           <span className="text-zinc-950 dark:text-zinc-50">{filled}</span> of {TOTAL} on this form

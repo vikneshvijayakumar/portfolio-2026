@@ -113,7 +113,7 @@ export function MoreAboutSection() {
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-950 transition-colors hover:text-indigo-600 dark:text-zinc-50 dark:hover:text-indigo-400"
               >
-                View full resume
+                View Full Resume
                 <ArrowUpRight className="h-4 w-4" />
               </a>
 
@@ -125,7 +125,7 @@ export function MoreAboutSection() {
                     alt: "Google UX Design Certificate",
                     label: "Google UX",
                     aria: "Verify Google UX Design Certificate",
-                    caption: "Verify certificate",
+                    caption: "Verify Certificate",
                   },
                   {
                     href: PROFILE.upworkUrl,
@@ -133,7 +133,7 @@ export function MoreAboutSection() {
                     alt: "Upwork 100% Job Success Score",
                     label: "4.9★ on Upwork",
                     aria: "View Upwork 100% Job Success Profile",
-                    caption: "View profile",
+                    caption: "View Profile",
                   },
                 ].map((b) => (
                   <a

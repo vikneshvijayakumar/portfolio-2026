@@ -29,7 +29,7 @@ export function NotFoundPage({ onBackHome, onOpenCaseStudy }: NotFoundPageProps)
           className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-semibold text-white dark:bg-white dark:text-zinc-950"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to home
+          Back to Home
         </a>
       </div>
 

@@ -780,7 +780,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-pink-600 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-pink-300 lg:text-[64px]">{s.value}</dd>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-pink-800 to-pink-500 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-pink-300 lg:text-[64px]">{s.value}</dd>
                   <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
                 </div>
               ))}

@@ -1738,7 +1738,7 @@ function LinkedFormDemo() {
       <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800">
         <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
           What the Patient Sees
-          <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the answers</span>
+          <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the Answers</span>
         </figcaption>
         {/* The phone from "Fill It In Anywhere", one question per screen */}
         <div className="flex h-[580px] items-center justify-center bg-zinc-100 p-6 dark:bg-zinc-900">
@@ -2079,7 +2079,7 @@ export function ClinicalDocumentationCaseStudy({
                 Intake forms are complicated, with many fields full of medical terms that patients can neither read nor understand. So they need a nurse to fill in the form for them, or they end up entering incorrect data.
               </p>
               <div className="rounded-card bg-indigo-50 p-6 ring-1 ring-indigo-200 lg:col-span-5 dark:bg-indigo-400/10 dark:ring-indigo-400/20">
-                <h3 className="text-sm font-semibold leading-[1.6] text-indigo-800 dark:text-indigo-300">My role</h3>
+                <h3 className="text-sm font-semibold leading-[1.6] text-indigo-800 dark:text-indigo-300">My Role</h3>
                 <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   I was responsible for this module. The CEO gave me the requirements, and we debated what was really needed. I made the design decisions and kept improving it as the problems were found.
                 </p>

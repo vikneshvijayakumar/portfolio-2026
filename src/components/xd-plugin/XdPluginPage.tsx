@@ -291,7 +291,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
       <p className="relative mt-4 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
         A real import of the{" "}
         <a href={UI_KIT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-zinc-50">
-          MusicBox UI kit
+          MusicBox UI Kit
         </a>
         , recorded in Figma.
       </p>
@@ -339,7 +339,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-        Coming soon to Figma
+        Coming Soon to Figma
       </span>
     ) : (
     <a
@@ -352,7 +352,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
       )}
     >
       <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
-      Install free
+      Install Free
       <ArrowUpRight className={cn("transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5", size === "lg" ? "h-4 w-4" : "h-3.5 w-3.5")} />
     </a>
   );
@@ -689,7 +689,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               ].map((s) => (
                 <div key={s.l} className="flex flex-col">
                   <dt className="order-2 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.l}</dt>
-                  <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-sky-700 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-sky-300 lg:text-[48px]">
+                  <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums bg-linear-to-b from-sky-800 to-sky-500 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-sky-300 lg:text-[48px]">
                     {s.v}
                   </dd>
                 </div>
@@ -929,7 +929,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               </a>
               <button type="button" onClick={onBackHome} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-white">
                 <ArrowLeft className="h-3 w-3" />
-                Back to portfolio
+                Back to Portfolio
               </button>
             </div>
           </div>

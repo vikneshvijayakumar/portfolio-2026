@@ -80,7 +80,7 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
                         </span>
                       ) : (
                         <span className="shrink-0 whitespace-nowrap rounded-full bg-zinc-200/70 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                          Coming soon
+                          Coming Soon
                         </span>
                       )}
                     </span>

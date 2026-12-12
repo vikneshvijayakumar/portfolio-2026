@@ -91,7 +91,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
   return (
     <footer className="mx-auto max-w-6xl px-4 pb-32 pt-10 sm:pt-16 sm:px-6">
       <div className="border-t border-zinc-200 pt-12 sm:pt-16 dark:border-zinc-800">
-        <p className={cn("text-sm font-semibold leading-[1.6]", a.label)}>Work with me</p>
+        <p className={cn("text-sm font-semibold leading-[1.6]", a.label)}>Work with Me</p>
         <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-[640px] text-balance text-2xl font-semibold leading-[1.3] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
             If your team needs this kind of work, I'd like to hear about it.
@@ -131,7 +131,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
             <div className="text-2xl font-semibold leading-[1.5] text-zinc-950 group-hover:text-white sm:text-[28px] dark:text-zinc-50">
               {next.title}
             </div>
-            <div className={cn("mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400", a.sub)}>Next case study</div>
+            <div className={cn("mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400", a.sub)}>Next Case Study</div>
           </div>
           <span
             className={cn(
@@ -148,7 +148,7 @@ export function CaseStudyFooter({ nextId, accent, onOpenCaseStudy, onBackHome }:
         className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to all work
+        Back to All Work
       </a>
     </footer>
   );

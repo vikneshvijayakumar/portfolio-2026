@@ -298,7 +298,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
         </div>
         {before && (
           <div className="mt-6 rounded-lg bg-rose-50 p-4 font-mono text-xs leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
-            Layout + response codes locked in one file
+            Layout + Response Codes Locked in One File
           </div>
         )}
       </div>
@@ -908,7 +908,7 @@ export function OutputBuilderCaseStudy({
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
                   <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-zinc-950 to-navy-600 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-navy-300 lg:text-[64px]">
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums bg-linear-to-b from-navy-800 to-navy-500 bg-clip-text pb-[0.1em] text-transparent dark:from-white dark:to-navy-300 lg:text-[64px]">
                     {s.value}
                   </dd>
                   <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>

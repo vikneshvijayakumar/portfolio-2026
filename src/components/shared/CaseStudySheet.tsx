@@ -57,7 +57,7 @@ export function CaseStudySheet({
             <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                  Quick overview
+                  Quick Overview
                 </span>
                 <span className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                   {study.category}
@@ -113,7 +113,7 @@ export function CaseStudySheet({
 
               <div className="mt-6 rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
                 <div className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Key outcomes
+                  Key Outcomes
                 </div>
                 <ul className="mt-3 space-y-2.5">
                   {study.highlights.map((item) => (
@@ -147,7 +147,7 @@ export function CaseStudySheet({
                 }}
                 className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
-                Read full case study
+                Read Full Case Study
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
