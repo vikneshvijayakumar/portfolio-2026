@@ -26,7 +26,7 @@ export const CHECKOUT_URL =
   "https://www.creem.io/payment/prod_2ggHbK4KZqNZ9mmpE4sLzq" + (OFFER ? `?discount_code=${DISCOUNT_CODE}` : "");
 /** The one host the plugin's manifest allows, used only for license checks. */
 export const LICENSE_HOST = "api.creem.io";
-/** On: the Buy Pro buttons and the offer banner open Creem checkout. Set to false to show "Pro Opens at Launch" again. */
+/** On: the page shows pricing, Free and Pro, the launch offer, and Buy Pro opens Creem checkout. Off: no pricing or plan mentions at all, only features. Turn on at launch. */
 export const ALA_LIVE = false;
 /** On: install buttons open the Figma Community listing. Off: they show "Coming Soon to Figma". Turn on once Figma approves the plugin. */
 export const ALA_LISTED = false;
@@ -38,12 +38,12 @@ export const SELLER_LOCATION = "Chennai, Tamil Nadu, India";
 
 export const BASE = "/unmess";
 export const LEGAL_LINKS = [
-  { href: `${BASE}#pricing`, label: "Pricing" },
+  ...(ALA_LIVE ? [{ href: `${BASE}#pricing`, label: "Pricing" }] : []),
   { href: `${BASE}/terms`, label: "Terms of Service" },
   { href: `${BASE}/privacy`, label: "Privacy Policy" },
-  { href: `${BASE}/refunds`, label: "Refunds and Cancellation" },
+  ...(ALA_LIVE ? [{ href: `${BASE}/refunds`, label: "Refunds and Cancellation" }] : []),
   { href: `${BASE}/support`, label: "Support and Contact" },
-] as const;
+];
 
 export interface AlaPageProps {
   theme: "light" | "dark";
@@ -151,7 +151,9 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
             {ALA_NAME}
           </div>
           <p className="mt-4 max-w-[420px]">
-            Made and sold by {SELLER}, an independent product designer from India. Payments are processed by Creem, the merchant of record.
+            {ALA_LIVE
+              ? `Made and sold by ${SELLER}, an independent product designer from India. Payments are processed by Creem, the merchant of record.`
+              : `Made by ${SELLER}, an independent product designer from India.`}
           </p>
           <p className="mt-2">
             Questions or problems:{" "}

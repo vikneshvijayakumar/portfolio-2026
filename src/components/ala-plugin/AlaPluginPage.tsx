@@ -71,9 +71,9 @@ const SECTIONS = [
   { id: "how", label: "How It Works" },
   { id: "features", label: "Features" },
   { id: "privacy", label: "Privacy" },
-  { id: "pricing", label: "Pricing" },
+  ...(ALA_LIVE ? [{ id: "pricing", label: "Pricing" } as const] : []),
   { id: "faq", label: "FAQ" },
-] as const;
+];
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
 const TRUST = [
@@ -565,9 +565,11 @@ function ProgressWindow() {
       foot={
         <>
           <div className={cn(runBtn, "border border-[#c8c8c8] bg-transparent text-[#1e1e1e] dark:border-white/25 dark:text-white")}>Cancel</div>
-          <div className={footNote}>
-            {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
-          </div>
+          {ALA_LIVE && (
+            <div className={footNote}>
+              {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
+            </div>
+          )}
         </>
       }
     >
@@ -704,7 +706,7 @@ function GridSettle() {
 
 /* ---------- FAQ (accordion, same pattern as the XD to Figma page) ---------- */
 
-const FAQ = [
+const FAQ_LIVE = [
   {
     q: "What counts as a frame?",
     a: `Each top-level frame, group, or component you convert counts as one. A page with 12 screens uses 12. Loose layers selected together get wrapped into one frame, so they count as one. The ${FREE_PER_DAY} free frames reset at midnight your local time.`,
@@ -731,9 +733,31 @@ const FAQ = [
   },
 ];
 
+/* Before launch: no plan, frame limit or license talk. */
+const FAQ_SOON = [
+  {
+    q: "Is my design uploaded anywhere?",
+    a: "No. All layout processing runs locally inside Figma on your computer.",
+  },
+  {
+    q: "Can I undo a conversion?",
+    a: 'Yes. One Undo reverts the layout changes. When you convert an entire page, Unmess saves a version named "Before Unmess" in the file history first.',
+  },
+  {
+    q: "Will it touch frames that already use Auto Layout?",
+    a: "No. Frames with existing Auto Layout stay untouched, and scrolling frames keep their fixed viewport.",
+  },
+  {
+    q: "When can I install it?",
+    a: "Unmess is waiting on Figma\u2019s review. It will be in the Figma Community as soon as Figma approves it.",
+  },
+];
+
+const FAQ = ALA_LIVE ? FAQ_LIVE : FAQ_SOON;
+
 /* Launch offer banner under the hero copy: the festive art in each theme, with the offer set as real text on its calm left side. Opens checkout once the plugin is live, otherwise jumps to pricing. */
 function OfferBanner() {
-  if (!OFFER) return null;
+  if (!OFFER || !ALA_LIVE) return null;
   const live = ALA_LIVE;
   const bg = (theme: "light" | "dark") => ({
     src: `/assets/unmess/offer-${theme}.webp`,
@@ -865,7 +889,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               className="mx-auto max-w-[820px] text-center"
             >
               <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
-              <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
+              <h1 className="mt-7 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[46px] lg:text-[52px]">
                 <span className="text-lime-700 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-lg lg:leading-[1.6]">
@@ -873,12 +897,14 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 {installBtn("lg")}
-                <a
-                  href="#pricing"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
-                >
-                  See Pricing
-                </a>
+                {ALA_LIVE && (
+                  <a
+                    href="#pricing"
+                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
+                  >
+                    See Pricing
+                  </a>
+                )}
               </div>
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {TRUST.map((t) => (
@@ -970,9 +996,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       foot={
                         <>
                           <div className={cn(runBtn, "bg-[#5a9600] text-white dark:bg-[#c8ff2e] dark:text-[#121705]")}>Convert 3 Frames</div>
-                          <div className={footNote}>
-                            {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
-                          </div>
+                          {ALA_LIVE && (
+                            <div className={footNote}>
+                              {FREE_PER_DAY} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
+                            </div>
+                          )}
                         </>
                       }
                     >
@@ -995,9 +1023,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       foot={
                         <>
                           <div className={cn(runBtn, "bg-[#3f6a00] text-white dark:bg-[#9be000] dark:text-[#121705]")}>✓ Done</div>
-                          <div className={footNote}>
-                            {FREE_PER_DAY - 1} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
-                          </div>
+                          {ALA_LIVE && (
+                            <div className={footNote}>
+                              {FREE_PER_DAY - 1} of {FREE_PER_DAY} Free Frames Left Today · <span className="font-semibold">Upgrade to Pro</span>
+                            </div>
+                          )}
                         </>
                       }
                     >
@@ -1134,13 +1164,15 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             <div>
               <ChapterHead id="privacy" title="Your Designs Stay Inside Figma" />
               <p className="mt-5 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Creem, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA.
+                {ALA_LIVE
+                  ? "Every layout pass runs locally inside Figma on your machine. The only domain the plugin can reach is Creem, and only to verify a Pro license key. Figma enforces that allowlist, so it works for client files under NDA."
+                  : "Every layout pass runs locally inside Figma on your machine. Your files and layers never leave Figma, so it works for client files under NDA."}
               </p>
               <ul className="mt-7 space-y-3">
                 {[
                   "No Uploads of Your Files or Layers",
                   "No Account and No Analytics",
-                  "Stores Only Today's Free Count and Your License Key",
+                  ...(ALA_LIVE ? ["Stores Only Today's Free Count and Your License Key"] : []),
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-[15px] leading-[1.6] text-zinc-700 dark:text-zinc-300">
                     <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-lime-800 dark:text-lime-300" />
@@ -1163,7 +1195,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
                     <Lock className="h-3 w-3" />
-                    License Check Only
+                    {ALA_LIVE ? "License Check Only" : "Network Locked by Figma"}
                   </span>
                 </div>
                 <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-800 sm:text-sm sm:leading-[1.6] dark:text-zinc-300">
@@ -1182,7 +1214,8 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
           </div>
         </section>
 
-        {/* ---------- Pricing ---------- */}
+        {/* ---------- Pricing (hidden until launch) ---------- */}
+        {ALA_LIVE && (
         <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="pricing" title="Free Every Day. Unlimited for One Payment" />
@@ -1325,6 +1358,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             </p>
           </div>
         </section>
+        )}
 
         {/* ---------- FAQ ---------- */}
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
@@ -1375,7 +1409,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             <p className="mx-auto mt-5 max-w-[540px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               {ALA_LISTED
                 ? `Install Unmess from the Figma Community and convert your first ${FREE_PER_DAY} frames today, free.`
-                : `Waiting on Figma's review. It will be in the Figma Community soon, with ${FREE_PER_DAY} free frames every day.`}
+                : "Waiting on Figma\u2019s review. It will be in the Figma Community soon."}
             </p>
             {ALA_LISTED && <div className="mt-8 flex justify-center">{installBtn("lg")}</div>}
 
