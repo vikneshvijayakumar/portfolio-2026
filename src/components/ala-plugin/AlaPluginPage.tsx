@@ -33,6 +33,7 @@ import { cn } from "../../lib/utils";
 import { MOTION, SWAP } from "../../lib/motion";
 import {
   ALA_COMMUNITY_URL,
+  ALA_LISTED,
   ALA_LIVE,
   ALA_NAME,
   AlaFooter,
@@ -757,7 +758,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   const installBtn = (size: "md" | "lg" = "md") =>
-    ALA_LIVE && ALA_COMMUNITY_URL ? (
+    ALA_LISTED && ALA_COMMUNITY_URL ? (
       <a
         href={ALA_COMMUNITY_URL}
         target="_blank"
@@ -783,7 +784,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       </span>
     );
 
-  const pricingFreeBtn = ALA_LIVE && ALA_COMMUNITY_URL ? (
+  const pricingFreeBtn = ALA_LISTED && ALA_COMMUNITY_URL ? (
     <a
       href={ALA_COMMUNITY_URL}
       target="_blank"
@@ -1253,7 +1254,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   <div className="mt-auto pt-8">
                     {pricingFreeBtn}
                     <p className="mt-3 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
-                      Installs from the Figma Community.
+                      {ALA_LISTED ? "Installs from the Figma Community." : "Coming to the Figma Community soon."}
                     </p>
                   </div>
                 </div>
@@ -1350,7 +1351,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               Stop Rebuilding Frames by Hand.
             </h2>
             <p className="mx-auto mt-5 max-w-[540px] text-base leading-[1.6] text-zinc-400">
-              {ALA_LIVE
+              {ALA_LISTED
                 ? `Install Unmess from the Figma Community and convert your first ${FREE_PER_DAY} frames today, free.`
                 : `Waiting on Figma's review. It will be in the Figma Community soon, with ${FREE_PER_DAY} free frames every day.`}
             </p>
