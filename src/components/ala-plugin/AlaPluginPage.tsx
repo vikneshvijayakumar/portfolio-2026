@@ -733,12 +733,12 @@ function OfferBanner() {
         <Gift className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 text-center sm:text-left">
-        <span className="block text-[15px] font-semibold leading-[1.4] text-white">
+        <span className="block text-[15px] font-semibold leading-[1.4] text-zinc-950 dark:text-white">
           Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500">{FULL_PRICE}</s>
         </span>
-        <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-400">
+        <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-600 dark:text-zinc-400">
           Christmas and New Year price until {OFFER_ENDS}. Code{" "}
-          <span className="font-mono text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
+          <span className="font-mono text-lime-700 dark:text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
         </span>
       </span>
       <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
@@ -776,7 +776,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       <span
         className={cn(
           "inline-flex cursor-default items-center gap-2 whitespace-nowrap rounded-lg bg-white/10 font-semibold text-white ring-1 ring-white/15",
-          size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
+          size === "lg" ? "h-12 px-6 text-base leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20" : "h-8 px-3 text-xs leading-[1.6] bg-zinc-950/5 text-zinc-800 ring-zinc-950/15 dark:bg-white/10 dark:text-white dark:ring-white/20",
         )}
       >
         <FigmaLogo className={size === "lg" ? "h-5 w-auto" : "h-4 w-auto"} />
@@ -823,7 +823,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
 
       <main>
         {/* ---------- Hero ---------- */}
-        <section className="dark relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-36">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-36">
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
@@ -835,26 +835,26 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               transition={{ duration: MOTION.slow, ease: MOTION.ease }}
               className="mx-auto max-w-[820px] text-center"
             >
-              <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-white/10" />
+              <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
-                <span className="text-lime-300">Smart Auto Layout</span> for Messy Figma Files
+                <span className="text-lime-700 dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
-              <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-400 lg:text-lg lg:leading-[1.6]">
+              <p className="mx-auto mt-5 max-w-[600px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-lg lg:leading-[1.6]">
                 Select loose layers or flat frames and turn them into clean, responsive Auto Layout. Unmess detects rows, grids, and repeated patterns while keeping every element where you placed it.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 {installBtn("lg")}
                 <a
                   href="#pricing"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950/[0.03] dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                 >
                   See pricing
                 </a>
               </div>
-              <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-400">
+              <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {TRUST.map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-lime-300" />
+                    <Check className="h-3.5 w-3.5 text-lime-700 dark:text-lime-300" />
                     {t}
                   </li>
                 ))}
@@ -1335,17 +1335,17 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         </section>
 
         {/* ---------- Final CTA ---------- */}
-        <section className="dark relative overflow-hidden bg-zinc-950 text-white">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white">
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:pt-28">
-            <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-white/10" />
+            <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
             <h2 className="mx-auto mt-7 max-w-[700px] text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[52px]">
               Stop Rebuilding Frames by Hand.
             </h2>
-            <p className="mx-auto mt-5 max-w-[540px] text-base leading-[1.6] text-zinc-400">
+            <p className="mx-auto mt-5 max-w-[540px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               {ALA_LISTED
                 ? `Install Unmess from the Figma Community and convert your first ${FREE_PER_DAY} frames today, free.`
                 : `Waiting on Figma's review. It will be in the Figma Community soon, with ${FREE_PER_DAY} free frames every day.`}
@@ -1354,12 +1354,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
 
             <div className={cn("mx-auto mt-12 max-w-[700px] rounded-card p-6 text-left sm:mt-16 sm:p-8", GLASS)}>
               <h3 className="text-lg font-semibold leading-[1.4]">Got a Whole Library to Clean Up?</h3>
-              <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-400">
+              <p className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 I help teams tidy up large Figma files and design systems, and I build custom Figma plugins. Tell me what you are working with.
               </p>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold leading-[1.6] text-lime-300 hover:text-lime-200"
+                className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold leading-[1.6] text-lime-700 dark:text-lime-300 hover:text-lime-800 dark:hover:text-lime-200"
               >
                 <ArrowRight className="h-4 w-4" />
                 {SUPPORT_EMAIL}

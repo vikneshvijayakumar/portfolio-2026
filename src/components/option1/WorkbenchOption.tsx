@@ -269,14 +269,14 @@ export function WorkbenchOption({
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
           <a
             href="#top"
-            className={cn("flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold leading-[1.6] text-white", GLASS)}
+            className={cn("flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white", GLASS)}
           >
-            <BrandMark className="h-4 text-white" />
+            <BrandMark className="h-4 text-zinc-950 dark:text-white" />
             <span className="hidden sm:inline">{PROFILE.name}</span>
           </a>
 
           <div className={cn("flex items-center gap-1 rounded-xl p-1", GLASS)}>
-            <span className="hidden items-center gap-2 px-3 text-xs font-medium leading-[1.6] text-zinc-300 xl:inline-flex">
+            <span className="hidden items-center gap-2 px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 xl:inline-flex">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping-once rounded-full bg-emerald-400" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -287,7 +287,7 @@ export function WorkbenchOption({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -295,7 +295,7 @@ export function WorkbenchOption({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -305,10 +305,10 @@ export function WorkbenchOption({
       </header>
 
       <main id="top">
-        {/* ---------- Hero: dark stage in both themes ---------- */}
-        <section className="dark relative overflow-hidden bg-zinc-950 text-white">
+        {/* ---------- Hero: follows the theme ---------- */}
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white">
           <Suspense fallback={null}>
-            {showGrid && <HeroDotGrid theme="dark" />}
+            {showGrid && <HeroDotGrid theme={theme} />}
           </Suspense>
           <div
             aria-hidden="true"
@@ -316,7 +316,7 @@ export function WorkbenchOption({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-zinc-950"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-zinc-50 dark:to-zinc-950"
           />
 
           <div className="relative z-10 mx-auto max-w-6xl px-4 pb-10 sm:pb-16 pt-24 sm:px-6 sm:pt-40 lg:pb-24">
@@ -326,7 +326,7 @@ export function WorkbenchOption({
                   initial={{ opacity: 0, y: MOTION.travel }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: MOTION.slow, ease: MOTION.ease }}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-300 ring-1 ring-white/10 backdrop-blur-sm"
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950/[0.03] dark:bg-white/5 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm"
                 >
                   <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   {PROFILE.role} · Available immediately
@@ -340,7 +340,7 @@ export function WorkbenchOption({
                 >
                   Making Complex B2B Workflows Feel{" "}
                   <WorkPeek studies={WORK_STUDIES}>
-                    <span className="font-serif font-medium italic text-indigo-300">
+                    <span className="font-serif font-medium italic text-indigo-600 dark:text-indigo-300">
                       Refreshingly Simple
                     </span>
                   </WorkPeek>
@@ -350,7 +350,7 @@ export function WorkbenchOption({
                   initial={{ opacity: 0, y: MOTION.travel }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.14 }}
-                  className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]"
+                  className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]"
                 >
                   {PROFILE.heroCopy}
                 </motion.p>
@@ -365,7 +365,7 @@ export function WorkbenchOption({
                     href={PROFILE.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-white px-6 text-base font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
                   >
                     <FileText className="h-4 w-4" />
                     Download resume
@@ -374,12 +374,12 @@ export function WorkbenchOption({
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-200 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/10"
+                    className="inline-flex h-12 items-center gap-2 rounded-lg bg-zinc-950/[0.03] dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-sm transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-4 w-4 text-emerald-400" />
-                        <span className="text-emerald-300">Copied {PROFILE.email}</span>
+                        <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        <span className="text-emerald-700 dark:text-emerald-300">Copied {PROFILE.email}</span>
                       </>
                     ) : (
                       <>
@@ -400,14 +400,14 @@ export function WorkbenchOption({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.34 }}
-              className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/10 pt-8 sm:mt-24 lg:grid-cols-4"
+              className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-zinc-950/10 dark:border-white/10 pt-8 sm:mt-24 lg:grid-cols-4"
             >
               {HERO_METRICS.map((m) => {
                 const parts = splitMetric(m.value);
                 return (
                   <div key={m.label} className="flex flex-col">
-                    <dt className="order-2 mt-2 text-base font-medium leading-[1.6] text-zinc-200">{m.label}</dt>
-                    <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-white lg:text-[40px]">
+                    <dt className="order-2 mt-2 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200">{m.label}</dt>
+                    <dd className="order-1 font-mono text-[32px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[40px]">
                       {parts ? <CountUp immediate to={parts.n} prefix={parts.prefix} suffix={parts.suffix} /> : m.value}
                     </dd>
                     <dd className="order-3 text-xs leading-[1.6] text-zinc-500">{m.detail}</dd>
@@ -626,7 +626,7 @@ export function WorkbenchOption({
         </section>
 
         {/* ---------- 06 Contact: dark band ---------- */}
-        <footer id="contact" className="dark relative scroll-mt-16 overflow-hidden bg-zinc-950 text-white">
+        <footer id="contact" className="relative scroll-mt-16 overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white">
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
@@ -640,13 +640,13 @@ export function WorkbenchOption({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group mt-8 sm:mt-12 inline-flex items-center gap-4 text-left text-xl font-semibold leading-[1.5] text-white sm:text-[28px] lg:text-[32px]"
+              className="group mt-8 sm:mt-12 inline-flex items-center gap-4 text-left text-xl font-semibold leading-[1.5] text-zinc-950 dark:text-white sm:text-[28px] lg:text-[32px]"
             >
-              <span className="break-all underline decoration-white/20 decoration-2 underline-offset-8 transition-colors group-hover:text-indigo-300 group-hover:decoration-indigo-400 sm:break-normal">
+              <span className="break-all underline decoration-zinc-950/20 dark:decoration-white/20 decoration-2 underline-offset-8 transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-300 group-hover:decoration-indigo-400 sm:break-normal">
                 {PROFILE.email}
               </span>
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 transition-colors group-hover:bg-indigo-500">
-                {copiedEmail ? <Check className="h-5 w-5 text-emerald-300" /> : <Copy className="h-5 w-5" />}
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-950/5 dark:bg-white/10 transition-colors group-hover:bg-indigo-500 group-hover:text-white">
+                {copiedEmail ? <Check className="h-5 w-5 text-emerald-700 dark:text-emerald-300" /> : <Copy className="h-5 w-5" />}
               </span>
             </button>
             <AnimatePresence>
@@ -655,7 +655,7 @@ export function WorkbenchOption({
                   initial={{ opacity: 0, y: MOTION.travel }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="ml-4 inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-300"
+                  className="ml-4 inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-700 dark:text-emerald-300"
                 >
                   Copied
                 </motion.span>
@@ -666,24 +666,24 @@ export function WorkbenchOption({
               <AskAIWidget unboxed />
             </div>
 
-            <div className="mt-8 sm:mt-12 flex flex-col justify-between gap-8 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+            <div className="mt-8 sm:mt-12 flex flex-col justify-between gap-8 border-t border-zinc-950/10 dark:border-white/10 pt-8 sm:flex-row sm:items-center">
               <a
                 href={PROFILE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-white px-6 text-base font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+                className="inline-flex h-12 w-fit items-center gap-2 rounded-lg bg-zinc-950 px-6 text-base font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
               >
                 Download resume
                 <ArrowUpRight className="h-4 w-4" />
               </a>
-              <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium leading-[1.6] text-zinc-400">
+              <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {[
                   { label: "LinkedIn", href: PROFILE.linkedinUrl },
                   { label: "Dribbble", href: PROFILE.dribbbleUrl },
                   { label: "Upwork", href: PROFILE.upworkUrl },
                   { label: "WhatsApp", href: PROFILE.whatsappUrl },
                 ].map((l) => (
-                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-white">
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950 dark:hover:text-white">
                     {l.label}
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
                   </a>
@@ -693,7 +693,7 @@ export function WorkbenchOption({
 
             <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between gap-4 text-xs leading-[1.6] text-zinc-500">
               <span>© 2026 {PROFILE.name}</span>
-              <nav aria-label="Figma Plugins" className="flex flex-wrap items-center gap-4 text-zinc-400">
+              <nav aria-label="Figma Plugins" className="flex flex-wrap items-center gap-4 text-zinc-600 dark:text-zinc-400">
                 <span className="text-zinc-500">Plugins</span>
                 <a
                   href="/unmess"
@@ -702,7 +702,7 @@ export function WorkbenchOption({
                     e.preventDefault();
                     onOpenPluginPage("autolayout-anything");
                   }}
-                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-zinc-950 dark:hover:text-white"
                 >
                   <img src="/assets/unmess/icon.png" alt="" className="h-3.5 w-3.5 rounded-[22%]" />
                   Unmess
@@ -714,7 +714,7 @@ export function WorkbenchOption({
                     e.preventDefault();
                     onOpenPluginPage("xd-to-figma");
                   }}
-                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-zinc-950 dark:hover:text-white"
                 >
                   <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
                   XD to Figma

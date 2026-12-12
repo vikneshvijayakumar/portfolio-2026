@@ -1942,13 +1942,13 @@ export function ClinicalDocumentationCaseStudy({
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Portfolio
             </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-white" />
+            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
+              <BrandMark className="h-4 text-zinc-950 dark:text-white" />
               AmbientOne · 2018 - 2021
             </span>
           </div>
@@ -1957,7 +1957,7 @@ export function ClinicalDocumentationCaseStudy({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -1965,7 +1965,7 @@ export function ClinicalDocumentationCaseStudy({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1976,7 +1976,7 @@ export function ClinicalDocumentationCaseStudy({
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
@@ -1989,12 +1989,12 @@ export function ClinicalDocumentationCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.1] sm:text-[56px] lg:text-[64px]">
                 Patient{" "}
-                <span className="text-emerald-300">
+                <span className="text-emerald-700 dark:text-emerald-300">
                   Intake
                 </span>
-                <span className="block text-zinc-400">and the Builder Behind It</span>
+                <span className="block text-zinc-600 dark:text-zinc-400">and the Builder Behind It</span>
               </h1>
-              <p className="mt-6 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-6 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 {/* NEW COPY */}
                 In 2018, before AI was everywhere, we created an AI native clinical documentation platform at Auxo Labs. I was the founding designer of the platform and designed every module in the process. This case study covers the intake module, where patients fill their intake form before they visit the clinic, and the form builder used to create it.
               </p>
@@ -2004,12 +2004,12 @@ export function ClinicalDocumentationCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-12 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-3"
+              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-12 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8 sm:grid-cols-3"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">{m.label}</dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">{m.value}</dd>
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.label}</dt>
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">{m.value}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -2019,7 +2019,7 @@ export function ClinicalDocumentationCaseStudy({
                 type="button"
                 style={{ rotateX: shotRotate, scale: shotScale }}
                 onClick={() => setMedia({ type: "video", src: "/assets/clinical-documentation/intake.mp4", title: "Patient Intake", caption: "One question or one group at a time, in the patient's language." })}
-                className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-white/10"
+                className="block w-full origin-top overflow-hidden rounded-t-card ring-1 ring-zinc-950/10 dark:ring-white/10"
               >
                 <video src="/assets/clinical-documentation/intake.mp4" poster="/assets/clinical-documentation/intake-poster.webp" width={1920} height={1080} autoPlay muted loop playsInline preload="metadata" aria-label="The patient intake form in use" className="block h-auto w-full" />
               </motion.button>
@@ -2245,16 +2245,16 @@ export function ClinicalDocumentationCaseStudy({
         </div>
 
         {/* ---------- Outcome: dark band ---------- */}
-        <section id="cs-outcome" aria-labelledby="cs-outcome-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="cs-outcome" aria-labelledby="cs-outcome-title" className="scroll-mt-16 bg-zinc-50 dark:bg-zinc-950 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             {/* NEW COPY */}
             <ChapterHead id="cs-outcome" title="Reflection and Takeaways" inverse />
             <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-16">
-              <p className="text-pretty text-lg leading-[1.5] text-zinc-100">
+              <p className="text-pretty text-lg leading-[1.5] text-zinc-900 dark:text-zinc-100">
                 {/* NEW COPY */}
                 The design of the clinical platform was one of the major factors in winning our clients' projects.
               </p>
-              <p className="text-pretty text-base leading-[1.6] text-zinc-400">
+              <p className="text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 {/* NEW COPY */}
                 Our investors were happy enough with it to bring in their own vision, which they wanted us to develop. Creating this design gave me a unique opportunity to see how AI works in a clinical product.
               </p>
@@ -2262,22 +2262,22 @@ export function ClinicalDocumentationCaseStudy({
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
               {TAKEAWAYS.map((t) => (
-                <motion.div key={t.title} {...reveal} className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 ring-1 ring-emerald-400/20">
+                <motion.div key={t.title} {...reveal} className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-400/20">
                     <t.icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-white">{t.title}</h3>
-                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-300">{t.body}</p>
+                  <h3 className="mt-4 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-white">{t.title}</h3>
+                  <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">{t.body}</p>
                 </motion.div>
               ))}
             </div>
 
             <figure className="mx-auto mt-14 sm:mt-24 max-w-[880px] text-center lg:mt-32">
-              <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-white sm:text-[40px]">
+              <blockquote className="text-balance font-serif text-[28px] italic leading-[1.3] text-zinc-950 dark:text-white sm:text-[40px]">
                 "AI can be on every screen, but the human should be the{" "}
-                <span className="text-emerald-300">decision maker</span>."
+                <span className="text-emerald-700 dark:text-emerald-300">decision maker</span>."
               </blockquote>
-              <figcaption className="mx-auto mt-6 max-w-[600px] text-pretty text-base leading-[1.6] text-zinc-400">
+              <figcaption className="mx-auto mt-6 max-w-[600px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 This is one belief that formed the base of all my designs.
               </figcaption>
             </figure>

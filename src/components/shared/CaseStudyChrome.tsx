@@ -43,13 +43,13 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
         <div className={cn("flex items-center gap-2 rounded-xl p-1 pr-4", GLASS)}>
           <a
             {...linkProps("/", onBackHome)}
-            className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Portfolio
           </a>
-          <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-            <BrandMark className="h-4 text-white" />
+          <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
+            <BrandMark className="h-4 text-zinc-950 dark:text-white" />
             {label}
           </span>
         </div>
@@ -58,7 +58,7 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
           >
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
@@ -66,7 +66,7 @@ export function CaseStudyHeader({ label, theme, onToggleTheme, onBackHome }: Hea
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+            className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
           >
             Resume
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -482,7 +482,7 @@ export function AIStylistCaseStudy({
 
       <main>
         {/* ---------- Hero: dark stage, three phones fanning out ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
           <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div
@@ -492,9 +492,9 @@ export function AIStylistCaseStudy({
             >
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.25] sm:text-[56px] lg:text-[64px]">
                 Getting an AI Stylist App Out of{" "}
-                <span className="text-violet-300">Its Own Way</span>
+                <span className="text-violet-600 dark:text-violet-300">Its Own Way</span>
               </h1>
-              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 Recently, I worked on an AI-powered fashion styling app which decreases decision fatigue and builds a personalized wardrobe based on the user's physical attributes. Recommendation engine was their core value proposition. However, users needed to go through several actions before getting to know what they would get from this app.
               </p>
             </motion.div>
@@ -503,12 +503,12 @@ export function AIStylistCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">{m.label}</dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">{m.value}</dd>
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.label}</dt>
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">{m.value}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -524,7 +524,7 @@ export function AIStylistCaseStudy({
                     animate={{ x: p.x, rotate: p.rotate, y: i === 1 ? 0 : 28, opacity: 1 }}
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
-                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-black/50 ring-1 ring-white/15"
+                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-black/50 ring-1 ring-zinc-950/10 dark:ring-white/15"
                   >
                     <img src={p.src} srcSet={srcSetFor(p.src)} sizes={SIZES} alt={p.alt} className="block w-full" />
                   </motion.button>
@@ -915,36 +915,36 @@ export function AIStylistCaseStudy({
         </div>
 
         {/* ---------- Next steps + reflection: dark band ---------- */}
-        <section id="as-next" aria-labelledby="as-next-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="as-next" aria-labelledby="as-next-title" className="scroll-mt-16 bg-zinc-50 dark:bg-zinc-950 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="as-next" title="What I Recommended They Do Next" inverse />
-            <p className="mt-4 max-w-[680px] text-base leading-[1.6] text-zinc-400">
+            <p className="mt-4 max-w-[680px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               Analytics belongs to the client, so I set what metrics to measure and handed them along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do user testing of the new on-boarding process with users who don't know each other.
             </p>
 
-            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 ring-1 ring-white/10 sm:grid-cols-2">
+            <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-card bg-zinc-950/5 dark:bg-white/10 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:grid-cols-2">
               {OUTCOMES.map((o) => (
                 <div key={o.title} className="group relative bg-zinc-950 p-6 sm:p-8">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-violet-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <h3 className="relative text-base font-semibold leading-[1.6] text-violet-300">{o.title}</h3>
-                  <p className="relative mt-1 text-base leading-[1.6] text-zinc-400">{o.body}</p>
+                  <h3 className="relative text-base font-semibold leading-[1.6] text-violet-600 dark:text-violet-300">{o.title}</h3>
+                  <p className="relative mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{o.body}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-semibold leading-[1.6] text-violet-300">Reflection</h3>
-                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-white">
+                <h3 className="text-base font-semibold leading-[1.6] text-violet-600 dark:text-violet-300">Reflection</h3>
+                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "This redesign was about bringing out the platform's best features while simplifying the process."
                 </p>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-400">
+                <p className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                   It was about making them easier to discover, understand and use. This particular project was the closest to my dream of working on a consumer UX project. I worked within the scope I had and separated in my report what is evidence from what is design judgment.
                 </p>
               </div>
-              <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-violet-300">What I Would Change</h3>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-200">
+              <div className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+                <h3 className="text-base font-semibold leading-[1.6] text-violet-600 dark:text-violet-300">What I Would Change</h3>
+                <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   What I would change about this project is its closure. I proposed the measurement plan and handed it over, but the collaboration ended before the numbers came back. It is one of the projects where formal UX research would have improved my work, and the form of a freelance engagement is what stopped me. For the next one, I will set up access to post-launch data as a part of the scope from the start.
                 </p>
               </div>

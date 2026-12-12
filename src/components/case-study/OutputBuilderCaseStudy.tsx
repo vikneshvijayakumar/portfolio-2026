@@ -528,7 +528,7 @@ export function OutputBuilderCaseStudy({
 
       <main>
         {/* ---------- Hero: always a dark stage ---------- */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
           <div
             aria-hidden="true"
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]"
@@ -541,11 +541,11 @@ export function OutputBuilderCaseStudy({
             >
               <h1 className="max-w-[880px] text-[40px] font-semibold leading-[1.5] sm:text-[56px] lg:text-[64px]">
                 The Legacy Workaround We Almost Rebuilt in{" "}
-                <span className="text-indigo-300">
+                <span className="text-indigo-600 dark:text-indigo-300">
                   React
                 </span>
               </h1>
-              <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 How one legacy .NET issue turned an in-app PDF editor requirement into a workflow redesign, reducing template creation from days to hours.
               </p>
             </motion.div>
@@ -554,14 +554,14 @@ export function OutputBuilderCaseStudy({
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-white/10 pt-8"
+              className="mt-10 sm:mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
                     {m.label}
                   </dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">
                     {m.value}
                   </dd>
                 </div>
@@ -893,43 +893,43 @@ export function OutputBuilderCaseStudy({
         </div>
 
         {/* ---------- 06 Impact: dark band ---------- */}
-        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="cs-impact" aria-labelledby="cs-impact-title" className="scroll-mt-16 bg-zinc-50 dark:bg-zinc-950 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
-            <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-400">
+            <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               A timed side-by-side test between manual PDF creation and the new builder showed that several templates were done in the new builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
             </p>
 
-            <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
+            <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-zinc-950/10 dark:border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
                 { label: "Template Creation", value: <CountUp to={90} prefix="↓" suffix="%" />, desc: "Days of engineer time down to a few hours, even for engineers who knew the old process." },
                 { label: "Manual Mapping", value: "Zero", desc: "Removed along with the errors that came from mapping each field manually." },
                 { label: "Static Storage", value: <CountUp to={100} prefix="↓" suffix="%" />, desc: "Documents generate on demand, with no base files stored or maintained." },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-white lg:text-[64px]">
+                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">
                     {s.value}
                   </dd>
-                  <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
+                  <p className="order-3 mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
                 </div>
               ))}
             </dl>
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">What's Next</h3>
-                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-white">
+                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">What's Next</h3>
+                <p className="mt-4 font-serif text-2xl italic leading-[1.5] text-zinc-950 dark:text-white">
                   "What if we designed the output first and let the system work
                   out what is missing?"
                 </p>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-400">
+                <p className="mt-4 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                   Handing the builder directly to organizations comes next. While the idea of "output first" required some platform changes and didn't fit into the current release, it influenced the team's approach to future form configuration.
                 </p>
               </div>
-              <div className="rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-                <h3 className="text-base font-semibold leading-[1.6] text-indigo-300">Reflection</h3>
-                <p className="mt-4 text-base leading-[1.6] text-zinc-200">
+              <div className="rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+                <h3 className="text-base font-semibold leading-[1.6] text-indigo-600 dark:text-indigo-300">Reflection</h3>
+                <p className="mt-4 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                   An in-app PDF editor was the requirement. My asking "why do we need the PDF?" led to the discovery of a legacy workaround that nobody questioned during the React migration. Removing that mapping did more than any editor I could have designed.
                 </p>
               </div>

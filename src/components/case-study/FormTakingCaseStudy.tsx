@@ -530,13 +530,13 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs font-medium leading-[1.6] text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Portfolio
             </button>
-            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-400 sm:flex">
-              <BrandMark className="h-4 text-white" />
+            <span className="hidden items-center gap-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400 sm:flex">
+              <BrandMark className="h-4 text-zinc-950 dark:text-white" />
               Empyra · 2025
             </span>
           </div>
@@ -545,7 +545,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -553,7 +553,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-xs font-semibold leading-[1.6] text-zinc-950 transition-colors hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -564,15 +564,15 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-zinc-950 pt-24 text-white sm:pt-40">
+        <section className="relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 pt-24 text-zinc-950 dark:text-white sm:pt-40">
           <div aria-hidden="true" className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_0%,black,transparent_75%)]" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             <motion.div initial={{ opacity: 0, y: MOTION.travel }} animate={{ opacity: 1, y: 0 }} transition={{ duration: MOTION.slow, ease: MOTION.ease }}>
               <h1 className="max-w-[880px] text-balance text-[40px] font-semibold leading-[1.2] sm:text-[56px] lg:text-[64px]">
                 A Form People Could{" "}
-                <span className="text-pink-300">Finish</span>
+                <span className="text-pink-600 dark:text-pink-300">Finish</span>
               </h1>
-              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400 lg:text-xl lg:leading-[1.5]">
+              <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
                 I found the dead ends in a legacy enrollment form and redesigned it in React, without rewriting the .NET backend.
               </p>
             </motion.div>
@@ -581,12 +581,12 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               initial={{ opacity: 0, y: MOTION.travel }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.12 }}
-              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-8 lg:grid-cols-4"
+              className="mt-10 sm:mt-16 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-zinc-950/10 dark:border-white/10 pt-8 lg:grid-cols-4"
             >
               {META.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs leading-[1.6] text-zinc-400">{m.label}</dt>
-                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-100">{m.value}</dd>
+                  <dt className="order-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.label}</dt>
+                  <dd className="order-1 text-base font-medium leading-[1.6] text-zinc-900 dark:text-zinc-100">{m.value}</dd>
                 </div>
               ))}
             </motion.dl>
@@ -766,28 +766,28 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
         </div>
 
         {/* Impact */}
-        <section id="ft-impact" aria-labelledby="ft-impact-title" className="scroll-mt-16 bg-zinc-950 py-16 sm:py-24 text-white lg:py-32">
+        <section id="ft-impact" aria-labelledby="ft-impact-title" className="scroll-mt-16 bg-zinc-50 dark:bg-zinc-950 py-16 sm:py-24 text-zinc-950 dark:text-white lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="ft-impact" title="Nothing Left for Applicants to Guess" inverse />
-            <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-400">
+            <p className="mt-4 max-w-[640px] text-pretty text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               The redesign was still in development when I left, so I don't have numbers to share. This is what the design changes for the applicant.
             </p>
-            <dl className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 border-y border-white/10 py-8 sm:py-12 md:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-1 gap-8 sm:gap-12 border-y border-zinc-950/10 dark:border-white/10 py-8 sm:py-12 md:grid-cols-3">
               {[
                 { label: "Scattered Modules, Now One Flow", value: <CountUp to={1} prefix="5 → " />, desc: "Form, review, outputs, signing and completion now sit in one place." },
                 { label: "Ways to Sign", value: <CountUp to={5} />, desc: "Saved, /s/ text, draw, type and upload." },
                 { label: "Form Model", value: <CountUp to={1} />, desc: "Desktop and mobile share the same flow." },
               ].map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-white">{s.label}</dt>
-                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-white lg:text-[64px]">{s.value}</dd>
-                  <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-400">{s.desc}</p>
+                  <dt className="order-2 mt-4 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">{s.label}</dt>
+                  <dd className="order-1 font-mono text-[48px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-white lg:text-[64px]">{s.value}</dd>
+                  <p className="order-3 mt-1 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.desc}</p>
                 </div>
               ))}
             </dl>
-            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-card bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
-              <h3 className="text-base font-semibold leading-[1.6] text-pink-300">Reflection</h3>
-              <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-200">
+            <div className="mt-10 sm:mt-16 max-w-[720px] rounded-card bg-zinc-950/[0.03] dark:bg-white/5 p-6 ring-1 ring-zinc-950/10 dark:ring-white/10 sm:p-8">
+              <h3 className="text-base font-semibold leading-[1.6] text-pink-600 dark:text-pink-300">Reflection</h3>
+              <p className="mt-2 text-pretty text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
                 Suggesting the React .NET bridge and collaborating early with the team enabled the engineers to build a modern form without waiting on a full rewrite. The old controls can move over one piece at a time, and nobody has to stop using the product while they do.
               </p>
             </div>

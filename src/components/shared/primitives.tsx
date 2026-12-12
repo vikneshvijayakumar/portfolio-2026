@@ -59,7 +59,7 @@ export function ChapterHead({
       id={`${id}-title`}
       className={cn(
         "max-w-[720px] text-balance text-[28px] font-semibold leading-[1.25] sm:text-[32px]",
-        inverse ? "text-white" : "text-zinc-950 dark:text-zinc-50",
+        inverse ? "text-zinc-950 dark:text-white" : "text-zinc-950 dark:text-zinc-50",
       )}
     >
       {title}
@@ -266,7 +266,7 @@ export function IslandNav({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-card bg-zinc-950/90 text-white shadow-lg shadow-zinc-950/20 lg:shadow-none ring-1 ring-white/10 backdrop-blur-xl"
+        className="pointer-events-auto relative overflow-hidden rounded-card bg-white/90 dark:bg-zinc-950/90 text-zinc-950 dark:text-white shadow-lg shadow-zinc-950/20 lg:shadow-none ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-xl"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {open ? (
@@ -289,14 +289,14 @@ export function IslandNav({
                       aria-current={active ? "location" : undefined}
                       className={cn(
                         "relative flex items-center gap-2 rounded-lg px-4 py-2 text-xs leading-[1.6] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400",
-                        active ? "text-zinc-950" : "text-zinc-400 hover:text-white",
+                        active ? "text-white dark:text-zinc-950" : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white",
                       )}
                     >
                       {active && (
                         <motion.span
                           layoutId={dotId}
                           transition={reduce ? { duration: 0 } : MOTION.spring}
-                          className="absolute inset-0 rounded-lg bg-white"
+                          className="absolute inset-0 rounded-lg bg-zinc-950 dark:bg-white"
                         />
                       )}
                       <span className="relative font-medium">{s.label}</span>
@@ -329,13 +329,13 @@ export function IslandNav({
                   {sections[idx]?.label}
                 </motion.span>
               </AnimatePresence>
-              <span className="relative h-1 w-16 overflow-hidden rounded-full bg-white/10">
+              <span className="relative h-1 w-16 overflow-hidden rounded-full bg-zinc-950/5 dark:bg-white/10">
                 <motion.span
                   style={{ scaleX: progress }}
                   className="absolute inset-0 origin-left rounded-full bg-indigo-400"
                 />
               </span>
-              <span className="inline-flex h-8 items-center rounded-lg bg-white/10 px-3 font-medium">
+              <span className="inline-flex h-8 items-center rounded-lg bg-zinc-950/5 dark:bg-white/10 px-3 font-medium">
                 Chapters
               </span>
             </motion.button>
@@ -536,9 +536,9 @@ export function MediaLightbox({
   );
 }
 
-/** Dark glass surface used by the floating top bars on every page. */
+/** Glass surface, following the theme, used by the floating top bars on every page. */
 export const GLASS =
-  "bg-zinc-950/70 text-white ring-1 ring-white/10 backdrop-blur-xl";
+  "bg-white/70 text-zinc-950 ring-1 ring-zinc-950/10 backdrop-blur-xl dark:bg-zinc-950/70 dark:text-white dark:ring-white/10";
 
 /** One look for every device mock on the site: a quiet stage and a bezel that follow light and dark mode. */
 export const DEVICE_STAGE = "rounded-2xl bg-zinc-100 ring-1 ring-zinc-200/70 dark:bg-zinc-900 dark:ring-zinc-800";
