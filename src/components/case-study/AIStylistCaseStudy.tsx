@@ -163,8 +163,8 @@ function frame(tone?: Tone) {
   return cn(
     "relative aspect-[750/1624] overflow-hidden rounded-card bg-zinc-100 dark:bg-zinc-900",
     tone === "old"
-      ? "ring-1 ring-zinc-300 dark:ring-zinc-700"
-      : "shadow-xl shadow-violet-950/10 ring-1 ring-violet-500/30 dark:shadow-black/40 dark:ring-violet-400/30",
+      ? "ring-1 ring-zinc-950/10 dark:ring-white/10"
+      : "shadow-xl shadow-zinc-950/10 shadow-violet-950/10 ring-1 ring-violet-500/30 dark:shadow-black/40 dark:ring-violet-400/30",
   );
 }
 const OLD_IMG = "grayscale opacity-80";
@@ -309,7 +309,7 @@ function ScreenRun({
               animate={{ opacity: 1, scale: 1 }}
               transition={MOTION.spring}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium leading-[1.6]",
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium leading-[1.6]",
                 after
                   ? "bg-violet-600 text-white"
                   : "bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300",
@@ -335,7 +335,7 @@ function ScreenRun({
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className={cn("block aspect-[750/1624] w-full rounded-xl bg-zinc-100 object-contain dark:bg-zinc-900", after ? "ring-1 ring-zinc-950/10 dark:ring-white/10" : cn("ring-1 ring-zinc-300 dark:ring-zinc-700", OLD_IMG))}
+                className={cn("block aspect-[750/1624] w-full rounded-xl bg-zinc-100 object-contain dark:bg-zinc-900", after ? "ring-1 ring-zinc-950/10 dark:ring-white/10" : cn("ring-1 ring-zinc-950/10 dark:ring-white/10", OLD_IMG))}
               />
             </motion.div>
           ))}
@@ -524,7 +524,7 @@ export function AIStylistCaseStudy({
                     transition={{ ...MOTION.softSpring, delay: 0.25 + i * 0.08 }}
                     style={{ zIndex: p.z }}
                     whileHover={reduce ? undefined : { y: i === 1 ? -10 : 18 }}
-                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-black/50 ring-1 ring-zinc-950/10 dark:ring-white/15"
+                    className="absolute inset-x-0 top-0 block origin-bottom cursor-zoom-in overflow-hidden rounded-card shadow-2xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/15"
                   >
                     <img src={p.src} srcSet={srcSetFor(p.src)} sizes={SIZES} alt={p.alt} className="block w-full" />
                   </motion.button>
@@ -587,7 +587,7 @@ export function AIStylistCaseStudy({
                   transition={{ duration: MOTION.slow, ease: MOTION.ease, delay: 0.15 + i * 0.12 }}
                   className="group relative"
                 >
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-violet-600 text-white transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-6">
+                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-lg bg-violet-600 text-white transition-transform duration-300 ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110">
                     <s.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 text-base font-semibold leading-[1.6]">{s.title}</h3>
@@ -838,7 +838,7 @@ export function AIStylistCaseStudy({
               onClick={() => open("/assets/aistylist.webp", "AI Stylist on a laptop and a phone")}
               className="group mt-8 sm:mt-12 block w-full cursor-zoom-in overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10"
             >
-              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.02]" />
+              <img src="/assets/aistylist.webp" srcSet={srcSetFor("/assets/aistylist.webp")} sizes={SIZES} alt="AI Stylist on a laptop and a phone" loading="lazy" className="block w-full transition-transform duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]" />
             </button>
           </section>
         </div>

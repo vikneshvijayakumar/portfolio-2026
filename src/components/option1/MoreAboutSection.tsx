@@ -54,7 +54,7 @@ export function MoreAboutSection() {
                     rawY.set(0);
                   }}
                   style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                  className="group relative overflow-hidden rounded-card bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-zinc-800"
+                  className="group relative overflow-hidden rounded-card bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:shadow-black/40 dark:ring-white/10"
                 >
                   <img
                     src="/assets/profile.webp" srcSet={srcSetFor("/assets/profile.webp")} sizes={SIZES}
@@ -146,7 +146,7 @@ export function MoreAboutSection() {
                   >
                     {/* No frame: the badge lifts on hover, and keyboard focus still gets a ring. */}
                     <span className="rounded-lg p-2 group-focus-visible:ring-2 group-focus-visible:ring-indigo-500">
-                      <img src={b.src} alt={b.alt} className="h-28 w-auto transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-3" />
+                      <img src={b.src} alt={b.alt} className="h-28 w-auto transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1" />
                     </span>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium leading-[1.6] text-zinc-500 transition-colors group-hover:text-indigo-600 dark:text-zinc-400 dark:group-hover:text-indigo-400">
                       {b.label}
@@ -223,7 +223,7 @@ export function MoreAboutSection() {
                         </span>
                         <span
                           className={cn(
-                            "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-[transform,background-color,color] duration-300 ease-in-out",
+                            "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-[transform,rotate,scale,translate,background-color,color] duration-300 ease-in-out",
                             open
                               ? "rotate-45 bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950"
                               : "bg-zinc-100 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400",

@@ -104,7 +104,7 @@ const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
     title: "Email's Code Went into SSN",
     body: (
       <>
-        <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-white/10">
+        <div className="rounded-lg bg-zinc-50 p-3 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:ring-white/10">
           <p className="text-zinc-500 dark:text-zinc-400">Printed on the Signed Contract</p>
           <div className="mt-2 grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-2 border-b border-zinc-300 pb-1 dark:border-zinc-700">
             <span className="font-semibold text-zinc-950 dark:text-zinc-50">SSN</span>
@@ -130,9 +130,9 @@ const TIPS: Record<Spot, { label: string; title: string; body: ReactNode }> = {
 type TipProps = { id: Spot; open: Spot | null; onToggle: (id: Spot | null) => void };
 
 const CARD =
-  "rounded-2xl bg-white p-4 text-left text-zinc-950 shadow-[0_16px_40px_rgba(15,21,36,0.16),0_2px_8px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-50 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] dark:ring-white/10";
+  "rounded-2xl bg-white p-4 text-left text-zinc-950 shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:text-zinc-50 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] dark:ring-white/10";
 // 8px square turned 45°; the two bordered sides form the outward point and continue the card's ring.
-const ARROW = "absolute h-2 w-2 rotate-45 border-zinc-200 bg-white dark:border-white/10 dark:bg-zinc-900";
+const ARROW = "absolute h-2 w-2 rotate-45 border-zinc-950/10 bg-white dark:border-white/10 dark:bg-zinc-900";
 
 function TipBody({ id, onToggle }: { id: Spot; onToggle: TipProps["onToggle"] }) {
   const t = TIPS[id];
@@ -147,7 +147,7 @@ function TipBody({ id, onToggle }: { id: Spot; onToggle: TipProps["onToggle"] })
           type="button"
           aria-label="Close"
           onClick={() => onToggle(null)}
-          className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-50"
+          className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
@@ -368,7 +368,7 @@ export function EnrollmentFormFill() {
       <SheetTip open={open} onToggle={toggle} />
       <div className="flex items-center justify-between gap-4 px-1 pt-3 font-mono text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">
         {revealed && !reduce ? (
-          <button type="button" onClick={replay} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-zinc-50">
+          <button type="button" onClick={replay} className="inline-flex items-center gap-1 hover:text-zinc-950 dark:hover:text-white">
             <RotateCcw className="h-3 w-3" /> Replay
           </button>
         ) : (

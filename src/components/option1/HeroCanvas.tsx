@@ -23,10 +23,10 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
       aria-label="Plugins and tools I build"
-      className="w-full overflow-hidden rounded-card border border-zinc-200 bg-white/90 shadow-xl shadow-zinc-950/8 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/90 dark:shadow-black/40"
+      className="w-full overflow-hidden rounded-card border border-zinc-950/10 bg-white/90 shadow-xl shadow-zinc-950/10 backdrop-blur-md dark:border-white/10 dark:bg-zinc-900/90 dark:shadow-black/40"
     >
       {/* Panel header, like Figma's plugin window chrome */}
-      <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+      <div className="flex items-center justify-between border-b border-zinc-950/10 px-4 py-3 dark:border-white/10">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="flex gap-1.5">
             <span className="h-3 w-3 rounded-full bg-[#ff5f57] ring-1 ring-inset ring-black/10" />
@@ -56,14 +56,14 @@ export function PluginPanel({ onOpenPluginPage }: { onOpenPluginPage: (id?: stri
                 aria-expanded={open}
                 className={cn(
                   "w-full rounded-lg px-3 py-3 text-left transition-colors",
-                  open ? "bg-zinc-100 dark:bg-zinc-800/80" : "hover:bg-zinc-50 dark:hover:bg-zinc-800/40",
+                  open ? "bg-zinc-100 dark:bg-zinc-800/80" : "hover:bg-zinc-950/5 dark:hover:bg-white/10",
                 )}
               >
                 <div className="flex items-center gap-3">
                   {p.icon ? (
                     <img src={p.icon} srcSet={srcSetFor(p.icon)} sizes={SIZES} alt="" className="h-8 w-8 shrink-0 rounded-lg" />
                   ) : (
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-950">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-950/10 bg-white dark:border-zinc-700 dark:bg-zinc-950">
                       {PLUGIN_ICONS[p.id]}
                     </span>
                   )}
@@ -144,7 +144,7 @@ export function WorkPeek({
                 : { opacity: 0, x: 0, y: 24, rotate: 0, scale: 0.8 }
             }
             transition={{ type: "spring", stiffness: 320, damping: 24, delay: open ? i * 0.04 : 0 }}
-            className="absolute -left-20 bottom-0 h-28 w-40 max-w-none rounded-xl border-4 border-white object-cover shadow-xl shadow-zinc-950/20 dark:border-zinc-800 dark:shadow-black/50"
+            className="absolute -left-20 bottom-0 h-28 w-40 max-w-none rounded-xl border-4 border-white object-cover shadow-xl shadow-zinc-950/10 dark:border-white/10 dark:shadow-black/50"
           />
         ))}
       </span>

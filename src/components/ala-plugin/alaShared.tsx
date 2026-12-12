@@ -108,7 +108,7 @@ export function AlaTopBar({
               href={BASE}
               onNavigatePath={onNavigatePath}
               aria-current="page"
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white"
             >
               <AlaMark className="h-3.5 w-3.5" />
               {ALA_NAME}
@@ -116,7 +116,7 @@ export function AlaTopBar({
             <AppLink
               href="/xd-to-figma"
               onNavigatePath={onNavigatePath}
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-xs font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/8 hover:text-zinc-950 dark:hover:text-white"
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
             >
               <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
               XD to Figma

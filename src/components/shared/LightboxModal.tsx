@@ -49,7 +49,7 @@ export function LightboxModal({
           aria-label={item.label}
         >
           <div className="absolute right-4 top-4 flex items-center gap-2 sm:right-6 sm:top-6">
-            <span className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs text-zinc-300">
+            <span className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs text-zinc-300">
               {activeIndex + 1} / {items.length}
             </span>
             <button
@@ -99,7 +99,7 @@ export function LightboxModal({
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md bg-white px-3 py-1 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1 text-xs font-medium text-zinc-950 transition-colors hover:bg-zinc-200"
                 >
                   Open Source
                   <ArrowUpRight className="h-3.5 w-3.5" />

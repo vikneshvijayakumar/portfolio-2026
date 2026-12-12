@@ -197,7 +197,7 @@ function Shot({ src, alt, onOpen, bare }: { src: string; alt: string; onOpen: ()
     <button type="button" onClick={onOpen} className="group relative block w-full">
       {/* bare: the image already has its own frame */}
       {bare ? <span className="block overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">{img}</span> : <BrowserFrame label={src.includes("builder") ? "Form Builder" : "Patient Intake"}>{img}</BrowserFrame>}
-      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-3.5 w-3.5" />
       </span>
     </button>
@@ -258,7 +258,7 @@ function WireCarousel({ onOpen }: { onOpen: (src: string, alt: string) => void }
       </div>
       <div className="mt-2 flex justify-end gap-2">
         {[-1, 1].map((d) => (
-          <button key={d} type="button" aria-label={d < 0 ? "Previous wireframe" : "Next wireframe"} onClick={() => go(d)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg ring-1 ring-zinc-200 text-zinc-700 hover:bg-zinc-100 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900">
+          <button key={d} type="button" aria-label={d < 0 ? "Previous wireframe" : "Next wireframe"} onClick={() => go(d)} className="inline-flex h-9 w-9 items-center justify-center rounded-lg ring-1 ring-zinc-950/10 text-zinc-700 hover:bg-zinc-950/5 dark:ring-white/10 dark:text-zinc-300 dark:hover:bg-white/10">
             {d < 0 ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
           </button>
         ))}
@@ -400,13 +400,13 @@ function PipeNode({
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-3 rounded-card bg-white p-4 shadow-[0_8px_24px_rgba(15,21,36,0.06)] ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
+        "flex w-full items-center gap-3 rounded-card bg-white p-4 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 lg:w-[160px] lg:flex-col lg:items-start lg:gap-2 dark:bg-zinc-900",
         stack && "flex-col items-start gap-2",
         tone === "warn"
           ? "ring-amber-300 dark:ring-amber-500/40"
           : tone === "done"
             ? "ring-indigo-300 dark:ring-indigo-500/40"
-            : "ring-zinc-200/80 dark:ring-zinc-800",
+            : "ring-zinc-950/10 dark:ring-white/10",
       )}
     >
       <span
@@ -850,7 +850,7 @@ function TabletIntake({ frame }: { frame: number }) {
               {f.pop && (
                 <motion.div key="pop" className="absolute inset-0 z-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
                   <div className="absolute inset-0 bg-[#302d59]/20" />
-                  <motion.div className="absolute right-12 top-[72px] w-44 overflow-hidden rounded-md bg-white py-1 text-[13px] shadow-xl ring-1 ring-[#ecebf3]" initial={{ y: -6, scale: 0.97 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.25, ease: MOTION.ease }}>
+                  <motion.div className="absolute right-12 top-[72px] w-44 overflow-hidden rounded-lg bg-white py-1 text-[13px] shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#ecebf3]" initial={{ y: -6, scale: 0.97 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.25, ease: MOTION.ease }}>
                     {TB_LANGS.map((l) => (
                       <div key={l} className={cn("flex items-center justify-between px-3.5 py-2 transition-colors duration-300", l === f.pop ? "bg-[#f1f0fe] font-medium text-[#7167f1]" : "text-[#302d59]")}>
                         {l}
@@ -1030,7 +1030,7 @@ function DeviceMorph() {
         </div>
         {/* device switcher, inside the frame */}
         <div className="absolute inset-x-0 bottom-3 flex justify-center">
-          <div className="flex gap-1 rounded-xl bg-white/80 p-1 shadow-sm ring-1 ring-zinc-200 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
+          <div className="flex gap-1 rounded-xl bg-white/80 p-1 shadow-sm ring-1 ring-zinc-950/10 backdrop-blur dark:bg-zinc-800/80 dark:ring-white/10" role="tablist" aria-label="Device">
             {DM.map((x, n) => (
               <button
                 key={x.k}
@@ -1346,7 +1346,7 @@ function LogicTree() {
   return (
     <div
       ref={wrapRef}
-      className="relative overflow-hidden rounded-card shadow-xl ring-1 ring-zinc-950/10 dark:ring-white/10"
+      className="relative overflow-hidden rounded-card shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10"
       style={{ height: LB.h * s }}
       onPointerDownCapture={takeOver}
     >
@@ -1522,7 +1522,7 @@ function ListMock() {
       <ul className="space-y-1.5">
         {rows.map((r, i) => (
           <li key={i} style={{ paddingLeft: r.d * 18 }} className="truncate text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
-            <span className={cn("block truncate rounded-md px-2 py-1", r.d === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : "bg-zinc-50 dark:bg-zinc-950")}>
+            <span className={cn("block truncate rounded-lg px-2 py-1", r.d === 0 ? "font-semibold text-zinc-900 dark:text-zinc-100" : "bg-zinc-50 dark:bg-zinc-950")}>
               {r.t}
             </span>
           </li>
@@ -1669,7 +1669,7 @@ function LinkedFormDemo() {
             setCombo(x.c);
             setIdx(0);
           }}
-          className={cn("rounded-lg px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-100 dark:text-zinc-400 dark:ring-zinc-800 dark:hover:bg-zinc-900")}
+          className={cn("rounded-lg px-3.5 py-1.5 text-sm font-medium leading-[1.6] transition-colors", combo === x.c ? "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 ring-1 ring-zinc-950/10 hover:bg-zinc-950/5 dark:text-zinc-400 dark:ring-white/10 dark:hover:bg-white/10")}
         >
           {x.label}
         </button>
@@ -1678,7 +1678,7 @@ function LinkedFormDemo() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {/* In the builder */}
       <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
-        <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
+        <figcaption className="flex items-center gap-2 border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-50">
           <Link2 className="h-4 w-4 text-indigo-700 dark:text-indigo-400" />
           In the Builder
         </figcaption>
@@ -1724,7 +1724,7 @@ function LinkedFormDemo() {
 
       {/* What the patient sees, in the intake product's own look */}
       <figure className="flex flex-col overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
-        <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50">
+        <figcaption className="flex items-center justify-between border-b border-zinc-200/80 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-50">
           What the Patient Sees
           <span className="text-xs font-normal text-zinc-600 dark:text-zinc-400">Try the Answers</span>
         </figcaption>
@@ -1954,7 +1954,7 @@ export function ClinicalDocumentationCaseStudy({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -2161,7 +2161,7 @@ export function ClinicalDocumentationCaseStudy({
             </div>
             <motion.div {...reveal} className="mt-8 rounded-card bg-zinc-100 p-4 sm:p-6 dark:bg-zinc-900">
               {/* NEW COPY */}
-              <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700">Wireframes</span>
+              <span className="mb-4 inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold leading-[1.6] text-zinc-600 ring-1 ring-zinc-950/10 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-white/10">Wireframes</span>
               <WireCarousel onOpen={openImage} />
             </motion.div>
 

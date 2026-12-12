@@ -282,7 +282,7 @@ export function IslandNav({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
-        className="pointer-events-auto relative overflow-hidden rounded-card bg-white/90 dark:bg-zinc-950/90 text-zinc-950 dark:text-white shadow-lg shadow-zinc-950/20 lg:shadow-none ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-xl"
+        className="pointer-events-auto relative overflow-hidden rounded-card bg-white/90 dark:bg-zinc-950/90 text-zinc-950 dark:text-white shadow-lg shadow-zinc-950/10 dark:shadow-black/40 lg:shadow-none ring-1 ring-zinc-950/10 dark:ring-white/10 backdrop-blur-xl"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {open ? (
@@ -379,7 +379,7 @@ export function CompareSlider({
 }) {
   const [pos, setPos] = useState(initial);
   return (
-    <div className="relative overflow-hidden rounded-card ring-1 ring-zinc-200/80 dark:ring-zinc-800/80">
+    <div className="relative overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10">
       <div className="relative">{before}</div>
       <div
         className="absolute inset-0"
@@ -401,7 +401,7 @@ export function CompareSlider({
         className="pointer-events-none absolute inset-y-0 w-px bg-white shadow-[0_0_0_1px_rgba(9,9,11,0.2)]"
         style={{ left: `${pos}%` }}
       >
-        <span className="absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-zinc-950 shadow-xl ring-1 ring-zinc-950/10">
+        <span className="absolute left-1/2 top-1/2 inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-zinc-950 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10">
           <ChevronsLeftRight className="h-5 w-5" />
         </span>
       </div>
@@ -529,7 +529,7 @@ export function MediaLightbox({
                 key={shot.src}
                 src={shot.src}
                 alt={shot.alt}
-                className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl"
+                className="max-h-[80vh] w-full rounded-card bg-zinc-900 object-contain shadow-2xl shadow-zinc-950/10 dark:shadow-black/40"
               />
             ) : media.type === "video" ? (
               <video
@@ -538,7 +538,7 @@ export function MediaLightbox({
                 loop
                 controls
                 playsInline
-                className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl"
+                className="max-h-[80vh] w-full rounded-card bg-black shadow-2xl shadow-zinc-950/10 dark:shadow-black/40"
               />
             ) : null}
             {(shot?.caption ?? media.caption) && (
@@ -564,8 +564,17 @@ export const GLASS =
 export const CARD =
   "rounded-card bg-white p-6 ring-1 ring-zinc-950/10 shadow-sm shadow-zinc-950/5 sm:p-8 dark:bg-white/5 dark:ring-white/10 dark:shadow-none";
 /** Hover for a card that reacts: it lifts a few pixels and its shadow deepens. */
-export const CARD_HOVER =
-  "transition-[transform,box-shadow,background-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-950/10 dark:hover:bg-white/[0.07] motion-reduce:transition-none";
+/**
+ * The one hover for anything that lifts: a 4px rise and a soft neutral shadow.
+ * Borders never change color on hover. Buttons only change color, they never lift.
+ */
+export const LIFT =
+  "transition-[translate,box-shadow,background-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg hover:shadow-zinc-950/10 dark:hover:shadow-none motion-reduce:transition-none";
+export const CARD_HOVER = `${LIFT} dark:hover:bg-white/[0.07]`;
+/** Pictures inside a hoverable card lean in the same amount everywhere. */
+export const ZOOM = "transition-[scale] duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]";
+/** Large surfaces that float above the page share one shadow. */
+export const ELEVATED = "shadow-2xl shadow-zinc-950/10 dark:shadow-black/40";
 /** Frame for a screenshot or video, the same hairline as a card. */
 export const MEDIA = "overflow-hidden rounded-card ring-1 ring-zinc-950/10 dark:ring-white/10";
 /** Quiet tinted surface that holds a live demo or mock. */
@@ -586,8 +595,8 @@ export const ACCENT_TILE: Record<PageAccent, string> = {
 /** One look for every device mock on the site: a quiet stage and a bezel that follow light and dark mode. */
 export const DEVICE_STAGE = STAGE;
 export const DEVICE_BEZEL =
-  "bg-white ring-1 ring-zinc-200 shadow-[0_24px_60px_rgba(15,21,36,0.14)] dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
-export const DEVICE_SCREEN = "ring-1 ring-zinc-200 dark:ring-0";
+  "bg-white ring-1 ring-zinc-950/10 shadow-2xl shadow-zinc-950/10 dark:bg-zinc-800 dark:ring-white/10 dark:shadow-[0_24px_60px_rgba(0,0,0,0.5)]";
+export const DEVICE_SCREEN = "ring-1 ring-zinc-950/10 dark:ring-0";
 
 /** Height of the BrowserFrame bar, for fitting a framed shot inside a fixed-shape stage. */
 export const BROWSER_BAR = 36;
@@ -598,14 +607,14 @@ export const BROWSER_BAR = 36;
  */
 export function BrowserFrame({ label, children, className, style }: { label?: string; children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <span className={cn("block overflow-hidden rounded-xl bg-white text-left ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800", className)} style={style}>
-      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-3 dark:border-zinc-800 dark:bg-zinc-800/70" style={{ height: BROWSER_BAR }}>
+    <span className={cn("block overflow-hidden rounded-xl bg-white text-left ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:ring-white/10", className)} style={style}>
+      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-3 dark:border-white/10 dark:bg-zinc-800/70" style={{ height: BROWSER_BAR }}>
         <span className="flex shrink-0 gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </span>
-        <span className="mx-auto flex h-5 w-full min-w-0 max-w-[320px] items-center justify-center truncate rounded-md bg-white px-2 text-[11px] leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+        <span className="mx-auto flex h-5 w-full min-w-0 max-w-[320px] items-center justify-center truncate rounded-lg bg-white px-2 text-[11px] leading-none text-zinc-500 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-white/10">
           {label}
         </span>
         <span className="w-[42px] shrink-0" />

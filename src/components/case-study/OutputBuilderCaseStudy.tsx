@@ -21,7 +21,7 @@ import { EnrollmentFormFill } from "./EnrollmentFormFill";
 import { CaseStudyFooter, CaseStudyHeader, LazyVideo } from "../shared/CaseStudyChrome";
 import { cn } from "../../lib/utils";
 import { MOTION, REVEAL_ROOT_MARGIN } from "../../lib/motion";
-import { BrowserFrame, ChapterHead, CountUp, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE } from "../shared/primitives";
+import { BrowserFrame, ChapterHead, CountUp, IslandNav, MediaLightbox, Prose, useActiveId, type MediaState, CARD, STAGE, LIFT } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 
 interface OutputBuilderCaseStudyProps {
@@ -257,8 +257,8 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
         {before ? "Before · One Stored PDF" : "After · Layout + JSON, Joined at Runtime"}
       </span>
 
-      <div className="rounded-card bg-white p-6 shadow-xl ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
-        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-100 pb-4 dark:border-zinc-800">
+      <div className="rounded-card bg-white p-6 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:bg-zinc-950 dark:ring-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-zinc-100 pb-4 dark:border-white/10">
           <span className="min-w-0 truncate font-mono text-xs font-semibold leading-[1.6] text-zinc-900 dark:text-zinc-100">
             {before ? "AEL-Enrollment-template-final-v5.pdf" : "Layout · Owned by the App"}
           </span>
@@ -300,7 +300,7 @@ function DocMock({ variant }: { variant: "before" | "after" }) {
           <div aria-hidden="true" className="flex justify-center text-navy-500">
             <Plus className="h-5 w-5" />
           </div>
-          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-navy-100 shadow-xl ring-1 ring-white/10 dark:bg-black">
+          <div className="rounded-card bg-zinc-950 p-6 font-mono text-xs leading-[1.6] text-navy-100 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-white/10 dark:bg-black">
             <div className="text-navy-400">bindings.json · stored</div>
             {BINDINGS.map((b) => (
               <div key={b.key}>
@@ -333,7 +333,8 @@ function ConcernCard({ concern, index }: { concern: (typeof CONCERNS)[number]; i
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-4 rounded-card p-6 pt-8 shadow-[0_8px_16px_rgba(15,21,36,0.06),0_2px_4px_rgba(15,21,36,0.04)] ring-1 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none",
+        "relative flex flex-col gap-4 rounded-card p-6 pt-8 shadow-sm shadow-zinc-950/5 ring-1",
+        LIFT,
         n.paper,
       )}
     >
@@ -378,7 +379,7 @@ function MappingMath() {
               </dt>
             </div>
           ))}
-          <div className={cn(row, "border-t border-zinc-200 pt-6 dark:border-white/10")}>
+          <div className={cn(row, "border-t border-zinc-950/10 pt-6 dark:border-white/10")}>
             <dd className="font-mono text-[40px] font-semibold leading-none tabular-nums text-rose-700 dark:text-rose-400">
               470
             </dd>
@@ -409,7 +410,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
     el?.scrollBy({ left: dir * ((card?.offsetWidth ?? 600) + 16), behavior: "smooth" });
   };
   const btn =
-    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
+    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-950/10 text-zinc-700 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 dark:ring-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white";
   return (
     <div>
       <div className="flex items-end justify-between gap-4">
@@ -438,7 +439,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
               className="group block w-full sm:overflow-hidden sm:rounded-card sm:bg-zinc-100 sm:ring-1 sm:ring-zinc-200/80 dark:sm:bg-zinc-900 dark:sm:ring-zinc-800"
             >
               {/* Window frame only from sm up; on phones the screenshot stands on its own. */}
-              <span className="hidden items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 sm:flex dark:border-zinc-800 dark:bg-zinc-950">
+              <span className="hidden items-center gap-3 border-b border-zinc-200/80 bg-zinc-50 px-4 py-2.5 sm:flex dark:border-white/10 dark:bg-zinc-950">
                 <span aria-hidden="true" className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                   <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
@@ -453,7 +454,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
                   src={s.image} srcSet={srcSetFor(s.image)} sizes={SIZES}
                   alt={s.alt}
                   loading="lazy"
-                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-200/80 transition-transform duration-700 ease-out motion-reduce:transition-none group-hover:scale-[1.02] sm:ring-0 dark:ring-zinc-800"
+                  className="max-h-full max-w-full rounded-lg object-contain ring-1 ring-zinc-950/10 transition-transform duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03] sm:ring-0 dark:ring-white/10"
                 />
               </span>
             </button>
@@ -511,7 +512,7 @@ export function OutputBuilderCaseStudy({
   };
 
   const roundBtn =
-    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-200 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:ring-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50";
+    "inline-flex h-10 w-10 items-center justify-center rounded-lg ring-1 ring-zinc-950/10 text-zinc-700 transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 dark:ring-white/10 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white";
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-zinc-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-50">
@@ -654,7 +655,7 @@ export function OutputBuilderCaseStudy({
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
               <figure className="relative z-10">
                 <div className={cn(STAGE, "p-2 sm:p-4")}>
-                  <div className="rounded-lg shadow-[0_8px_24px_rgba(15,21,36,0.08)] ring-1 ring-zinc-200/80">
+                  <div className="rounded-lg shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10">
                     <EnrollmentFormFill />
                   </div>
                 </div>
@@ -840,13 +841,13 @@ export function OutputBuilderCaseStudy({
                         flip && "lg:order-2",
                       )}
                     >
-                      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+                      <span aria-hidden="true" className="flex items-center gap-3 border-b border-zinc-200/80 bg-zinc-100 px-4 py-2.5 dark:border-white/10 dark:bg-zinc-900">
                         <span className="flex gap-1.5">
                           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
                           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                         </span>
-                        <span className="mx-auto flex h-6 w-full max-w-[320px] items-center justify-center rounded-md bg-white text-xs leading-none text-zinc-500 ring-1 ring-zinc-200/80 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-zinc-800">
+                        <span className="mx-auto flex h-6 w-full max-w-[320px] items-center justify-center rounded-lg bg-white text-xs leading-none text-zinc-500 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:text-zinc-400 dark:ring-white/10">
                           Output Builder
                         </span>
                         <span className="w-[42px]" />
@@ -856,7 +857,7 @@ export function OutputBuilderCaseStudy({
                         aria-hidden="true"
                         className="block h-auto w-full"
                       />
-                      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950/75 text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                         <Maximize2 className="h-3.5 w-3.5" />
                       </span>
                     </button>

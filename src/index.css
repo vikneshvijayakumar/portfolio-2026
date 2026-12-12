@@ -275,10 +275,10 @@ body {
 
   /* Screenshots that open larger lean in a touch on hover. */
   :is(button, a)[class*="cursor-zoom-in"][class*="overflow-hidden"] img {
-    transition: scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: scale 700ms ease-out;
   }
   :is(button, a)[class*="cursor-zoom-in"][class*="overflow-hidden"]:hover img {
-    scale: 1.02;
+    scale: 1.03;
   }
 
   /* Text links lift their underline away on hover. */

@@ -83,7 +83,7 @@ const TRUST = [
 ];
 
 const chip =
-  "rounded-lg px-2.5 py-1 text-xs leading-[1.5] ring-1 ring-zinc-200 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-zinc-800 dark:text-zinc-300";
+  "rounded-lg px-2.5 py-1 text-xs leading-[1.5] ring-1 ring-zinc-950/10 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-white/10 dark:text-zinc-300";
 
 /* ---------- Hero: a profile card, rebuilt live ---------- */
 
@@ -298,7 +298,7 @@ function HeroDemo() {
 
   return (
     <div className="relative">
-      <div className="relative grid grid-cols-1 overflow-hidden rounded-[14px] bg-[#1e1e1e] shadow-2xl shadow-black/50 ring-1 ring-[#383838] lg:grid-cols-12">
+      <div className="relative grid grid-cols-1 overflow-hidden rounded-[14px] bg-[#1e1e1e] shadow-2xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#383838] lg:grid-cols-12">
         {/* Left: Figma UI3 Layers Panel */}
         <div className="order-2 flex flex-col border-t border-[#383838] bg-[#2c2c2c] lg:order-1 lg:col-span-4 lg:border-r lg:border-t-0">
           <div className="flex items-center justify-between border-b border-[#383838] px-3 py-2.5">
@@ -345,7 +345,7 @@ function HeroDemo() {
               <motion.div
                 animate={{ width: card.w, height: card.h }}
                 transition={spring}
-                className="absolute left-0 top-0 rounded-2xl bg-white shadow-2xl shadow-black/45"
+                className="absolute left-0 top-0 rounded-2xl bg-white shadow-2xl shadow-zinc-950/10 dark:shadow-black/40"
               />
               <motion.div
                 animate={{ width: card.w, height: card.h }}
@@ -462,7 +462,7 @@ function HeroDemo() {
           </div>
 
           {/* Bottom-center Figma UI3 floating toolbar */}
-          <div className="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-[12px] bg-[#2c2c2c] p-1 shadow-xl shadow-black/50 ring-1 ring-[#444444]">
+          <div className="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-[12px] bg-[#2c2c2c] p-1 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#444444]">
             <div className="flex items-center rounded-[8px] bg-[#1e1e1e] p-0.5" role="group" aria-label="Before and After View">
               <button
                 type="button"
@@ -513,7 +513,7 @@ function PluginWindow({ children, foot, className }: { children: ReactNode; foot
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[10px] bg-white text-[#1e1e1e] shadow-lg shadow-zinc-950/8 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:text-white dark:ring-white/10",
+        "overflow-hidden rounded-[10px] bg-white text-[#1e1e1e] shadow-lg shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:text-white dark:ring-white/10",
         className,
       )}
     >
@@ -691,10 +691,10 @@ function GridSettle() {
           key={i}
           animate={tidy ? { x: 0, y: 0, rotate: 0 } : { x, y, rotate: (x - y) / 3 }}
           transition={MOTION.softSpring}
-          className="rounded-lg bg-white p-2 ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-zinc-800"
+          className="rounded-lg bg-white p-2 ring-1 ring-zinc-950/10 dark:bg-zinc-950 dark:ring-white/10"
         >
           <div className="h-1 w-1/2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-          <div className="mt-2 h-4 rounded bg-zinc-100 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800" />
+          <div className="mt-2 h-4 rounded bg-zinc-100 ring-1 ring-zinc-950/10 dark:bg-zinc-900 dark:ring-white/10" />
         </motion.div>
       ))}
     </div>
@@ -738,7 +738,7 @@ function OfferBanner() {
     <a
       href={live ? CHECKOUT_URL : "#pricing"}
       {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-card bg-white p-4 text-left shadow-sm shadow-zinc-950/5 ring-1 ring-zinc-950/10 transition-[background-color,box-shadow] hover:shadow-md sm:flex-row sm:p-5 dark:bg-white/5 dark:shadow-none dark:ring-white/10 dark:hover:bg-white/[0.07]"
+      className={`group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-card bg-white p-4 text-left shadow-sm shadow-zinc-950/5 ring-1 ring-zinc-950/10 sm:flex-row sm:p-5 dark:bg-white/5 dark:shadow-none dark:ring-white/10 ${CARD_HOVER}`}
     >
       <span className={cn(ICON_TILE, ACCENT_TILE.lime)}>
         <Gift className="h-5 w-5" />
@@ -775,7 +775,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-lime-300 font-medium text-zinc-950 transition-[transform,background-color] duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:bg-lime-200",
+          "group inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-lime-300 font-medium text-zinc-950 transition-colors hover:bg-lime-200",
           size === "lg" ? "h-12 px-6 text-base leading-[1.6]" : "h-8 px-3 text-xs leading-[1.6]",
         )}
       >
@@ -800,11 +800,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       href={ALA_COMMUNITY_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-[15px] font-semibold leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
+      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-[15px] font-medium leading-[1.6] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:bg-white/10 dark:text-white dark:ring-1 dark:ring-white/15 dark:hover:bg-white/15"
     >
       <FigmaLogo className="h-4 w-auto" />
       Try It Free
-      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <ArrowUpRight className="h-4 w-4" />
     </a>
   ) : (
     <p className="flex h-12 w-full items-center justify-center text-[15px] font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400">
@@ -813,7 +813,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
   );
 
   const pricingProBtn = !ALA_LIVE ? (
-    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-lg bg-zinc-100 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
+    <span className="flex h-12 w-full cursor-default items-center justify-center rounded-lg bg-zinc-100 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-700 ring-1 ring-zinc-950/10 dark:bg-white/10 dark:text-zinc-200 dark:ring-white/15">
       Pro Opens at Launch
     </span>
   ) : (
@@ -821,10 +821,10 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
       href={CHECKOUT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-lime-300 px-6 text-[15px] font-semibold leading-[1.6] text-zinc-950 ring-1 ring-lime-500/30 transition-colors hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:ring-lime-300/30"
+      className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-lime-300 px-6 text-[15px] font-medium leading-[1.6] text-zinc-950 ring-1 ring-lime-500/30 transition-colors hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 dark:ring-lime-300/30"
     >
       Buy Pro for {PRICE}
-      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <ArrowUpRight className="h-4 w-4" />
     </a>
   );
 
@@ -846,7 +846,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               transition={{ duration: MOTION.slow, ease: MOTION.ease }}
               className="mx-auto max-w-[820px] text-center"
             >
-              <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
+              <AlaMark className="mx-auto h-14 w-14 rounded-2xl shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
               <h1 className="mt-7 text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[56px] lg:text-[64px]">
                 <span className="dark:text-lime-300">Smart Auto Layout</span> for Messy Figma Files
               </h1>
@@ -857,7 +857,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {installBtn("lg")}
                 <a
                   href="#pricing"
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-300 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
+                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-white dark:bg-white/5 px-6 text-base font-medium leading-[1.6] text-zinc-800 dark:text-zinc-200 ring-1 ring-zinc-950/10 dark:ring-white/10 shadow-sm shadow-zinc-950/5 dark:shadow-none transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10"
                 >
                   See Pricing
                 </a>
@@ -904,7 +904,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     <span className="text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{p.label}</span>
                     <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{p.sub}</span>
                   </figcaption>
-                  <div className="flex-1 overflow-hidden rounded-[12px] bg-white shadow-lg shadow-zinc-950/6 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:shadow-black/25 dark:ring-[#383838]">
+                  <div className="flex-1 overflow-hidden rounded-[12px] bg-white shadow-lg shadow-zinc-950/10 ring-1 ring-[#e5e5e5] dark:bg-[#2c2c2c] dark:shadow-black/25 dark:ring-[#383838]">
                     <div className="flex items-center justify-between border-b border-[#e5e5e5] px-3 py-2 text-[11px] font-medium dark:border-[#383838]">
                       <span className="text-[#1e1e1e] dark:text-white">Layers</span>
                       <span className="text-[#757575] dark:text-[#8c8c8c]">{p.sub}</span>
@@ -988,7 +988,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 },
               ].map((s) => (
                 <div key={s.t} className="grid gap-5 md:row-span-2 md:grid-rows-subgrid">
-                  <div className="flex items-center justify-center rounded-card bg-zinc-100/90 p-4 ring-1 ring-zinc-200/70 sm:p-5 dark:bg-zinc-900 dark:ring-zinc-800">
+                  <div className="flex items-center justify-center rounded-card bg-zinc-100/90 p-4 ring-1 ring-zinc-200/70 sm:p-5 dark:bg-zinc-900 dark:ring-white/10">
                     <div className="w-full max-w-[300px]">{s.ui}</div>
                   </div>
                   <div>
@@ -1139,7 +1139,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               </AppLink>
             </div>
             <div className="relative">
-              <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/6 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-zinc-800">
+              <div className="relative overflow-hidden rounded-card bg-zinc-50 shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-200/90 dark:bg-zinc-950 dark:shadow-2xl dark:ring-white/10">
                 <div className="flex items-center justify-between border-b border-zinc-200/80 px-4 py-3 dark:border-white/10">
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-lime-500/15 px-3 py-1 text-xs font-medium leading-[1.6] text-lime-800 ring-1 ring-lime-600/20 dark:bg-lime-300/15 dark:text-lime-300 dark:ring-lime-300/20">
@@ -1171,7 +1171,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               Both plans run the full Auto Layout engine. Free has a daily frame limit; Pro removes it with one payment.
             </p>
 
-            <div className="mt-10 overflow-hidden rounded-2xl bg-zinc-50 ring-1 ring-zinc-200/90 sm:mt-14 dark:bg-zinc-900/50 dark:ring-zinc-800">
+            <div className="mt-10 overflow-hidden rounded-2xl bg-zinc-50 ring-1 ring-zinc-200/90 sm:mt-14 dark:bg-zinc-900/50 dark:ring-white/10">
               <div className="grid grid-cols-1 divide-y divide-zinc-200/80 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-zinc-800/80">
                 {/* Pro leads on phones and takes the wider share on desktop */}
                 <div className="flex flex-col bg-white lg:order-2 lg:col-span-7 dark:bg-zinc-900/90">
@@ -1204,7 +1204,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                       {OFFER ? `Launch price until ${OFFER_ENDS}, then ${FULL_PRICE}.` : "One payment, yours to keep."}
                     </p>
 
-                    <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                    <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-white/10 dark:text-zinc-300">
                       {[
                         "Unlimited frames, no daily cap",
                         "Every feature in the free plan",
@@ -1244,7 +1244,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </div>
                   <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">No account and no card needed.</p>
 
-                  <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                  <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-white/10 dark:text-zinc-300">
                     {[
                       `${FREE_PER_DAY} frames a day, reset at midnight your time`,
                       "Every feature and every switch",
@@ -1351,7 +1351,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             className="bg-measure-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(70%_60%_at_50%_100%,black,transparent_75%)]"
           />
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24 lg:pt-28">
-            <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-xl shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
+            <AlaMark className="mx-auto h-16 w-16 rounded-2xl shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/10 dark:ring-white/10" />
             <h2 className="mx-auto mt-7 max-w-[700px] text-[36px] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[52px]">
               Stop Rebuilding Frames by Hand.
             </h2>
@@ -1369,7 +1369,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               </p>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold leading-[1.6] text-lime-800 dark:text-lime-300 hover:text-lime-800 dark:hover:text-lime-200"
+                className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-800 transition-colors dark:text-lime-300 hover:text-lime-900 dark:hover:text-lime-200"
               >
                 <ArrowRight className="h-4 w-4" />
                 {SUPPORT_EMAIL}

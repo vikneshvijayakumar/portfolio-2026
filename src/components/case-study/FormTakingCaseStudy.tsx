@@ -94,7 +94,7 @@ function Chip({ tone, children }: { tone: "bad" | "good"; children: ReactNode })
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-md px-3 py-1 text-xs font-semibold leading-[1.6] shadow-sm backdrop-blur",
+        "inline-flex items-center gap-2 rounded-lg px-3 py-1 text-xs font-semibold leading-[1.6] shadow-sm backdrop-blur",
         tone === "bad"
           ? "bg-rose-50/95 text-rose-700 ring-1 ring-rose-200 dark:bg-rose-950/90 dark:text-rose-300 dark:ring-rose-500/30"
           : "bg-pink-50/95 text-pink-700 ring-1 ring-pink-200 dark:bg-pink-950/90 dark:text-pink-300 dark:ring-pink-500/30",
@@ -134,7 +134,7 @@ function ArchOverlay({ onOpen }: { onOpen: (src: string, alt: string) => void })
           src={`${A}bridge-arch.webp`} srcSet={srcSetFor(`${A}bridge-arch.webp`)} sizes={SIZES}
           alt="A form step with React containers around a legacy .NET container"
           loading="lazy"
-          className="block h-auto w-full rounded-[2.5%] shadow-[0_24px_60px_rgba(15,21,36,0.18)] ring-1 ring-zinc-950/5 dark:ring-white/10"
+          className="block h-auto w-full rounded-[2.5%] shadow-2xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:ring-white/10"
         />
       </button>
       {ARCH.map((c, i) => {
@@ -223,7 +223,7 @@ function Shot({ src, alt, onOpen, aspect, tag }: { src: string; alt: string; onO
       {tag}
     </span>
   );
-  const frameCls = "shadow-[0_12px_32px_rgba(15,21,36,0.10)] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.01]";
+  const frameCls = "shadow-xl shadow-zinc-950/10 dark:shadow-black/40 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]";
   if (aspect)
     return (
       <button type="button" onClick={() => onOpen(src, alt)} style={{ aspectRatio: aspect }} className={cn(FRAME, "group [container-type:size]")}>
@@ -285,7 +285,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
       </div>
       <figure onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className={FRAME} style={{ aspectRatio: ROW_ASPECT }}>
-        <div className="relative aspect-[700/600] h-full max-w-full overflow-hidden rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10">
+        <div className="relative aspect-[700/600] h-full max-w-full overflow-hidden rounded-lg shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:ring-white/10">
           {SIG_MODES.map((s, i) => (
             <motion.img
               key={s.src}
@@ -322,7 +322,7 @@ function SignaturePicker({ onOpen }: { onOpen: (src: string, alt: string) => voi
               aria-label={`Show ${s.label}`}
               aria-pressed={active === i}
               onClick={() => setActive(i)}
-              className="absolute -translate-y-1/2 rounded-md focus-visible:outline-2 focus-visible:outline-pink-600"
+              className="absolute -translate-y-1/2 rounded-lg focus-visible:outline-2 focus-visible:outline-pink-600"
               style={{ left: `${HIT[i][0]}%`, width: `${HIT[i][1]}%`, top: `${RADIO_Y}%`, height: "7%" }}
             />
           ))}
@@ -446,7 +446,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                         {stage}
                       </span>
                     </div>
-                    <ul className="ml-4 mt-2 border-l-2 border-zinc-200 pl-7 dark:border-zinc-800">
+                    <ul className="ml-4 mt-2 border-l-2 border-zinc-950/10 pl-7 dark:border-white/10">
                       {PHONE_FLOW.map((p, k) =>
                         p.step !== s ? null : (
                           <li key={p.src}>
@@ -455,7 +455,7 @@ function PhoneScroller({ onOpen }: { onOpen: (src: string, alt: string) => void 
                               onClick={() => jump(k)}
                               className={cn(
                                 "relative block py-1 text-left text-lg leading-[1.5] transition-colors",
-                                k === i ? "font-medium text-pink-700 dark:text-pink-400" : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50",
+                                k === i ? "font-medium text-pink-700 dark:text-pink-400" : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white",
                               )}
                             >
                               {k === i && (
@@ -553,7 +553,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-semibold leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
+              className="inline-flex h-8 items-center gap-2 rounded-lg bg-zinc-950 px-3 text-xs font-medium leading-[1.6] text-white dark:bg-white dark:text-zinc-950 transition-colors hover:bg-zinc-800 dark:hover:bg-zinc-200"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -746,7 +746,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
                     onClick={() => open(g.src, g.title)}
                     className={cn(FRAME, "aspect-[4/3]")}
                   >
-                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-[0_16px_40px_rgba(15,21,36,0.16)] ring-1 ring-zinc-950/5 dark:ring-white/10" />
+                    <motion.img {...pop(i)} src={g.src} alt={g.title} loading="lazy" className="block max-h-full w-auto max-w-full rounded-lg shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-zinc-950/5 dark:ring-white/10" />
                   </button>
                   <Caption title={g.title}>{g.desc}</Caption>
                 </figure>
