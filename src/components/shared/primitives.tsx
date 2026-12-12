@@ -389,10 +389,10 @@ export function CompareSlider({
         {after}
       </div>
 
-      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-rose-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/80 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-950/10 backdrop-blur-sm dark:bg-zinc-950/70 dark:text-zinc-300 dark:ring-white/10">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold leading-[1.6] text-white">
+      <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-white/80 px-3 py-1 text-xs font-medium leading-[1.6] text-zinc-700 ring-1 ring-zinc-950/10 backdrop-blur-sm dark:bg-zinc-950/70 dark:text-zinc-300 dark:ring-white/10">
         {afterLabel}
       </span>
 

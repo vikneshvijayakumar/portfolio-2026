@@ -158,27 +158,35 @@ const OUTCOMES = [
 
 type Tone = "old" | "new";
 
-/** Old screens go grey with a flat outline; new ones keep their colour. The tag does the rest. */
+/** Old screens go grey with a flat outline; new ones keep their color and a violet edge. */
 function frame(tone?: Tone) {
   return cn(
     "relative aspect-[750/1624] overflow-hidden rounded-card bg-zinc-100 dark:bg-zinc-900",
     tone === "old"
       ? "ring-1 ring-zinc-300 dark:ring-zinc-700"
-      : "shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-950/10 dark:shadow-black/40 dark:ring-white/10",
+      : "shadow-xl shadow-violet-950/10 ring-1 ring-violet-500/30 dark:shadow-black/40 dark:ring-violet-400/30",
   );
 }
 const OLD_IMG = "grayscale opacity-80";
 
+/** Screen readers still hear Before or After; sighted readers get it from grey versus color. */
 function Pill({ tone }: { tone: Tone }) {
+  return <span className="sr-only">{tone === "old" ? "Before" : "After"}</span>;
+}
+
+/** One quiet key per section in place of a tag on every screen. */
+function CompareKey({ className }: { className?: string }) {
   return (
-    <span
-      className={cn(
-        "pointer-events-none absolute left-2 top-2 z-10 rounded-md px-2.5 py-0.5 text-xs font-semibold leading-[1.6] text-white shadow-lg sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-sm",
-        tone === "old" ? "bg-rose-600" : "bg-violet-600",
-      )}
-    >
-      {tone === "old" ? "Before" : "After"}
-    </span>
+    <p aria-hidden="true" className={cn("flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium leading-[1.6] text-zinc-500 dark:text-zinc-400", className)}>
+      <span className="inline-flex items-center gap-2">
+        <span className="h-3 w-3 rounded-full bg-zinc-300 ring-1 ring-zinc-400/60 dark:bg-zinc-700 dark:ring-zinc-500/60" />
+        Grey Is the Old App
+      </span>
+      <span className="inline-flex items-center gap-2 text-violet-700 dark:text-violet-300">
+        <span className="h-3 w-3 rounded-full bg-violet-500 ring-1 ring-violet-600/40" />
+        Color Is My Redesign
+      </span>
+    </p>
   );
 }
 
@@ -650,7 +658,8 @@ export function AIStylistCaseStudy({
                 The assessment requires you to state your skin color, face and body type as those attributes define styling recommendations. However, if the user states those attributes incorrectly, the app will provide bad recommendations and he/she will not know the reasons. Therefore, I worked on four major aspects of this section.
               </p>
             </Prose>
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:gap-y-16 lg:grid-cols-2">
+            <CompareKey className="mt-8 sm:mt-12" />
+            <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-10 sm:gap-y-16 lg:grid-cols-2">
               {ASSESSMENT.map((d) => (
                 <div key={d.label}>
                   <h3 className="text-xl font-semibold leading-[1.5]">{d.label}</h3>
@@ -670,7 +679,8 @@ export function AIStylistCaseStudy({
               problem={<p>The subscription was introduced as an additional feature after completing the assessment, which wasn't a very good sales pitch.</p>}
               changed={<p>Completion of the assessment is a major milestone in itself, and this is the moment when the user is more likely to pay. It was a huge bet, so I recommended testing this assumption.</p>}
             />
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-3 md:gap-6">
+            <CompareKey className="mt-8 sm:mt-12" />
+            <div className="mt-6 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-3 md:gap-6">
               <figure>
                 <Phone src={`${S}pay_old_sheet.webp`} alt="The old subscription sheet over the chosen outfit" onOpen={() => open(`${S}pay_old_sheet.webp`, "The old subscription sheet over the chosen outfit")} className="mx-auto max-w-[300px] md:max-w-none" tone="old" />
                 <figcaption className="mx-auto mt-4 max-w-[300px] md:max-w-none">
@@ -719,7 +729,8 @@ export function AIStylistCaseStudy({
                 </p>
               }
             />
-            <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <CompareKey className="mt-8 sm:mt-12" />
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
               {[
                 { img: "pl_old_1_wardrobe", after: false, note: "The old landing page is an empty wardrobe with a search field, so planning an outfit starts by working out where it starts." },
                 { img: "pl_old_3_filters", after: false, note: "Six filter dimensions to work through before a single garment is chosen." },
@@ -861,15 +872,15 @@ export function AIStylistCaseStudy({
             <ChapterHead id="as-handoff" title="Rules Written as Ratios, Colors That Work Both Ways" />
             <Prose className="mt-4">
               <p>
-                For handoff to the developers, I created a style guide with six sections: colour, typography, iconography, spacing, text fields and buttons. I wrote the guidelines in terms of proportions so that if a developer needs to rescale a component, he/she doesn't need to ask.
+                For handoff to the developers, I created a style guide with six sections: color, typography, iconography, spacing, text fields and buttons. I wrote the guidelines in terms of proportions so that if a developer needs to rescale a component, he/she doesn't need to ask.
               </p>
             </Prose>
             <div className="mt-8 sm:mt-12">
               <CompareSlider
                 beforeLabel="Light"
                 afterLabel="Dark"
-                before={<img src={`${S}sys_1_colors_light.webp`} srcSet={srcSetFor(`${S}sys_1_colors_light.webp`)} sizes={SIZES} alt="Colour tokens, light theme" className="block w-full" />}
-                after={<img src={`${S}sys_1_colors_dark.webp`} srcSet={srcSetFor(`${S}sys_1_colors_dark.webp`)} sizes={SIZES} alt="Colour tokens, dark theme" className="block h-full w-full object-cover" />}
+                before={<img src={`${S}sys_1_colors_light.webp`} srcSet={srcSetFor(`${S}sys_1_colors_light.webp`)} sizes={SIZES} alt="Color tokens, light theme" className="block w-full" />}
+                after={<img src={`${S}sys_1_colors_dark.webp`} srcSet={srcSetFor(`${S}sys_1_colors_dark.webp`)} sizes={SIZES} alt="Color tokens, dark theme" className="block h-full w-full object-cover" />}
               />
               <p className="mt-4 max-w-[640px] text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 A purple primary and secondary, four semantic states tuned to sit beside them, a six step grey ramp and two gradients. Light and dark use the same palette, so there is only one set of colors to set up.
