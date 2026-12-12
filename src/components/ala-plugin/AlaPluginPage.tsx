@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  Gift,
   ChevronDown,
   Circle,
   Columns3,
@@ -36,6 +35,7 @@ import {
   useActiveId,
   CARD,
   CARD_HOVER,
+  LIFT,
   ICON_TILE,
   ACCENT_TILE,
 } from "../shared/primitives";
@@ -730,31 +730,48 @@ const FAQ = [
   },
 ];
 
-/* Launch offer banner under the hero copy. Opens checkout once the plugin is live, otherwise jumps to pricing. */
+/* Launch offer banner under the hero copy: the festive art in each theme, with the offer set as real text on its calm left side. Opens checkout once the plugin is live, otherwise jumps to pricing. */
 function OfferBanner() {
   if (!OFFER) return null;
   const live = ALA_LIVE;
+  const bg = (theme: "light" | "dark") => ({
+    src: `/assets/unmess/offer-${theme}.webp`,
+    srcSet: `/assets/unmess/offer-${theme}-1086.webp 1086w, /assets/unmess/offer-${theme}.webp 2172w`,
+  });
+  const imgClass = "absolute inset-0 h-full w-full object-cover object-left lg:object-center";
   return (
     <a
       href={live ? CHECKOUT_URL : "#pricing"}
       {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-card bg-white p-4 text-left shadow-sm shadow-zinc-950/5 ring-1 ring-zinc-950/10 sm:flex-row sm:p-5 dark:bg-white/5 dark:shadow-none dark:ring-white/10 ${CARD_HOVER}`}
+      aria-label={`Christmas and New Year Launch Offer: Pro for ${OFFER_PRICE} instead of ${FULL_PRICE} until ${OFFER_ENDS}. ${live ? "Claim Offer" : "See Pricing"}`}
+      className={cn(
+        "group relative mx-auto mt-12 block max-w-[1040px] overflow-hidden rounded-card bg-lime-50 text-left ring-1 ring-zinc-950/10 shadow-sm shadow-zinc-950/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 sm:mt-16 lg:aspect-[3/1] dark:bg-zinc-950 dark:shadow-none dark:ring-white/10",
+        LIFT,
+      )}
     >
-      <span className={cn(ICON_TILE, ACCENT_TILE.lime)}>
-        <Gift className="h-5 w-5" />
-      </span>
-      <span className="min-w-0 flex-1 text-center sm:text-left">
-        <span className="block text-[15px] font-semibold leading-[1.4] text-zinc-950 dark:text-white">
-          Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500 dark:text-zinc-400">{FULL_PRICE}</s>
+      <img {...bg("light")} sizes="(min-width: 1088px) 1040px, 100vw" alt="" width={2172} height={724} loading="lazy" decoding="async" className={cn(imgClass, "dark:hidden")} />
+      <img {...bg("dark")} sizes="(min-width: 1088px) 1040px, 100vw" alt="" width={2172} height={724} loading="lazy" decoding="async" className={cn(imgClass, "hidden dark:block")} />
+      <span className="relative flex h-full flex-col gap-6 px-6 py-10 sm:px-10 lg:w-[72%] lg:flex-row lg:items-center lg:gap-10 lg:py-0 lg:pl-[6%] lg:pr-0">
+        <span className="flex shrink-0 items-center gap-4">
+          <AlaMark className="h-14 w-14 ring-1 ring-zinc-950/10 lg:h-16 lg:w-16 dark:ring-white/10" />
+          <span className="text-[22px] leading-[1.15] tracking-[-0.01em] text-zinc-950 lg:text-[26px] dark:text-white">
+            <span className="block font-semibold">Unmess</span>
+            <span className="block">Plugins</span>
+          </span>
         </span>
-        <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-600 dark:text-zinc-400">
-          Christmas and New Year price until {OFFER_ENDS}. Code{" "}
-          <span className="rounded bg-zinc-100 px-1.5 font-mono font-medium text-zinc-900 ring-1 ring-zinc-950/10 dark:bg-white/10 dark:text-zinc-100 dark:ring-white/10">{DISCOUNT_CODE}</span> is applied at checkout.
+        <span aria-hidden="true" className="hidden w-px self-stretch bg-zinc-950/10 lg:my-16 lg:block dark:bg-white/15" />
+        <span className="flex min-w-0 flex-col">
+          <span className="text-base leading-[1.4] text-zinc-600 lg:text-lg dark:text-zinc-300">Christmas &amp; New Year Launch Offer</span>
+          <span className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[36px] font-semibold leading-[1.1] tracking-[-0.02em] text-zinc-950 tabular-nums lg:text-[44px] dark:text-white">
+            <span>Pro for <span className="text-lime-700 dark:text-lime-300">{OFFER_PRICE}</span></span>
+            <s className="text-[0.6em] font-medium text-zinc-400 decoration-1 dark:text-zinc-500">{FULL_PRICE}</s>
+          </span>
+          <span className="mt-3 text-[15px] leading-[1.5] text-zinc-600 dark:text-zinc-400">Special price until {OFFER_ENDS}.</span>
+          <span className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] leading-[1.5] text-zinc-700 dark:text-zinc-300">
+            <span className="rounded-lg bg-white/80 px-3 py-1 font-mono text-sm font-semibold tracking-wide text-lime-800 ring-1 ring-zinc-950/10 dark:bg-white/5 dark:text-lime-300 dark:ring-white/10">{DISCOUNT_CODE}</span>
+            is applied at checkout.
+          </span>
         </span>
-      </span>
-      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-semibold text-zinc-950 dark:text-white">
-        {live ? "Claim Offer" : "See Pricing"}
-        {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
       </span>
     </a>
   );
@@ -870,8 +887,9 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </li>
                 ))}
               </ul>
-              <OfferBanner />
             </motion.div>
+
+            <OfferBanner />
 
             <motion.div
               initial={{ opacity: 0, y: MOTION.travel * 4 }}
