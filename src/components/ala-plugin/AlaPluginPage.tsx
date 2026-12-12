@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Gift,
   ChevronDown,
   Circle,
   Columns3,
@@ -27,7 +28,7 @@ import {
   X,
 } from "lucide-react";
 import { FigmaLogo } from "../shared/BrandLogos";
-import { ChapterHead, GLASS, IslandNav, useActiveId } from "../shared/primitives";
+import { ChapterHead, Collapse, GLASS, IslandNav, useActiveId } from "../shared/primitives";
 import { cn } from "../../lib/utils";
 import { MOTION, SWAP } from "../../lib/motion";
 import {
@@ -47,7 +48,7 @@ import {
   FULL_PRICE,
   FREE_PER_DAY,
   OFFER_ENDS,
-  OFFER_SAVING,
+  OFFER_PRICE,
   PRICE,
   SUPPORT_EMAIL,
   type AlaPageProps,
@@ -688,40 +689,71 @@ function GridSettle() {
   );
 }
 
-/* ---------- FAQ (always open: nothing hidden behind a click) ---------- */
+/* ---------- FAQ (accordion, same pattern as the XD to Figma page) ---------- */
 
 const FAQ = [
   {
-    q: "What Counts as a Frame?",
+    q: "What counts as a frame?",
     a: `Each top-level frame, group, or component you convert counts as one. A page with 12 screens uses 12. Loose layers selected together get wrapped into one frame, so they count as one. The ${FREE_PER_DAY} free frames reset at midnight your local time.`,
   },
   {
-    q: "Is My Design Uploaded Anywhere?",
+    q: "Is my design uploaded anywhere?",
     a: "No. All layout processing runs locally inside Figma on your computer. The only network request is a Pro license key check with Creem.",
   },
   {
-    q: "Can I Undo a Conversion?",
+    q: "Can I undo a conversion?",
     a: 'Yes. One Undo reverts the layout changes. Free frames used by that run stay counted, so Undo does not restore them. When you convert an entire page, Unmess saves a version named "Before Unmess" in the file history first.',
   },
   {
-    q: "Will It Touch Frames That Already Use Auto Layout?",
+    q: "Will it touch frames that already use Auto Layout?",
     a: "No. Frames with existing Auto Layout stay untouched, and scrolling frames keep their fixed viewport.",
   },
   {
-    q: "Is Pro a Subscription?",
+    q: "Is Pro a subscription?",
     a: `No. You pay ${PRICE} once and the key never expires. There is nothing to cancel. Try the free plan first (${FREE_PER_DAY} full-featured frames a day), since Pro sales are final.`,
   },
   {
-    q: "Will My Key Work on a New Computer?",
+    q: "Will my key work on a new computer?",
     a: `One key covers ${DEVICES} devices. If you switch machines, email ${SUPPORT_EMAIL} and I will free up a slot.`,
   },
 ];
+
+/* Launch offer banner under the hero copy. Opens checkout once the plugin is live, otherwise jumps to pricing. */
+function OfferBanner() {
+  if (!OFFER) return null;
+  const live = ALA_LIVE;
+  return (
+    <a
+      href={live ? CHECKOUT_URL : "#pricing"}
+      {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="group mx-auto mt-10 flex max-w-[640px] flex-col items-center gap-4 rounded-2xl bg-lime-300/[0.08] p-4 text-left ring-1 ring-lime-300/25 transition-colors hover:bg-lime-300/[0.12] sm:flex-row sm:p-5"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-lime-300 text-zinc-950">
+        <Gift className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1 text-center sm:text-left">
+        <span className="block text-[15px] font-semibold leading-[1.4] text-white">
+          Launch Offer: Pro for {OFFER_PRICE} <s className="font-medium text-zinc-500">{FULL_PRICE}</s>
+        </span>
+        <span className="mt-1 block text-[13px] leading-[1.5] text-zinc-400">
+          Christmas and New Year price until {OFFER_ENDS}. Code{" "}
+          <span className="font-mono text-lime-300">{DISCOUNT_CODE}</span> is applied at checkout.
+        </span>
+      </span>
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-lime-300 px-4 text-sm font-semibold text-zinc-950 transition-colors group-hover:bg-lime-200">
+        {live ? "Claim Offer" : "See Pricing"}
+        {live ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+      </span>
+    </a>
+  );
+}
 
 /* ---------- Page ---------- */
 
 export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath }: AlaPageProps) {
   const active = useActiveId(SECTION_IDS, { lastAtEnd: true });
   const { scrollYProgress } = useScroll();
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   const installBtn = (size: "md" | "lg" = "md") =>
@@ -831,6 +863,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                   </li>
                 ))}
               </ul>
+              <OfferBanner />
             </motion.div>
 
             <motion.div
@@ -1136,16 +1169,6 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
               <div className="grid grid-cols-1 divide-y divide-zinc-200/80 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-zinc-800/80">
                 {/* Pro leads on phones and takes the wider share on desktop */}
                 <div className="flex flex-col bg-white lg:order-2 lg:col-span-7 dark:bg-zinc-900/90">
-                  {OFFER && (
-                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-lime-500/20 bg-lime-400/15 px-7 py-3 text-xs leading-[1.5] sm:px-9 dark:border-lime-300/15 dark:bg-lime-300/10">
-                      <span className="font-medium text-lime-950 dark:text-lime-200">
-                        Christmas and New Year Launch Price · Save {OFFER_SAVING} Until {OFFER_ENDS}
-                      </span>
-                      <span className="font-mono text-[11px] font-medium text-lime-900/80 dark:text-lime-300/90">
-                        Code {DISCOUNT_CODE} Applied
-                      </span>
-                    </div>
-                  )}
                   <div className="flex flex-1 flex-col p-7 sm:p-9">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <div>
@@ -1170,14 +1193,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                         {PRICE}
                       </span>
                       <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">USD, one time</span>
-                      {OFFER && (
-                        <span className="rounded-full bg-lime-300 px-2.5 py-0.5 text-xs font-semibold leading-[1.5] text-zinc-950">
-                          Save {OFFER_SAVING}
-                        </span>
-                      )}
                     </div>
+                    <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">
+                      {OFFER ? `Launch price until ${OFFER_ENDS}, then ${FULL_PRICE}.` : "One payment, yours to keep."}
+                    </p>
 
-                    <ul className="mt-7 grid grid-cols-1 gap-x-6 gap-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 sm:grid-cols-2 dark:border-zinc-800 dark:text-zinc-300">
+                    <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                       {[
                         "Unlimited frames, no daily cap",
                         "Every feature in the free plan",
@@ -1215,12 +1236,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     </span>
                     <span className="text-sm leading-[1.6] text-zinc-500 dark:text-zinc-400">Forever</span>
                   </div>
+                  <p className="mt-3 text-sm leading-[1.6] text-zinc-600 dark:text-zinc-400">No account and no card needed.</p>
 
                   <ul className="mt-7 space-y-3.5 border-t border-zinc-200/80 pt-7 text-[15px] leading-[1.55] text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                     {[
                       `${FREE_PER_DAY} frames a day, reset at midnight your time`,
                       "Every feature and every switch",
-                      "No account, no card",
                     ].map((f) => (
                       <li key={f} className="flex items-start gap-3">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
@@ -1229,7 +1250,12 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-8">{pricingFreeBtn}</div>
+                  <div className="mt-auto pt-8">
+                    {pricingFreeBtn}
+                    <p className="mt-3 text-center text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
+                      Installs from the Figma Community.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1249,7 +1275,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 {
                   icon: History,
                   t: "Refunds and Cancellation",
-                  d: `Pro sales are final, so test every feature with your ${FREE_PER_DAY} free frames a day first. Duplicate charges get refunded, and Pro never renews.`,
+                  d: `Pro sales are final, so test every feature with your ${FREE_PER_DAY} free frames a day first. Duplicate charges get refunded, and Pro does not require renewal.`,
                 },
               ].map((s) => (
                 <div key={s.t}>
@@ -1276,11 +1302,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
         </section>
 
         {/* ---------- FAQ ---------- */}
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 py-16 sm:py-24 lg:py-28">
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-28 dark:border-zinc-800/80">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <ChapterHead id="faq" title="Questions, Answered" />
-              <p className="mt-4 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">
+              <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
                 Something else? Email{" "}
                 <a href={`mailto:${SUPPORT_EMAIL}`} className="font-medium text-lime-700 underline-offset-4 hover:underline dark:text-lime-300">
                   {SUPPORT_EMAIL}
@@ -1288,14 +1314,27 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 .
               </p>
             </div>
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:col-span-8">
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <dt className="text-base font-semibold leading-[1.5] text-zinc-950 dark:text-zinc-50">{f.q}</dt>
-                  <dd className="mt-1.5 text-[15px] leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="divide-y divide-zinc-200/80 lg:col-span-8 dark:divide-zinc-800">
+              {FAQ.map((f, i) => {
+                const open = openFaq === i;
+                return (
+                  <div key={f.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(open ? null : i)}
+                      aria-expanded={open}
+                      className="flex w-full items-center justify-between gap-4 py-6 text-left text-xl font-semibold leading-[1.5]"
+                    >
+                      {f.q}
+                      <ChevronDown className={cn("h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-300 ease-in-out", open && "rotate-180")} />
+                    </button>
+                    <Collapse open={open} className="pb-6">
+                      <p className="text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{f.a}</p>
+                    </Collapse>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
