@@ -110,7 +110,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     before: { x: 87, y: 55, w: 140, h: 16 },
     after: { x: 84, y: 52, w: 140, h: 16 },
     body: "Product Designer",
-    className: "text-xs leading-4 text-zinc-500 dark:text-zinc-400",
+    className: "text-xs leading-4 text-zinc-500",
   },
   {
     id: "stat1",
@@ -119,7 +119,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     body: (
       <>
         <b className="block text-base font-semibold leading-5 text-zinc-950">128</b>
-        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500 dark:text-zinc-400">Projects</span>
+        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500">Projects</span>
       </>
     ),
     className: "flex flex-col justify-center rounded-xl bg-zinc-100 px-3.5 ring-1 ring-zinc-200/70",
@@ -131,7 +131,7 @@ const PIECES: { id: string; before: Box; after: Box; body: ReactNode; className:
     body: (
       <>
         <b className="block text-base font-semibold leading-5 text-zinc-950">4.9</b>
-        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500 dark:text-zinc-400">Rating</span>
+        <span className="mt-0.5 block text-[11px] leading-4 text-zinc-500">Rating</span>
       </>
     ),
     className: "flex flex-col justify-center rounded-xl bg-zinc-100 px-3.5 ring-1 ring-zinc-200/70",
@@ -299,24 +299,24 @@ function HeroDemo() {
 
   return (
     <div className="relative">
-      <div className="relative grid grid-cols-1 overflow-hidden rounded-[14px] bg-[#1e1e1e] shadow-2xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#383838] lg:grid-cols-12">
+      <div className="relative grid grid-cols-1 overflow-hidden rounded-[14px] bg-[#f5f5f5] shadow-2xl shadow-zinc-950/10 ring-1 ring-[#e6e6e6] dark:bg-[#1e1e1e] dark:shadow-black/40 dark:ring-[#383838] lg:grid-cols-12">
         {/* Left: Figma UI3 Layers Panel */}
-        <div className="order-2 flex flex-col border-t border-[#383838] bg-[#2c2c2c] lg:order-1 lg:col-span-4 lg:border-r lg:border-t-0">
-          <div className="flex items-center justify-between border-b border-[#383838] px-3 py-2.5">
-            <div className="flex items-center gap-2 text-[11.5px] font-semibold text-white">
+        <div className="order-2 flex flex-col border-t border-[#e6e6e6] bg-white lg:order-1 lg:col-span-4 lg:border-r lg:border-t-0 dark:border-[#383838] dark:bg-[#2c2c2c]">
+          <div className="flex items-center justify-between border-b border-[#e6e6e6] px-3 py-2.5 dark:border-[#383838]">
+            <div className="flex items-center gap-2 text-[11.5px] font-semibold text-[#1e1e1e] dark:text-white">
               <FigmaLogo className="h-3.5 w-auto" />
               <span>Profile Card</span>
             </div>
-            <span className="rounded bg-[#383838] px-1.5 py-0.5 text-[10px] font-medium text-[#b3b3b3]">
+            <span className="rounded bg-[#f0f0f0] px-1.5 py-0.5 text-[10px] font-medium text-[#757575] dark:bg-[#383838] dark:text-[#b3b3b3]">
               {after ? "Rebuilt" : "Original"}
             </span>
           </div>
-          <div className="flex items-center gap-4 border-b border-[#383838] px-3 text-[11px] font-medium">
-            <span className="border-b-[1.5px] border-white py-2 text-white">Layers</span>
-            <span className="py-2 text-[#8c8c8c]">Assets</span>
+          <div className="flex items-center gap-4 border-b border-[#e6e6e6] px-3 text-[11px] font-medium dark:border-[#383838]">
+            <span className="border-b-[1.5px] border-[#1e1e1e] py-2 text-[#1e1e1e] dark:border-white dark:text-white">Layers</span>
+            <span className="py-2 text-[#757575] dark:text-[#8c8c8c]">Assets</span>
           </div>
-          <div className="flex items-center gap-1.5 border-b border-[#383838] px-3 py-1.5 text-[11px] font-medium text-[#d4d4d4]">
-            <ChevronDown className="h-3 w-3 text-[#8c8c8c]" />
+          <div className="flex items-center gap-1.5 border-b border-[#e6e6e6] px-3 py-1.5 text-[11px] font-medium text-[#1e1e1e] dark:border-[#383838] dark:text-[#d4d4d4]">
+            <ChevronDown className="h-3 w-3 text-[#757575] dark:text-[#8c8c8c]" />
             <span>Page 1</span>
           </div>
           <div className="min-h-[300px] flex-1 p-2">
@@ -328,9 +328,9 @@ function HeroDemo() {
           </div>
         </div>
 
-        {/* Right: Figma Dark Canvas */}
+        {/* Right: Figma canvas, light or dark with the site theme */}
         <div
-          className="relative order-1 flex min-h-[390px] items-center justify-center overflow-hidden bg-[#1e1e1e] px-4 pb-20 pt-16 sm:min-h-[470px] lg:order-2 lg:col-span-8"
+          className="relative order-1 flex min-h-[390px] items-center justify-center overflow-hidden bg-[#f5f5f5] px-4 pb-20 pt-16 dark:bg-[#1e1e1e] sm:min-h-[470px] lg:order-2 lg:col-span-8"
           role="img"
           aria-label="A profile card in Figma. Before: loose layers with uneven gaps of 17, 18 and 20 pixels. After: an Auto Layout card with 24 pixel padding and 16 pixel gaps, every layer in the same place."
         >
@@ -463,8 +463,8 @@ function HeroDemo() {
           </div>
 
           {/* Bottom-center Figma UI3 floating toolbar */}
-          <div className="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-[12px] bg-[#2c2c2c] p-1 shadow-xl shadow-zinc-950/10 dark:shadow-black/40 ring-1 ring-[#444444]">
-            <div className="flex items-center rounded-[8px] bg-[#1e1e1e] p-0.5" role="group" aria-label="Before and After View">
+          <div className="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-[12px] bg-white p-1 shadow-xl shadow-zinc-950/10 ring-1 ring-[#e6e6e6] dark:bg-[#2c2c2c] dark:shadow-black/40 dark:ring-[#444444]">
+            <div className="flex items-center rounded-[8px] bg-[#f0f0f0] p-0.5 dark:bg-[#1e1e1e]" role="group" aria-label="Before and After View">
               <button
                 type="button"
                 onClick={() => {
@@ -473,7 +473,7 @@ function HeroDemo() {
                 }}
                 className={cn(
                   "h-7 rounded-[6px] px-3 text-[11.5px] font-medium transition-colors",
-                  !after ? "bg-[#0d99ff] text-white" : "text-[#b3b3b3] hover:text-white",
+                  !after ? "bg-[#0d99ff] text-white" : "text-[#757575] hover:text-[#1e1e1e] dark:text-[#b3b3b3] dark:hover:text-white",
                 )}
               >
                 Before
@@ -486,18 +486,18 @@ function HeroDemo() {
                 }}
                 className={cn(
                   "h-7 rounded-[6px] px-3 text-[11.5px] font-medium transition-colors",
-                  after ? "bg-[#0d99ff] text-white" : "text-[#b3b3b3] hover:text-white",
+                  after ? "bg-[#0d99ff] text-white" : "text-[#757575] hover:text-[#1e1e1e] dark:text-[#b3b3b3] dark:hover:text-white",
                 )}
               >
                 After
               </button>
             </div>
-            <span className="h-4 w-px bg-[#444444]" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#e6e6e6] dark:bg-[#444444]" aria-hidden="true" />
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? "Play Animation" : "Pause Animation"}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] text-[#d4d4d4] transition-colors hover:bg-[#383838] hover:text-white"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] text-[#1e1e1e] transition-colors hover:bg-[#f0f0f0] dark:text-[#d4d4d4] dark:hover:bg-[#383838] dark:hover:text-white"
             >
               {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>
