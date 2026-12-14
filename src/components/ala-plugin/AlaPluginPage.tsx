@@ -52,6 +52,7 @@ import {
   AlaTopBar,
   AppLink,
   BASE,
+  LEGAL_BASE,
   DISCOUNT_CODE,
   OFFER,
   CHECKOUT_URL,
@@ -1181,7 +1182,7 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
                 ))}
               </ul>
               <AppLink
-                href={`${BASE}/privacy`}
+                href={`${LEGAL_BASE}/privacy`}
                 onNavigatePath={onNavigatePath}
                 className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[1.6] text-lime-800 underline-offset-4 hover:underline dark:text-lime-300"
               >
@@ -1347,11 +1348,11 @@ export function AlaPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath
             </div>
             <p className="mt-6 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
               By buying you agree to the{" "}
-              <AppLink href={`${BASE}/terms`} onNavigatePath={onNavigatePath} className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-white">
+              <AppLink href={`${LEGAL_BASE}/terms`} onNavigatePath={onNavigatePath} className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-white">
                 Terms of Service
               </AppLink>{" "}
               and{" "}
-              <AppLink href={`${BASE}/refunds`} onNavigatePath={onNavigatePath} className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-white">
+              <AppLink href={`${LEGAL_BASE}/refunds`} onNavigatePath={onNavigatePath} className="underline underline-offset-4 hover:text-zinc-950 dark:hover:text-white">
                 Refund Policy
               </AppLink>
               .

@@ -1,3 +1,4 @@
+import { XD_LIVE } from "../components/xd-plugin/xdShared";
 export interface CaseStudy {
   id: string;
   num: string;
@@ -211,18 +212,19 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Tools & Plugins",
     title: PLUGIN_NAME,
     company: "Independent Product",
-    metric: "Free imports · Local · No limits",
+    metric: XD_LIVE ? "Free imports · Local · No limits" : "Local · No artboard limits",
     statValue: "100%",
-    statLabel: "Local, Unlimited Imports",
+    statLabel: XD_LIVE ? "Local, Unlimited Imports" : "Local, No Artboard Limit",
     chips: ["Auto Layout Engine", "Native Figma Grids", "Design + Slides"],
     year: "2026",
-    meta: "Figma Plugin · Free imports, paid auto layout · 2026",
-    summary:
-      "Built and shipped a Figma plugin that imports Adobe XD files for free with no artboard limits, including linked component variants, variables, and Smart Animate prototypes. A one time unlock ($19 at launch, then $29) adds nested Auto Layout and native grids.",
+    meta: XD_LIVE ? "Figma Plugin · Free imports, paid auto layout · 2026" : "Figma Plugin · 2026",
+    summary: XD_LIVE
+      ? "Built and shipped a Figma plugin that imports Adobe XD files for free with no artboard limits, including linked component variants, variables, and Smart Animate prototypes. A one time unlock ($19 at launch, then $29) adds nested Auto Layout and native grids."
+      : "Built a Figma plugin that imports Adobe XD files with no artboard limits and rebuilds them with nested Auto Layout, native grids, linked component variants, variables, and Smart Animate prototypes.",
     highlights: [
       "Deterministic layout engine with Minimal and Smart Auto Layout modes",
       "Full design system mode: variants, component properties, variables, and theme modes",
-      "Files never leave the computer; the only network call checks the license key",
+      XD_LIVE ? "Files never leave the computer; the only network call checks the license key" : "Files never leave the computer",
     ],
     img: "/assets/xd-to-figma/community-thumbnail.png",
     alt: `${PLUGIN_NAME} plugin community thumbnail`,
