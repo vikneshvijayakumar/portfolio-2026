@@ -218,7 +218,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2026",
     meta: "Figma Plugin · Free imports, paid auto layout · 2026",
     summary:
-      "Built and shipped a Figma plugin that imports Adobe XD files for free with no artboard limits, including linked component variants, variables, and Smart Animate prototypes. A $29 one time unlock adds nested Auto Layout and native grids.",
+      "Built and shipped a Figma plugin that imports Adobe XD files for free with no artboard limits, including linked component variants, variables, and Smart Animate prototypes. A one time unlock ($19 at launch, then $29) adds nested Auto Layout and native grids.",
     highlights: [
       "Deterministic layout engine with Minimal and Smart Auto Layout modes",
       "Full design system mode: variants, component properties, variables, and theme modes",

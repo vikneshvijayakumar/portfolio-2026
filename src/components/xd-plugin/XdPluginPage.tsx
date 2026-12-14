@@ -75,7 +75,7 @@ const SECTIONS = [
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
-const TRUST = ["Free Imports With No Limits", "Auto Layout $29 Once", "No Account Needed", "Files Never Uploaded"];
+const TRUST = ["Free Imports With No Limits", "Auto Layout $19 Launch Price", "No Account Needed", "Files Never Uploaded"];
 
 /* ---------- Data from the README, listing and a real 429-artboard import ---------- */
 
@@ -98,7 +98,7 @@ const COMPARE: { label: string; cells: [Cell, Cell, Cell, Cell, Cell, Cell] }[] 
   {
     label: "Price",
     cells: [
-      { m: "price", t: "Imports Free. Auto Layout $29 Once" },
+      { m: "price", t: "Imports Free. Auto Layout $19 Once Until Jan 31, Then $29" },
       { m: "price", t: "$29 Once for Pro" },
       { m: "price", t: "$19 Once for Pro" },
       { m: "price", t: "$49 a Month or $499 a Year" },
@@ -197,8 +197,8 @@ function MarkCell({ cell, us }: { cell: Cell; us?: boolean }) {
 
 const FAQ = [
   {
-    q: "What's Free, and What Costs $29?",
-    a: "Every import is free, with no artboard limit, no file cap, no watermark and no account. That covers components, variants, variables, prototype links and Figma Slides. Auto layout is a $29 one time unlock, and one license key works on 2 devices. Without it, layers keep their XD positions.",
+    q: "What's Free, and What Do I Pay For?",
+    a: "Every import is free, with no artboard limit, no file cap, no watermark and no account. That covers components, variants, variables, prototype links and Figma Slides. Auto layout is a one time unlock, $19 until Jan 31 and $29 after that. One license key works on 2 devices. Without it, layers keep their XD positions.",
   },
   {
     q: "I Imported for Free First. Do I Start Over?",
@@ -465,7 +465,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 </span>
               </h1>
               <p className="mx-auto mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
-                Live components, variables and prototypes from your .xd file, free for every artboard. Add Auto Layout with a $29 one time unlock. Your file stays on your computer.
+                Live components, variables and prototypes from your .xd file, free for every artboard. Add Auto Layout with a one time unlock, $19 until Jan 31. Your file stays on your computer.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 {installBtn("lg")}
@@ -924,7 +924,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               Your XD Files, Ready to Work on in Figma.
             </h2>
             <p className="mx-auto mt-6 max-w-[560px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              {PROFILE.pluginLive ? "Install it free from the Figma Community and import your files in minutes. Unlock Auto Layout for $29 when you need it." : "Waiting on Figma\u2019s review. It will be free in the Figma Community soon."}
+              {PROFILE.pluginLive ? "Install it free from the Figma Community and import your files in minutes. Unlock Auto Layout for $19 until Jan 31 when you need it." : "Waiting on Figma\u2019s review. It will be free in the Figma Community soon."}
             </p>
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
