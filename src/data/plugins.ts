@@ -32,10 +32,10 @@ export const PLUGINS_AND_EXTENSIONS: PluginItem[] = [
     name: PLUGIN_NAME,
     kind: "Figma Plugin",
     status: "Released",
-    tagline: "Free, 100% local, and unlimited Adobe XD to Figma converter.",
+    tagline: "Adobe XD to Figma converter with free, unlimited imports and a paid Auto Layout unlock.",
     description:
-      "Rebuilds Adobe XD files into nested Auto Layout, native Figma grids, linked component variants, variables, theme modes, and Smart Animate prototypes. Runs completely offline in Figma Design and Figma Slides.",
-    chips: ["Auto Layout Engine", "Variants & Variables", "Figma Design + Slides", "100% Local"],
+      "Rebuilds Adobe XD files into nested Auto Layout, native Figma grids, linked component variants, variables, theme modes, and Smart Animate prototypes. Works in Figma Design and Figma Slides, and your files never leave your computer.",
+    chips: ["Auto Layout Engine", "Variants & Variables", "Figma Design + Slides", "Files Stay Local"],
     icon: "/assets/xd-to-figma/plugin-icon.webp",
     thumbnail: "/assets/xd-to-figma/community-thumbnail.png",
     hasDedicatedPage: true,

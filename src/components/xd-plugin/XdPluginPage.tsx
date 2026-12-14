@@ -75,14 +75,14 @@ const SECTIONS = [
 ] as const;
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
-const TRUST = ["Free Forever", "No Sign-up", "No Artboard Limit", "No Network Access"];
+const TRUST = ["Free Imports With No Limits", "Auto Layout $19 Launch Price", "No Account Needed", "Files Never Uploaded"];
 
 /* ---------- Data from the README, listing and a real 429-artboard import ---------- */
 
-/* Competitor facts as each vendor lists them on its own site, checked 28 Nov 2026.
-   "na" = the vendor's site doesn't say. Update COMPARED_ON when re-checking. */
-const COMPARED_ON = "28 Nov 2026";
-type Mark = "yes" | "partial" | "no" | "na";
+/* Competitor facts as each vendor lists them on its own site, checked 14 Dec 2026.
+   "na" = the vendor's site doesn't say. "price" = plain text, no mark. Update COMPARED_ON when re-checking. */
+const COMPARED_ON = "14 Dec 2026";
+type Mark = "yes" | "partial" | "no" | "na" | "price";
 type Cell = { m: Mark; t?: string; paid?: boolean };
 
 const RIVALS = [
@@ -96,12 +96,23 @@ const RIVALS = [
 
 const COMPARE: { label: string; cells: [Cell, Cell, Cell, Cell, Cell, Cell] }[] = [
   {
+    label: "Price",
+    cells: [
+      { m: "price", t: "Imports Free. Auto Layout $19 Once Until Jan 31, Then $29" },
+      { m: "price", t: "$29 Once for Pro" },
+      { m: "price", t: "$19 Once for Pro" },
+      { m: "price", t: "$49 a Month or $499 a Year" },
+      { m: "price", t: "From $94 per File" },
+      { m: "price", t: "Not Listed on Their Site" },
+    ],
+  },
+  {
     label: "Free Without an Artboard Cap",
     cells: [{ m: "yes" }, { m: "no", t: "3 Artboards, 30 MB" }, { m: "no", t: "First 3 Artboards" }, { m: "no", t: "5 Trial Runs" }, { m: "no", t: "No Free Plan" }, { m: "no", t: "5 Imports, First 3 Artboards" }],
   },
   {
     label: "Runs on Your Computer, No Upload",
-    cells: [{ m: "yes", t: "No Network Access at All" }, { m: "yes" }, { m: "yes" }, { m: "yes", t: "Local Conversion Mode" }, { m: "no", t: "You Upload the File" }, { m: "no", t: "Uploaded, Then Deleted" }],
+    cells: [{ m: "yes", t: "Only the License Key Goes Online" }, { m: "yes" }, { m: "yes" }, { m: "na" }, { m: "no", t: "You Upload the File" }, { m: "no", t: "Uploaded, Then Deleted" }],
   },
   {
     label: "No Account Needed",
@@ -109,19 +120,19 @@ const COMPARE: { label: string; cells: [Cell, Cell, Cell, Cell, Cell, Cell] }[] 
   },
   {
     label: "XD Stacks Become Auto Layout",
-    cells: [{ m: "yes" }, { m: "yes", paid: true }, { m: "partial", paid: true }, { m: "na" }, { m: "na" }, { m: "na" }],
+    cells: [{ m: "yes", paid: true }, { m: "partial", t: "Plain Frame When Spacing Varies", paid: true }, { m: "partial", t: "Only Where Spacing Is Consistent" }, { m: "na" }, { m: "na" }, { m: "na" }],
   },
   {
     label: "Auto Layout on Flat, Ungrouped Screens",
-    cells: [{ m: "yes", t: "Rows, Columns, Sections" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }],
+    cells: [{ m: "yes", t: "Rows, Columns, Sections", paid: true }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }],
   },
   {
     label: "Native Figma Grids for Forms and Cards",
-    cells: [{ m: "yes" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }],
+    cells: [{ m: "yes", paid: true }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }],
   },
   {
     label: "Component States Become Variants",
-    cells: [{ m: "yes", t: "With Live Instances" }, { m: "yes", paid: true }, { m: "yes" }, { m: "partial", paid: true }, { m: "partial", paid: true }, { m: "na" }],
+    cells: [{ m: "yes", t: "With Live Instances" }, { m: "yes", paid: true }, { m: "yes" }, { m: "na" }, { m: "no", t: "Each State Becomes Its Own Component", paid: true }, { m: "na" }],
   },
   {
     label: "Component Properties",
@@ -129,15 +140,15 @@ const COMPARE: { label: string; cells: [Cell, Cell, Cell, Cell, Cell, Cell] }[] 
   },
   {
     label: "Colors Become Variables, With Theme Modes",
-    cells: [{ m: "yes" }, { m: "partial", paid: true }, { m: "partial", paid: true }, { m: "partial", paid: true }, { m: "partial", paid: true }, { m: "na" }],
+    cells: [{ m: "yes" }, { m: "na", t: "Color Styles Only", paid: true }, { m: "na", t: "Color Styles Only" }, { m: "na", t: "Color Styles Only", paid: true }, { m: "na", t: "Color Styles Only", paid: true }, { m: "na" }],
   },
   {
     label: "Prototype Links",
-    cells: [{ m: "yes", t: "Incl. Smart Animate" }, { m: "yes", paid: true }, { m: "yes" }, { m: "yes" }, { m: "partial", paid: true }, { m: "na" }],
+    cells: [{ m: "yes", t: "Incl. Smart Animate" }, { m: "yes", paid: true }, { m: "yes" }, { m: "yes", paid: true }, { m: "partial", paid: true }, { m: "na" }],
   },
   {
     label: "Missing Fonts Matched for You",
-    cells: [{ m: "yes", t: "Auto-Matched, Substitutes Flagged" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "yes", t: "Substitutes Flagged" }],
+    cells: [{ m: "yes", t: "Matched for You, Substitutes Flagged" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "na" }, { m: "yes", t: "Substitutes Flagged" }],
   },
   {
     label: "Report of What Didn't Carry Over",
@@ -150,6 +161,13 @@ const COMPARE: { label: string; cells: [Cell, Cell, Cell, Cell, Cell, Cell] }[] 
 ];
 
 function MarkCell({ cell, us }: { cell: Cell; us?: boolean }) {
+  if (cell.m === "price") {
+    return (
+      <span className={cn("text-xs leading-[1.6] sm:text-base", us ? "font-semibold text-zinc-950 dark:text-zinc-50" : "font-medium text-zinc-700 dark:text-zinc-300")}>
+        {cell.t}
+      </span>
+    );
+  }
   const icon =
     cell.m === "yes" ? (
       <Check className={cn("h-4 w-4 shrink-0", us ? "text-sky-700 dark:text-sky-400" : "text-emerald-700 dark:text-emerald-400")} />
@@ -168,7 +186,7 @@ function MarkCell({ cell, us }: { cell: Cell; us?: boolean }) {
     <div className="flex items-center gap-2">
       <span className="inline-flex" aria-label={label} role="img">{icon}</span>
       <span className={cn("text-xs leading-[1.6]", cell.m === "na" && !cell.t ? "sr-only" : us ? "font-medium text-zinc-950 dark:text-zinc-50" : "text-zinc-600 dark:text-zinc-400")}>
-        {cell.m === "partial" ? label : (cell.t ?? label)}
+        {cell.t ?? label}
       </span>
       {cell.paid && (
         <span className="shrink-0 rounded-full bg-amber-500/15 px-2 text-xs font-semibold leading-[1.6] text-amber-700 dark:text-amber-300">Paid</span>
@@ -179,12 +197,16 @@ function MarkCell({ cell, us }: { cell: Cell; us?: boolean }) {
 
 const FAQ = [
   {
-    q: "Is It Really Free With No Limits?",
-    a: "Yes. No artboard limits, no file caps, no watermarks and no account. Import a three-screen handoff or a full design system.",
+    q: "What's Free, and What Do I Pay For?",
+    a: "Every import is free, with no artboard limit, no file cap, no watermark and no account. That covers components, variants, variables, prototype links and Figma Slides. Auto layout is a one time unlock, $19 until Jan 31 and $29 after that. One license key works on 2 devices. Without it, layers keep their XD positions.",
+  },
+  {
+    q: "I Imported for Free First. Do I Start Over?",
+    a: "No. Unlock auto layout, then import the same file again to get a copy with auto layout.",
   },
   {
     q: "Is My XD File Uploaded Anywhere?",
-    a: "No. The plugin's manifest sets network access to none, and Figma enforces that. Your .xd file is read and rebuilt in memory on your computer, so it's safe for client files under NDA.",
+    a: "No. The plugin reads and rebuilds your .xd file in memory on your computer, so it's safe for client files under NDA. Its only network call checks your auto layout license key with Creem, the payment provider. That call sends the key and nothing else, and Figma blocks every other domain.",
   },
   {
     q: "Do I Need Adobe XD Installed?",
@@ -192,11 +214,11 @@ const FAQ = [
   },
   {
     q: "What About Screens Built Without Groups or Stacks?",
-    a: "They still get Auto Layout. The engine splits flat screens into rows, columns and native grids by position, keeping close layers together, like a label and the field under it.",
+    a: "With the auto layout unlock, they still get Auto Layout. The engine splits flat screens into rows, columns and native grids by position, keeping close layers together, like a label and the field under it.",
   },
   {
     q: "What Are Minimal and Smart?",
-    a: "Two Auto Layout levels. Minimal adds it only where the layout is obvious and never moves a layer more than 2px. Smart goes all the way, with fill and hug, grids and tables.",
+    a: "The two Auto Layout levels in the paid unlock. Minimal adds it only where the layout is obvious and never moves a layer more than 2px. Smart goes all the way, with fill and hug, grids and tables.",
   },
   {
     q: "Does It Work in Figma Slides?",
@@ -443,7 +465,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 </span>
               </h1>
               <p className="mx-auto mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400 lg:text-xl lg:leading-[1.5]">
-                Auto Layout, live components, variables and prototypes, derived from your .xd file in Figma. Unlimited and absolutely free. Your file stays on your computer.
+                Live components, variables and prototypes from your .xd file, free for every artboard. Add Auto Layout with a one time unlock, $19 until Jan 31. Your file stays on your computer.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 {installBtn("lg")}
@@ -739,13 +761,14 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
             <div>
               <ChapterHead id="privacy" title="Your File Never Leaves Your Computer" />
               <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-                It has absolutely no access to the Internet, and Figma enforces it. It doesn't upload anything and doesn't track anything, making it possible to use it for any client work under NDA.
+                The plugin reads and rebuilds your .xd file on your computer. It uploads nothing and tracks nothing, so you can use it on client work under NDA. Its only network call checks your auto layout license key with Creem, the payment provider, and Figma blocks every other domain.
               </p>
               <ul className="mt-8 space-y-3">
                 {[
-                  "No Uploads, No Servers, No Analytics",
-                  "No Account or Sign-up",
-                  "Stores Only the Font Replacements You Pick",
+                  "No Uploads, No Analytics",
+                  "No Account Needed",
+                  "Only Your License Key Goes to Creem",
+                  "Stores Only Your Font Picks and License Key",
                 ].map((p) => (
                   <li key={p} className="flex items-start gap-3 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">
                     <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
@@ -760,7 +783,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   <span className="font-mono text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">manifest.json</span>
                   <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-medium leading-[1.6] text-emerald-800 ring-1 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/20">
                     <Lock className="h-3 w-3" />
-                    Offline by Design
+                    One Allowed Domain
                   </span>
                 </div>
                 <pre className="overflow-x-auto p-6 font-mono text-xs leading-[1.6] text-zinc-800 sm:text-base sm:leading-[1.6] dark:text-zinc-300">
@@ -768,7 +791,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
   "name": "XD Converter - Import & Rebuild",
   "editorType": ["figma", "slides"],
   `}<span className="rounded bg-emerald-500/15 px-1 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300">{`"networkAccess": {
-    "allowedDomains": ["none"]
+    "allowedDomains": ["https://api.creem.io"]
   }`}</span>{`
 }`}
                 </pre>
@@ -782,7 +805,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="vs" title="Why Not Just Use Any Converter?" />
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              Here's how it stacks up against other importers of XD files for designers, based only on their own descriptions, available on their websites. They are good tools. But every free plan comes with a limit, and none supports Auto Layout for flat screens or variables.
+              Here's how it compares with other XD importers, based only on what each tool says on its own website. They are good tools. Every free plan has a limit, though, and none lists Auto Layout for screens built without XD stacks.
             </p>
 
             {/* Feature table: scrolls sideways on small screens, first column stays put */}
@@ -835,7 +858,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   <span className="h-3.5 w-3.5 rounded-full ring-2 ring-inset ring-amber-500" style={{ background: "linear-gradient(90deg, var(--color-amber-500) 50%, transparent 50%)" }} />
                   Partial
                 </li>
-                <li className="inline-flex items-center gap-2"><span className="rounded-full bg-amber-500/15 px-2 font-semibold text-amber-700 dark:text-amber-300">Paid</span> Needs Their Paid Plan</li>
+                <li className="inline-flex items-center gap-2"><span className="rounded-full bg-amber-500/15 px-2 font-semibold text-amber-700 dark:text-amber-300">Paid</span> Needs a Paid Plan</li>
                 <li className="inline-flex items-center gap-2"><X className="h-3.5 w-3.5 text-rose-500" /> No</li>
                 <li className="inline-flex items-center gap-2"><Minus className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" /> Not Listed on Their Site</li>
               </ul>
@@ -901,7 +924,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
               Your XD Files, Ready to Work on in Figma.
             </h2>
             <p className="mx-auto mt-6 max-w-[560px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              {PROFILE.pluginLive ? "Get it for free in the Figma Community and start importing your files in a matter of minutes." : "Waiting on Figma\u2019s review. It will be free in the Figma Community soon."}
+              {PROFILE.pluginLive ? "Install it free from the Figma Community and import your files in minutes. Unlock Auto Layout for $19 until Jan 31 when you need it." : "Waiting on Figma\u2019s review. It will be free in the Figma Community soon."}
             </p>
             <div className="mt-8 flex justify-center">{installBtn("lg")}</div>
 
