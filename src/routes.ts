@@ -5,14 +5,13 @@
  * (static HTML, meta tags, sitemap).
  */
 import { ALA_LIVE } from "./components/ala-plugin/alaShared";
-import { XD_AUTO_LAYOUT_PATH, XD_LIVE } from "./components/xd-plugin/xdShared";
+import { XD_LIVE } from "./components/xd-plugin/xdShared";
 
 export const SITE_URL = "https://viknesh.me";
 
 export type Route =
   | { page: "home" }
   | { page: "xd-to-figma" }
-  | { page: "xd-auto-layout" }
   | { page: "auto-layout-anything" }
   | { page: "ala-terms" }
   | { page: "ala-privacy" }
@@ -92,16 +91,6 @@ export const PAGES: PageMeta[] = [
     app: XD_LIVE ? { name: "XD Converter - Import & Rebuild", price: "0" } : { name: "XD Converter - Import & Rebuild" },
   },
   {
-    path: XD_AUTO_LAYOUT_PATH,
-    route: { page: "xd-auto-layout" },
-    title: "Auto Layout for Adobe XD Imports | XD Converter",
-    description: XD_LIVE
-      ? "What XD Converter's Auto Layout rebuilds when you import Adobe XD files into Figma: stacks, padding, spacing, Repeat Grids, flat screens and native grids. Try it free on 3 frames, then $19 once until Jan 31 ($29 after)."
-      : "What XD Converter's Auto Layout rebuilds when you import Adobe XD files into Figma: stacks, padding, spacing, Repeat Grids, flat screens and native grids, so you don't wrap every frame by hand.",
-    ogImage: "/og/xd-to-figma.jpg",
-    schema: "WebPage",
-  },
-  {
     path: "/unmess",
     route: { page: "auto-layout-anything" },
     title: "Unmess | Smart Auto Layout for Figma",
@@ -114,35 +103,35 @@ export const PAGES: PageMeta[] = [
     app: ALA_LIVE ? { name: "Unmess", price: "19", priceValidUntil: "2027-01-31" } : { name: "Unmess" },
   },
   {
-    path: "/unmess/terms",
+    path: "/plugins/terms",
     route: { page: "ala-terms" },
-    title: "Terms of Service | Unmess",
-    description: "The terms you agree to when you use Unmess or buy a Pro license.",
-    ogImage: "/og/auto-layout-anything.jpg",
+    title: "Terms of Service | Unmess and XD Converter",
+    description: "The terms you agree to when you use Unmess or XD Converter, or buy a license.",
+    ogImage: "/og/home.jpg",
     schema: "WebPage",
   },
   {
-    path: "/unmess/privacy",
+    path: "/plugins/privacy",
     route: { page: "ala-privacy" },
-    title: "Privacy Policy | Unmess",
-    description: "What Unmess stores, what it sends, and what it never touches.",
-    ogImage: "/og/auto-layout-anything.jpg",
+    title: "Privacy Policy | Unmess and XD Converter",
+    description: "What Unmess and XD Converter store, what they send, and what they never touch.",
+    ogImage: "/og/home.jpg",
     schema: "WebPage",
   },
   {
-    path: "/unmess/refunds",
+    path: "/plugins/refunds",
     route: { page: "ala-refunds" },
-    title: "Refund and Cancellation Policy | Unmess",
-    description: "How to get a refund for an Unmess Pro license, and how cancellation works.",
-    ogImage: "/og/auto-layout-anything.jpg",
+    title: "Refund and Cancellation Policy | Unmess and XD Converter",
+    description: "How refunds and cancellation work for Unmess and XD Converter licenses.",
+    ogImage: "/og/home.jpg",
     schema: "WebPage",
   },
   {
-    path: "/unmess/support",
+    path: "/plugins/support",
     route: { page: "ala-support" },
-    title: "Support and Contact | Unmess",
-    description: "Get help with Unmess, your license key, or a payment.",
-    ogImage: "/og/auto-layout-anything.jpg",
+    title: "Support and Contact | Unmess and XD Converter",
+    description: "Get help with Unmess or XD Converter, your license key, or a payment.",
+    ogImage: "/og/home.jpg",
     schema: "WebPage",
   },
 ];
@@ -160,10 +149,14 @@ export const NOT_FOUND: PageMeta = {
 export const REDIRECTS: Record<string, string> = {
   "/ai-stylist": "/aistylist",
   "/auto-layout-anything": "/unmess",
-  "/auto-layout-anything/terms": "/unmess/terms",
-  "/auto-layout-anything/privacy": "/unmess/privacy",
-  "/auto-layout-anything/refunds": "/unmess/refunds",
-  "/auto-layout-anything/support": "/unmess/support",
+  "/auto-layout-anything/terms": "/plugins/terms",
+  "/unmess/terms": "/plugins/terms",
+  "/auto-layout-anything/privacy": "/plugins/privacy",
+  "/unmess/privacy": "/plugins/privacy",
+  "/auto-layout-anything/refunds": "/plugins/refunds",
+  "/unmess/refunds": "/plugins/refunds",
+  "/auto-layout-anything/support": "/plugins/support",
+  "/unmess/support": "/plugins/support",
 };
 
 const clean = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p).toLowerCase();

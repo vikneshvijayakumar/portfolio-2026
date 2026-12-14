@@ -5,6 +5,7 @@ import { BrandMark } from "../shared/BrandMark";
 import { GLASS } from "../shared/primitives";
 import { cn } from "../../lib/utils";
 import { CopyEmail } from "../shared/CopyEmail";
+import { XD_LIVE } from "../xd-plugin/xdShared";
 
 /* Facts shared by the plugin page and its policy pages. Keep them in sync with the plugin's ui.js / pro.js. */
 export const ALA_NAME = "Unmess";
@@ -32,17 +33,18 @@ export const ALA_LIVE = false;
 export const ALA_LISTED = false;
 /** Plugin id from plugins/auto-layout-anything/manifest.json in the figma-plugins repo. */
 export const ALA_COMMUNITY_URL = "https://www.figma.com/community/plugin/1710279482600626521";
-export const LEGAL_UPDATED = "December 10, 2026";
+export const LEGAL_UPDATED = "December 14, 2026";
 export const SELLER = PROFILE.name;
 export const SELLER_LOCATION = "Chennai, Tamil Nadu, India";
 
 export const BASE = "/unmess";
+/** Terms, privacy, refunds and support are shared by Unmess and XD Converter. The old /unmess/... paths redirect here (see REDIRECTS in routes.ts). */
+export const LEGAL_BASE = "/plugins";
 export const LEGAL_LINKS = [
-  ...(ALA_LIVE ? [{ href: `${BASE}#pricing`, label: "Pricing" }] : []),
-  { href: `${BASE}/terms`, label: "Terms of Service" },
-  { href: `${BASE}/privacy`, label: "Privacy Policy" },
-  ...(ALA_LIVE ? [{ href: `${BASE}/refunds`, label: "Refunds and Cancellation" }] : []),
-  { href: `${BASE}/support`, label: "Support and Contact" },
+  { href: `${LEGAL_BASE}/terms`, label: "Terms of Service" },
+  { href: `${LEGAL_BASE}/privacy`, label: "Privacy Policy" },
+  ...(ALA_LIVE || XD_LIVE ? [{ href: `${LEGAL_BASE}/refunds`, label: "Refunds and Cancellation" }] : []),
+  { href: `${LEGAL_BASE}/support`, label: "Support and Contact" },
 ];
 
 export interface AlaPageProps {
@@ -90,7 +92,8 @@ export function AlaTopBar({
   onBackHome,
   onNavigatePath,
   right,
-}: AlaPageProps & { right?: ReactNode }) {
+  current = "unmess",
+}: AlaPageProps & { right?: ReactNode; current?: "unmess" | null }) {
   return (
     <header className="fixed inset-x-0 top-0 z-30">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
@@ -108,8 +111,11 @@ export function AlaTopBar({
             <AppLink
               href={BASE}
               onNavigatePath={onNavigatePath}
-              aria-current="page"
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white"
+              className={
+                current === "unmess"
+                  ? "inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950/[0.06] dark:bg-white/12 px-2.5 text-xs font-semibold leading-[1.6] text-zinc-950 dark:text-white"
+                  : "inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
+              }
             >
               <AlaMark className="h-3.5 w-3.5" />
               {ALA_NAME}
@@ -141,17 +147,23 @@ export function AlaTopBar({
 }
 
 /** Pricing, policies and contact, reachable from every plugin page (Creem's store review asks for this). */
-export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (path: string) => void; onBackHome: () => void }) {
+export function AlaFooter({ onNavigatePath, onBackHome, shared = false }: { onNavigatePath?: (path: string) => void; onBackHome: () => void; shared?: boolean }) {
   return (
     <footer className="border-t border-zinc-950/10 dark:border-white/10 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pb-32 pt-12 text-xs leading-[1.6] sm:px-6 lg:grid-cols-12 lg:pb-12">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-white">
-            <AlaMark className="h-6 w-6" />
-            {ALA_NAME}
+            {shared ? (
+              "Figma Plugins"
+            ) : (
+              <>
+                <AlaMark className="h-6 w-6" />
+                {ALA_NAME}
+              </>
+            )}
           </div>
           <p className="mt-4 max-w-[420px]">
-            {ALA_LIVE
+            {(shared ? ALA_LIVE || XD_LIVE : ALA_LIVE)
               ? `Made and sold by ${SELLER}, an independent product designer from India. Payments are processed by Creem, the merchant of record.`
               : `Made by ${SELLER}, an independent product designer from India.`}
           </p>
@@ -162,7 +174,7 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
         </div>
         <nav aria-label="Plugin policies" className="lg:col-span-7">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:justify-end">
-            {LEGAL_LINKS.map((l) => (
+            {[...(!shared && ALA_LIVE ? [{ href: `${BASE}#pricing`, label: "Pricing" }] : []), ...LEGAL_LINKS].map((l) => (
               <li key={l.href}>
                 <AppLink href={l.href} onNavigatePath={onNavigatePath} className="transition-colors hover:text-zinc-950 dark:hover:text-white">
                   {l.label}
@@ -172,6 +184,12 @@ export function AlaFooter({ onNavigatePath, onBackHome }: { onNavigatePath?: (pa
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-4 lg:justify-end">
             <span>© 2026 {SELLER}</span>
+            {shared && (
+              <AppLink href={BASE} onNavigatePath={onNavigatePath} className="inline-flex items-center gap-1.5 font-medium text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-950 dark:hover:text-white">
+                <AlaMark className="h-3.5 w-3.5" />
+                {ALA_NAME}
+              </AppLink>
+            )}
             <AppLink href="/xd-to-figma" onNavigatePath={onNavigatePath} className="inline-flex items-center gap-1.5 font-medium text-zinc-700 dark:text-zinc-300 transition-colors hover:text-zinc-950 dark:hover:text-white">
               <img src="/assets/xd-to-figma/plugin-icon.webp" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
               XD to Figma

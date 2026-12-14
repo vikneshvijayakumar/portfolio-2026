@@ -23,7 +23,6 @@ const pick = (importer: () => Promise<PageModule>, name: string) => {
 const PAGES_BY_KEY = {
   home: pick(() => import("./components/option1/WorkbenchOption"), "WorkbenchOption"),
   "xd-to-figma": pick(() => import("./components/xd-plugin/XdPluginPage"), "XdPluginPage"),
-  "xd-auto-layout": pick(() => import("./components/xd-plugin/XdAutoLayoutPage"), "XdAutoLayoutPage"),
   "auto-layout-anything": pick(() => import("./components/ala-plugin/AlaPluginPage"), "AlaPluginPage"),
   "ala-terms": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaTerms"),
   "ala-privacy": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaPrivacy"),

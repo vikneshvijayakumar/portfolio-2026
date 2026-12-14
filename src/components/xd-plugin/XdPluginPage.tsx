@@ -15,6 +15,14 @@ import {
   Component,
   FileSearch,
   Grid2x2,
+  Hand,
+  Layers,
+  LayoutList,
+  MoveHorizontal,
+  Repeat,
+  Rows3,
+  Sparkles,
+  Table2,
   Lock,
   Maximize2,
   Pause,
@@ -52,7 +60,6 @@ import {
 } from "../shared/primitives";
 import { SIZES, srcSetFor } from "../../lib/srcset";
 import {
-  XD_AUTO_LAYOUT_PATH,
   XD_DEVICES,
   XD_FULL_PRICE,
   XD_LIVE,
@@ -61,6 +68,7 @@ import {
   XD_OFFER_PRICE,
   XD_TRIAL_FRAMES,
 } from "./xdShared";
+import { LEGAL_LINKS } from "../ala-plugin/alaShared";
 
 interface XdPluginPageProps {
   theme: "light" | "dark";
@@ -77,6 +85,7 @@ const UI_KIT_URL = "https://www.behance.net/gallery/79621611/Free-UI-Kit-MusicBo
 const SECTIONS = [
   { id: "layers", label: "Layers" },
   { id: "how", label: "How It Works" },
+  { id: "auto-layout", label: "Auto Layout" },
   { id: "features", label: "Features" },
   { id: "scale", label: "Big Files" },
   { id: "privacy", label: "Privacy" },
@@ -246,14 +255,6 @@ const FAQ_LIVE = [
     a: "No. The plugin reads and rebuilds your .xd file in memory on your computer, so it's safe for client files under NDA. Its only network call checks your auto layout license key with Creem, the payment provider. That call sends the key and nothing else, and Figma blocks every other domain.",
   },
   FAQ_SHARED.noXd,
-  {
-    q: "What About Screens Built Without Groups or Stacks?",
-    a: "With the auto layout unlock, they still get Auto Layout. The engine splits flat screens into rows, columns and native grids by position, keeping close layers together, like a label and the field under it.",
-  },
-  {
-    q: "What Are Minimal and Smart?",
-    a: "The two Auto Layout levels in the paid unlock. Minimal adds it only where the layout is obvious and never moves a layer more than 2px. Smart goes all the way, with fill and hug, grids and tables.",
-  },
   FAQ_SHARED.slides,
   FAQ_SHARED.big,
 ];
@@ -265,14 +266,6 @@ const FAQ_SOON = [
     a: "No. The plugin reads and rebuilds your .xd file in memory on your computer, so it's safe for client files under NDA.",
   },
   FAQ_SHARED.noXd,
-  {
-    q: "What About Screens Built Without Groups or Stacks?",
-    a: "They still get Auto Layout. The engine splits flat screens into rows, columns and native grids by position, keeping close layers together, like a label and the field under it.",
-  },
-  {
-    q: "What Are Minimal and Smart?",
-    a: "The two Auto Layout levels. Minimal adds it only where the layout is obvious and never moves a layer more than 2px. Smart goes all the way, with fill and hug, grids and tables.",
-  },
   {
     q: "I Imported With Auto Layout Off. Do I Start Over?",
     a: "No. The plugin saves each XD stack's direction, padding and spacing when it imports. Select the frames later and press Apply. A frame you've edited since then is laid out from its layers as they are now.",
@@ -385,6 +378,24 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
   );
 }
 
+/* Auto Layout section: outcomes only. How the engine decides stays private. */
+const REBUILDS = [
+  { icon: Layers, t: "XD Stacks", d: "Each stack becomes an Auto Layout frame with the same direction, padding and spacing you set in XD." },
+  { icon: Repeat, t: "Repeat Grids", d: "A Repeat Grid becomes a list or a native Figma grid that keeps the cell size you set in XD." },
+  { icon: Rows3, t: "Flat, Ungrouped Screens", d: "Screens built without groups or stacks are split into rows, columns and sections by position. A label stays with the field under it." },
+  { icon: Table2, t: "Tables", d: "Rows and columns line up as real Auto Layout, so a new row or a longer cell reflows the rest." },
+  { icon: MoveHorizontal, t: "Fill and Hug", d: "Bars and inputs stretch with the screen, and buttons and text boxes grow with their content." },
+];
+
+/* What a designer repeats for every group on every screen when an import keeps fixed positions. */
+const BY_HAND = [
+  "Select the layers that belong together and wrap them in a frame",
+  "Set the direction, then measure and type the padding on four sides",
+  "Measure the gap between items and hope it was even in XD",
+  "Set fill or hug on every child so it resizes the right way",
+  "Repeat for every nested group, inside out, then rebuild each Repeat Grid",
+];
+
 const chip =
   "rounded-lg px-3 py-1 text-xs leading-[1.6] ring-1 ring-zinc-950/10 bg-white text-zinc-700 dark:bg-zinc-950 dark:ring-white/10 dark:text-zinc-300";
 
@@ -469,13 +480,6 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                 <img src={`${A}/plugin-icon.webp`} srcSet={srcSetFor(`${A}/plugin-icon.webp`)} sizes={SIZES} alt="" className="h-3.5 w-3.5 rounded-[3px]" />
                 XD to Figma
               </span>
-              <a
-                href={XD_AUTO_LAYOUT_PATH}
-                onClick={go(XD_AUTO_LAYOUT_PATH)}
-                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium leading-[1.6] text-zinc-600 dark:text-zinc-400 transition-colors hover:bg-zinc-950/5 dark:hover:bg-white/10 hover:text-zinc-950 dark:hover:text-white"
-              >
-                Auto Layout
-              </a>
               <a
                 href="/unmess"
                 onClick={(e) => {
@@ -615,14 +619,6 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
             <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
               A converter that copies your screens will just give you a set of layers placed absolutely in position. Ours interprets the architecture and recreates it, like a designer would do.
             </p>
-            <a
-              href={XD_AUTO_LAYOUT_PATH}
-              onClick={go(XD_AUTO_LAYOUT_PATH)}
-              className="mt-6 inline-flex items-center gap-2 text-base font-medium leading-[1.6] text-sky-700 underline-offset-4 hover:underline dark:text-sky-300"
-            >
-              See Everything Auto Layout Rebuilds
-              <ArrowRight className="h-4 w-4" />
-            </a>
 
             <div className="relative mx-auto mt-10 sm:mt-16 grid max-w-[880px] grid-cols-1 items-start gap-8 md:grid-cols-2">
               {[
@@ -665,6 +661,109 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
                   <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">{s.d}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Auto Layout ---------- */}
+        <section id="auto-layout" aria-labelledby="auto-layout-title" className="scroll-mt-16 border-t border-zinc-200/80 py-16 sm:py-24 lg:py-32 dark:border-zinc-800/80">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <ChapterHead id="auto-layout" title="Auto Layout You Would Otherwise Build by Hand" />
+            <p className="mt-6 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
+              Without Auto Layout, an imported screen is a pile of layers pinned in place. Change one label and you nudge everything under it by hand. With it, each screen comes in built the way you would build it in Figma, so it reflows when the content changes.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 lg:grid-cols-2">
+              <div className={CARD}>
+                <div className="flex items-center gap-3">
+                  <span className={cn(ICON_TILE, "bg-zinc-950/5 text-zinc-600 dark:bg-white/10 dark:text-zinc-300")}>
+                    <Hand className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">By Hand, for Every Group</h3>
+                </div>
+                <ol className="mt-6 space-y-3">
+                  {BY_HAND.map((step, i) => (
+                    <li key={step} className="flex items-start gap-3 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">
+                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-950/5 font-mono text-xs tabular-nums text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
+                        {i + 1}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className={cn(CARD, "flex flex-col")}>
+                <div className="flex items-center gap-3">
+                  <span className={cn(ICON_TILE, ACCENT_TILE.sky)}>
+                    <Sparkles className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">With the Plugin, During Import</h3>
+                </div>
+                <p className="mt-6 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">
+                  Turn on Auto Layout before you import. Every screen comes in already wrapped, spaced and set to resize, across the whole file in one run.
+                </p>
+                <p className="mt-6 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
+                  In one real import of a 429 artboard library, that came to <span className="font-semibold text-sky-700 dark:text-sky-300">11,617 Auto Layout frames</span> in 19 minutes.
+                </p>
+                <div className="mt-auto grid grid-cols-1 gap-3 pt-6 sm:grid-cols-2">
+                  {[
+                    { icon: LayoutList, t: "Minimal", d: "Only where the layout is obvious. Never moves a layer more than 2px." },
+                    { icon: Sparkles, t: "Smart", d: "All the way, with fill and hug, native grids and tables." },
+                  ].map((m) => (
+                    <div key={m.t} className="rounded-lg bg-sky-500/5 p-4 ring-1 ring-sky-500/20">
+                      <div className="flex items-center gap-2 text-base font-semibold leading-[1.6] text-zinc-950 dark:text-zinc-50">
+                        <m.icon className="h-4 w-4 text-sky-700 dark:text-sky-300" />
+                        {m.t}
+                      </div>
+                      <p className="mt-1 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{m.d}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <h3 className="mt-12 text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50 sm:mt-16">What It Rebuilds From Your XD File</h3>
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+              {REBUILDS.map((r) => (
+                <article key={r.t} className={cn(CARD, CARD_HOVER, "group")}>
+                  <span className={cn(ICON_TILE, ACCENT_TILE.sky)}>
+                    <r.icon className="h-5 w-5" />
+                  </span>
+                  <h4 className="mt-4 text-base font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">{r.t}</h4>
+                  <p className="mt-2 text-xs leading-[1.6] text-zinc-600 dark:text-zinc-400">{r.d}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className={cn("mt-4 grid grid-cols-1 gap-4", XD_LIVE && "lg:grid-cols-2")}>
+              <div className={CARD}>
+                <h3 className="text-xl font-semibold leading-[1.25] text-zinc-950 dark:text-zinc-50">Already Imported? Apply It Later</h3>
+                <p className="mt-2 text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
+                  Every import saves each XD stack's direction, padding and spacing, and each Repeat Grid's cell size, with the frame.{" "}
+                  {XD_LIVE ? "Imported before you unlocked Auto Layout?" : "Imported with Auto Layout off?"} Select those frames and press Apply. There's nothing to import again, and a frame you've edited since is laid out from its layers as they are now.
+                </p>
+              </div>
+              {XD_LIVE && (
+                <div id="pricing" className={cn(CARD, "ring-sky-500/30")}>
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-[40px] font-semibold leading-none tabular-nums text-zinc-950 dark:text-zinc-50">{XD_OFFER ? XD_OFFER_PRICE : XD_FULL_PRICE}</span>
+                    {XD_OFFER && <span className="text-xl font-medium text-zinc-500 line-through dark:text-zinc-400">{XD_FULL_PRICE}</span>}
+                    <span className="text-base text-zinc-600 dark:text-zinc-400">paid once{XD_OFFER ? `, until ${XD_OFFER_ENDS}` : ""}</span>
+                  </div>
+                  <ul className="mt-4 space-y-2">
+                    {[
+                      `Try it free on your first ${XD_TRIAL_FRAMES} frames`,
+                      "Auto Layout on every import, and on frames you already imported",
+                      `One license key for ${XD_DEVICES} devices, no subscription`,
+                    ].map((p) => (
+                      <li key={p} className="flex items-start gap-3 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -1033,6 +1132,11 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
 
             <div className="mt-10 sm:mt-16 flex flex-wrap items-center justify-center gap-4 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
               <span>Made by {PROFILE.name}</span>
+              {LEGAL_LINKS.map((l) => (
+                <a key={l.href} href={l.href} onClick={go(l.href)} className="transition-colors hover:text-zinc-950 dark:hover:text-white">
+                  {l.label}
+                </a>
+              ))}
               <a
                 href="/unmess"
                 onClick={(e) => {

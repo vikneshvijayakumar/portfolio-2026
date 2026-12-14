@@ -12,4 +12,6 @@ export const XD_PRICE = XD_OFFER ? XD_OFFER_PRICE : XD_FULL_PRICE;
 export const XD_OFFER_ENDS = "Jan 31";
 export const XD_TRIAL_FRAMES = 3;
 export const XD_DEVICES = 2;
-export const XD_AUTO_LAYOUT_PATH = "/xd-to-figma/auto-layout";
+export const XD_NAME = "XD Converter";
+export const XD_DISCOUNT_CODE = "XDLAUNCH2027";
+export const XD_OFFER_ENDS_LONG = "January 31, 2027";
