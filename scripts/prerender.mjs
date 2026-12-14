@@ -17,6 +17,7 @@ const manifest = JSON.parse(readFileSync(resolve(dist, ".vite/manifest.json"), "
 const SOURCE = {
   home: "src/components/option1/WorkbenchOption.tsx",
   "xd-to-figma": "src/components/xd-plugin/XdPluginPage.tsx",
+  "xd-auto-layout": "src/components/xd-plugin/XdAutoLayoutPage.tsx",
   "auto-layout-anything": "src/components/ala-plugin/AlaPluginPage.tsx",
   "ala-terms": "src/components/ala-plugin/AlaLegalPage.tsx",
   "ala-privacy": "src/components/ala-plugin/AlaLegalPage.tsx",

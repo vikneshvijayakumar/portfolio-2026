@@ -5,12 +5,14 @@
  * (static HTML, meta tags, sitemap).
  */
 import { ALA_LIVE } from "./components/ala-plugin/alaShared";
+import { XD_AUTO_LAYOUT_PATH, XD_LIVE } from "./components/xd-plugin/xdShared";
 
 export const SITE_URL = "https://viknesh.me";
 
 export type Route =
   | { page: "home" }
   | { page: "xd-to-figma" }
+  | { page: "xd-auto-layout" }
   | { page: "auto-layout-anything" }
   | { page: "ala-terms" }
   | { page: "ala-privacy" }
@@ -81,11 +83,23 @@ export const PAGES: PageMeta[] = [
     path: "/xd-to-figma",
     route: { page: "xd-to-figma" },
     title: "XD Converter | Adobe XD to Figma Plugin",
-    description:
-      "Import Adobe XD files into Figma for free, with component variants, variables and prototypes and no artboard limits. Unlock nested Auto Layout and native grids for $19 once (launch price until Jan 31, then $29). Your files stay on your computer.",
+    // Pricing text shows only once XD_LIVE is on, the same as Unmess.
+    description: XD_LIVE
+      ? "Import Adobe XD files into Figma for free, with component variants, variables and prototypes and no artboard limits. Unlock nested Auto Layout and native grids for $19 once (launch price until Jan 31, then $29). Your files stay on your computer."
+      : "Import Adobe XD files into Figma with nested Auto Layout, native grids, component variants, variables and prototypes, and no artboard limits. Your files stay on your computer. Coming soon to the Figma Community.",
     ogImage: "/og/xd-to-figma.jpg",
     schema: "SoftwareApplication",
-    app: { name: "XD Converter - Import & Rebuild", price: "0" },
+    app: XD_LIVE ? { name: "XD Converter - Import & Rebuild", price: "0" } : { name: "XD Converter - Import & Rebuild" },
+  },
+  {
+    path: XD_AUTO_LAYOUT_PATH,
+    route: { page: "xd-auto-layout" },
+    title: "Auto Layout for Adobe XD Imports | XD Converter",
+    description: XD_LIVE
+      ? "What XD Converter's Auto Layout rebuilds when you import Adobe XD files into Figma: stacks, padding, spacing, Repeat Grids, flat screens and native grids. Try it free on 3 frames, then $19 once until Jan 31 ($29 after)."
+      : "What XD Converter's Auto Layout rebuilds when you import Adobe XD files into Figma: stacks, padding, spacing, Repeat Grids, flat screens and native grids, so you don't wrap every frame by hand.",
+    ogImage: "/og/xd-to-figma.jpg",
+    schema: "WebPage",
   },
   {
     path: "/unmess",
