@@ -36,7 +36,7 @@ import {
 } from "../xd-plugin/xdShared";
 
 /* Policy pages shared by both plugins, the ones Creem checks before approving the store: terms, privacy, refunds, contact.
-   Anything about XD Converter's paid Auto Layout shows only once XD_LIVE is on. */
+   Terms always cover XD Converter's paid Auto Layout. The other pages mention it only once XD_LIVE is on. */
 
 const LINK = "font-medium text-zinc-950 underline underline-offset-4 dark:text-white";
 const mail = <CopyEmail email={SUPPORT_EMAIL} className={LINK} />;
@@ -48,11 +48,12 @@ const ext = (href: string, label: string) => (
 const BOTH = `${ALA_NAME} and ${XD_NAME}`;
 const XD_TRIAL = `Auto Layout on your first ${XD_TRIAL_FRAMES} frames`;
 
-type Doc = { path: string; title: string; intro: ReactNode; sections: { h: string; body: ReactNode }[] };
+type Doc = { path: string; title: string; updated?: string; intro: ReactNode; sections: { h: string; body: ReactNode }[] };
 
 const TERMS: Doc = {
   path: `${LEGAL_BASE}/terms`,
   title: "Terms of Service",
+  updated: "December 19, 2026",
   intro: (
     <p>
       These terms cover two Figma plugins, {BOTH}, made and sold by {SELLER}, an individual based in {SELLER_LOCATION} (“I”, “me”). By installing or using either plugin, or by buying a license, you agree to them. If you don't agree, please don't use the plugins.
@@ -60,18 +61,23 @@ const TERMS: Doc = {
   ),
   sections: [
     {
-      h: "What You Get",
+      h: ALA_NAME,
+      body: (
+        <p>
+          {ALA_NAME} turns frames, groups and loose layers in your Figma file into Auto Layout. The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time. A frame counts once a run finishes, and undoing the run doesn't give it back. A Pro license costs {PRICE} USD, paid once.{OFFER && ` That is the Christmas and New Year launch price, which ends on ${OFFER_ENDS}. The Buy Pro button applies the discount code ${DISCOUNT_CODE} for you. After that date, Pro costs ${FULL_PRICE} USD. If you bought at the launch price, you pay nothing more.`} It removes the daily limit and can be activated on up to {DEVICES} devices.
+        </p>
+      ),
+    },
+    {
+      h: XD_NAME,
       body: (
         <>
           <p>
-            <b>{ALA_NAME}</b> turns frames, groups and loose layers in your Figma file into Auto Layout. The free plan converts up to {FREE_PER_DAY} frames a day, counted on your device and reset at midnight your local time. A frame counts once a run finishes, and undoing the run doesn't give it back. A Pro license costs {PRICE} USD, paid once.{OFFER && ` That is the Christmas and New Year launch price, which ends on ${OFFER_ENDS}. The Buy Pro button applies the discount code ${DISCOUNT_CODE} for you. After that date, Pro costs ${FULL_PRICE} USD. If you bought at the launch price, you pay nothing more.`} It removes the daily limit and can be activated on up to {DEVICES} devices.
+            {XD_NAME} imports Adobe XD files into Figma. Imports are free, with no artboard limit. Auto Layout is a paid unlock, and you can try it free on your first {XD_TRIAL_FRAMES} frames.
           </p>
           <p>
-            <b>{XD_NAME}</b> imports Adobe XD files into Figma. Imports are free, with no artboard limit.
-            {XD_LIVE &&
-              ` Auto Layout is a paid unlock. You can try it free on your first ${XD_TRIAL_FRAMES} frames. A license costs ${XD_PRICE} USD, paid once.${XD_OFFER ? ` That is the launch price, which ends on ${XD_OFFER_ENDS_LONG}. The plugin's buy button applies the discount code ${XD_DISCOUNT_CODE} for you. After that date, the license costs ${XD_FULL_PRICE} USD.` : ""} It turns on Auto Layout for every import and for frames you already imported, and can be activated on up to ${XD_DEVICES} devices.`}
+            A license costs {XD_PRICE} USD, paid once.{XD_OFFER && ` That is the launch price, which ends on ${XD_OFFER_ENDS_LONG}. The plugin's buy button applies the discount code ${XD_DISCOUNT_CODE} for you. After that date, the license costs ${XD_FULL_PRICE} USD. If you bought at the launch price, you pay nothing more.`} It turns on Auto Layout for every import and for frames you already imported, and can be activated on up to {XD_DEVICES} devices. Sales are final, with the exceptions listed under Refunds.
           </p>
-          <p>A license is paid once. It doesn't expire and doesn't renew.</p>
         </>
       ),
     },
@@ -82,6 +88,7 @@ const TERMS: Doc = {
           <p>
             Purchases are processed by Creem, who act as the merchant of record. They take the payment, issue the invoice and collect any sales tax or VAT your country requires, so tax may be added to the price at checkout. The charge shows on your statement as CREEM.IO* STORE.
           </p>
+          <p>A license is paid once. It doesn't expire and doesn't renew.</p>
           <p>Prices are in US dollars. Your bank may charge a currency conversion fee, which I don't control.</p>
         </>
       ),
@@ -117,7 +124,7 @@ const TERMS: Doc = {
       h: "Refunds",
       body: (
         <p>
-          License sales are final because you can test each paid feature for free first: {ALA_NAME} on {FREE_PER_DAY} frames a day{XD_LIVE ? `, and ${XD_NAME} ${XD_TRIAL}` : ""}. Exceptions for duplicate charges or billing errors are covered in the{" "}
+          License sales are final because you can test each paid feature for free first: {ALA_NAME} on {FREE_PER_DAY} frames a day, and {XD_NAME}'s {XD_TRIAL}. Exceptions for duplicate charges or billing errors are covered in the{" "}
           <a href={`${LEGAL_BASE}/refunds`} className={LINK}>Refund and Cancellation Policy</a>.
         </p>
       ),
@@ -256,7 +263,7 @@ const REFUNDS: Doc = {
   title: "Refund and Cancellation Policy",
   intro: (
     <p>
-      All license sales are final. You can test each paid feature for free first: {ALA_NAME} on {FREE_PER_DAY} frames every day{XD_LIVE ? `, and ${XD_NAME} ${XD_TRIAL}` : ""}. Please try it on your real Figma files before buying.
+      All license sales are final. You can test each paid feature for free first: {ALA_NAME} on {FREE_PER_DAY} frames every day{XD_LIVE ? `, and ${XD_NAME}'s ${XD_TRIAL}` : ""}. Please try it on your real Figma files before buying.
     </p>
   ),
   sections: [
@@ -396,7 +403,7 @@ function LegalPage({ doc, ...props }: AlaPageProps & { doc: Doc }) {
         <article className="max-w-[720px] lg:col-span-9">
           <h1 className="text-[32px] font-semibold leading-[1.5] sm:text-[48px]">{doc.title}</h1>
           <p className="mt-2 text-xs leading-[1.6] text-zinc-500 dark:text-zinc-400">
-            {BOTH} · Last updated {LEGAL_UPDATED}
+            {BOTH} · Last updated {doc.updated ?? LEGAL_UPDATED}
           </p>
           <div className="mt-8 text-base leading-[1.6] text-zinc-700 dark:text-zinc-300 [&_p+p]:mt-4">{doc.intro}</div>
           {doc.sections.map((s) => (
