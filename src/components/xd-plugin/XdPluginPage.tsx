@@ -321,6 +321,12 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(!reduce);
+  const [speed, setSpeed] = useState(1);
+  const nextSpeed = () => {
+    const s = speed === 1 ? 1.5 : speed === 1.5 ? 2 : 1;
+    setSpeed(s);
+    if (ref.current) ref.current.playbackRate = s;
+  };
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
@@ -332,7 +338,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
       <div className="group relative overflow-hidden rounded-card shadow-2xl shadow-zinc-950/10 dark:shadow-black/40">
         <video
           ref={ref}
-          poster={`${A}/plugin-import-poster.webp`}
+          poster={`${A}/plugin-video-poster.webp`}
           autoPlay={!reduce}
           muted
           loop
@@ -340,14 +346,15 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
           preload="metadata"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          aria-label="Screen recording: dropping an XD file into the plugin, choosing settings, the import running, then the rebuilt screens and their Auto Layout layers in Figma"
+          aria-label="Screen recording: dropping an XD file into the plugin, choosing settings, the import running at 6x speed, then the rebuilt screens and their Auto Layout layers in Figma"
           className="block w-full"
         >
           {/* AV1 WebM first (smallest); H.264 MP4 for browsers without AV1. */}
-          <source src={`${A}/plugin-import.webm`} type={'video/webm; codecs="av01.0.08M.08"'} />
-          <source src={`${A}/plugin-import.mp4`} type="video/mp4" />
+          {/* These URLs are shared outside the site: replace the files, never rename them. vercel.json keeps their cache short. */}
+          <source src={`${A}/plugin-video.webm`} type={'video/webm; codecs="av01.0.08M.08"'} />
+          <source src={`${A}/plugin-video.mp4`} type="video/mp4" />
         </video>
-        <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
+        <div className="absolute inset-x-4 bottom-4 flex items-center gap-2">
           <button
             type="button"
             onClick={toggle}
@@ -355,13 +362,21 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span className="tabular-nums">2:23</span>
+            <span className="tabular-nums">1:43</span>
+          </button>
+          <button
+            type="button"
+            onClick={nextSpeed}
+            aria-label={`Playback speed ${speed}x, change speed`}
+            className="inline-flex h-10 min-w-12 items-center justify-center rounded-lg bg-zinc-950/75 px-3 text-xs font-medium leading-[1.6] tabular-nums text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
+          >
+            {speed}x
           </button>
           <button
             type="button"
             onClick={onExpand}
             aria-label="Watch full screen"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
+            className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             <Maximize2 className="h-4 w-4" />
           </button>
@@ -429,7 +444,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
   const openVideo = () =>
     setMedia({
       type: "video",
-      src: `${A}/plugin-import.mp4`,
+      src: `${A}/plugin-video.mp4`,
       title: `${PLUGIN_NAME} workflow`,
       caption: "Settings, import, and the rebuilt screens in Figma.",
     });
