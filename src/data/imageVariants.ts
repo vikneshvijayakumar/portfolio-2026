@@ -408,11 +408,11 @@ export const IMAGE_VARIANTS: Record<string, number[]> = {
   400,
   512
  ],
- "/assets/xd-to-figma/plugin-demo-poster.webp": [
+ "/assets/xd-to-figma/plugin-import-poster.webp": [
   400,
   800,
   1400,
-  1920
+  1732
  ],
  "/assets/form-taking/bridge-arch.webp": [
   400,
