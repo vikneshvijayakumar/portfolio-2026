@@ -332,7 +332,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
       <div className="group relative overflow-hidden rounded-card shadow-2xl shadow-zinc-950/10 dark:shadow-black/40">
         <video
           ref={ref}
-          poster={`${A}/plugin-walkthrough-poster.webp`}
+          poster={`${A}/plugin-demo-poster.webp`}
           autoPlay={!reduce}
           muted
           loop
@@ -340,12 +340,12 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
           preload="metadata"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          aria-label="Screen recording: choosing settings in the plugin, the import running, then the rebuilt screens and their Auto Layout layers in Figma"
+          aria-label="Screen recording: dropping an XD file into the plugin, choosing settings, the import running, then the rebuilt screens and their Auto Layout layers in Figma"
           className="block w-full"
         >
           {/* AV1 WebM first (smallest); H.264 MP4 for browsers without AV1. */}
-          <source src={`${A}/plugin-walkthrough.webm`} type={'video/webm; codecs="av01.0.08M.08"'} />
-          <source src={`${A}/plugin-walkthrough.mp4`} type="video/mp4" />
+          <source src={`${A}/plugin-demo.webm`} type={'video/webm; codecs="av01.0.08M.08"'} />
+          <source src={`${A}/plugin-demo.mp4`} type="video/mp4" />
         </video>
         <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2">
           <button
@@ -355,7 +355,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span className="tabular-nums">0:37</span>
+            <span className="tabular-nums">2:23</span>
           </button>
           <button
             type="button"
@@ -429,7 +429,7 @@ export function XdPluginPage({ theme, onToggleTheme, onBackHome, onNavigatePath 
   const openVideo = () =>
     setMedia({
       type: "video",
-      src: `${A}/plugin-walkthrough.mp4`,
+      src: `${A}/plugin-demo.mp4`,
       title: `${PLUGIN_NAME} workflow`,
       caption: "Settings, import, and the rebuilt screens in Figma.",
     });
