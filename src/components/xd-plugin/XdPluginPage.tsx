@@ -316,12 +316,17 @@ function FeatureCard({
   );
 }
 
+/** Length of plugin-video. Update it when the file is replaced. */
+const VIDEO_SECONDS = 102.6;
+const clock = (s: number) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
+
 /** The real plugin run, start to finish. Muted autoplay unless the viewer prefers reduced motion. */
 function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(!reduce);
   const [speed, setSpeed] = useState(1);
+  const [time, setTime] = useState(0);
   const nextSpeed = () => {
     const s = speed === 1 ? 1.5 : speed === 1.5 ? 2 : 1;
     setSpeed(s);
@@ -346,6 +351,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
           preload="metadata"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
+          onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
           aria-label="Screen recording: dropping an XD file into the plugin, choosing settings, the import running at 6x speed, then the rebuilt screens and their Auto Layout layers in Figma"
           className="block w-full"
         >
@@ -362,7 +368,7 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950/75 px-4 text-xs font-medium leading-[1.6] text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span className="tabular-nums">1:43</span>
+            <span className="tabular-nums">{clock(VIDEO_SECONDS)}</span>
           </button>
           <button
             type="button"
@@ -372,11 +378,28 @@ function WorkflowVideo({ onExpand }: { onExpand: () => void }) {
           >
             {speed}x
           </button>
+          <div className="flex h-10 min-w-0 flex-1 items-center rounded-lg bg-zinc-950/75 px-3 backdrop-blur-sm">
+            <input
+              type="range"
+              min={0}
+              max={VIDEO_SECONDS}
+              step={0.1}
+              value={time}
+              onChange={(e) => {
+                const t = Number(e.target.value);
+                setTime(t);
+                if (ref.current) ref.current.currentTime = t;
+              }}
+              aria-label="Seek video"
+              aria-valuetext={`${clock(time)} of ${clock(VIDEO_SECONDS)}`}
+              className="h-10 w-full min-w-0 cursor-pointer accent-white"
+            />
+          </div>
           <button
             type="button"
             onClick={onExpand}
             aria-label="Watch full screen"
-            className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-950/75 text-white backdrop-blur-sm transition-colors hover:bg-zinc-900"
           >
             <Maximize2 className="h-4 w-4" />
           </button>
