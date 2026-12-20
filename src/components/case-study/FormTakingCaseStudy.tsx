@@ -588,7 +588,7 @@ export function FormTakingCaseStudy({ theme, onToggleTheme, onBackHome, onOpenCa
             <ChapterHead id="ft-audit" title="Three Exits and No Way Back" />
             <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-16">
               <Prose lead>
-                <p>I went through the live enrollment form as a regular applicant, the way a student or a parent would. There was no Previous button anywhere, so one wrong answer meant living with it or starting over.</p>
+                <p>I ran a heuristic evaluation of the live enrollment form, then a cognitive walkthrough as a regular applicant, the way a student or a parent would. There was no Previous button anywhere, so one wrong answer meant living with it or starting over.</p>
               </Prose>
               <Prose>
                 <p>Every branching question went back to the server, so the page reloaded and jumped to the top after each answer. Then the form showed three different completion screens, and none of them directed the applicant to add their signature.</p>

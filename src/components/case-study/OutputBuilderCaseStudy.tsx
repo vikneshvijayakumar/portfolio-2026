@@ -624,7 +624,7 @@ export function OutputBuilderCaseStudy({
                   Organizations used forms to gather information about students and then print their responses as outputs. During the .NET to React migration, the first task was to audit the outputs module and I noticed one button there that was doing the whole work – upload a PDF.
                 </p>
                 <p>
-                  As a technical user, if I could not understand the setup process, an organization's admin had no chance either. So I decided to sit together with the engineers and observe them creating one of the templates. I asked why they needed a PDF template to build an output.
+                  As a technical user, if I could not understand the setup process, an organization's admin had no chance either. So I ran a contextual inquiry: I sat together with the engineers and observed them creating one of the templates. I asked why they needed a PDF template to build an output.
                 </p>
               </Prose>
               <Prose>
@@ -759,7 +759,7 @@ export function OutputBuilderCaseStudy({
               </Prose>
               <Prose>
                 <p>
-                  Following the feedback collection separately from each team, we trimmed the scope of the project into just three items: a default template at the organization level, customizable header fields, and easier form question insertion.
+                  Following separate stakeholder interviews with each team, we trimmed the scope of the project into just three items: a default template at the organization level, customizable header fields, and easier form question insertion.
                 </p>
               </Prose>
             </div>
@@ -890,7 +890,7 @@ export function OutputBuilderCaseStudy({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
             <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              A timed side-by-side test between manual PDF creation and the new builder showed that several templates were done in the new builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
+              A timed usability test comparing manual PDF creation with the new builder showed that several templates were done in the new builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
             </p>
 
             <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-zinc-950/10 dark:border-white/10 py-8 sm:py-12 md:grid-cols-3">
