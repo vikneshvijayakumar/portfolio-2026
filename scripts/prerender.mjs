@@ -16,6 +16,7 @@ const manifest = JSON.parse(readFileSync(resolve(dist, ".vite/manifest.json"), "
 // Page component source per route, so its chunk can be preloaded in <head>.
 const SOURCE = {
   home: "src/components/option1/WorkbenchOption.tsx",
+  "home-v2": "src/components/v2/LandingV2.tsx",
   "xd-to-figma": "src/components/xd-plugin/XdPluginPage.tsx",
   "auto-layout-anything": "src/components/ala-plugin/AlaPluginPage.tsx",
   "ala-terms": "src/components/ala-plugin/AlaLegalPage.tsx",
@@ -97,7 +98,7 @@ function head(page) {
     .join("\n    ");
   return `<title>${esc(page.title)}</title>
     <meta name="description" content="${esc(page.description)}" />
-    ${page === NOT_FOUND ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}
+    ${page === NOT_FOUND || page.noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${esc(PROFILE.name)}" />
     <meta property="og:url" content="${url}" />
@@ -145,7 +146,7 @@ writeFileSync(
   resolve(dist, "sitemap-0.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((p) => `  <url><loc>${urlFor(p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${PAGES.filter((p) => !p.noindex).map((p) => `  <url><loc>${urlFor(p.path)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `,
 );
