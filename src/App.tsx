@@ -22,6 +22,7 @@ const pick = (importer: () => Promise<PageModule>, name: string) => {
 
 const PAGES_BY_KEY = {
   home: pick(() => import("./components/option1/WorkbenchOption"), "WorkbenchOption"),
+  "home-v2": pick(() => import("./components/v2/LandingV2"), "LandingV2"),
   "xd-to-figma": pick(() => import("./components/xd-plugin/XdPluginPage"), "XdPluginPage"),
   "auto-layout-anything": pick(() => import("./components/ala-plugin/AlaPluginPage"), "AlaPluginPage"),
   "ala-terms": pick(() => import("./components/ala-plugin/AlaLegalPage"), "AlaTerms"),
@@ -44,6 +45,8 @@ function pageKey(route: Route): keyof typeof PAGES_BY_KEY {
 
 /** Load the current page's chunk before first render so nothing flashes. */
 export const preloadRoute = (route: Route) => PAGES_BY_KEY[pageKey(route)].load();
+
+const isHome = (r: Route) => r.page === "home" || r.page === "home-v2";
 
 export function currentRoute(): Route {
   return resolve(window.location.pathname, window.location.search);
@@ -87,7 +90,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
     }
     window.history.scrollRestoration = "manual";
     const onPopState = () => {
-      if (routeRef.current.page === "home") homeY.current = window.scrollY;
+      if (isHome(routeRef.current)) homeY.current = window.scrollY;
       const next = currentRoute();
       preloadRoute(next).finally(() => setRoute(next));
     };
@@ -106,7 +109,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   }, [route]);
 
   const navigate = (next: Route) => {
-    if (route.page === "home") homeY.current = window.scrollY;
+    if (isHome(route)) homeY.current = window.scrollY;
     window.history.pushState({}, "", pathFor(next));
     // Keep the current page up until the next page's code has arrived, so there's no blank gap.
     preloadRoute(next).finally(() => setRoute(next));
@@ -115,7 +118,7 @@ export function App({ initialRoute }: { initialRoute?: Route }) {
   // Runs once the old page has faded out. The new page may still be loading or laying out,
   // so keep nudging for up to ~1s until the scroll position sticks.
   const restoreScroll = () => {
-    const y = routeRef.current.page === "home" ? homeY.current : 0;
+    const y = isHome(routeRef.current) ? homeY.current : 0;
     let tries = 0;
     const go = () => {
       window.scrollTo({ top: y, behavior: "instant" });

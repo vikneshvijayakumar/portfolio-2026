@@ -11,6 +11,7 @@ export const SITE_URL = "https://viknesh.me";
 
 export type Route =
   | { page: "home" }
+  | { page: "home-v2" }
   | { page: "xd-to-figma" }
   | { page: "auto-layout-anything" }
   | { page: "ala-terms" }
@@ -30,6 +31,8 @@ export interface PageMeta {
   schema: "Person" | "CreativeWork" | "SoftwareApplication" | "WebPage";
   /** SoftwareApplication pages: the app's name and price in USD for JSON-LD. */
   app?: { name: string; price?: string; priceValidUntil?: string };
+  /** Preview pages: noindex and left out of the sitemap. */
+  noindex?: boolean;
 }
 
 export const PAGES: PageMeta[] = [
@@ -41,6 +44,16 @@ export const PAGES: PageMeta[] = [
       "I make complex B2B software feel refreshingly simple. 12 years in product design, 8 in healthcare AI.",
     ogImage: "/og/home.jpg",
     schema: "Person",
+  },
+  {
+    path: "/v2",
+    route: { page: "home-v2" },
+    title: "Viknesh Vijayakumar | Lead Product Designer",
+    description:
+      "I make complex B2B software feel refreshingly simple. 12 years in product design, 8 in healthcare AI.",
+    ogImage: "/og/home.jpg",
+    schema: "Person",
+    noindex: true,
   },
   {
     path: "/output-builder",
