@@ -890,7 +890,7 @@ export function OutputBuilderCaseStudy({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="cs-impact" title="From Days to Hours, and No Longer Only Engineers" inverse />
             <p className="mt-8 max-w-[640px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              A timed usability test comparing manual PDF creation with the new builder showed that several templates were done in the new builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
+              I organized a timed usability test with the engineers who usually build the templates. They made the same templates the old way and in the new builder, and several were done in the builder before the manual PDF was finished. As there is no code mapping, everyone who understands the form can create the template.
             </p>
 
             <dl className="mt-10 sm:mt-16 grid grid-cols-1 gap-8 sm:gap-12 border-y border-zinc-950/10 dark:border-white/10 py-8 sm:py-12 md:grid-cols-3">
