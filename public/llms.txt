@@ -1,0 +1,26 @@
+# Viknesh Vijayakumar
+
+> Lead Product Designer for healthcare AI and enterprise SaaS, based in Chennai, India and working remotely. 12 years in product design, 8 of them in healthcare AI. I design complex B2B workflows, clinical documentation tools and human-in-the-loop AI features, and I work with engineering to ship them.
+
+- Email: hello@viknesh.me
+- LinkedIn: https://www.linkedin.com/in/vikneshvijayakumar/
+- Upwork (Top Rated, 100% Job Success): https://www.upwork.com/freelancers/~0124077c8ba1055975
+- Dribbble: https://dribbble.com/vikneshvijayakumar
+
+## Case studies
+
+- [Output Builder](https://viknesh.me/output-builder): How one question about a legacy .NET constraint turned a PDF editor request into a workflow redesign, and cut template creation from days to hours.
+- [Clinical Documentation](https://viknesh.me/clinical-documentation): AI-native clinical documentation workflows that keep providers focused on patients instead of screens.
+- [AI Stylist](https://viknesh.me/aistylist): Redesigning a consumer AI styling app so users reach their first meaningful recommendation faster, across iOS, Android and responsive web.
+- [Form Taking](https://viknesh.me/form-taking): Turning fragmented enrollment forms into one guided, mobile-first experience.
+
+## Figma plugins
+
+- [Unmess](https://viknesh.me/unmess): Smart Auto Layout for Figma. Turns loose layers into responsive Auto Layout, recognizes repeated patterns and runs locally.
+- [XD Converter](https://viknesh.me/xd-to-figma): Imports Adobe XD files into Figma with nested Auto Layout, native grids, component variants, variables and prototypes. Files stay on your computer.
+
+## Optional
+
+- [Plugin terms](https://viknesh.me/plugins/terms)
+- [Plugin privacy policy](https://viknesh.me/plugins/privacy)
+- [Plugin support](https://viknesh.me/plugins/support)

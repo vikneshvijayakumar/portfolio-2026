@@ -46,12 +46,14 @@ const person = {
   url: SITE_URL,
   image: `${SITE_URL}/assets/profile.webp`,
   jobTitle: PROFILE.role,
+  address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
   email: `mailto:${PROFILE.email}`,
   description:
     "Lead Product Designer with 12 years across healthcare AI, edtech, and B2B SaaS, turning complex systems into interfaces people can actually use.",
   knowsAbout: [
     "Product Design", "UX Design", "UI Design", "Design Systems",
     "Healthcare AI", "Enterprise SaaS", "Interaction Design", "User Research",
+    "Clinical Documentation", "Human-in-the-Loop AI", "B2B Workflows", "Figma Plugins",
   ],
   sameAs: [PROFILE.linkedinUrl, PROFILE.dribbbleUrl, PROFILE.upworkUrl],
 };

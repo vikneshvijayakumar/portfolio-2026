@@ -36,7 +36,7 @@ export const PAGES: PageMeta[] = [
   {
     path: "/",
     route: { page: "home" },
-    title: "Viknesh Vijayakumar | Lead Product Designer",
+    title: "Viknesh Vijayakumar | Lead Product Designer for Healthcare AI and Enterprise SaaS",
     description:
       "I make complex B2B software feel refreshingly simple. 12 years in product design, 8 in healthcare AI.",
     ogImage: "/og/home.jpg",
