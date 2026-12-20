@@ -47,7 +47,7 @@ export const PAGES: PageMeta[] = [
     route: { page: "case-study", id: "output-builder" },
     title: "Output Builder Case Study | Viknesh Vijayakumar",
     description:
-      "How one question about a legacy .NET constraint turned a PDF editor request into a workflow redesign, and cut template creation from days to hours.",
+      "How a contextual inquiry with engineers turned a PDF editor request into a workflow redesign, and a timed usability test showed template creation going from days to hours.",
     ogImage: "/og/output-builder.jpg",
     schema: "CreativeWork",
   },
@@ -56,7 +56,7 @@ export const PAGES: PageMeta[] = [
     route: { page: "case-study", id: "ambient-scribe" },
     title: "Clinical Documentation Case Study | Viknesh Vijayakumar",
     description:
-      "How Viknesh Vijayakumar designed AI-native clinical documentation workflows that keep providers focused on patients instead of screens.",
+      "How Viknesh Vijayakumar designed accessible, multilingual patient intake and AI-native clinical documentation workflows that keep providers focused on patients instead of screens.",
     ogImage: "/og/clinical-documentation.jpg",
     schema: "CreativeWork",
   },
@@ -65,7 +65,7 @@ export const PAGES: PageMeta[] = [
     route: { page: "case-study", id: "aistylist" },
     title: "AI Stylist Case Study | Viknesh Vijayakumar",
     description:
-      "Redesigning a consumer AI styling app so users reach their first meaningful recommendation faster, across iOS, Android and responsive web.",
+      "A heuristic evaluation, competitive analysis and A/B test plan behind redesigning a consumer AI styling app so users reach their first recommendation faster, across iOS, Android and web.",
     ogImage: "/og/aistylist.jpg",
     schema: "CreativeWork",
   },
@@ -74,7 +74,7 @@ export const PAGES: PageMeta[] = [
     route: { page: "case-study", id: "form-taking" },
     title: "Form Taking Case Study | Viknesh Vijayakumar",
     description:
-      "How Viknesh Vijayakumar turned fragmented enrollment forms into one guided, mobile-first experience.",
+      "How a heuristic evaluation and cognitive walkthrough led Viknesh Vijayakumar to turn fragmented enrollment forms into one guided, mobile-first experience.",
     ogImage: "/og/form-taking.jpg",
     schema: "CreativeWork",
   },

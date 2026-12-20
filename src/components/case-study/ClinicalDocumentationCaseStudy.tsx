@@ -2028,7 +2028,7 @@ export function ClinicalDocumentationCaseStudy({
               <div className="lg:col-span-7">
                 <h3 className="text-sm font-semibold leading-[1.6] text-indigo-800 dark:text-indigo-300">My Role</h3>
                 <p className="mt-2 text-base leading-[1.6] text-zinc-800 dark:text-zinc-200">
-                  I was responsible for this module. The CEO gave me the requirements, and we debated what was really needed. I made the design decisions and kept improving it as the problems were found.
+                  I was responsible for this module. The CEO gave me the requirements, and we debated what was really needed for each user role: the patient, an attender and the nurse. I made the design decisions and kept improving it as the problems were found.
                 </p>
               </div>
               <div className="border-t border-indigo-200 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 dark:border-indigo-400/20">
@@ -2093,7 +2093,7 @@ export function ClinicalDocumentationCaseStudy({
                 src={A + "intake-after.webp"}
                 alt="The redesigned intake screen, annotated: clear step progress, change language anytime, save progress, restart"
                 label="After"
-                text="Clear steps, change the language anytime, save and come back later."
+                text="Higher contrast for accessibility, clear steps, change the language anytime, save and come back later."
                 tone="text-indigo-700 dark:text-indigo-400"
                 onOpen={() => openImage(A + "intake-after.webp", "The redesigned intake screen")}
               />

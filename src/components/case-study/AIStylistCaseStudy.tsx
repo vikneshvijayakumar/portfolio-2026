@@ -150,7 +150,7 @@ const SYSTEM_SHEETS = [
 const OUTCOMES = [
   { title: "Improved Time to Value", body: "By reducing friction during setup, users receive meaningful recommendations faster and with less effort. Read on median time to first recommendation." },
   { title: "Better Feature Discoverability", body: "Important functionality is accessible when the users need it, without needing to search. Read on the share of activated users reaching wardrobe, saved looks and the attire switch." },
-  { title: "Improved Monetization Flow", body: "Subscription plans are introduced earlier, right after users experience personalized value. Tested as paywall view to trial start, against the old placement." },
+  { title: "Improved Monetization Flow", body: "Subscription plans are introduced earlier, right after users experience personalized value. To be A/B tested as paywall view to trial start, against the old placement." },
   { title: "Stronger Personalization", body: "The connection between assessment answers and how they affect recommendations is visible throughout the app. Read on repeat sessions at day seven and day thirty." },
 ];
 
@@ -602,7 +602,7 @@ export function AIStylistCaseStudy({
             <ChapterHead id="as-audit" title="What I Found Before I Changed Anything" />
             <Prose className="mt-4">
               <p>
-                As a new user, I went through the full design experience and wrote down every possible issue along with its importance for activating and converting the user. Also, I worked with iOS and Android developers on decisions based on tech stack restrictions. The initial review of the app's onboarding process and its features compared to other similar apps revealed the following issues.
+                I started with a heuristic evaluation. As a new user, I went through the full design experience and wrote down every possible issue with a severity rating based on how much it hurt activation and conversion. Also, I worked with iOS and Android developers on decisions based on tech stack restrictions. The heuristic evaluation, together with a competitive analysis of the onboarding and features of similar apps, revealed the following issues.
               </p>
             </Prose>
             <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -677,7 +677,7 @@ export function AIStylistCaseStudy({
             <ChapterHead id="as-conversion" title="Payment Flow" />
             <ProblemChange
               problem={<p>The subscription was introduced as an additional feature after completing the assessment, which wasn't a very good sales pitch.</p>}
-              changed={<p>Completion of the assessment is a major milestone in itself, and this is the moment when the user is more likely to pay. It was a huge bet, so I recommended testing this assumption.</p>}
+              changed={<p>Completion of the assessment is a major milestone in itself, and this is the moment when the user is more likely to pay. It was a huge bet, so I recommended an A/B test to check this assumption.</p>}
             />
             <CompareKey className="mt-8 sm:mt-12" />
             <div className="mt-6 grid grid-cols-1 gap-8 sm:gap-12 md:grid-cols-3 md:gap-6">
@@ -922,7 +922,7 @@ export function AIStylistCaseStudy({
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <ChapterHead id="as-next" title="What I Recommended They Do Next" inverse />
             <p className="mt-4 max-w-[680px] text-base leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              Analytics belongs to the client, so I set what metrics to measure and handed them along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do user testing of the new on-boarding process with users who don't know each other.
+              Analytics belongs to the client, so I wrote a measurement plan with the KPIs to track and handed it over along with my work: time from app opening to the appearance of the first recommendation; also the time to complete each part of on-boarding and assessment. I wanted to know where people drop off, is it a specific screen or somewhere during the whole flow? And then there is the conversion rate on the screen where user picks a new plan, because it is basically the main point of this project. We also need to do usability testing of the new onboarding process with users who don't know each other.
             </p>
 
             <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-4 md:grid-cols-2">
