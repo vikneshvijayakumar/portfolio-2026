@@ -301,23 +301,15 @@ body {
   font-display: swap;
 }
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/geist-mono-var-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Strichpunkt Sans";
+  src: url("/fonts/strichpunkt-sans-700-latin.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Finlandica Text";
-  src: url("/fonts/finlandica-text-var-latin.woff2") format("woff2");
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Finlandica Text";
-  src: url("/fonts/finlandica-text-italic-var-latin.woff2") format("woff2");
-  font-weight: 300 900;
-  font-style: italic;
+  font-family: "Strichpunkt Sans";
+  src: url("/fonts/strichpunkt-sans-800-latin.woff2") format("woff2");
+  font-weight: 800;
   font-display: swap;
 }
 
@@ -331,8 +323,7 @@ body {
   --color-lime: #d9f26b;
   --color-tang: #e8622c;
   --font-geist: "Geist", var(--font-sans);
-  --font-fin: "Finlandica Text", var(--font-sans);
-  --font-code: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Strichpunkt Sans", var(--font-sans);
 }
 
 :root {
@@ -350,12 +341,12 @@ body {
   --v2-rule: rgba(241, 237, 228, 0.12);
 }
 
-/* Big headline type: Finlandica Text, heavy and tight. */
+/* Big headline type: Strichpunkt Sans, heavy and tight. */
 .v2-loud {
-  font-family: var(--font-fin);
+  font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
 }
 
 /* Words arrive out of a blur, one after another. Pure CSS so prerendered HTML plays it. */
@@ -408,4 +399,18 @@ html.lenis body {
   .v2-wave span {
     transition: none;
   }
+}
+
+/* Hero "messy desk": --p goes 0 (scattered) to 1 (tidy row) with the scroll. Without motion it starts tidy. */
+.v2-hero {
+  --p: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-hero {
+    --p: 0;
+  }
+}
+.v2-mess > img {
+  translate: calc(var(--mx) * (1 - var(--p))) calc(var(--my) * (1 - var(--p)));
+  rotate: calc(var(--mr) * (1 - var(--p)));
 }
