@@ -13,7 +13,7 @@ Heuristic evaluation, cognitive walkthrough, contextual inquiry, stakeholder and
 
 ## Case studies
 
-- [Output Builder](https://viknesh.me/output-builder): A contextual inquiry with engineers, artifact analysis of client templates and stakeholder interviews turned a PDF editor request into a workflow redesign. A timed usability test showed template creation going from days to hours.
+- [Output Builder](https://viknesh.me/output-builder): A contextual inquiry with engineers, artifact analysis of client templates and stakeholder interviews turned a PDF editor request into a workflow redesign. A timed usability test I organized with the engineers who build templates showed creation going from days to hours.
 - [Clinical Documentation](https://viknesh.me/clinical-documentation): AI-native clinical documentation workflows that keep providers focused on patients instead of screens. Covers accessible, multilingual patient intake designed for patient, attender and nurse roles, and a node based form builder.
 - [AI Stylist](https://viknesh.me/aistylist): Redesigning a consumer AI styling app so users reach their first meaningful recommendation faster, across iOS, Android and responsive web. Started from a heuristic evaluation with severity ratings and a competitive analysis; ended with a measurement plan, KPIs and a proposed A/B test of the paywall placement.
 - [Form Taking](https://viknesh.me/form-taking): Turning fragmented enrollment forms into one guided, mobile-first experience, based on a heuristic evaluation and cognitive walkthrough of the live form.
