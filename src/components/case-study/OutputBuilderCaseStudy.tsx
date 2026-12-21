@@ -416,7 +416,7 @@ function LegacyCarousel({ onOpen }: { onOpen: (s: (typeof LEGACY_FLOW)[number]) 
       <div className="flex items-end justify-between gap-4">
         <span className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold leading-[1.6] text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
           <History className="h-3.5 w-3.5" />
-          The Old Workflow · 4 Steps
+          Workflow Audit · 4 Steps
         </span>
         <div className="flex gap-2">
           <button type="button" onClick={() => scroll(-1)} aria-label="Previous step" className={btn}>
